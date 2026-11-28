@@ -1,0 +1,705 @@
+# Copyright (C) 2026 Torsten B.
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Baukasten Addon: Artifact Editor 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/baukasten-artifact-editor\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-28T13:14:51+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: baukasten-artifact-editor\n"
+
+#. Plugin Name of the plugin
+#: baukasten-artifact-editor.php
+msgid "Baukasten Addon: Artifact Editor"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: baukasten-artifact-editor.php
+msgid "https://github.com/trstnbde/baukasten"
+msgstr ""
+
+#. Description of the plugin
+#: baukasten-artifact-editor.php
+msgid "Publishes AI artifacts as HTML or Markdown, each on its own random address, from a file tree editor on a password-protected page."
+msgstr ""
+
+#. Author of the plugin
+#: baukasten-artifact-editor.php
+msgid "Torsten B."
+msgstr ""
+
+#. Author URI of the plugin
+#: baukasten-artifact-editor.php
+msgid "https://github.com/trstnbde"
+msgstr ""
+
+#: admin/views/settings-tab.php:24
+msgid "Publishes artifacts – HTML documents and Markdown texts, for instance from an AI – each on an address of its own made of six random words. HTML is served as it is, without the theme and in a sandbox; Markdown as a plain reading page in Noto Serif. They are written in an editor with a file tree, on a page of your own that a password protects: whoever knows the password can create, change and delete artifacts."
+msgstr ""
+
+#: admin/views/settings-tab.php:27
+#: admin/views/settings-tab.php:41
+msgid "Editor pages"
+msgstr ""
+
+#. translators: %s: the shortcode.
+#: admin/views/settings-tab.php:34
+#, php-format
+msgid "No page holds the editor yet. Create a page with the shortcode %s and set its visibility to \"Password protected\"."
+msgstr ""
+
+#: admin/views/settings-tab.php:44
+msgid "Page"
+msgstr ""
+
+#: admin/views/settings-tab.php:45
+msgid "Password"
+msgstr ""
+
+#: admin/views/settings-tab.php:46
+msgid "State"
+msgstr ""
+
+#: admin/views/settings-tab.php:58
+msgid "Set"
+msgstr ""
+
+#: admin/views/settings-tab.php:60
+msgid "None – the editor stays closed to visitors until the page has one."
+msgstr ""
+
+#: admin/views/settings-tab.php:65
+msgid "Not published – the editor only runs on a published page."
+msgstr ""
+
+#: admin/views/settings-tab.php:67
+msgid "Private under Content Visibility: visitors who are not logged in are sent to the login first. Make the page public to use the password alone."
+msgstr ""
+
+#: admin/views/settings-tab.php:69
+msgid "Ready"
+msgstr ""
+
+#: admin/views/settings-tab.php:71
+msgid "Open to you only"
+msgstr ""
+
+#. translators: %s: the shortcode.
+#: admin/views/settings-tab.php:82
+#, php-format
+msgid "Every published page with %s is an editor page. Anyone who can edit such a page in WordPress gets past its password."
+msgstr ""
+
+#: admin/views/settings-tab.php:89
+#: includes/class-editor-page.php:189
+#: includes/class-post-types.php:222
+#: includes/class-post-types.php:224
+msgid "Artifacts"
+msgstr ""
+
+#. translators: 1: number of artifacts, 2: number of folders, 3: number of artifacts in the trash.
+#: admin/views/settings-tab.php:95
+#, php-format
+msgid "%1$s published, in %2$s folders; %3$s in the trash."
+msgstr ""
+
+#: admin/views/settings-tab.php:101
+#: includes/class-post-types.php:225
+msgid "All artifacts"
+msgstr ""
+
+#: admin/views/settings-tab.php:107
+msgid "Addresses"
+msgstr ""
+
+#: admin/views/settings-tab.php:110
+msgid "Six words from the EFF wordlist, drawn when a file is first saved and never changed afterwards. Search engines are asked not to index artifacts, and they are in no sitemap, feed or search."
+msgstr ""
+
+#: admin/views/settings-tab.php:114
+msgid "HTML delivery"
+msgstr ""
+
+#: admin/views/settings-tab.php:117
+msgid "As it is, with a sandbox policy in the response header. Scripts run, but in an origin of their own, without access to this site's cookies or logins."
+msgstr ""
+
+#: admin/views/settings-tab.php:119
+msgid "Inside a sandboxed frame that fills the window. The web server replaces the security header the plugin sends, so the sandbox has to come from the frame instead; for visitors it looks the same."
+msgstr ""
+
+#: admin/views/settings-tab.php:124
+msgid "Check again"
+msgstr ""
+
+#: admin/views/settings-tab.php:131
+#: includes/class-settings-tab.php:99
+msgid "Settings"
+msgstr ""
+
+#: admin/views/settings-tab.php:140
+msgid "Largest artifact"
+msgstr ""
+
+#. translators: 1: current limit, such as "2 MB". 2: number of revisions.
+#: admin/views/settings-tab.php:147
+#, php-format
+msgid "Currently %1$s. Every save keeps the previous version as a revision, up to %2$s per artifact, so each one can take that much again."
+msgstr ""
+
+#: admin/views/settings-tab.php:158
+msgid "Save settings"
+msgstr ""
+
+#: includes/class-access.php:149
+msgid "The editor is locked. Reload the page and enter the password again."
+msgstr ""
+
+#: includes/class-access.php:157
+msgid "The editor has been open for too long. Reload the page."
+msgstr ""
+
+#: includes/class-admin-screens.php:45
+msgid "Date"
+msgstr ""
+
+#: includes/class-admin-screens.php:49
+#: includes/class-editor-page.php:341
+msgid "File name"
+msgstr ""
+
+#: includes/class-admin-screens.php:50
+msgid "Folder"
+msgstr ""
+
+#: includes/class-admin-screens.php:51
+#: includes/class-editor-page.php:347
+msgid "Type"
+msgstr ""
+
+#: includes/class-admin-screens.php:52
+msgid "Size"
+msgstr ""
+
+#: includes/class-admin-screens.php:53
+#: includes/class-admin-screens.php:162
+msgid "Address"
+msgstr ""
+
+#: includes/class-admin-screens.php:122
+#: templates/editor.php:101
+msgid "View"
+msgstr ""
+
+#: includes/class-admin-screens.php:137
+#: includes/class-post-types.php:223
+msgid "Artifact"
+msgstr ""
+
+#: includes/class-admin-screens.php:170
+msgid "File"
+msgstr ""
+
+#: includes/class-admin-screens.php:189
+msgid "Edit in"
+msgstr ""
+
+#: includes/class-admin-screens.php:195
+msgid "The content is edited in the artifact editor. Earlier versions can be restored below, under Revisions."
+msgstr ""
+
+#: includes/class-admin-screens.php:220
+#: includes/class-editor-page.php:301
+msgid "Top level"
+msgstr ""
+
+#: includes/class-editor-page.php:158
+msgid "This editor opens once its page has a password: edit the page and set its visibility to \"Password protected\"."
+msgstr ""
+
+#: includes/class-editor-page.php:168
+msgid "Open the artifact editor"
+msgstr ""
+
+#: includes/class-editor-page.php:277
+#: templates/editor.php:56
+#: templates/editor.php:64
+#: templates/editor.php:77
+msgid "Files"
+msgstr ""
+
+#: includes/class-editor-page.php:278
+msgid "Folders"
+msgstr ""
+
+#: includes/class-editor-page.php:279
+msgid "No files yet. Create one, or drop .html and .md files here."
+msgstr ""
+
+#: includes/class-editor-page.php:280
+#: templates/editor.php:59
+#: templates/editor.php:81
+msgid "New file"
+msgstr ""
+
+#: includes/class-editor-page.php:281
+#: templates/editor.php:60
+msgid "New folder"
+msgstr ""
+
+#: includes/class-editor-page.php:282
+msgid "New file here"
+msgstr ""
+
+#: includes/class-editor-page.php:283
+msgid "New folder here"
+msgstr ""
+
+#: includes/class-editor-page.php:284
+msgid "Import files here"
+msgstr ""
+
+#: includes/class-editor-page.php:285
+msgid "new"
+msgstr ""
+
+#. translators: %s: file or folder name.
+#: includes/class-editor-page.php:287
+#, php-format
+msgid "Actions for \"%s\""
+msgstr ""
+
+#: includes/class-editor-page.php:288
+msgid "Open"
+msgstr ""
+
+#: includes/class-editor-page.php:289
+#: templates/editor.php:107
+msgid "Copy link"
+msgstr ""
+
+#: includes/class-editor-page.php:290
+msgid "Link copied."
+msgstr ""
+
+#: includes/class-editor-page.php:291
+#: includes/class-editor-page.php:292
+msgid "Rename"
+msgstr ""
+
+#: includes/class-editor-page.php:293
+msgid "Renamed."
+msgstr ""
+
+#: includes/class-editor-page.php:294
+msgid "Move to …"
+msgstr ""
+
+#. translators: %s: file or folder name.
+#: includes/class-editor-page.php:296
+#, php-format
+msgid "Move \"%s\" to"
+msgstr ""
+
+#: includes/class-editor-page.php:297
+msgid "Move here"
+msgstr ""
+
+#: includes/class-editor-page.php:298
+msgid "It is already in this folder."
+msgstr ""
+
+#. translators: 1: file or folder name, 2: folder path.
+#: includes/class-editor-page.php:300
+#, php-format
+msgid "\"%1$s\" moved to %2$s."
+msgstr ""
+
+#: includes/class-editor-page.php:302
+#: templates/editor.php:67
+msgid "Trash"
+msgstr ""
+
+#: includes/class-editor-page.php:303
+msgid "Move to trash"
+msgstr ""
+
+#: includes/class-editor-page.php:304
+msgid "Move to the trash?"
+msgstr ""
+
+#. translators: %s: file name.
+#: includes/class-editor-page.php:306
+#, php-format
+msgid "\"%s\" goes to the trash, and its address stops working until it is restored."
+msgstr ""
+
+#. translators: %s: folder name.
+#: includes/class-editor-page.php:308
+#, php-format
+msgid "The folder \"%s\" and everything in it go to the trash. Their addresses stop working until the folder is restored."
+msgstr ""
+
+#: includes/class-editor-page.php:309
+msgid "Moved to the trash."
+msgstr ""
+
+#: includes/class-editor-page.php:310
+msgid "Restored items come back with the same address. The trash is emptied for good after 30 days."
+msgstr ""
+
+#: includes/class-editor-page.php:311
+msgid "The trash is empty."
+msgstr ""
+
+#: includes/class-editor-page.php:312
+msgid "Back to the files"
+msgstr ""
+
+#: includes/class-editor-page.php:313
+msgid "Restore"
+msgstr ""
+
+#. translators: %s: file or folder name.
+#: includes/class-editor-page.php:315
+#, php-format
+msgid "Restore \"%s\""
+msgstr ""
+
+#: includes/class-editor-page.php:316
+msgid "Restored."
+msgstr ""
+
+#. translators: %d: number of items.
+#: includes/class-editor-page.php:318
+#, php-format
+msgid "%d inside"
+msgstr ""
+
+#: includes/class-editor-page.php:319
+#: templates/editor.php:106
+msgid "Save"
+msgstr ""
+
+#: includes/class-editor-page.php:320
+msgid "Saving …"
+msgstr ""
+
+#: includes/class-editor-page.php:321
+msgid "Saved"
+msgstr ""
+
+#: includes/class-editor-page.php:322
+msgid "Saved."
+msgstr ""
+
+#: includes/class-editor-page.php:323
+msgid "Saved. The address is fixed from now on."
+msgstr ""
+
+#: includes/class-editor-page.php:324
+msgid "Not saved"
+msgstr ""
+
+#: includes/class-editor-page.php:325
+msgid "The address is created when you save."
+msgstr ""
+
+#: includes/class-editor-page.php:326
+msgid "Unsaved changes"
+msgstr ""
+
+#. translators: %s: file name.
+#: includes/class-editor-page.php:328
+#, php-format
+msgid "\"%s\" has changes that are not saved yet."
+msgstr ""
+
+#. translators: %s: file name.
+#: includes/class-editor-page.php:330
+#, php-format
+msgid "\"%s\" is new and has not been saved yet."
+msgstr ""
+
+#: includes/class-editor-page.php:331
+msgid "Discard"
+msgstr ""
+
+#: includes/class-editor-page.php:332
+msgid "Discard this new file"
+msgstr ""
+
+#: includes/class-editor-page.php:333
+msgid "Changed elsewhere"
+msgstr ""
+
+#. translators: %s: file name.
+#: includes/class-editor-page.php:335
+#, php-format
+msgid "Someone else saved \"%s\" after you opened it. Replace their version with yours?"
+msgstr ""
+
+#: includes/class-editor-page.php:336
+msgid "Replace"
+msgstr ""
+
+#: includes/class-editor-page.php:337
+#: templates/editor.php:109
+msgid "Download"
+msgstr ""
+
+#: includes/class-editor-page.php:338
+#: templates/editor.php:102
+msgid "Code"
+msgstr ""
+
+#: includes/class-editor-page.php:339
+#: templates/editor.php:103
+#: templates/editor.php:119
+msgid "Preview"
+msgstr ""
+
+#: includes/class-editor-page.php:340
+msgid "Rendering the preview …"
+msgstr ""
+
+#: includes/class-editor-page.php:342
+msgid "Folder name"
+msgstr ""
+
+#: includes/class-editor-page.php:343
+#: includes/class-store.php:547
+msgid "Please enter a file name."
+msgstr ""
+
+#: includes/class-editor-page.php:344
+#: includes/class-store.php:566
+msgid "Please enter a folder name."
+msgstr ""
+
+#. translators: %s: file or folder name.
+#: includes/class-editor-page.php:346
+#: includes/class-store.php:628
+#, php-format
+msgid "There is already something called \"%s\" in this folder."
+msgstr ""
+
+#: includes/class-editor-page.php:348
+msgid "Markdown (.md)"
+msgstr ""
+
+#: includes/class-editor-page.php:349
+msgid "HTML (.html)"
+msgstr ""
+
+#: includes/class-editor-page.php:350
+msgid "Create"
+msgstr ""
+
+#: includes/class-editor-page.php:351
+msgid "Cancel"
+msgstr ""
+
+#. translators: %s: comma-separated file names.
+#: includes/class-editor-page.php:353
+#, php-format
+msgid "Only .html and .md files can be imported. Left out: %s"
+msgstr ""
+
+#. translators: 1: size limit, 2: comma-separated file names.
+#: includes/class-editor-page.php:355
+#, php-format
+msgid "Larger than the limit of %1$s, left out: %2$s"
+msgstr ""
+
+#: includes/class-editor-page.php:356
+msgid "One file imported."
+msgstr ""
+
+#. translators: %d: number of files, always more than one.
+#: includes/class-editor-page.php:358
+#, php-format
+msgid "%d files imported."
+msgstr ""
+
+#. translators: %s: size limit, such as "2 MB".
+#: includes/class-editor-page.php:360
+#, php-format
+msgid "larger than the limit of %s"
+msgstr ""
+
+#: includes/class-editor-page.php:361
+msgid "The server could not be reached. Your changes are still here; try again."
+msgstr ""
+
+#: includes/class-editor-page.php:362
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#. translators: %s: number of bytes.
+#: includes/class-editor-page.php:364
+#, php-format
+msgid "%s bytes"
+msgstr ""
+
+#. translators: %s: size in kilobytes, such as "12.5".
+#: includes/class-editor-page.php:366
+#, php-format
+msgid "%s KB"
+msgstr ""
+
+#. translators: %s: size in megabytes, such as "1.2".
+#: includes/class-editor-page.php:368
+#, php-format
+msgid "%s MB"
+msgstr ""
+
+#. translators: Decimal separator.
+#: includes/class-editor-page.php:370
+msgctxt "decimal separator"
+msgid "."
+msgstr ""
+
+#: includes/class-post-types.php:104
+msgid "Artifact folders"
+msgstr ""
+
+#: includes/class-post-types.php:105
+msgid "Artifact folder"
+msgstr ""
+
+#: includes/class-post-types.php:226
+msgid "Edit artifact"
+msgstr ""
+
+#: includes/class-post-types.php:227
+msgid "View artifact"
+msgstr ""
+
+#: includes/class-post-types.php:228
+msgid "Search artifacts"
+msgstr ""
+
+#: includes/class-post-types.php:229
+msgid "No artifacts found."
+msgstr ""
+
+#: includes/class-post-types.php:230
+msgid "No artifacts found in the trash."
+msgstr ""
+
+#: includes/class-post-types.php:231
+msgid "Artifact updated."
+msgstr ""
+
+#: includes/class-rest-controller.php:302
+msgid "The artifact is larger than the size limit."
+msgstr ""
+
+#: includes/class-settings-tab.php:76
+msgid "Artifact Editor"
+msgstr ""
+
+#: includes/class-settings-tab.php:118
+msgid "Artifact Editor works, but its settings need the Baukasten - Privacy Toolkit plugin. Artifacts can still be looked after under Artifacts."
+msgstr ""
+
+#: includes/class-settings-tab.php:129
+#: includes/class-settings-tab.php:148
+msgid "You are not allowed to change these settings."
+msgstr ""
+
+#: includes/class-settings-tab.php:138
+msgid "Settings saved."
+msgstr ""
+
+#: includes/class-settings-tab.php:158
+msgid "The sandbox header arrives. HTML artifacts are served as they are."
+msgstr ""
+
+#: includes/class-settings-tab.php:159
+msgid "The sandbox header does not arrive. HTML artifacts are served inside a sandboxed frame."
+msgstr ""
+
+#: includes/class-store.php:201
+msgid "Someone else saved this artifact in the meantime."
+msgstr ""
+
+#: includes/class-store.php:330
+msgid "A folder cannot be moved into itself."
+msgstr ""
+
+#: includes/class-store.php:551
+msgid "A file name has to end in .html or .md."
+msgstr ""
+
+#: includes/class-store.php:583
+msgid "This folder does not exist (any more)."
+msgstr ""
+
+#. translators: %s: size limit, such as "2 MB".
+#: includes/class-store.php:604
+#, php-format
+msgid "The artifact is larger than the limit of %s."
+msgstr ""
+
+#: includes/class-store.php:797
+msgid "This item does not exist (any more). Reload the tree."
+msgstr ""
+
+#: includes/class-store.php:810
+msgid "The change could not be saved. Please try again."
+msgstr ""
+
+#: templates/editor.php:61
+#: templates/editor.php:82
+msgid "Import files"
+msgstr ""
+
+#: templates/editor.php:62
+msgid "Close the file list"
+msgstr ""
+
+#: templates/editor.php:77
+#: templates/editor.php:89
+msgid "Show the files"
+msgstr ""
+
+#: templates/editor.php:78
+msgid "No file open"
+msgstr ""
+
+#: templates/editor.php:79
+msgid "Choose a file on the left, or create a new one. Every file gets its own address when it is first saved."
+msgstr ""
+
+#: templates/editor.php:104
+msgctxt "code and preview side by side"
+msgid "Both"
+msgstr ""
+
+#: templates/editor.php:106
+msgid "Save (Ctrl+S)"
+msgstr ""
+
+#: templates/editor.php:108
+msgid "Open in a new tab"
+msgstr ""
+
+#: templates/editor.php:110
+msgid "More"
+msgstr ""
+
+#: templates/editor.php:110
+msgid "More actions for this file"
+msgstr ""
+
+#: templates/editor.php:116
+msgid "Content"
+msgstr ""
