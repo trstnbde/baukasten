@@ -185,7 +185,9 @@ final class Editor_Page {
 	 * @return array<string, mixed> View.
 	 */
 	public static function build_view( WP_Post $page ): array {
-		$title = trim( wp_strip_all_tags( get_the_title( $page ) ) );
+		// The raw title: `get_the_title()` prefixes "Protected:" on a page with
+		// a password, and `the_title` filters (wp-Typography) add soft hyphens.
+		$title = trim( wp_strip_all_tags( $page->post_title ) );
 		$title = '' === $title ? __( 'Artifacts', 'baukasten-artifact-editor' ) : $title;
 
 		return array(

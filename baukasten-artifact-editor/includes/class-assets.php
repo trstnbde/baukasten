@@ -59,7 +59,9 @@ final class Assets {
 			'hljsDark'  => self::url( 'assets/js/lib/highlight/github-dark.min.css' ),
 			'hljs'      => self::url( 'assets/js/lib/highlight/highlight.min.js' ),
 			'js'        => self::url( 'assets/js/markdown.js' ),
-			'font'      => self::url( 'assets/fonts/NotoSerif-latin.woff2' ),
+			// Unversioned, exactly as markdown.css asks for it: a preload under
+			// another URL would be fetched a second time.
+			'font'      => plugins_url( 'assets/fonts/NotoSerif-latin.woff2', PLUGIN_FILE ),
 		);
 	}
 }

@@ -91,8 +91,8 @@ $baukasten_ae_folders   = (int) ( $baukasten_ae_counts['folders']->publish ?? 0 
 <p>
 	<?php
 	printf(
-		/* translators: 1: number of artifacts, 2: number of folders, 3: number of artifacts in the trash. */
-		esc_html__( '%1$s published, in %2$s folders; %3$s in the trash.', 'baukasten-artifact-editor' ),
+		/* translators: 1: number of published artifacts, 2: number of folders, 3: number of artifacts in the trash. */
+		esc_html__( 'Published: %1$s. Folders: %2$s. In the trash: %3$s.', 'baukasten-artifact-editor' ),
 		esc_html( number_format_i18n( $baukasten_ae_published ) ),
 		esc_html( number_format_i18n( $baukasten_ae_folders ) ),
 		esc_html( number_format_i18n( $baukasten_ae_trashed ) )

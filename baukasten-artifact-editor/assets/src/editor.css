@@ -153,7 +153,8 @@ textarea {
 	text-overflow: ellipsis;
 }
 
-.bkae-side__close {
+.bkae .bkae-side__close,
+.bkae .bkae-bar__menu {
 	display: none;
 }
 
@@ -365,10 +366,6 @@ textarea {
 	min-height: var(--bkae-bar);
 	padding: 6px 10px;
 	border-bottom: 1px solid var(--bkae-line);
-}
-
-.bkae-bar__menu {
-	display: none;
 }
 
 .bkae-file {
@@ -665,6 +662,12 @@ textarea {
 	color: var(--bkae-text);
 }
 
+/* CodeMirror's own editable element: the cursor shows the focus. */
+.bkae .CodeMirror-code:focus-visible,
+.bkae .CodeMirror textarea:focus-visible {
+	outline: none;
+}
+
 .bkae .CodeMirror-gutters {
 	border-right: 1px solid var(--bkae-line);
 	background: var(--bkae-side);
@@ -934,8 +937,8 @@ textarea {
 		transform: none;
 	}
 
-	.bkae-side__close,
-	.bkae-bar__menu {
+	.bkae .bkae-side__close,
+	.bkae .bkae-bar__menu {
 		display: inline-flex;
 	}
 

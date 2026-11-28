@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T13:14:51+00:00\n"
+"POT-Creation-Date: 2026-11-28T13:32:09+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: baukasten-artifact-editor\n"
@@ -97,16 +97,16 @@ msgid "Every published page with %s is an editor page. Anyone who can edit such 
 msgstr ""
 
 #: admin/views/settings-tab.php:89
-#: includes/class-editor-page.php:189
+#: includes/class-editor-page.php:191
 #: includes/class-post-types.php:222
 #: includes/class-post-types.php:224
 msgid "Artifacts"
 msgstr ""
 
-#. translators: 1: number of artifacts, 2: number of folders, 3: number of artifacts in the trash.
+#. translators: 1: number of published artifacts, 2: number of folders, 3: number of artifacts in the trash.
 #: admin/views/settings-tab.php:95
 #, php-format
-msgid "%1$s published, in %2$s folders; %3$s in the trash."
+msgid "Published: %1$s. Folders: %2$s. In the trash: %3$s."
 msgstr ""
 
 #: admin/views/settings-tab.php:101
@@ -170,7 +170,7 @@ msgid "Date"
 msgstr ""
 
 #: includes/class-admin-screens.php:49
-#: includes/class-editor-page.php:341
+#: includes/class-editor-page.php:343
 msgid "File name"
 msgstr ""
 
@@ -179,7 +179,7 @@ msgid "Folder"
 msgstr ""
 
 #: includes/class-admin-screens.php:51
-#: includes/class-editor-page.php:347
+#: includes/class-editor-page.php:349
 msgid "Type"
 msgstr ""
 
@@ -215,7 +215,7 @@ msgid "The content is edited in the artifact editor. Earlier versions can be res
 msgstr ""
 
 #: includes/class-admin-screens.php:220
-#: includes/class-editor-page.php:301
+#: includes/class-editor-page.php:303
 msgid "Top level"
 msgstr ""
 
@@ -227,341 +227,341 @@ msgstr ""
 msgid "Open the artifact editor"
 msgstr ""
 
-#: includes/class-editor-page.php:277
+#: includes/class-editor-page.php:279
 #: templates/editor.php:56
 #: templates/editor.php:64
 #: templates/editor.php:77
 msgid "Files"
 msgstr ""
 
-#: includes/class-editor-page.php:278
+#: includes/class-editor-page.php:280
 msgid "Folders"
 msgstr ""
 
-#: includes/class-editor-page.php:279
+#: includes/class-editor-page.php:281
 msgid "No files yet. Create one, or drop .html and .md files here."
 msgstr ""
 
-#: includes/class-editor-page.php:280
+#: includes/class-editor-page.php:282
 #: templates/editor.php:59
 #: templates/editor.php:81
 msgid "New file"
 msgstr ""
 
-#: includes/class-editor-page.php:281
+#: includes/class-editor-page.php:283
 #: templates/editor.php:60
 msgid "New folder"
 msgstr ""
 
-#: includes/class-editor-page.php:282
+#: includes/class-editor-page.php:284
 msgid "New file here"
 msgstr ""
 
-#: includes/class-editor-page.php:283
+#: includes/class-editor-page.php:285
 msgid "New folder here"
 msgstr ""
 
-#: includes/class-editor-page.php:284
+#: includes/class-editor-page.php:286
 msgid "Import files here"
 msgstr ""
 
-#: includes/class-editor-page.php:285
+#: includes/class-editor-page.php:287
 msgid "new"
 msgstr ""
 
 #. translators: %s: file or folder name.
-#: includes/class-editor-page.php:287
+#: includes/class-editor-page.php:289
 #, php-format
 msgid "Actions for \"%s\""
 msgstr ""
 
-#: includes/class-editor-page.php:288
+#: includes/class-editor-page.php:290
 msgid "Open"
 msgstr ""
 
-#: includes/class-editor-page.php:289
+#: includes/class-editor-page.php:291
 #: templates/editor.php:107
 msgid "Copy link"
 msgstr ""
 
-#: includes/class-editor-page.php:290
+#: includes/class-editor-page.php:292
 msgid "Link copied."
 msgstr ""
 
-#: includes/class-editor-page.php:291
-#: includes/class-editor-page.php:292
+#: includes/class-editor-page.php:293
+#: includes/class-editor-page.php:294
 msgid "Rename"
 msgstr ""
 
-#: includes/class-editor-page.php:293
+#: includes/class-editor-page.php:295
 msgid "Renamed."
 msgstr ""
 
-#: includes/class-editor-page.php:294
+#: includes/class-editor-page.php:296
 msgid "Move to …"
 msgstr ""
 
 #. translators: %s: file or folder name.
-#: includes/class-editor-page.php:296
+#: includes/class-editor-page.php:298
 #, php-format
 msgid "Move \"%s\" to"
 msgstr ""
 
-#: includes/class-editor-page.php:297
+#: includes/class-editor-page.php:299
 msgid "Move here"
 msgstr ""
 
-#: includes/class-editor-page.php:298
+#: includes/class-editor-page.php:300
 msgid "It is already in this folder."
 msgstr ""
 
 #. translators: 1: file or folder name, 2: folder path.
-#: includes/class-editor-page.php:300
+#: includes/class-editor-page.php:302
 #, php-format
 msgid "\"%1$s\" moved to %2$s."
 msgstr ""
 
-#: includes/class-editor-page.php:302
+#: includes/class-editor-page.php:304
 #: templates/editor.php:67
 msgid "Trash"
 msgstr ""
 
-#: includes/class-editor-page.php:303
+#: includes/class-editor-page.php:305
 msgid "Move to trash"
 msgstr ""
 
-#: includes/class-editor-page.php:304
+#: includes/class-editor-page.php:306
 msgid "Move to the trash?"
 msgstr ""
 
 #. translators: %s: file name.
-#: includes/class-editor-page.php:306
+#: includes/class-editor-page.php:308
 #, php-format
 msgid "\"%s\" goes to the trash, and its address stops working until it is restored."
 msgstr ""
 
 #. translators: %s: folder name.
-#: includes/class-editor-page.php:308
+#: includes/class-editor-page.php:310
 #, php-format
 msgid "The folder \"%s\" and everything in it go to the trash. Their addresses stop working until the folder is restored."
 msgstr ""
 
-#: includes/class-editor-page.php:309
+#: includes/class-editor-page.php:311
 msgid "Moved to the trash."
 msgstr ""
 
-#: includes/class-editor-page.php:310
+#: includes/class-editor-page.php:312
 msgid "Restored items come back with the same address. The trash is emptied for good after 30 days."
 msgstr ""
 
-#: includes/class-editor-page.php:311
+#: includes/class-editor-page.php:313
 msgid "The trash is empty."
 msgstr ""
 
-#: includes/class-editor-page.php:312
+#: includes/class-editor-page.php:314
 msgid "Back to the files"
 msgstr ""
 
-#: includes/class-editor-page.php:313
+#: includes/class-editor-page.php:315
 msgid "Restore"
 msgstr ""
 
 #. translators: %s: file or folder name.
-#: includes/class-editor-page.php:315
+#: includes/class-editor-page.php:317
 #, php-format
 msgid "Restore \"%s\""
 msgstr ""
 
-#: includes/class-editor-page.php:316
+#: includes/class-editor-page.php:318
 msgid "Restored."
 msgstr ""
 
 #. translators: %d: number of items.
-#: includes/class-editor-page.php:318
+#: includes/class-editor-page.php:320
 #, php-format
 msgid "%d inside"
 msgstr ""
 
-#: includes/class-editor-page.php:319
+#: includes/class-editor-page.php:321
 #: templates/editor.php:106
 msgid "Save"
 msgstr ""
 
-#: includes/class-editor-page.php:320
+#: includes/class-editor-page.php:322
 msgid "Saving …"
 msgstr ""
 
-#: includes/class-editor-page.php:321
+#: includes/class-editor-page.php:323
 msgid "Saved"
 msgstr ""
 
-#: includes/class-editor-page.php:322
+#: includes/class-editor-page.php:324
 msgid "Saved."
 msgstr ""
 
-#: includes/class-editor-page.php:323
+#: includes/class-editor-page.php:325
 msgid "Saved. The address is fixed from now on."
 msgstr ""
 
-#: includes/class-editor-page.php:324
+#: includes/class-editor-page.php:326
 msgid "Not saved"
 msgstr ""
 
-#: includes/class-editor-page.php:325
+#: includes/class-editor-page.php:327
 msgid "The address is created when you save."
 msgstr ""
 
-#: includes/class-editor-page.php:326
-msgid "Unsaved changes"
-msgstr ""
-
-#. translators: %s: file name.
 #: includes/class-editor-page.php:328
-#, php-format
-msgid "\"%s\" has changes that are not saved yet."
+msgid "Unsaved changes"
 msgstr ""
 
 #. translators: %s: file name.
 #: includes/class-editor-page.php:330
 #, php-format
+msgid "\"%s\" has changes that are not saved yet."
+msgstr ""
+
+#. translators: %s: file name.
+#: includes/class-editor-page.php:332
+#, php-format
 msgid "\"%s\" is new and has not been saved yet."
 msgstr ""
 
-#: includes/class-editor-page.php:331
+#: includes/class-editor-page.php:333
 msgid "Discard"
 msgstr ""
 
-#: includes/class-editor-page.php:332
+#: includes/class-editor-page.php:334
 msgid "Discard this new file"
 msgstr ""
 
-#: includes/class-editor-page.php:333
+#: includes/class-editor-page.php:335
 msgid "Changed elsewhere"
 msgstr ""
 
 #. translators: %s: file name.
-#: includes/class-editor-page.php:335
+#: includes/class-editor-page.php:337
 #, php-format
 msgid "Someone else saved \"%s\" after you opened it. Replace their version with yours?"
 msgstr ""
 
-#: includes/class-editor-page.php:336
+#: includes/class-editor-page.php:338
 msgid "Replace"
 msgstr ""
 
-#: includes/class-editor-page.php:337
+#: includes/class-editor-page.php:339
 #: templates/editor.php:109
 msgid "Download"
 msgstr ""
 
-#: includes/class-editor-page.php:338
+#: includes/class-editor-page.php:340
 #: templates/editor.php:102
 msgid "Code"
 msgstr ""
 
-#: includes/class-editor-page.php:339
+#: includes/class-editor-page.php:341
 #: templates/editor.php:103
 #: templates/editor.php:119
 msgid "Preview"
 msgstr ""
 
-#: includes/class-editor-page.php:340
+#: includes/class-editor-page.php:342
 msgid "Rendering the preview …"
 msgstr ""
 
-#: includes/class-editor-page.php:342
+#: includes/class-editor-page.php:344
 msgid "Folder name"
 msgstr ""
 
-#: includes/class-editor-page.php:343
+#: includes/class-editor-page.php:345
 #: includes/class-store.php:547
 msgid "Please enter a file name."
 msgstr ""
 
-#: includes/class-editor-page.php:344
+#: includes/class-editor-page.php:346
 #: includes/class-store.php:566
 msgid "Please enter a folder name."
 msgstr ""
 
 #. translators: %s: file or folder name.
-#: includes/class-editor-page.php:346
+#: includes/class-editor-page.php:348
 #: includes/class-store.php:628
 #, php-format
 msgid "There is already something called \"%s\" in this folder."
 msgstr ""
 
-#: includes/class-editor-page.php:348
+#: includes/class-editor-page.php:350
 msgid "Markdown (.md)"
 msgstr ""
 
-#: includes/class-editor-page.php:349
+#: includes/class-editor-page.php:351
 msgid "HTML (.html)"
 msgstr ""
 
-#: includes/class-editor-page.php:350
+#: includes/class-editor-page.php:352
 msgid "Create"
 msgstr ""
 
-#: includes/class-editor-page.php:351
+#: includes/class-editor-page.php:353
 msgid "Cancel"
 msgstr ""
 
 #. translators: %s: comma-separated file names.
-#: includes/class-editor-page.php:353
+#: includes/class-editor-page.php:355
 #, php-format
 msgid "Only .html and .md files can be imported. Left out: %s"
 msgstr ""
 
 #. translators: 1: size limit, 2: comma-separated file names.
-#: includes/class-editor-page.php:355
+#: includes/class-editor-page.php:357
 #, php-format
 msgid "Larger than the limit of %1$s, left out: %2$s"
 msgstr ""
 
-#: includes/class-editor-page.php:356
+#: includes/class-editor-page.php:358
 msgid "One file imported."
 msgstr ""
 
 #. translators: %d: number of files, always more than one.
-#: includes/class-editor-page.php:358
+#: includes/class-editor-page.php:360
 #, php-format
 msgid "%d files imported."
 msgstr ""
 
 #. translators: %s: size limit, such as "2 MB".
-#: includes/class-editor-page.php:360
+#: includes/class-editor-page.php:362
 #, php-format
 msgid "larger than the limit of %s"
 msgstr ""
 
-#: includes/class-editor-page.php:361
+#: includes/class-editor-page.php:363
 msgid "The server could not be reached. Your changes are still here; try again."
 msgstr ""
 
-#: includes/class-editor-page.php:362
+#: includes/class-editor-page.php:364
 msgid "Something went wrong. Please try again."
 msgstr ""
 
 #. translators: %s: number of bytes.
-#: includes/class-editor-page.php:364
+#: includes/class-editor-page.php:366
 #, php-format
 msgid "%s bytes"
 msgstr ""
 
 #. translators: %s: size in kilobytes, such as "12.5".
-#: includes/class-editor-page.php:366
+#: includes/class-editor-page.php:368
 #, php-format
 msgid "%s KB"
 msgstr ""
 
 #. translators: %s: size in megabytes, such as "1.2".
-#: includes/class-editor-page.php:368
+#: includes/class-editor-page.php:370
 #, php-format
 msgid "%s MB"
 msgstr ""
 
 #. translators: Decimal separator.
-#: includes/class-editor-page.php:370
+#: includes/class-editor-page.php:372
 msgctxt "decimal separator"
 msgid "."
 msgstr ""
