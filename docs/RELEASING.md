@@ -29,6 +29,7 @@ One tag, one plugin or theme, one ZIP:
 | `baukasten-form-privacy-<version>` | `baukasten-form-privacy` |
 | `baukasten-new-tab-<version>` | `baukasten-new-tab` |
 | `baukasten-wishlist-<version>` | `baukasten-wishlist` |
+| `baukasten-artifact-editor-<version>` | `baukasten-artifact-editor` |
 | `baukasten-tt5-fork-<version>` | `baukasten-tt5-fork` — the theme, Baukasten Theme: TT5 Fork |
 
 Tags are always `<slug>-<version>`. The core used to ship together with three
@@ -105,6 +106,7 @@ plugin is approved nothing can be done at all.
 | Baukasten Addon: Form Privacy | `baukasten-addon-form-privacy` | `baukasten-form-privacy` |
 | Baukasten Addon: New Tab Page | `baukasten-addon-new-tab-page` | `baukasten-new-tab` |
 | Baukasten Addon: Wishlist | `baukasten-addon-wishlist` | `baukasten-wishlist` |
+| Baukasten Addon: Artifact Editor | `baukasten-addon-artifact-editor` | `baukasten-artifact-editor` |
 
 **Submit the core first and wait for it to be approved.** Every addon declares
 `Requires Plugins: baukasten`, and that header is matched against the directory

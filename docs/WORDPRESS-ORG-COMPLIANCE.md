@@ -15,8 +15,9 @@ Current plugins:
 | Baukasten Addon: Form Privacy | `baukasten-form-privacy` | 1.0.0 | 6.5 | 8.1 |
 | Baukasten Addon: New Tab Page | `baukasten-new-tab` | 1.0.1 | 6.5 | 8.1 |
 | Baukasten Addon: Wishlist | `baukasten-wishlist` | 1.1.0 | 6.5 | 8.1 |
+| Baukasten Addon: Artifact Editor | `baukasten-artifact-editor` | 1.0.0 | 6.5 | 8.1 |
 
-The slugs in that table are the slugs these plugins must end up with. WordPress.org does not read them from here — it derives the slug from the `Plugin Name` header, and none of the seven derives correctly. Wishlist was added on 15 November 2026 and has not been checked against the guidelines line by line yet. What follows was written when there were seven plugins; "addon" there includes the three that are now part of the core. See [RELEASING.md](RELEASING.md); it is a one-shot correction at submission time.
+The slugs in that table are the slugs these plugins must end up with. WordPress.org does not read them from here — it derives the slug from the `Plugin Name` header, and none of the seven derives correctly. Wishlist was added on 15 November 2026 and Artifact Editor on 28 November 2026; neither has been checked against the guidelines line by line yet. For Artifact Editor three points need a look before any submission: its six-word slugs come from the EFF large wordlist, CC BY 3.0 US (compatible with the GPL as data, but worth stating in the review); it makes one loopback request to its own site to find out whether the server keeps its sandbox header (guideline 7: no third party); and it ships its editor script minified, with the readable source in `assets/src/` (guideline 4, as New Tab Page). What follows was written when there were seven plugins; "addon" there includes the three that are now part of the core. See [RELEASING.md](RELEASING.md); it is a one-shot correction at submission time.
 
 Nothing below is outstanding except the items under **Before submitting**.
 

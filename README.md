@@ -4,7 +4,7 @@
 
 A family of WordPress plugins about privacy — one toolkit that does the groundwork, and addons for the features only some sites need — and a block theme to go with them.
 
-Five plugins and one theme live in this repository, each with its own release. They are developed together because they share conventions, tooling and a settings screen.
+Eight plugins and one theme live in this repository, each with its own release. They are developed together because they share conventions, tooling and a settings screen.
 
 | Directory | Plugin | Tab | What it does |
 |---|---|---|---|
@@ -15,6 +15,7 @@ Five plugins and one theme live in this repository, each with its own release. T
 | [`baukasten-form-privacy`](baukasten-form-privacy) | Baukasten Addon: Form Privacy | 70 | Contact Form 7 and Flamingo without the leaks: assets only where a form is, no IP address, no address book, a retention period, an exporter, and spam protection without a third party. |
 | [`baukasten-new-tab`](baukasten-new-tab) | Baukasten Addon: New Tab Page | 80 | Turns one page into a browser start page: search with a choice of engines, a favourites bar, a greeting that knows the holidays, and a background from the media library or, after consent, Unsplash. Chosen on its own tab in *Settings → Baukasten*. |
 | [`baukasten-wishlist`](baukasten-wishlist) | Baukasten Addon: Wishlist | 90 | Wishlists for birthdays and other occasions: wishes with image, quantity, price, priority and shop link, shown by a block or shortcode in any page or post, where guests sort, filter and mark anonymously what they bought. |
+| [`baukasten-artifact-editor`](baukasten-artifact-editor) | Baukasten Addon: Artifact Editor | 100 | Publishes AI artifacts as HTML or Markdown, each on an address of six random words: HTML as it is, without the theme and in a sandbox, Markdown as a reading page in Noto Serif. Written in a front-end editor with a file tree, on a page that a password protects. |
 
 | Directory | Theme | Version | What it does |
 |---|---|---|---|
@@ -51,6 +52,7 @@ One tag, one ZIP, one GitHub release per plugin or theme:
 | `baukasten-form-privacy-1.0.0` | `baukasten-form-privacy-1.0.0.zip` |
 | `baukasten-new-tab-1.0.1` | `baukasten-new-tab-1.0.1.zip` |
 | `baukasten-wishlist-1.1.0` | `baukasten-wishlist-1.1.0.zip` |
+| `baukasten-artifact-editor-1.0.0` | `baukasten-artifact-editor-1.0.0.zip` |
 | `baukasten-tt5-fork-1.5` | `baukasten-tt5-fork-1.5.zip` |
 
 Plugins: *Plugins → Add New → Upload Plugin*. Theme: *Appearance → Themes → Add New → Upload Theme*.

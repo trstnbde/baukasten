@@ -8,7 +8,7 @@ Everything here describes 1.0.0 as of 28 September 2026, after the core merge.
 
 ## 1. What this is
 
-Six WordPress plugins and one block theme in one repository, each with its own release:
+Eight WordPress plugins and one block theme in one repository, each with its own release:
 
 | Slug | Role |
 |---|---|
@@ -19,6 +19,7 @@ Six WordPress plugins and one block theme in one repository, each with its own r
 | `baukasten-form-privacy` | Contact Form 7 and Flamingo without the leaks. Also requires Contact Form 7. |
 | `baukasten-new-tab` | A browser start page: one page, chosen on its own tab, served without the theme, with search, a favourites bar, a greeting that knows ten holidays and a background from the media library or, after consent, Unsplash. |
 | `baukasten-wishlist` | Wishlists for an occasion: two post types (lists and wishes), a block and a shortcode that put a list in any page or post, sorting and filtering in the browser, and anonymous purchase reports through its own REST routes, undoable only from the reporting browser. |
+| `baukasten-artifact-editor` | AI artifacts on random six-word addresses: two post types (artifacts and folders), a front-end editor with a file tree on a password-protected page and its own REST routes; HTML served as stored in a sandbox, Markdown rendered as a reading page in Noto Serif. |
 | `baukasten-tt5-fork` | The theme, "Baukasten Theme: TT5 Fork": a standalone fork of Twenty Twenty-Five 1.5 with the design systems Organic (default), Modernist and Nocturne as styles. Version 1.5, following the parent it was forked from. See [`theme/TT5-FORK.md`](theme/TT5-FORK.md). |
 
 The addons are separate plugins because they are wanted in different combinations and update on different schedules. They live in one repository because they share conventions, tooling and a settings screen.
@@ -54,7 +55,7 @@ add_action( 'baukasten/register_addons', static function (): void {
 } );
 ```
 
-Tab positions in use: 10 Content Visibility, 20 Login Legal Pages, 30 Consent Blocking Engine (all three built into the core), 40 Multi-Domain, 50 Business Cards, 60 Two-Factor Approval, 70 Form Privacy, 80 New Tab Page, 90 Wishlist. A new addon starts at 100.
+Tab positions in use: 10 Content Visibility, 20 Login Legal Pages, 30 Consent Blocking Engine (all three built into the core), 40 Multi-Domain, 50 Business Cards, 60 Two-Factor Approval, 70 Form Privacy, 80 New Tab Page, 90 Wishlist, 100 Artifact Editor. A new addon starts at 110.
 
 Every addon header also carries `Update URI: https://github.com/trstnbde/baukasten` while the plugins are not in the WordPress.org directory. Without it WordPress asks wordpress.org for updates to our slugs, and whoever registers one of them first would be offered to every site running ours.
 
@@ -140,7 +141,7 @@ wp i18n make-pot <dir> <dir>/languages/<slug>.pot --slug=<slug> --domain=<slug>
 wp i18n make-mo  <dir>/languages <dir>/languages
 ```
 
-Only `baukasten/` has a `vendor/`; the other five are linted with `../baukasten/vendor/bin/phpcs`.
+Only `baukasten/` has a `vendor/`; the others are linted with `../baukasten/vendor/bin/phpcs`.
 
 `bin/po-merge.py` builds a translated `.po` from a fresh `.pot` and existing translations — used when the three features' German moved into `baukasten-de_DE.po`, and for filling in new strings from a JSON list:
 
@@ -231,6 +232,18 @@ Every one of these cost time. They are listed so they cost it once.
 
 **`login_post` rewrites the password form's action to `/login/?action=postpass`.** That is `Login_URL::filter_site_url()` working as designed; the test `test_password_form_posts_to_the_login_address` keeps it so.
 
+**`Header always set` in `.htaccess` replaces the header PHP sends.** It does not add a second one. bundeshub.de set `Content-Security-Policy "frame-ancestors 'self'"` and `Referrer-Policy` that way, so every policy a plugin sent was silently gone — New Tab Page survived only because it prints its policy as a `<meta>` tag as well. `sandbox` cannot be set from a `<meta>` tag, so Artifact Editor checks with a loopback request whether its header arrives and otherwise serves HTML in a sandboxed `<iframe srcdoc>`. On bundeshub.de the two lines now carry `"expr=-z resp('Content-Security-Policy')"` (and `'Referrer-Policy'`): the default still applies, unless PHP has sent its own.
+
+**`wp_trash_post()` and `wp_untrash_post()` run the content through kses again.** Both go through `wp_update_post()`, and so through `content_save_pre`. A visitor without `unfiltered_html` who trashes an HTML artifact would strip its scripts on the way to the trash. `Store::unfiltered()` takes those filters off for the trash and the restore as well as for the save.
+
+**Untrashing makes a post a draft.** Since 5.6 `wp_untrash_post()` restores to `draft` unless `wp_untrash_post_status` says otherwise. For anything with a public address that is a 404 after the restore.
+
+**A `srcdoc` frame inherits the Content Security Policy of its page.** A strict policy on the editor would also apply to every preview inside it, and an HTML artifact's CDN scripts would not load. The editor page sends none on purpose; the preview frames carry the sandbox instead.
+
+**A sandboxed document without `allow-same-origin` loads fonts cross-origin.** Its origin is opaque, so `@font-face` from the site's own host needs CORS headers the server does not send. Markdown artifacts are therefore not sandboxed (their HTML is cleaned by `wp_kses()` and the page allows only the plugin's script), and the Markdown preview uses `allow-same-origin` without `allow-scripts`.
+
+**`redirect_canonical()` turns `?post_type=…&p=<id>` into the pretty permalink.** For a post type whose address is its only secret, that answers an enumeration of IDs with the addresses. Artifact Editor serves an artifact only when it was asked for by its slug and sends a 404 otherwise.
+
 **WordPress hides unknown admin bar nodes below 783 px.** A node added with `admin_bar_menu` needs its own CSS to stay in the phone-sized bar (`assets/css/admin-bar.css` in New Tab Page).
 
 ---
@@ -238,12 +251,13 @@ Every one of these cost time. They are listed so they cost it once.
 ## 6. Where things are
 
 ```
-baukasten*/                 the six plugins and the theme
+baukasten*/                 the eight plugins and the theme
 baukasten/features/         Content Visibility, Login Legal Pages, Consent Blocking Engine
 baukasten-tt5-fork/         the theme; styles/ holds Organic, Modernist, Nocturne and the Noto presets
 bin/build.php               packaging, one plugin or theme, or --all
 bin/make-assets.php         directory icon and banner
 bin/po-merge.py             carries translations into a fresh .pot
+bin/make-wordlist.php       Artifact Editor's six-word slugs, from the EFF large wordlist
 tests/                      PHPUnit integration tests, run in wp-env
 docs/DEVELOPER-GUIDE.md     this file
 docs/RELEASING.md           tags and releases, and the one-shot slug step at a later first submission
@@ -260,7 +274,7 @@ Each plugin also carries its own `README.md` (how it works, and its known gaps) 
 
 ## 7. Releasing
 
-The addons are at 1.0.0, except Business Cards and New Tab Page at 1.0.1 (passwords) and Wishlist at 1.1.0; the core is at 1.0.2 (it lists Wishlist), the theme at 1.5, each released on GitHub; publishing to WordPress.org is on hold.
+The addons are at 1.0.0, except Business Cards and New Tab Page at 1.0.1 (passwords) and Wishlist at 1.1.0; Artifact Editor is new at 1.0.0 and the core goes to 1.0.3 with it (it lists the addon), the theme is at 1.5. Released on GitHub; publishing to WordPress.org is on hold.
 
 The procedure lives in [`RELEASING.md`](RELEASING.md). For the day the directory submission is
 taken up again it also holds the one irreversible step: **WordPress.org derives the directory slug

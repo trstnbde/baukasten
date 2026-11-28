@@ -4,7 +4,7 @@
 
 Eine Familie von WordPress-Plugins rund um Datenschutz – ein Toolkit für die Grundlagen und Addons für Funktionen, die nur manche Websites brauchen – und ein Block-Theme dazu.
 
-In diesem Repository liegen fünf Plugins und ein Theme, jedes mit eigenem Release. Sie werden gemeinsam entwickelt, weil sie Konventionen, Werkzeuge und eine Einstellungsseite teilen.
+In diesem Repository liegen acht Plugins und ein Theme, jedes mit eigenem Release. Sie werden gemeinsam entwickelt, weil sie Konventionen, Werkzeuge und eine Einstellungsseite teilen.
 
 | Verzeichnis | Plugin | Tab | Was es tut |
 |---|---|---|---|
@@ -15,6 +15,7 @@ In diesem Repository liegen fünf Plugins und ein Theme, jedes mit eigenem Relea
 | [`baukasten-form-privacy`](baukasten-form-privacy) | Baukasten Addon: Form Privacy | 70 | Contact Form 7 und Flamingo ohne Datenlecks: Dateien nur dort, wo ein Formular ist, keine IP-Adresse, kein Adressbuch, eine Löschfrist, ein Exporter und Spamschutz ohne Drittanbieter. |
 | [`baukasten-new-tab`](baukasten-new-tab) | Baukasten Addon: New Tab Page | 80 | Macht eine Seite zur Startseite des Browsers: Suche mit wählbarer Suchmaschine, Favoritenleiste, ein Gruß, der die Feiertage kennt, und ein Hintergrund aus der Mediathek oder, nach Einwilligung, von Unsplash. Wird in einem eigenen Tab gewählt. |
 | [`baukasten-wishlist`](baukasten-wishlist) | Baukasten Addon: Wishlist | 90 | Wunschlisten für Geburtstage und andere Anlässe: Wünsche mit Bild, Menge, Preis, Priorität und Shop-Link, per Block oder Shortcode in einer beliebigen Seite oder einem Beitrag, wo Gäste sortieren, filtern und anonym markieren, was sie gekauft haben. |
+| [`baukasten-artifact-editor`](baukasten-artifact-editor) | Baukasten Addon: Artifact Editor | 100 | Veröffentlicht KI-Artefakte als HTML oder Markdown, jedes unter einer Adresse aus sechs zufälligen Wörtern: HTML unverändert, ohne Theme und in einer Sandbox, Markdown als Leseseite in Noto Serif. Geschrieben in einem Frontend-Editor mit Verzeichnisbaum auf einer passwortgeschützten Seite. |
 
 | Verzeichnis | Theme | Version | Was es tut |
 |---|---|---|---|
@@ -51,6 +52,7 @@ Ein Tag, ein ZIP, ein GitHub-Release je Plugin oder Theme:
 | `baukasten-form-privacy-1.0.0` | `baukasten-form-privacy-1.0.0.zip` |
 | `baukasten-new-tab-1.0.1` | `baukasten-new-tab-1.0.1.zip` |
 | `baukasten-wishlist-1.1.0` | `baukasten-wishlist-1.1.0.zip` |
+| `baukasten-artifact-editor-1.0.0` | `baukasten-artifact-editor-1.0.0.zip` |
 | `baukasten-tt5-fork-1.5` | `baukasten-tt5-fork-1.5.zip` |
 
 Plugins: *Plugins → Neues Plugin hinzufügen → Plugin hochladen*. Theme: *Design → Themes → Theme hinzufügen → Theme hochladen*.
