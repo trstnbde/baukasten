@@ -467,6 +467,7 @@ class ArtifactEditorTest extends WP_UnitTestCase {
 		$this->assertStringContainsString( 'class="language-js"', $html );
 		$this->assertStringContainsString( '1 &lt; 2', $html );
 		$this->assertStringNotContainsString( '<script', $html );
+		$this->assertStringNotContainsString( 'alert(1)</', $html );
 		$this->assertStringNotContainsString( 'onerror', $html );
 		$this->assertStringNotContainsString( 'javascript:', $html );
 		$this->assertStringNotContainsString( "\r", $html );
@@ -537,7 +538,7 @@ class ArtifactEditorTest extends WP_UnitTestCase {
 
 		$this->assertStringContainsString( '<title>Notes</title>', $html );
 		$this->assertStringContainsString( 'markdown.css', $html );
-		$this->assertStringContainsString( "script-src 'self'", $html );
+		$this->assertStringContainsString( 'script-src &#039;self&#039;', $html );
 		$this->assertStringNotContainsString( 'x()', $html );
 		$this->assertStringNotContainsString( 'wp-block-library', $html );
 	}

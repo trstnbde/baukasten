@@ -42,6 +42,10 @@ final class Markdown {
 		$html = (string) $parser->text( str_replace( array( "\r\n", "\r" ), "\n", $markdown ) );
 		$html = self::task_lists( $html );
 
+		// kses removes a tag but keeps what is between its two halves, which for
+		// a script or a style is code shown as text. Those go whole.
+		$html = (string) preg_replace( '#<(script|style|template|noscript)\b[^>]*>.*?</\1\s*>#is', '', $html );
+
 		return wp_kses( $html, self::allowed_html() );
 	}
 

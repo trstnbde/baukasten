@@ -42,6 +42,7 @@ final class Names {
 	public static function clean( $name ): string {
 		$name = is_scalar( $name ) ? (string) $name : '';
 		$name = wp_check_invalid_utf8( $name );
+		$name = (string) preg_replace( '/[\t\r\n]+/', ' ', $name );
 		$name = (string) preg_replace( '/[\x00-\x1F\x7F\/\\\\]+/u', '', $name );
 		$name = trim( (string) preg_replace( '/\s+/u', ' ', $name ) );
 
