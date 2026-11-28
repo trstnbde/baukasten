@@ -4,7 +4,7 @@ Tags: privacy, gdpr, consent, login, hardening
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -128,6 +128,9 @@ Its options, the visibility flags and the consent log table are removed. Export 
 
 == Changelog ==
 
+= 1.0.3 =
+* The addon overview lists Artifact Editor.
+
 = 1.0.2 =
 * The addon overview lists Wishlist.
 
@@ -152,6 +155,9 @@ Its options, the visibility flags and the consent log table are removed. Export 
 * Addons are ordinary WordPress plugins with `Requires Plugins: baukasten`, registered through `baukasten/register_addons`.
 
 == Upgrade Notice ==
+
+= 1.0.3 =
+Lists the Artifact Editor addon on the overview tab.
 
 = 1.0.2 =
 Lists the Wishlist addon on the overview tab.

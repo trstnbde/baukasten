@@ -120,6 +120,12 @@ final class Catalog {
 				'description' => __( 'Wishlists for birthdays and other occasions: wishes with image, quantity, price, priority and shop link in a page or post, where guests mark anonymously what they bought.', 'baukasten' ),
 				'position'    => 90,
 			),
+			'artifact-editor'    => array(
+				'slug'        => 'baukasten-artifact-editor',
+				'title'       => 'Baukasten Addon: Artifact Editor',
+				'description' => __( 'Publishes AI artifacts as HTML or Markdown, each on its own random address, from an editor with a file tree on a password-protected page.', 'baukasten' ),
+				'position'    => 100,
+			),
 		);
 	}
 

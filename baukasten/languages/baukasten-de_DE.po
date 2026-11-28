@@ -1019,19 +1019,23 @@ msgstr "Macht eine Seite zur Startseite des Browsers: Suche mit wählbarer Suchm
 msgid "Wishlists for birthdays and other occasions: wishes with image, quantity, price, priority and shop link in a page or post, where guests mark anonymously what they bought."
 msgstr "Wunschlisten für Geburtstage und andere Anlässe: Wünsche mit Bild, Menge, Preis, Priorität und Shop-Link in einer Seite oder einem Beitrag, wo Gäste anonym markieren, was sie gekauft haben."
 
-#: includes/class-catalog.php:256
+#: includes/class-catalog.php:126
+msgid "Publishes AI artifacts as HTML or Markdown, each on its own random address, from an editor with a file tree on a password-protected page."
+msgstr "Veröffentlicht KI-Artefakte als HTML oder Markdown, jedes unter einer eigenen zufälligen Adresse, aus einem Editor mit Verzeichnisbaum auf einer passwortgeschützten Seite."
+
+#: includes/class-catalog.php:262
 msgid "Included"
 msgstr "Enthalten"
 
-#: includes/class-catalog.php:259
+#: includes/class-catalog.php:265
 msgid "Active"
 msgstr "Aktiv"
 
-#: includes/class-catalog.php:262
+#: includes/class-catalog.php:268
 msgid "Installed, not active"
 msgstr "Installiert, nicht aktiv"
 
-#: includes/class-catalog.php:265
+#: includes/class-catalog.php:271
 msgid "Not installed"
 msgstr "Nicht installiert"
 
