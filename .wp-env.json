@@ -9,7 +9,8 @@
 		"./baukasten-business-cards",
 		"./baukasten-form-privacy",
 		"./baukasten-new-tab",
-		"./baukasten-wishlist"
+		"./baukasten-wishlist",
+		"./baukasten-artifact-editor"
 	],
 	"mappings": {
 		"wp-content/baukasten-tests": "./tests"

@@ -25,6 +25,7 @@ jobs:
           - baukasten-form-privacy
           - baukasten-new-tab
           - baukasten-wishlist
+          - baukasten-artifact-editor
 
     steps:
       - name: Check out the repository
