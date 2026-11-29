@@ -5,7 +5,7 @@ Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
 Requires Plugins: baukasten
-Stable tag: 1.1.0
+Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -55,42 +55,14 @@ Yes, with "Show: All wishes" or "Already bought". The list starts with the wishe
 
 == Changelog ==
 
-= 1.1.0 =
-* Phones: the question "Really bought?" opens where the button was and scrolls fully into view, above the message bar; before, it could open below the screen and the button seemed to vanish.
-* Phones: the message bar no longer stays up after a tap; it pauses only for a real mouse pointer. Buttons are at least 44 pixels tall.
-* Errors show in the wish itself as well as in the message bar.
-* The header lists person, occasion, date and countdown as items that never break inside.
-* The block is wide by default, so three or four wishes fit side by side.
-* Cards: one button in the same place on every card, the shop link above it, prices always with two decimals, "Top wish" only on wishes of high priority.
-* Sorting and filters only offer what changes something: the priority filter needs more than one priority, "As arranged" different positions.
-* Faster: product images in their own size (480 pixels) and loaded together; the first image is not lazy.
-* Admin: priority and price columns sortable, Quick Edit for list, quantity, price and priority, fully bought wishes highlighted, the product image box at the top, and every list shows the pages it appears on.
-* Works in Safari before 16.2 and 15 (fallbacks for colour mixing and aspect ratio).
-
-= 1.0.2 =
-* When the Undo message times out after a report made with the mouse, the page no longer scrolls up to the filters. Keyboard users keep a visible focus, without a jump.
-
-= 1.0.1 =
-* A list starts with the wishes still wanted, so a reported wish leaves it. Blocks and shortcodes that chose "All wishes" explicitly keep it.
-* After a report that hides the wish, the message offers Undo for ten seconds, and pauses while it has the pointer or the keyboard focus.
-* A returning guest whose reported wishes are filtered out gets a note above the list that shows them.
-* Showing all wishes, the bought ones come after the ones still wanted in every order.
-* The token that takes a report back travels in the `X-Baukasten-Wishlist-Token` header instead of the address. `?token=` still works for pages cached with 1.0.0.
-* The focus never lands inside a hidden wish.
-
 = 1.0.0 =
 * First release.
+* "I bought this" reports the purchase at once, without a second question; "Take my report back" undoes it.
+* A list starts with the wishes still wanted; after a report the message offers Undo for ten seconds.
+* Phones: the message bar pauses only for a real mouse pointer, buttons are at least 44 pixels tall, errors show in the wish itself.
+* Cards, sorting and filters, product images in their own size, and an admin with sortable columns and Quick Edit.
 
 == Upgrade Notice ==
-
-= 1.1.0 =
-Fixes reporting a purchase on phones, and reworks the list's layout and the admin. After updating, run `wp media regenerate --image_size=baukasten-wishlist-card` for the product images.
-
-= 1.0.2 =
-The list no longer jumps to its filters when the Undo message disappears.
-
-= 1.0.1 =
-Bought wishes leave the list for guests, with Undo in the message right after a report.
 
 = 1.0.0 =
 First release.

@@ -5,7 +5,7 @@ Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
 Requires Plugins: baukasten, contact-form-7
-Stable tag: 1.0.1
+Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,13 +19,13 @@ So a card here is not a page. It is served on its own short address, from its ow
 
 = The address =
 
-`example.com/b/a1b2c3d4`
+`example.com/card/a1b2c3d4`
 
 Eight random characters, assigned once when the card is created and never changed again. The title you give a card is an internal label — "Sales, Berlin" — and never appears in the URL, so a card cannot be found by guessing someone's name, and a QR code you printed last year still works.
 
 Cards are kept out of the sitemap and ask search engines not to index them, for the same reason.
 
-The `/b/` part is yours to change, under Settings, Permalinks.
+The `/card/` part is yours to change, under Settings, Permalinks.
 
 = Three designs =
 
@@ -85,7 +85,7 @@ The imprint, privacy policy and terms come from Login Legal Pages in Baukasten -
 4. Fill in what you want on it. Everything is optional.
 5. Publish, then open the card from the *Address* column in the list.
 
-To change the `/b/` part of the address, go to **Settings, Permalinks**.
+To change the `/card/` part of the address, go to **Settings, Permalinks**.
 
 == Frequently Asked Questions ==
 
@@ -149,23 +149,16 @@ The network logos in `includes/class-icons.php` are path data, not files. Linked
 
 == Changelog ==
 
-= 1.0.1 =
-* Fix: a password protected card no longer shows its fields, vCard or Wallet pass before the password is entered. It shows a lock page in the card's design with the password form, nothing else.
-* Fix: the contact form refuses submissions from a locked card.
-* Signed-in users see a protected card without the password, whatever their role.
-
 = 1.0.0 =
-
 * First release.
+* The card base on Settings, Permalinks is called "Card base" and defaults to `card`.
 * The contact form goes to the card's own address, from the site's administration address; `[_bkbc_card_email]` and `[_bkbc_card_title]` mail tags.
 * "Apply the template again" for a form created by an earlier version.
 * Cloudflare Turnstile is only loaded once the consent box is ticked.
 * Works with the Form Privacy addon, which then decides where Contact Form 7 loads.
+* A password protected card shows a lock page in the card's design with the password form and nothing else; signed-in users see it without the password.
 
 == Upgrade Notice ==
-
-= 1.0.1 =
-Fixes a leak: a card protected with a password showed its contact details to everybody. Update now if you use card passwords.
 
 = 1.0.0 =
 First release.

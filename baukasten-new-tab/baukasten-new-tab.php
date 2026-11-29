@@ -3,7 +3,7 @@
  * Plugin Name:       Baukasten Addon: New Tab Page
  * Plugin URI:        https://github.com/trstnbde/baukasten
  * Description:       Turns one page into a browser start page: search with a choice of engines, a favourites bar, a greeting and a background, detached from the theme and without third-party requests.
- * Version:           1.0.1
+ * Version:           1.0.0
  * Requires at least: 6.5
  * Tested up to:      7.1
  * Requires PHP:      8.1
@@ -23,7 +23,7 @@ namespace Baukasten\NewTab;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION    = '1.0.1';
+const VERSION    = '1.0.0';
 const TEXTDOMAIN = 'baukasten-new-tab';
 
 /**

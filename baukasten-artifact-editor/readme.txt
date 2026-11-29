@@ -16,7 +16,7 @@ Publishes AI artifacts as HTML or Markdown, each on its own random address, from
 An AI hands you an HTML page or a Markdown text, and you want a link to it. Paste it into the editor, save, and copy the address.
 
 * **An editor with a file tree**, in the front end, on any page you put the shortcode on: folders at any depth, drag and drop, import of several `.html` and `.md` files at once, download, rename, move, and a trash in the editor itself.
-* **Its own address for every artifact**, six random English words such as `/a/endurable-handsfree-isolating-serve-disdain-briar/`, drawn when a file is first saved and never changed afterwards. Moving or renaming a file keeps it.
+* **Its own address for every artifact**, six random English words such as `/artifacts/endurable-handsfree-isolating-serve-disdain-briar/`, drawn when a file is first saved and never changed afterwards. Moving or renaming a file keeps it.
 * **HTML as it is.** No theme, no template, not a byte added: the document is the artifact. Scripts run, and may load libraries from CDNs, in a sandbox that keeps them away from the site's cookies and logins.
 * **Markdown as a reading page**, rendered on the server and set in Noto Serif, with tables, task lists, strikethrough and highlighted code, light or dark as the system is.
 * **CodeMirror** from WordPress, with a preview of the unsaved state, next to the code on wide screens.
@@ -62,4 +62,5 @@ An editor page without a password would let anyone publish under your domain. Un
 == Changelog ==
 
 = 1.0.0 =
+* The address base is an option on Settings, Permalinks ("Artifact base"), `artifacts` by default.
 * First release.

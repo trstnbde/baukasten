@@ -5,7 +5,7 @@ Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
 Requires Plugins: baukasten
-Stable tag: 1.0.1
+Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -76,18 +76,12 @@ Settings, stored icons, the photo pool and caches are deleted. The page and the 
 
 == Changelog ==
 
-= 1.0.1 =
-* A password protected new tab page shows a password form and nothing else until the password is entered: no favourites, no search, no suggestions.
-* The admin bar links to the new tab page for every signed-in user.
-* Signed-in users see a protected new tab page without the password, whatever their role.
-
 = 1.0.0 =
 * First release.
+* The admin bar button is named like the new tab page, so it follows a rename in Pages.
+* A password protected new tab page shows a password form and nothing else until the password is entered; signed-in users see it without the password.
 
 == Upgrade Notice ==
-
-= 1.0.1 =
-Makes a password on the new tab page work, and adds a link to the page in the admin bar.
 
 = 1.0.0 =
 First release.
