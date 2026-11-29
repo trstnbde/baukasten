@@ -8,6 +8,7 @@
 
 use Baukasten\ContentVisibility\Frontend_Guard;
 use Baukasten\ContentVisibility\Visibility;
+use Baukasten\NewTab\Admin_Bar;
 use Baukasten\NewTab\Backgrounds;
 use Baukasten\NewTab\Greetings;
 use Baukasten\NewTab\Holidays;
@@ -743,5 +744,26 @@ class NewTabTest extends WP_UnitTestCase {
 		$this->assertFalse( Settings::is_valid_template( 'javascript:alert({q})' ) );
 		$this->assertSame( '', Settings::clean_url( 'javascript:alert(1)' ) );
 		$this->assertSame( 'https://example.com', Settings::clean_url( 'example.com' ) );
+	}
+
+	/**
+	 * The admin bar button is named like the page it opens.
+	 */
+	public function test_admin_bar_button_uses_the_page_title(): void {
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'subscriber' ) ) );
+
+		wp_update_post(
+			array(
+				'ID'         => $this->page_id,
+				'post_title' => 'Mein Start',
+			)
+		);
+
+		$bar = new WP_Admin_Bar();
+		Admin_Bar::add_node( $bar );
+
+		$node = $bar->get_node( 'baukasten-new-tab' );
+		$this->assertNotNull( $node );
+		$this->assertStringContainsString( 'Mein Start', $node->title );
 	}
 }

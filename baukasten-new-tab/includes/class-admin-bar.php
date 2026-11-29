@@ -65,10 +65,18 @@ final class Admin_Bar {
 			return;
 		}
 
+		// The button carries the title of the page it opens, so it follows a
+		// rename in Pages; the translated default only covers an empty title.
+		$label = trim( wp_strip_all_tags( get_the_title( $page_id ) ) );
+
+		if ( '' === $label ) {
+			$label = __( 'New Tab', 'baukasten-new-tab' );
+		}
+
 		$bar->add_node(
 			array(
 				'id'    => self::NODE,
-				'title' => '<span class="ab-icon dashicons dashicons-admin-site-alt" aria-hidden="true"></span><span class="ab-label">' . esc_html__( 'New Tab', 'baukasten-new-tab' ) . '</span>',
+				'title' => '<span class="ab-icon dashicons dashicons-admin-site-alt" aria-hidden="true"></span><span class="ab-label">' . esc_html( $label ) . '</span>',
 				'href'  => $link,
 				'meta'  => array(
 					'title' => __( 'Open the new tab page', 'baukasten-new-tab' ),
