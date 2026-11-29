@@ -57,7 +57,7 @@ final class Permalink_Field {
 	public static function boot_screen(): void {
 		add_settings_field(
 			self::FIELD,
-			__( 'Business card base', 'baukasten-business-cards' ),
+			__( 'Card base', 'baukasten-business-cards' ),
 			array( __CLASS__, 'render' ),
 			self::PAGE,
 			self::SECTION,

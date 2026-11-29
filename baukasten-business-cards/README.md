@@ -13,7 +13,7 @@ An addon for [Baukasten - Privacy Toolkit](../baukasten).
 
 ## What a card is
 
-A `baukasten_card` post with about fifty optional meta fields, no content, no editor, and a template of its own. It is served at `/{base}/{slug}`, where the base defaults to `b` and the slug is eight random characters.
+A `baukasten_card` post with about fifty optional meta fields, no content, no editor, and a template of its own. It is served at `/{base}/{slug}`, where the base defaults to `card` and the slug is eight random characters.
 
 ## The three designs
 

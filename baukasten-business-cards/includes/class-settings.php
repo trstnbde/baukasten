@@ -29,7 +29,7 @@ final class Settings {
 	/**
 	 * Base used until someone changes it.
 	 */
-	const DEFAULT_BASE = 'b';
+	const DEFAULT_BASE = 'card';
 
 	/**
 	 * The base segment cards are served from.

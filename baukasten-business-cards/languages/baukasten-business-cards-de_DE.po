@@ -579,8 +579,8 @@ msgid "Each design has a light and a dark palette. Follow the reader's own setti
 msgstr "Jedes Design hat eine helle und eine dunkle Palette. Der Einstellung des Lesers folgen, oder eine der beiden festlegen."
 
 #: includes/class-permalink-field.php:60
-msgid "Business card base"
-msgstr "Basis für Visitenkarten"
+msgid "Card base"
+msgstr "Visitenkarten-Basis"
 
 #: includes/class-permalink-field.php:88
 msgid "With plain permalinks a card has no base. Cards stay reachable at ?baukasten_card=… until a permalink structure is chosen above."
