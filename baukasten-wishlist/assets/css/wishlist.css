@@ -393,25 +393,6 @@
 	text-underline-offset: 0.2em;
 }
 
-/* Scrolled into view with room for the toast at the bottom of the screen. */
-.baukasten-wl-item__confirm {
-	padding: 0.75rem;
-	border-radius: 10px;
-	background: var(--baukasten-wl-soft);
-	font-size: 0.9rem;
-	scroll-margin-block: 1rem 7rem;
-}
-
-.baukasten-wl-item__confirm p {
-	margin: 0 0 0.625rem;
-}
-
-.baukasten-wl-item__confirm-actions {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
-	gap: 0.5rem;
-}
-
 .baukasten-wl .baukasten-wl-item__error {
 	margin: 0;
 	color: #b3261e;

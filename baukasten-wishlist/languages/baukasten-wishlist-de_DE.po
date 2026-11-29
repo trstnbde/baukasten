@@ -711,18 +711,6 @@ msgstr "(öffnet in einem neuen Tab)"
 msgid "I bought this"
 msgstr "Hab ich gekauft"
 
-#: templates/item.php:117
-msgid "Really bought? Everybody will see it as taken care of; nobody sees who bought it."
-msgstr "Wirklich gekauft? Alle sehen es dann als besorgt; niemand sieht, wer es war."
-
-#: templates/item.php:119
-msgid "Yes, I bought it"
-msgstr "Ja, gekauft"
-
-#: templates/item.php:120
-msgid "Cancel"
-msgstr "Abbrechen"
-
 #: templates/item.php:130
 msgid "Take my report back"
 msgstr "Meine Meldung zurücknehmen"

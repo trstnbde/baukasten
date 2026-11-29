@@ -307,38 +307,6 @@
 	};
 
 	Wishlist.prototype.act = function ( action, item, button ) {
-		var confirm = item.querySelector( '.baukasten-wl-item__confirm' );
-		var ask = item.querySelector( '[data-action="ask"]' );
-
-		if ( 'ask' === action && confirm ) {
-			var yes = confirm.querySelector( '[data-action="claim"]' );
-
-			this.showError( item, '' );
-			confirm.hidden = false;
-			ask.hidden = true;
-
-			// The question opens where the button was. On a phone it can
-			// still reach below the screen or under the toast; bring all of
-			// it into view (its scroll margin leaves room for the toast).
-			if ( confirm.scrollIntoView ) {
-				confirm.scrollIntoView( { block: 'nearest', behavior: reducedMotion() ? 'auto' : 'smooth' } );
-			}
-
-			if ( isShown( yes ) ) {
-				yes.focus( { preventScroll: true } );
-			}
-
-			return;
-		}
-
-		if ( 'cancel' === action && confirm ) {
-			confirm.hidden = true;
-			this.paint( item );
-			this.focus( ask );
-
-			return;
-		}
-
 		if ( 'claim' === action ) {
 			this.showError( item, '' );
 			this.claim( item, button );
@@ -387,15 +355,9 @@
 
 	/* ---------- Reporting ---------- */
 
-	/** Closes the question and repaints a card after a request. */
+	/** Repaints a card after a request. */
 	Wishlist.prototype.settle = function ( item, button ) {
-		var confirm = item.querySelector( '.baukasten-wl-item__confirm' );
-
 		setBusy( button, false );
-
-		if ( confirm ) {
-			confirm.hidden = true;
-		}
 
 		this.paint( item );
 	};
@@ -458,7 +420,7 @@
 				self.settle( item, button );
 				self.apply();
 				self.fail( error, item );
-				self.focus( item.querySelector( '[data-action="ask"]' ) );
+				self.focus( item.querySelector( '[data-action="claim"]' ) );
 
 				if ( 409 === error.status ) {
 					self.refresh();
@@ -506,7 +468,7 @@
 
 				if ( self.matches( item ) ) {
 					self.apply();
-					self.focus( item.querySelector( '[data-action="ask"]' ) || item.querySelector( '[data-action="undo"]' ) );
+					self.focus( item.querySelector( '[data-action="claim"]' ) || item.querySelector( '[data-action="undo"]' ) );
 
 					return;
 				}
@@ -749,10 +711,8 @@
 		var quantity = parseInt( item.getAttribute( 'data-quantity' ), 10 ) || 1;
 		var done = remaining <= 0;
 		var status = item.querySelector( '.baukasten-wl-item__status' );
-		var ask = item.querySelector( '[data-action="ask"]' );
+		var claim = item.querySelector( '[data-action="claim"]' );
 		var undo = item.querySelector( '[data-action="undo"]' );
-		var confirm = item.querySelector( '.baukasten-wl-item__confirm' );
-		var asking = confirm && ! confirm.hidden;
 
 		item.classList.toggle( 'is-done', done );
 
@@ -768,8 +728,8 @@
 			status.hidden = '' === status.textContent;
 		}
 
-		if ( ask ) {
-			ask.hidden = ! this.open || done || asking;
+		if ( claim ) {
+			claim.hidden = ! this.open || done;
 		}
 
 		if ( undo ) {

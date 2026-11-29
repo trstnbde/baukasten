@@ -3,8 +3,7 @@
  * One wish.
  *
  * The buttons sit at the foot of the card, in the same place on every card.
- * The question that confirms a purchase opens in place of the button that
- * asked for it, so it appears where the finger or pointer already is.
+ * "I bought this" reports the purchase at once; "Take my report back" undoes it.
  *
  * @package Baukasten\Wishlist
  *
@@ -108,18 +107,10 @@ if ( 0 === $baukasten_wl_index ) {
 				<button
 					type="button"
 					class="baukasten-wl-button baukasten-wl-button--claim"
-					data-action="ask"
+					data-action="claim"
 					aria-describedby="<?php echo esc_attr( $baukasten_wl_item_id . '-title' ); ?>"
 					hidden
 				><?php esc_html_e( 'I bought this', 'baukasten-wishlist' ); ?></button>
-
-				<div class="baukasten-wl-item__confirm" role="group" aria-labelledby="<?php echo esc_attr( $baukasten_wl_item_id . '-ask' ); ?>" hidden>
-					<p id="<?php echo esc_attr( $baukasten_wl_item_id . '-ask' ); ?>"><?php esc_html_e( 'Really bought? Everybody will see it as taken care of; nobody sees who bought it.', 'baukasten-wishlist' ); ?></p>
-					<div class="baukasten-wl-item__confirm-actions">
-						<button type="button" class="baukasten-wl-button baukasten-wl-button--claim" data-action="claim"><?php esc_html_e( 'Yes, I bought it', 'baukasten-wishlist' ); ?></button>
-						<button type="button" class="baukasten-wl-button baukasten-wl-button--ghost" data-action="cancel"><?php esc_html_e( 'Cancel', 'baukasten-wishlist' ); ?></button>
-					</div>
-				</div>
 
 				<button
 					type="button"
