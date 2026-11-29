@@ -600,4 +600,25 @@ class ArtifactEditorTest extends WP_UnitTestCase {
 		$this->assertStringContainsString( wp_create_nonce( Access::nonce_action( $this->page_id ) ), $html );
 		$this->assertStringNotContainsString( 'wp-block-library', $html );
 	}
+
+	/**
+	 * The base is `artifacts` until the option on Settings, Permalinks says otherwise.
+	 */
+	public function test_base_comes_from_the_option(): void {
+		delete_option( Settings::OPTION_BASE );
+		$this->assertSame( 'artifacts', Settings::base() );
+
+		update_option( Settings::OPTION_BASE, 'files' );
+		$this->assertSame( 'files', Settings::base() );
+	}
+
+	/**
+	 * A base with a slash, a reserved word or nothing at all is refused.
+	 */
+	public function test_base_is_validated(): void {
+		$this->assertSame( '', Settings::sanitize_base( 'a/b' ) );
+		$this->assertSame( '', Settings::sanitize_base( 'wp-admin' ) );
+		$this->assertSame( '', Settings::sanitize_base( '' ) );
+		$this->assertSame( 'my-files', Settings::sanitize_base( ' /My Files/ ' ) );
+	}
 }

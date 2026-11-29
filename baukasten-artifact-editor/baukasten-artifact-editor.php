@@ -44,6 +44,7 @@ define( 'Baukasten\ArtifactEditor\PLUGIN_FILE', __FILE__ );
 require_once __DIR__ . '/lib/parsedown/class-parsedown.php';
 require_once __DIR__ . '/includes/class-settings.php';
 require_once __DIR__ . '/includes/class-post-types.php';
+require_once __DIR__ . '/includes/class-permalink-field.php';
 require_once __DIR__ . '/includes/class-slug.php';
 require_once __DIR__ . '/includes/class-names.php';
 require_once __DIR__ . '/includes/class-store.php';
@@ -72,6 +73,7 @@ function boot(): void {
 	Editor_Page::register();
 
 	if ( is_admin() ) {
+		Permalink_Field::register();
 		Admin_Screens::register();
 		Settings_Tab::register();
 	}
@@ -96,6 +98,7 @@ function load_textdomain(): void {
  */
 function activate(): void {
 	add_option( Settings::OPTION_MAX_SIZE, Settings::DEFAULT_MAX_SIZE, '', false );
+	add_option( Settings::OPTION_BASE, Settings::DEFAULT_BASE, '', true );
 
 	Post_Types::register_post_types();
 	flush_rewrite_rules( false );

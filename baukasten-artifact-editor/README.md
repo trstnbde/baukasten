@@ -13,7 +13,7 @@ Slug, directory and text domain: `baukasten-artifact-editor`. Namespace `Baukast
 | Every write: create, update, move, trash, restore, uniqueness, size limit | `includes/class-store.php` |
 | Who may write: an unlocked editor page plus its nonce | `includes/class-access.php` |
 | REST routes under `baukasten-artifact-editor/v1` | `includes/class-rest-controller.php` |
-| Serving `/a/<slug>/`: HTML as stored, or in a sandboxed frame; Markdown as a reading page | `includes/class-renderer.php`, `templates/html.php`, `frame.php`, `markdown.php` |
+| Serving `/artifacts/<slug>/`: HTML as stored, or in a sandboxed frame; Markdown as a reading page | `includes/class-renderer.php`, `templates/html.php`, `frame.php`, `markdown.php` |
 | Markdown rendering: Parsedown, task lists, `wp_kses()` | `includes/class-markdown.php`, `lib/parsedown/` |
 | The shortcode and the full-screen editor | `includes/class-editor-page.php`, `templates/editor.php`, `assets/src/editor.js` |
 | Admin columns and the details box | `includes/class-admin-screens.php` |
@@ -61,7 +61,7 @@ npx esbuild@0.24.0 baukasten-artifact-editor/assets/src/markdown.css --minify --
 
 | Hook | Kind | |
 |---|---|---|
-| `baukasten/artifact_editor/base` | filter | First path segment, `a` |
+| `baukasten/artifact_editor/base` | filter | First path segment, `artifacts` (option on Settings, Permalinks) |
 | `baukasten/artifact_editor/delivery` | filter | `header` or `frame` |
 | `baukasten/artifact_editor/revisions` | filter | Revisions kept per artifact, 25 |
 

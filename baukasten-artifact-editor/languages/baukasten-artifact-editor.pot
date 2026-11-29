@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T13:32:09+00:00\n"
+"POT-Creation-Date: 2026-11-29T08:51:00+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: baukasten-artifact-editor\n"
@@ -566,6 +566,30 @@ msgctxt "decimal separator"
 msgid "."
 msgstr ""
 
+#: includes/class-permalink-field.php:54
+msgid "Artifact base"
+msgstr ""
+
+#: includes/class-permalink-field.php:82
+msgid "With plain permalinks an artifact has no base. Artifacts stay reachable at ?baukasten_artifact=… until a permalink structure is chosen above."
+msgstr ""
+
+#. translators: %s: an example artifact URL.
+#: includes/class-permalink-field.php:93
+#, php-format
+msgid "Artifacts are served from %s. Reserved segments and segments already used by a page or another post type are rejected. Addresses already handed out stop working when the base changes."
+msgstr ""
+
+#: includes/class-permalink-field.php:111
+#: includes/class-settings-tab.php:129
+#: includes/class-settings-tab.php:148
+msgid "You are not allowed to change these settings."
+msgstr ""
+
+#: includes/class-permalink-field.php:123
+msgid "That artifact base is reserved or already in use. The previous one was kept."
+msgstr ""
+
 #: includes/class-post-types.php:104
 msgid "Artifact folders"
 msgstr ""
@@ -608,11 +632,6 @@ msgstr ""
 
 #: includes/class-settings-tab.php:118
 msgid "Artifact Editor works, but its settings need the Baukasten - Privacy Toolkit plugin. Artifacts can still be looked after under Artifacts."
-msgstr ""
-
-#: includes/class-settings-tab.php:129
-#: includes/class-settings-tab.php:148
-msgid "You are not allowed to change these settings."
 msgstr ""
 
 #: includes/class-settings-tab.php:138

@@ -704,3 +704,20 @@ msgstr "Weitere Aktionen für diese Datei"
 #: templates/editor.php:116
 msgid "Content"
 msgstr "Inhalt"
+
+#: includes/class-permalink-field.php
+msgid "Artifact base"
+msgstr "Artefakt-Basis"
+
+#: includes/class-permalink-field.php
+msgid "With plain permalinks an artifact has no base. Artifacts stay reachable at ?baukasten_artifact=… until a permalink structure is chosen above."
+msgstr "Bei einfachen Permalinks hat ein Artefakt keine Basis. Artefakte bleiben unter ?baukasten_artifact=… erreichbar, bis oben eine Permalink-Struktur gewählt wird."
+
+#. translators: %s: an example artifact URL.
+#: includes/class-permalink-field.php
+msgid "Artifacts are served from %s. Reserved segments and segments already used by a page or another post type are rejected. Addresses already handed out stop working when the base changes."
+msgstr "Artefakte werden unter %s ausgeliefert. Reservierte Segmente und Segmente, die schon eine Seite oder ein anderer Beitragstyp nutzt, werden abgelehnt. Bereits vergebene Adressen funktionieren nach einer Änderung der Basis nicht mehr."
+
+#: includes/class-permalink-field.php
+msgid "That artifact base is reserved or already in use. The previous one was kept."
+msgstr "Diese Artefakt-Basis ist reserviert oder bereits belegt. Die vorherige wurde beibehalten."

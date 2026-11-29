@@ -18,6 +18,7 @@ defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
  */
 function baukasten_artifact_editor_uninstall_site() {
 	delete_option( 'baukasten_artifact_editor_max_size' );
+	delete_option( 'baukasten_artifact_editor_base' );
 	delete_option( 'baukasten_artifact_editor_rewrite_stamp' );
 	delete_transient( 'baukasten_artifact_editor_delivery' );
 
