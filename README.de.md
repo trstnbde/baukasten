@@ -31,7 +31,7 @@ Die Addons bleiben getrennt, weil sie in unterschiedlichen Kombinationen gebrauc
 
 Das Theme ist von den Plugins unabhängig: Es funktioniert ohne sie, und sie funktionieren mit jedem Theme. Zuerst war es ein Child-Theme von Twenty Twenty-Five. Als Fork braucht es kein Parent-Theme und trägt die drei Designsysteme nebeneinander, ausgewählt unter *Design → Editor → Stile*.
 
-Die Einreichung bei WordPress.org beginnt mit dem Kern; die Addons folgen nacheinander, weil das Verzeichnis je Autor nur ein Plugin gleichzeitig prüft (der Artifact Editor bleibt auf GitHub). Bis dahin installierst du alles aus den [Releases](https://github.com/trstnbde/baukasten/releases); die Plugins tragen keinen `Update URI` und holen sich keine Updates von anderswo – ein neues ZIP wird einfach über das alte installiert.
+Der Kern wurde am 20. Dezember 2026 bei WordPress.org eingereicht und wartet auf seine Prüfung; die Addons folgen nacheinander, weil das Verzeichnis je Autor nur ein Plugin gleichzeitig prüft (der Artifact Editor bleibt auf GitHub). Bis dahin installierst du alles aus den [Releases](https://github.com/trstnbde/baukasten/releases); die Plugins tragen keinen `Update URI` und holen sich keine Updates von anderswo – ein neues ZIP wird einfach über das alte installiert.
 
 Ein Addon ist ein gewöhnliches Plugin. Es deklariert `Requires Plugins: baukasten` und ruft `Baukasten\Addons::register()` in der Action `baukasten/register_addons` auf. Nichts wird geerbt, nichts implementiert, und ein Addon, das den Aufruf mit `class_exists()` absichert, funktioniert auch ohne den Kern weiter.
 
