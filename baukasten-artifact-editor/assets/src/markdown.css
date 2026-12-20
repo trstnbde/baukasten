@@ -1,0 +1,252 @@
+/*
+ * Baukasten Addon: Artifact Editor – the Markdown reading page.
+ * Noto Serif from the plugin (SIL OFL 1.1, fonts/OFL-Noto-Serif.txt).
+ * Also used, unchanged, by the editor's preview.
+ */
+
+@font-face {
+	font-family: "Noto Serif";
+	font-style: normal;
+	font-weight: 400 700;
+	font-display: swap;
+	src: url("../fonts/NotoSerif-latin.woff2") format("woff2");
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+	font-family: "Noto Serif";
+	font-style: normal;
+	font-weight: 400 700;
+	font-display: swap;
+	src: url("../fonts/NotoSerif-latin-ext.woff2") format("woff2");
+	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+	font-family: "Noto Serif";
+	font-style: italic;
+	font-weight: 400 700;
+	font-display: swap;
+	src: url("../fonts/NotoSerif-Italic-latin.woff2") format("woff2");
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+	font-family: "Noto Serif";
+	font-style: italic;
+	font-weight: 400 700;
+	font-display: swap;
+	src: url("../fonts/NotoSerif-Italic-latin-ext.woff2") format("woff2");
+	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+	color-scheme: light dark;
+	--bkae-bg: #fdfcf9;
+	--bkae-text: #1d1b18;
+	--bkae-muted: #5e5a53;
+	--bkae-rule: #dcd7cd;
+	--bkae-link: #1f5a8a;
+	--bkae-code-bg: #f1eee7;
+	--bkae-quote: #8a8477;
+	--bkae-mark: #fbe9a6;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--bkae-bg: #17181a;
+		--bkae-text: #e6e3dc;
+		--bkae-muted: #a39e94;
+		--bkae-rule: #3a3b3f;
+		--bkae-link: #8fc1ee;
+		--bkae-code-bg: #222327;
+		--bkae-quote: #7d786f;
+		--bkae-mark: #5c4d12;
+	}
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+}
+
+body {
+	margin: 0;
+	background: var(--bkae-bg);
+	color: var(--bkae-text);
+	font-family: "Noto Serif", Georgia, "Times New Roman", serif;
+	font-size: 1.125rem;
+	line-height: 1.65;
+	font-kerning: normal;
+	font-variant-ligatures: common-ligatures;
+	text-rendering: optimizeLegibility;
+}
+
+.bkae-doc {
+	max-width: 70ch;
+	margin: 0 auto;
+	padding: clamp(2rem, 6vw, 5rem) 1.25rem clamp(3rem, 8vw, 6rem);
+	overflow-wrap: break-word;
+}
+
+.bkae-doc > :first-child {
+	margin-top: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+	line-height: 1.25;
+	font-weight: 700;
+	margin: 2.2em 0 0.6em;
+	text-wrap: balance;
+}
+
+h1 { font-size: 2.1em; margin-top: 0; letter-spacing: -0.01em; }
+h2 { font-size: 1.55em; }
+h3 { font-size: 1.25em; }
+h4 { font-size: 1.05em; }
+h5, h6 { font-size: 1em; color: var(--bkae-muted); }
+
+p, ul, ol, dl, blockquote, pre, table, figure, details {
+	margin: 0 0 1.1em;
+}
+
+ul, ol {
+	padding-left: 1.6em;
+}
+
+li + li,
+li > ul,
+li > ol {
+	margin-top: 0.3em;
+}
+
+li > ul,
+li > ol {
+	margin-bottom: 0;
+}
+
+.task-list-item {
+	list-style: none;
+}
+
+.task-list-item input {
+	margin: 0 0.45em 0 -1.4em;
+	vertical-align: -0.1em;
+}
+
+a {
+	color: var(--bkae-link);
+	text-decoration-thickness: 0.06em;
+	text-underline-offset: 0.18em;
+}
+
+a:hover {
+	text-decoration-thickness: 0.12em;
+}
+
+strong { font-weight: 700; }
+
+mark {
+	background: var(--bkae-mark);
+	color: inherit;
+	padding: 0 0.15em;
+}
+
+hr {
+	border: 0;
+	border-top: 1px solid var(--bkae-rule);
+	margin: 2.5em 0;
+}
+
+blockquote {
+	margin-left: 0;
+	padding: 0.1em 0 0.1em 1.1em;
+	border-left: 3px solid var(--bkae-rule);
+	color: var(--bkae-muted);
+	font-style: italic;
+}
+
+blockquote > :last-child {
+	margin-bottom: 0;
+}
+
+img, video {
+	max-width: 100%;
+	height: auto;
+}
+
+code, kbd, samp, pre {
+	font-family: ui-monospace, "SFMono-Regular", "Cascadia Code", "Segoe UI Mono", Menlo, Consolas, "Liberation Mono", monospace;
+	font-size: 0.86em;
+}
+
+:not(pre) > code {
+	background: var(--bkae-code-bg);
+	padding: 0.12em 0.35em;
+	border-radius: 4px;
+}
+
+pre {
+	background: var(--bkae-code-bg);
+	padding: 1em 1.15em;
+	border-radius: 6px;
+	overflow-x: auto;
+	line-height: 1.5;
+	tab-size: 4;
+}
+
+pre code,
+pre code.hljs {
+	background: none;
+	padding: 0;
+	font-size: 1em;
+}
+
+table {
+	display: block;
+	max-width: 100%;
+	overflow-x: auto;
+	border-collapse: collapse;
+	font-size: 0.95em;
+	line-height: 1.45;
+}
+
+th, td {
+	border: 1px solid var(--bkae-rule);
+	padding: 0.45em 0.75em;
+	text-align: left;
+	vertical-align: top;
+}
+
+th {
+	font-weight: 700;
+	background: var(--bkae-code-bg);
+}
+
+details {
+	border: 1px solid var(--bkae-rule);
+	border-radius: 6px;
+	padding: 0.6em 1em;
+}
+
+summary {
+	cursor: pointer;
+	font-weight: 700;
+}
+
+details[open] > summary {
+	margin-bottom: 0.6em;
+}
+
+@media print {
+	body { background: #fff; color: #000; font-size: 11pt; }
+	.bkae-doc { max-width: none; padding: 0; }
+	a { color: inherit; }
+	pre, table { break-inside: avoid; }
+}

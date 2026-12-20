@@ -1,0 +1,94 @@
+name: Release
+
+# Builds the plugin or theme archive for a tag and attaches it to its GitHub release.
+#
+# Tags are `<slug>-<version>`, one plugin or theme and one ZIP per tag. The core carries
+# Consent Blocking Engine, Content Visibility and Login Legal Pages inside it.
+# See docs/RELEASING.md.
+#
+# This workflow does not touch WordPress.org: the directory takes a plugin by
+# upload and SVN, see docs/RELEASING.md. Before a release is published the
+# archive is checked by bin/check-release.php (headers, licence, readmes in both
+# languages, translations, no development files, no `Update URI`).
+
+on:
+  push:
+    tags:
+      - 'baukasten-*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build and attach archives
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.1'
+          extensions: zip, mbstring
+          coverage: none
+
+      - name: Work out which plugins this tag ships
+        id: plugins
+        run: |
+          tag="${GITHUB_REF_NAME}"
+
+          # The tag is <slug>-<major>.<minor>.<patch>; a suffix such as -rc1 is not a release.
+          if ! printf '%s' "$tag" | grep -Eq '^[a-z0-9-]+-[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "::error::Tag '$tag' is not <slug>-<x.y.z>."
+            exit 1
+          fi
+
+          # Strip the trailing version to get the slug.
+          slug="${tag%-*}"
+
+          case "$slug" in
+            baukasten|baukasten-multi-domain|baukasten-business-cards|baukasten-2fa|baukasten-form-privacy|baukasten-new-tab|baukasten-wishlist|baukasten-artifact-editor|baukasten-tt5-fork)
+              plugins="$slug"
+              ;;
+            *)
+              echo "::error::Tag '$tag' does not name a release. Expected <slug>-<version>."
+              exit 1
+              ;;
+          esac
+
+          echo "Tag $tag ships: $plugins"
+          echo "plugins=$plugins" >> "$GITHUB_OUTPUT"
+
+      - name: Build the archives
+        run: |
+          # The tag's version has to be the version that was actually built, or
+          # the release would carry archives nobody asked for. build.php already
+          # refuses to build when the plugin header and the readme stable tag
+          # disagree; this is the third side of that triangle.
+          version="${GITHUB_REF_NAME##*-}"
+
+          for plugin in ${{ steps.plugins.outputs.plugins }}; do
+            php bin/build.php "$plugin"
+
+            if [ ! -f "build/$plugin-$version.zip" ]; then
+              echo "::error::$plugin did not build as $version. Check its header (style.css for the theme) and readme stable tag."
+              exit 1
+            fi
+          done
+
+          ls -l build/*.zip
+
+      - name: Check the archives
+        run: |
+          for plugin in ${{ steps.plugins.outputs.plugins }}; do
+            php bin/check-release.php "$plugin" --zips
+          done
+
+      - name: Create or update the release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: build/*.zip
+          generate_release_notes: true
