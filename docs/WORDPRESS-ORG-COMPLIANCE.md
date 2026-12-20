@@ -2,6 +2,8 @@
 
 State of 20 December 2026, checked against the [detailed plugin guidelines](https://developer.wordpress.org/plugins/wordpress-org/detailed-plugin-guidelines/), the [plugin developer FAQ](https://developer.wordpress.org/plugins/wordpress-org/plugin-developer-faq/) and Plugin Check 2.2.0 (results in [`docs/plugin-check.md`](plugin-check.md)).
 
+**Status.** The core was submitted on 20 December 2026 as `baukasten-1.0.0.zip` (the archive of the GitHub release), the slug was corrected from `baukasten-privacy-toolkit` to `baukasten`, and the review is pending ("Awaiting Review"). The addons are submitted after it, one at a time.
+
 **What goes to WordPress.org.** The directory reviews one plugin per author at a time, so the core `baukasten` is submitted first and the addons follow one after another, once the core is approved (they declare `Requires Plugins: baukasten`). Planned order: Wishlist, New Tab Page, Multi-Domain, Two-Factor Approval, Form Privacy, Business Cards. The **Artifact Editor stays on GitHub**: it publishes arbitrary HTML and JavaScript behind a password, which the directory lists among the common reasons for refusal (plugins that execute code). The theme is not part of the plugin review.
 
 | | Slug | Version | Requires WP | Requires PHP | Directory |

@@ -31,7 +31,7 @@ The addons stay separate because they are wanted in different combinations, depe
 
 The theme is independent of the plugins: it works without them, and they work with any theme. It was a child theme of Twenty Twenty-Five first; as a fork it needs no parent and carries the three design systems side by side, chosen under *Appearance → Editor → Styles*.
 
-Submission to WordPress.org starts with the core; the addons follow one after another, because the directory reviews one plugin per author at a time (the Artifact Editor stays on GitHub). Until then install everything from the [releases](https://github.com/trstnbde/baukasten/releases); the plugins carry no `Update URI` and fetch no updates from anywhere: a new zip is simply installed over the old one.
+The core was submitted to WordPress.org on 20 December 2026 and is waiting for its review; the addons follow one after another, because the directory reviews one plugin per author at a time (the Artifact Editor stays on GitHub). Until then install everything from the [releases](https://github.com/trstnbde/baukasten/releases); the plugins carry no `Update URI` and fetch no updates from anywhere: a new zip is simply installed over the old one.
 
 An addon is an ordinary plugin. It declares `Requires Plugins: baukasten` and calls `Baukasten\Addons::register()` on the `baukasten/register_addons` action. Nothing is inherited, nothing is implemented, and an addon that guards the call with `class_exists()` keeps working without the core.
 
