@@ -6,8 +6,11 @@
  * .distignore into build/<slug>/ and zips it as build/<slug>-<version>.zip,
  * which is what goes into the WordPress.org SVN trunk and a GitHub release.
  *
- * Usage: php bin/build.php <plugin-or-theme-directory>
- *        php bin/build.php --all
+ * Usage: php bin/build.php <plugin-or-theme-directory> [--wporg]
+ *        php bin/build.php --all [--wporg]
+ *
+ * With `--wporg` the archive goes to build/wporg/ and carries no .po or .mo
+ * files: WordPress.org generates those from translate.wordpress.org.
  *
  * The slug is the directory name. A plugin's main file is <slug>/<slug>.php;
  * a theme is a directory whose style.css carries a `Theme Name:` header, and
@@ -21,8 +24,11 @@ declare( strict_types = 1 );
 $repo = dirname( __DIR__ );
 $args = array_slice( $argv, 1 );
 
+$wporg = in_array( '--wporg', $args, true );
+$args  = array_values( array_diff( $args, array( '--wporg' ) ) );
+
 if ( array() === $args ) {
-	fwrite( STDERR, "Usage: php bin/build.php <plugin-directory>|--all\n" );
+	fwrite( STDERR, "Usage: php bin/build.php <plugin-directory>|--all [--wporg]\n" );
 	exit( 1 );
 }
 
@@ -147,10 +153,11 @@ function rmtree( string $path ): void {
  * Builds one plugin archive.
  *
  * @param string $repo Repository root.
- * @param string $slug Plugin directory name.
+ * @param string $slug  Plugin directory name.
+ * @param bool   $wporg Whether to build for WordPress.org.
  * @return bool True on success.
  */
-function build_plugin( string $repo, string $slug ): bool {
+function build_plugin( string $repo, string $slug, bool $wporg ): bool {
 	$dir   = $repo . '/' . $slug;
 	$theme = is_theme( $dir );
 	$main  = $theme ? $dir . '/style.css' : $dir . '/' . $slug . '.php';
@@ -194,7 +201,11 @@ function build_plugin( string $repo, string $slug ): bool {
 	}
 
 	$patterns = dist_patterns( $dir );
-	$build    = $repo . '/build';
+	$build    = $repo . '/build' . ( $wporg ? '/wporg' : '' );
+
+	if ( $wporg ) {
+		array_push( $patterns, '*.po', '*.mo' );
+	}
 	$staging  = $build . '/' . $slug;
 
 	rmtree( $staging );
@@ -271,7 +282,7 @@ function build_plugin( string $repo, string $slug ): bool {
 $failed = 0;
 
 foreach ( $args as $arg ) {
-	if ( ! build_plugin( $repo, basename( rtrim( str_replace( '\\', '/', $arg ), '/' ) ) ) ) {
+	if ( ! build_plugin( $repo, basename( rtrim( str_replace( '\\', '/', $arg ), '/' ) ), $wporg ) ) {
 		++$failed;
 	}
 }

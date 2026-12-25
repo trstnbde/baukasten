@@ -12,7 +12,7 @@ Eight WordPress plugins and one block theme in one repository, each with its own
 
 | Slug | Role |
 |---|---|
-| `baukasten` | The core: a tabbed settings screen, a capability, and three built-in features in `features/` — Content Visibility (public/private switch on all content), Login Legal Pages (legal links on the login screen, `/login/` URL, rate limit) and the Consent Blocking Engine (blocks third parties until consent; site hardening; automatic updates). |
+| `baukasten` | The core: a tabbed settings screen, a capability, and three built-in features in `features/` — Content Visibility (public/private switch on all content), Login Legal Pages (legal links on the login screen, optional login address, rate limit) and the Consent Blocking Engine (blocks third parties until consent; site hardening). |
 | `baukasten-multi-domain` | A domain per page. |
 | `baukasten-business-cards` | A digital business card on its own short link, in one of three designs. Also requires Contact Form 7. |
 | `baukasten-2fa` | A second factor answered from the admin bar of another signed-in session. Also requires the Two Factor plugin. |
@@ -103,7 +103,7 @@ add_action( 'admin_post_my_addon_save', static function (): void {
 | Autoloading | plain `require_once` at the top of the main file; Composer maps `includes/` as a classmap, and no `vendor/` ships |
 | Constants | `PLUGIN_DIR`, `PLUGIN_URL`, `PLUGIN_FILE`, `VERSION`, `TEXTDOMAIN` in the plugin's namespace |
 
-Translations load on `init` priority 1, through `load_plugin_textdomain()`. Every plugin ships `languages/<slug>.pot` plus a German `.po`/`.mo`; regenerate with WP-CLI, never by hand.
+In the addons, translations load on `init` priority 1, through `load_plugin_textdomain()`. The core does not call it (the WordPress.org review asked for that): WordPress loads language packs by itself, and since 6.8 also the files in `Domain Path`. A core installed from a GitHub ZIP is therefore English on WordPress 6.5 to 6.7. Every plugin ships `languages/<slug>.pot` plus a German `.po`/`.mo`; regenerate with WP-CLI, never by hand.
 
 Plugin **names stay in English in every locale** — they are proper nouns. Descriptions are translated. The core's German `.po` carries the name with an identical msgstr and a translator comment saying so, to stop it being helpfully translated later.
 
@@ -230,7 +230,7 @@ Every one of these cost time. They are listed so they cost it once.
 
 **`wp-login.php?action=postpass` does not check the password.** It sets the cookie to the hash of whatever was typed and redirects; the check happens when the page is shown. A limit on login failures never sees a wrong guess, so `Rate_Limit` counts submissions to `postpass` itself, right or wrong.
 
-**`login_post` rewrites the password form's action to `/login/?action=postpass`.** That is `Login_URL::filter_site_url()` working as designed; the test `test_password_form_posts_to_the_login_address` keeps it so.
+**With a login address set, `login_post` rewrites the password form's action to `/login/?action=postpass`.** That is `Login_URL::filter_site_url()` working as designed; the test `test_password_form_posts_to_the_login_address` keeps it so.
 
 **`Header always set` in `.htaccess` replaces the header PHP sends.** It does not add a second one. bundeshub.de set `Content-Security-Policy "frame-ancestors 'self'"` and `Referrer-Policy` that way, so every policy a plugin sent was silently gone — New Tab Page survived only because it prints its policy as a `<meta>` tag as well. `sandbox` cannot be set from a `<meta>` tag, so Artifact Editor checks with a loopback request whether its header arrives and otherwise serves HTML in a sandboxed `<iframe srcdoc>`. On bundeshub.de the two lines now carry `"expr=-z resp('Content-Security-Policy')"` (and `'Referrer-Policy'`): the default still applies, unless PHP has sent its own.
 

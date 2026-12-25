@@ -42,7 +42,6 @@ final class Settings {
 			'block_speculative_loading'     => false,
 			'block_dashboard_requests'      => false,
 			'warn_insecure_urls'            => true,
-			'auto_update_all'               => false,
 
 			// Measures against user enumeration and XML-RPC. See
 			// Privacy_Audit. Off like the rest; application passwords stay

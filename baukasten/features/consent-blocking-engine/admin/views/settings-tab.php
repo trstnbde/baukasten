@@ -90,7 +90,7 @@ uksort(
 							'block_comment_ip'          => __( 'Storing the IP address of a commenter in the database', 'baukasten' ),
 							'block_speculative_loading' => __( 'Speculative loading (prefetch and prerender rules)', 'baukasten' ),
 							'block_dashboard_requests'  => __( 'Dashboard requests to api.wordpress.org (news widget, browser check)', 'baukasten' ),
-							'warn_insecure_urls'        => __( 'Warn in the dashboard when the site is not served over HTTPS', 'baukasten' ),
+							'warn_insecure_urls'        => __( 'Warn on this screen when the site is not served over HTTPS', 'baukasten' ),
 						);
 
 						$baukasten_cbe_hardening = array(
@@ -100,7 +100,6 @@ uksort(
 							'disable_users_sitemap'   => __( 'Leave users out of the XML sitemap', 'baukasten' ),
 							'disable_xmlrpc'          => __( 'Switch off XML-RPC, the pingback header and the RSD link', 'baukasten' ),
 							'disable_application_passwords' => __( 'Switch off application passwords', 'baukasten' ),
-							'auto_update_all'         => __( 'Update every plugin and theme automatically, including ones installed later', 'baukasten' ),
 						);
 
 						foreach ( $baukasten_cbe_measures as $baukasten_cbe_key => $baukasten_cbe_label ) :
@@ -459,12 +458,13 @@ uksort(
 	<?php submit_button( __( 'Save settings', 'baukasten' ) ); ?>
 </form>
 
+<?php if ( current_user_can( Settings_Tab::CAPABILITY_HARDEN ) ) : ?>
 <h2><?php esc_html_e( 'Privacy hardening', 'baukasten' ); ?></h2>
 
 <p>
 	<?php
 	esc_html_e(
-		'Puts the whole site into a defensible default state in one go: closes comments and pings on every entry, writes the privacy related WordPress settings, empties the credentials on Settings → Connectors, turns on automatic updates for every installed plugin and theme, and switches on every blocking and hardening measure above. Safe to run again — each step reports whether it changed anything. It never runs on its own — not on activation, not on update — only from this button or the WP-CLI command.',
+		'Puts the whole site into a defensible default state in one go: closes comments and pings on every entry, writes the privacy related WordPress settings, empties the credentials on Settings → Connectors, and switches on every blocking and hardening measure above. Safe to run again — each step reports whether it changed anything. It never runs on its own — not on activation, not on update — only from this button or the WP-CLI command.',
 		'baukasten'
 	);
 	?>
@@ -475,14 +475,14 @@ uksort(
 		<strong><?php esc_html_e( 'This changes the whole site, not just this plugin.', 'baukasten' ); ?></strong>
 		<?php
 		esc_html_e(
-			'Comments are closed everywhere, registration is switched off, search engines are asked not to index the site, every connector is disconnected, and every plugin and theme is set to update automatically. None of it is undone by deactivating this plugin.',
+			'Comments are closed everywhere, registration is switched off, search engines are asked not to index the site, and every connector is disconnected. None of it is undone by deactivating this plugin.',
 			'baukasten'
 		);
 		?>
 	</p>
 </div>
 
-<?php if ( array() !== $report ) : ?>
+	<?php if ( array() !== $report ) : ?>
 	<table class="widefat striped baukasten-consent-report">
 		<caption class="screen-reader-text"><?php esc_html_e( 'Result of the last hardening run', 'baukasten' ); ?></caption>
 		<thead>
@@ -510,12 +510,12 @@ uksort(
 			<?php endforeach; ?>
 		</tbody>
 	</table>
-<?php endif; ?>
+	<?php endif; ?>
 
 <form
 	method="post"
 	action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>"
-	data-baukasten-confirm="<?php echo esc_attr( __( 'This closes comments on every entry, asks search engines not to index the site, empties all connector credentials and turns on automatic updates for every plugin and theme. Continue?', 'baukasten' ) ); ?>"
+	data-baukasten-confirm="<?php echo esc_attr( __( 'This closes comments on every entry, asks search engines not to index the site and empties all connector credentials. Continue?', 'baukasten' ) ); ?>"
 >
 	<input type="hidden" name="action" value="<?php echo esc_attr( Settings_Tab::ACTION_HARDEN ); ?>" />
 	<?php wp_nonce_field( Settings_Tab::NONCE ); ?>
@@ -530,6 +530,7 @@ uksort(
 		?>
 	</p>
 </form>
+<?php endif; ?>
 
 <h2><?php esc_html_e( 'Consent log', 'baukasten' ); ?></h2>
 

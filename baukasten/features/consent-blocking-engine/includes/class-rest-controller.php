@@ -12,12 +12,13 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Reads and records the visitor's decision.
  *
- * `POST /consent` has no capability check on purpose. The people whose consent
+ * `POST /consent` asks for no capability on purpose. The people whose consent
  * matters most are not logged in, and requiring a capability would make the
  * endpoint useless for exactly them. What guards it instead:
  *
- * - an origin check: the request must come from a page of this site, as
- *   JSON (see `is_same_origin()`), so another site cannot forge a decision;
+ * - an origin check as its permission callback: the request must come from a
+ *   page of this site, as JSON (see `is_same_origin()`), so another site
+ *   cannot forge a decision;
  * - a whitelist: only categories that are actually registered are accepted,
  *   never free text;
  * - a rate limit, because this is a public endpoint that writes rows.
@@ -64,6 +65,7 @@ final class REST_Controller {
 			array(
 				'methods'             => \WP_REST_Server::READABLE,
 				'callback'            => array( __CLASS__, 'get_state' ),
+				// Public: the categories, and the decision in the caller's own cookie.
 				'permission_callback' => '__return_true',
 			)
 		);
@@ -74,7 +76,7 @@ final class REST_Controller {
 			array(
 				'methods'             => \WP_REST_Server::CREATABLE,
 				'callback'            => array( __CLASS__, 'set_consent' ),
-				'permission_callback' => '__return_true',
+				'permission_callback' => array( __CLASS__, 'check_origin' ),
 				'args'                => array(
 					'categories' => array(
 						'type'     => 'array',
@@ -96,20 +98,30 @@ final class REST_Controller {
 	}
 
 	/**
+	 * Refuses a decision that was not sent by a page of this site.
+	 *
+	 * @param \WP_REST_Request $request The request.
+	 * @return true|\WP_Error True when the request may write.
+	 */
+	public static function check_origin( \WP_REST_Request $request ) {
+		if ( self::is_same_origin( $request ) ) {
+			return true;
+		}
+
+		return new \WP_Error(
+			'baukasten_consent_forbidden',
+			__( 'Consent can only be given on this site.', 'baukasten' ),
+			array( 'status' => 403 )
+		);
+	}
+
+	/**
 	 * Records a decision.
 	 *
 	 * @param \WP_REST_Request $request The request.
 	 * @return \WP_REST_Response|\WP_Error The new state, or an error.
 	 */
 	public static function set_consent( \WP_REST_Request $request ) {
-		if ( ! self::is_same_origin( $request ) ) {
-			return new \WP_Error(
-				'baukasten_consent_forbidden',
-				__( 'Consent can only be given on this site.', 'baukasten' ),
-				array( 'status' => 403 )
-			);
-		}
-
 		if ( ! self::within_rate_limit() ) {
 			return new \WP_Error(
 				'baukasten_consent_rate_limited',
@@ -180,12 +192,14 @@ final class REST_Controller {
 	 * logged-out visitor it is the same for everyone. What does protect it is
 	 * that a browser always tells the truth about where a request came from.
 	 *
-	 * - `Origin` must be one of this site's own hosts. Browsers send it on
-	 *   every cross-site POST, form submissions included.
+	 * - `Origin` must be one of this site's own origins: scheme, host and port.
+	 *   The host alone is not enough, because another port or plain HTTP on
+	 *   the same host is a different origin. Browsers send the header on every
+	 *   cross-origin POST, form submissions included.
 	 * - Without an `Origin`, `Sec-Fetch-Site: same-origin` is accepted.
-	 * - The body must be `application/json`. A plain HTML form cannot send
-	 *   that, and a script on another site cannot send it without a CORS
-	 *   preflight this route never answers.
+	 * - The body must be `application/json`, which a plain HTML form cannot
+	 *   send. This is no substitute for the origin check: WordPress answers
+	 *   CORS preflights for REST routes from any origin.
 	 *
 	 * Requests with neither header (curl, server to server) are refused as
 	 * well: consent is given in a browser or not at all.
@@ -203,37 +217,62 @@ final class REST_Controller {
 		$origin = (string) $request->get_header( 'origin' );
 
 		if ( '' !== $origin && 'null' !== $origin ) {
-			$host = strtolower( (string) wp_parse_url( $origin, PHP_URL_HOST ) );
+			$origin = self::normalize_origin( $origin );
 
-			return '' !== $host && in_array( $host, self::own_hosts(), true );
+			return '' !== $origin && in_array( $origin, self::own_origins(), true );
 		}
 
 		return 'same-origin' === strtolower( (string) $request->get_header( 'sec_fetch_site' ) );
 	}
 
 	/**
-	 * Host names this site answers on.
+	 * Origins this site answers on.
 	 *
-	 * @return string[] Lower case host names.
+	 * @return string[] Normalized origins.
 	 */
-	private static function own_hosts(): array {
-		$hosts = array(
-			(string) wp_parse_url( home_url( '/' ), PHP_URL_HOST ),
-			(string) wp_parse_url( site_url( '/' ), PHP_URL_HOST ),
-		);
+	private static function own_origins(): array {
+		$home    = home_url( '/' );
+		$origins = array( $home, site_url( '/' ) );
 
 		/**
-		 * Filters the hosts a consent decision may be sent from.
+		 * Filters further hosts a consent decision may be sent from.
 		 *
-		 * The Multi-Domain addon adds every domain it serves.
+		 * The Multi-Domain addon adds every domain it serves. A bare host name
+		 * stands for the scheme of the site address on its default port; a full
+		 * origin such as `https://example.org:8443` is taken as it is.
 		 *
 		 * @since 1.0.0
 		 *
-		 * @param string[] $hosts Host names.
+		 * @param string[] $hosts Host names or origins.
 		 */
-		$hosts = (array) apply_filters( 'baukasten/consent/allowed_hosts', $hosts );
+		$hosts  = (array) apply_filters( 'baukasten/consent/allowed_hosts', array() );
+		$scheme = (string) wp_parse_url( $home, PHP_URL_SCHEME );
 
-		return array_values( array_filter( array_unique( array_map( 'strtolower', array_map( 'strval', $hosts ) ) ) ) );
+		foreach ( array_filter( array_map( 'strval', $hosts ) ) as $host ) {
+			$origins[] = str_contains( $host, '://' ) ? $host : $scheme . '://' . $host;
+		}
+
+		return array_values( array_filter( array_unique( array_map( array( __CLASS__, 'normalize_origin' ), $origins ) ) ) );
+	}
+
+	/**
+	 * Reduces a URL to its origin: lower case, with the port always spelled out.
+	 *
+	 * @param string $url URL or origin.
+	 * @return string `scheme://host:port`, or an empty string if it has none.
+	 */
+	private static function normalize_origin( string $url ): string {
+		$parts  = (array) wp_parse_url( $url );
+		$scheme = strtolower( (string) ( $parts['scheme'] ?? '' ) );
+		$host   = strtolower( (string) ( $parts['host'] ?? '' ) );
+
+		if ( '' === $host || ! in_array( $scheme, array( 'http', 'https' ), true ) ) {
+			return '';
+		}
+
+		$port = (int) ( $parts['port'] ?? ( 'https' === $scheme ? 443 : 80 ) );
+
+		return $scheme . '://' . $host . ':' . $port;
 	}
 
 	/**

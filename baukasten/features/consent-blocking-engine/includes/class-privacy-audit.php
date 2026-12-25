@@ -21,9 +21,10 @@ defined( 'ABSPATH' ) || exit;
  * The same goes for what gives away who runs the site: the REST user list,
  * author archives and the author fields of oEmbed responses all publish the
  * slug an administrator logs in with, and XML-RPC offers a second door to
- * the login form. And for updates, which are the one outgoing request a
- * site should always make: with `auto_update_all` every plugin and theme,
- * installed now or later, is updated automatically.
+ * the login form.
+ *
+ * Updates are left to WordPress: nothing here touches the updater or decides
+ * what is updated automatically.
  */
 final class Privacy_Audit {
 
@@ -39,12 +40,6 @@ final class Privacy_Audit {
 
 		if ( Settings::enabled( 'block_speculative_loading' ) ) {
 			add_filter( 'wp_speculation_rules_configuration', '__return_null', PHP_INT_MAX );
-		}
-
-		// Updates run from WP-Cron, where is_admin() is false.
-		if ( Settings::enabled( 'auto_update_all' ) ) {
-			add_filter( 'auto_update_plugin', '__return_true', PHP_INT_MAX );
-			add_filter( 'auto_update_theme', '__return_true', PHP_INT_MAX );
 		}
 
 		if ( Settings::enabled( 'hide_rest_users' ) ) {
@@ -182,8 +177,7 @@ final class Privacy_Audit {
 	 *
 	 * Update checks are deliberately left alone. Switching those off would
 	 * stop security updates reaching the site, and no reading of data
-	 * protection law makes that a good trade. `auto_update_all` goes the
-	 * other way and installs them without waiting for anyone.
+	 * protection law makes that a good trade.
 	 *
 	 * @return void
 	 */
@@ -221,7 +215,7 @@ final class Privacy_Audit {
 	}
 
 	/**
-	 * Warns when the site is not served over HTTPS.
+	 * Warns on the plugin's own screen when the site is not served over HTTPS.
 	 *
 	 * Consent, and every other guarantee this plugin makes, travels over the
 	 * same connection as the page. Over plain HTTP none of it is worth much.
@@ -233,7 +227,7 @@ final class Privacy_Audit {
 	 * @return void
 	 */
 	public static function render_insecure_url_notice(): void {
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( 'manage_options' ) || ! \Baukasten\Admin::is_plugin_screen() ) {
 			return;
 		}
 

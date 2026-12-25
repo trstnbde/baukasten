@@ -10,7 +10,10 @@ namespace Baukasten\LoginLegalPages;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Serves the login screen from `/login/` instead of `/wp-login.php`.
+ * Serves the login screen from an address of its own, such as `/login/`.
+ *
+ * Off until an administrator enters an address: `/login/` may already belong
+ * to a page or to another plugin, so nothing is claimed on activation.
  *
  * `wp-login.php` is a file, and WordPress rewrite rules always resolve to
  * `index.php`, so a rewrite rule cannot point at it. The request is therefore
@@ -27,14 +30,9 @@ defined( 'ABSPATH' ) || exit;
 final class Login_URL {
 
 	/**
-	 * Option holding the login slug.
+	 * Option holding the login slug. Empty: `wp-login.php` stays the address.
 	 */
 	const OPTION_SLUG = 'baukasten_login_slug';
-
-	/**
-	 * Slug used when nothing is configured.
-	 */
-	const DEFAULT_SLUG = 'login';
 
 	/**
 	 * Whether this request is the custom login URL.
@@ -62,25 +60,23 @@ final class Login_URL {
 	/**
 	 * Returns the configured login slug.
 	 *
-	 * @return string Slug without slashes.
+	 * @return string Slug without slashes, or an empty string when switched off.
 	 */
 	public static function slug(): string {
-		$slug = sanitize_title( (string) get_option( self::OPTION_SLUG, self::DEFAULT_SLUG ) );
+		$slug = sanitize_title( (string) get_option( self::OPTION_SLUG, '' ) );
 
 		/**
 		 * Filters the path the login screen is served from.
 		 *
 		 * @since 1.0.0
 		 *
-		 * @param string $slug Slug without slashes.
+		 * @param string $slug Slug without slashes, empty when switched off.
 		 */
-		$slug = sanitize_title( (string) apply_filters( 'baukasten/login_legal_pages/login_slug', $slug ) );
-
-		return '' === $slug ? self::DEFAULT_SLUG : $slug;
+		return sanitize_title( (string) apply_filters( 'baukasten/login_legal_pages/login_slug', $slug ) );
 	}
 
 	/**
-	 * The full URL of the login screen.
+	 * The full URL of the login screen. Only meaningful when `is_enabled()`.
 	 *
 	 * @return string Login URL with a trailing slash.
 	 */
@@ -89,15 +85,24 @@ final class Login_URL {
 	}
 
 	/**
-	 * Whether the custom URL can be served at all.
+	 * Whether the custom URL is configured and can be served.
 	 *
 	 * Without pretty permalinks the request never reaches WordPress, so the
 	 * plugin leaves `wp-login.php` alone rather than pointing every login link
 	 * at an address that 404s.
 	 *
-	 * @return bool True when pretty permalinks are on.
+	 * @return bool True when a slug is set and pretty permalinks are on.
 	 */
 	public static function is_enabled(): bool {
+		return self::has_permalinks() && '' !== self::slug();
+	}
+
+	/**
+	 * Whether the site uses pretty permalinks.
+	 *
+	 * @return bool True when it does.
+	 */
+	public static function has_permalinks(): bool {
 		return '' !== (string) get_option( 'permalink_structure', '' );
 	}
 

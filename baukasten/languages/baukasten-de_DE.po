@@ -57,7 +57,7 @@ msgstr "Addon"
 
 #: admin/views/overview.php:32
 #: admin/views/overview.php:94
-#: features/consent-blocking-engine/admin/views/settings-tab.php:321
+#: features/consent-blocking-engine/admin/views/settings-tab.php:320
 msgid "Description"
 msgstr "Beschreibung"
 
@@ -111,7 +111,7 @@ msgid "Measures"
 msgstr "Maßnahmen"
 
 #: features/consent-blocking-engine/admin/views/settings-tab.php:76
-#: features/consent-blocking-engine/includes/class-hardening.php:325
+#: features/consent-blocking-engine/includes/class-hardening.php:257
 msgid "Blocking measures"
 msgstr "Blocking-Maßnahmen"
 
@@ -156,8 +156,8 @@ msgid "Dashboard requests to api.wordpress.org (news widget, browser check)"
 msgstr "Dashboard-Anfragen an api.wordpress.org (Nachrichten-Widget, Browser-Prüfung)"
 
 #: features/consent-blocking-engine/admin/views/settings-tab.php:93
-msgid "Warn in the dashboard when the site is not served over HTTPS"
-msgstr "Im Dashboard warnen, wenn die Website nicht über HTTPS läuft"
+msgid "Warn on this screen when the site is not served over HTTPS"
+msgstr "Auf diesem Bildschirm warnen, wenn die Website nicht über HTTPS ausgeliefert wird"
 
 #: features/consent-blocking-engine/admin/views/settings-tab.php:97
 msgid "Hide the user list of the REST API from visitors who are not logged in"
@@ -183,162 +183,158 @@ msgstr "XML-RPC, den Pingback-Header und den RSD-Link abschalten"
 msgid "Switch off application passwords"
 msgstr "Anwendungspasswörter abschalten"
 
-#: features/consent-blocking-engine/admin/views/settings-tab.php:103
-msgid "Update every plugin and theme automatically, including ones installed later"
-msgstr "Alle Plugins und Themes automatisch aktualisieren, auch künftig installierte"
-
-#: features/consent-blocking-engine/admin/views/settings-tab.php:123
+#: features/consent-blocking-engine/admin/views/settings-tab.php:122
 msgid "Not tied to consent"
 msgstr "Unabhängig von der Einwilligung"
 
-#: features/consent-blocking-engine/admin/views/settings-tab.php:126
+#: features/consent-blocking-engine/admin/views/settings-tab.php:125
 msgid "Measures that are not consent gated"
 msgstr "Maßnahmen ohne Zustimmungsabfrage"
 
-#: features/consent-blocking-engine/admin/views/settings-tab.php:143
+#: features/consent-blocking-engine/admin/views/settings-tab.php:142
 msgid "Nothing above is consent gated. A commenter cannot usefully be asked whether their IP address may be written to the database, and nobody visits a dashboard to read WordPress.org news — so these are simply switched off."
 msgstr "Nichts davon hängt an einer Zustimmung. Einen Kommentator sinnvoll zu fragen, ob seine IP-Adresse in die Datenbank darf, funktioniert nicht, und niemand ruft ein Dashboard auf, um WordPress.org-Nachrichten zu lesen — also bleibt das schlicht aus."
 
-#: features/consent-blocking-engine/admin/views/settings-tab.php:153
-#: features/consent-blocking-engine/admin/views/settings-tab.php:156
+#: features/consent-blocking-engine/admin/views/settings-tab.php:152
+#: features/consent-blocking-engine/admin/views/settings-tab.php:155
 msgid "Site hardening"
 msgstr "Härtung"
 
-#: features/consent-blocking-engine/admin/views/settings-tab.php:173
+#: features/consent-blocking-engine/admin/views/settings-tab.php:172
 msgid "The first four keep the name an administrator logs in with off the public site. Application passwords stay available unless switched off here, because integrations such as mobile apps depend on them."
 msgstr "Die ersten vier halten den Namen, mit dem sich ein Administrator anmeldet, von der öffentlichen Website fern. Anwendungspasswörter bleiben verfügbar, solange du sie hier nicht abschaltest, weil Integrationen wie mobile Apps sie brauchen."
 
-#: features/consent-blocking-engine/admin/views/settings-tab.php:183
+#: features/consent-blocking-engine/admin/views/settings-tab.php:182
 msgid "Front end script"
 msgstr "Frontend-Skript"
 
-#: features/consent-blocking-engine/admin/views/settings-tab.php:193
+#: features/consent-blocking-engine/admin/views/settings-tab.php:192
 msgid "Load the consent script and placeholder styles on every page"
 msgstr "Consent-Skript und Platzhalter-Styles auf jeder Seite laden"
 
-#: features/consent-blocking-engine/admin/views/settings-tab.php:197
+#: features/consent-blocking-engine/admin/views/settings-tab.php:196
 msgid "By default they are only loaded on pages that load something from another host or contain an embed. Switch this on if a banner or another plugin expects the script everywhere."
 msgstr "Standardmäßig werden sie nur auf Seiten geladen, die etwas von einem anderen Host laden oder eine Einbettung enthalten. Schalte das ein, wenn ein Banner oder ein anderes Plugin das Skript überall erwartet."
 
-#: features/consent-blocking-engine/admin/views/settings-tab.php:207
+#: features/consent-blocking-engine/admin/views/settings-tab.php:206
 msgid "Keep consent log entries"
 msgstr "Einträge im Consent-Log aufbewahren"
 
-#: features/consent-blocking-engine/admin/views/settings-tab.php:219
+#: features/consent-blocking-engine/admin/views/settings-tab.php:218
 msgid "months"
 msgstr "Monate"
 
 #. translators: %s: minimum number of months.
-#: features/consent-blocking-engine/admin/views/settings-tab.php:224
+#: features/consent-blocking-engine/admin/views/settings-tab.php:223
 #, php-format
 msgid "Older entries are deleted once a day. At least %s months: the consent cookie lasts twelve, and a decision has to stay provable for as long as it is in force."
 msgstr "Ältere Einträge werden einmal täglich gelöscht. Mindestens %s Monate: Das Consent-Cookie gilt zwölf Monate, und eine Entscheidung muss so lange nachweisbar bleiben, wie sie gilt."
 
-#: features/consent-blocking-engine/admin/views/settings-tab.php:234
+#: features/consent-blocking-engine/admin/views/settings-tab.php:233
 msgid "Assets from other hosts"
 msgstr "Dateien von anderen Hosts"
 
-#: features/consent-blocking-engine/admin/views/settings-tab.php:253
+#: features/consent-blocking-engine/admin/views/settings-tab.php:252
 msgid "A script or stylesheet loaded from a host other than this one is put in this category unless it is listed below. Anything served from this site counts as necessary."
 msgstr "Ein Skript oder Stylesheet von einem anderen Host landet in dieser Kategorie, solange es unten nicht anders zugeordnet ist. Alles von dieser Website gilt als notwendig."
 
-#: features/consent-blocking-engine/admin/views/settings-tab.php:263
+#: features/consent-blocking-engine/admin/views/settings-tab.php:262
 msgid "Embeds"
 msgstr "Embeds"
 
-#: features/consent-blocking-engine/admin/views/settings-tab.php:277
+#: features/consent-blocking-engine/admin/views/settings-tab.php:276
 msgid "Avatars"
 msgstr "Avatare"
 
-#: features/consent-blocking-engine/admin/views/settings-tab.php:291
+#: features/consent-blocking-engine/admin/views/settings-tab.php:290
 msgid "Policy version"
 msgstr "Fassung der Texte"
 
-#: features/consent-blocking-engine/admin/views/settings-tab.php:303
+#: features/consent-blocking-engine/admin/views/settings-tab.php:302
 msgid "Written into every logged decision. Change it whenever the wording of your banner or privacy policy changes, so consent given before and after can be told apart."
 msgstr "Wird in jede protokollierte Entscheidung geschrieben. Ändere den Wert, sobald sich der Wortlaut von Banner oder Datenschutzerklärung ändert – dann lässt sich die Zustimmung davor und danach auseinanderhalten."
 
-#: features/consent-blocking-engine/admin/views/settings-tab.php:314
+#: features/consent-blocking-engine/admin/views/settings-tab.php:313
 msgid "Categories"
 msgstr "Kategorien"
 
-#: features/consent-blocking-engine/admin/views/settings-tab.php:319
-#: features/consent-blocking-engine/admin/views/settings-tab.php:373
+#: features/consent-blocking-engine/admin/views/settings-tab.php:318
+#: features/consent-blocking-engine/admin/views/settings-tab.php:372
 msgid "Category"
 msgstr "Kategorie"
 
-#: features/consent-blocking-engine/admin/views/settings-tab.php:320
+#: features/consent-blocking-engine/admin/views/settings-tab.php:319
 msgid "Slug"
 msgstr "Slug"
 
-#: features/consent-blocking-engine/admin/views/settings-tab.php:331
+#: features/consent-blocking-engine/admin/views/settings-tab.php:330
 msgid "always allowed"
 msgstr "immer erlaubt"
 
-#: features/consent-blocking-engine/admin/views/settings-tab.php:345
+#: features/consent-blocking-engine/admin/views/settings-tab.php:344
 msgid "Add or rename categories with the <code>baukasten/consent/categories</code> filter."
 msgstr "Kategorien lassen sich über den Filter <code>baukasten/consent/categories</code> ergänzen oder umbenennen."
 
-#: features/consent-blocking-engine/admin/views/settings-tab.php:351
+#: features/consent-blocking-engine/admin/views/settings-tab.php:350
 msgid "Assets on this site"
 msgstr "Dateien dieser Website"
 
-#: features/consent-blocking-engine/admin/views/settings-tab.php:355
+#: features/consent-blocking-engine/admin/views/settings-tab.php:354
 msgid "Every front end page you open while logged in as an administrator adds the scripts and stylesheets it printed to this list. Open the pages that matter — the home page, a post with an embed, the checkout — and the list fills itself."
 msgstr "Jede Frontend-Seite, die du als angemeldeter Administrator öffnest, trägt die Skripte und Stylesheets, die sie ausgegeben hat, in diese Liste ein. Öffne die wichtigen Seiten – die Startseite, einen Beitrag mit Einbettung, den Checkout – und die Liste füllt sich von selbst."
 
-#: features/consent-blocking-engine/admin/views/settings-tab.php:364
+#: features/consent-blocking-engine/admin/views/settings-tab.php:363
 msgid "Nothing recorded yet. Open the front end once and come back."
 msgstr "Noch nichts erfasst. Ruf einmal das Frontend auf und komm zurück."
 
-#: features/consent-blocking-engine/admin/views/settings-tab.php:370
+#: features/consent-blocking-engine/admin/views/settings-tab.php:369
 msgid "Handle"
 msgstr "Handle"
 
-#: features/consent-blocking-engine/admin/views/settings-tab.php:371
+#: features/consent-blocking-engine/admin/views/settings-tab.php:370
 msgid "Type"
 msgstr "Typ"
 
-#: features/consent-blocking-engine/admin/views/settings-tab.php:372
+#: features/consent-blocking-engine/admin/views/settings-tab.php:371
 msgid "Loaded from"
 msgstr "Geladen von"
 
-#: features/consent-blocking-engine/admin/views/settings-tab.php:392
+#: features/consent-blocking-engine/admin/views/settings-tab.php:391
 msgid "Stylesheet"
 msgstr "Stylesheet"
 
-#: features/consent-blocking-engine/admin/views/settings-tab.php:393
+#: features/consent-blocking-engine/admin/views/settings-tab.php:392
 msgid "Script"
 msgstr "Skript"
 
-#: features/consent-blocking-engine/admin/views/settings-tab.php:399
+#: features/consent-blocking-engine/admin/views/settings-tab.php:398
 msgid "this site"
 msgstr "dieser Website"
 
 #. translators: %s: category label.
-#: features/consent-blocking-engine/admin/views/settings-tab.php:413
+#: features/consent-blocking-engine/admin/views/settings-tab.php:412
 #, php-format
 msgid "Default (%s)"
 msgstr "Standard (%s)"
 
-#: features/consent-blocking-engine/admin/views/settings-tab.php:431
-#: features/consent-blocking-engine/admin/views/settings-tab.php:446
+#: features/consent-blocking-engine/admin/views/settings-tab.php:430
+#: features/consent-blocking-engine/admin/views/settings-tab.php:445
 msgid "Cookie overview"
 msgstr "Cookie-Übersicht"
 
-#: features/consent-blocking-engine/admin/views/settings-tab.php:435
+#: features/consent-blocking-engine/admin/views/settings-tab.php:434
 msgid "A place to keep the cookie list your privacy policy needs. Nothing reads it automatically — no site can be scanned reliably from the inside, and a wrong list is worse than none."
 msgstr "Ein Platz für die Cookie-Liste, die deine Datenschutzerklärung braucht. Nichts liest sie automatisch aus – eine Website lässt sich von innen nicht zuverlässig scannen, und eine falsche Liste ist schlimmer als gar keine."
 
 #. translators: %s: cookie name.
-#: features/consent-blocking-engine/admin/views/settings-tab.php:453
+#: features/consent-blocking-engine/admin/views/settings-tab.php:452
 #, php-format
 msgid "This plugin sets exactly one cookie itself: %s, which holds the visitor's decision, an anonymous id and a timestamp for twelve months."
 msgstr "Dieses Plugin setzt selbst genau ein Cookie: %s. Es enthält die Entscheidung des Besuchers, eine anonyme Kennung und einen Zeitstempel und läuft nach zwölf Monaten ab."
 
-#: features/consent-blocking-engine/admin/views/settings-tab.php:459
+#: features/consent-blocking-engine/admin/views/settings-tab.php:458
 #: features/content-visibility/admin/views/settings-tab.php:115
-#: features/login-legal-pages/admin/views/settings-tab.php:340
+#: features/login-legal-pages/admin/views/settings-tab.php:346
 msgid "Save settings"
 msgstr "Einstellungen speichern"
 
@@ -347,16 +343,16 @@ msgid "Privacy hardening"
 msgstr "DSGVO-Härtung"
 
 #: features/consent-blocking-engine/admin/views/settings-tab.php:466
-msgid "Puts the whole site into a defensible default state in one go: closes comments and pings on every entry, writes the privacy related WordPress settings, empties the credentials on Settings → Connectors, turns on automatic updates for every installed plugin and theme, and switches on every blocking and hardening measure above. Safe to run again — each step reports whether it changed anything. It never runs on its own — not on activation, not on update — only from this button or the WP-CLI command."
-msgstr "Bringt die ganze Website in einem Zug in einen vertretbaren Grundzustand: schließt Kommentare und Pings bei jedem Eintrag, setzt die datenschutzrelevanten WordPress-Einstellungen, leert die Zugangsdaten unter Einstellungen → Konnektoren, schaltet automatische Aktualisierungen für alle installierten Plugins und Themes ein und aktiviert alle Blocking- und Härtungsmaßnahmen oben. Mehrfaches Ausführen ist unbedenklich – jeder Schritt meldet, ob er etwas geändert hat. Die Routine läuft nie von selbst – weder bei der Aktivierung noch bei einem Update –, sondern nur über diesen Button oder den WP-CLI-Befehl."
+msgid "Puts the whole site into a defensible default state in one go: closes comments and pings on every entry, writes the privacy related WordPress settings, empties the credentials on Settings → Connectors, and switches on every blocking and hardening measure above. Safe to run again — each step reports whether it changed anything. It never runs on its own — not on activation, not on update — only from this button or the WP-CLI command."
+msgstr "Bringt die ganze Website in einem Zug in einen vertretbaren Grundzustand: schließt Kommentare und Pings bei jedem Eintrag, setzt die datenschutzrelevanten WordPress-Einstellungen, leert die Zugangsdaten unter Einstellungen → Konnektoren und aktiviert alle Blocking- und Härtungsmaßnahmen oben. Mehrfaches Ausführen ist unbedenklich – jeder Schritt meldet, ob er etwas geändert hat. Die Routine läuft nie von selbst – weder bei der Aktivierung noch bei einem Update –, sondern nur über diesen Button oder den WP-CLI-Befehl."
 
 #: features/consent-blocking-engine/admin/views/settings-tab.php:475
 msgid "This changes the whole site, not just this plugin."
 msgstr "Das ändert die gesamte Website, nicht nur dieses Plugin."
 
 #: features/consent-blocking-engine/admin/views/settings-tab.php:477
-msgid "Comments are closed everywhere, registration is switched off, search engines are asked not to index the site, every connector is disconnected, and every plugin and theme is set to update automatically. None of it is undone by deactivating this plugin."
-msgstr "Kommentare werden überall geschlossen, die Registrierung wird abgeschaltet, Suchmaschinen werden gebeten, die Website nicht zu indexieren, alle Konnektoren werden getrennt, und alle Plugins und Themes werden automatisch aktualisiert. Nichts davon wird durch das Deaktivieren dieses Plugins rückgängig gemacht."
+msgid "Comments are closed everywhere, registration is switched off, search engines are asked not to index the site, and every connector is disconnected. None of it is undone by deactivating this plugin."
+msgstr "Kommentare werden überall geschlossen, die Registrierung wird abgeschaltet, Suchmaschinen werden gebeten, die Website nicht zu indexieren, und alle Konnektoren werden getrennt. Nichts davon wird durch das Deaktivieren dieses Plugins rückgängig gemacht."
 
 #: features/consent-blocking-engine/admin/views/settings-tab.php:487
 msgid "Result of the last hardening run"
@@ -383,8 +379,8 @@ msgid "no change"
 msgstr "unverändert"
 
 #: features/consent-blocking-engine/admin/views/settings-tab.php:518
-msgid "This closes comments on every entry, asks search engines not to index the site, empties all connector credentials and turns on automatic updates for every plugin and theme. Continue?"
-msgstr "Das schließt Kommentare bei jedem Eintrag, rät Suchmaschinen von der Indexierung ab, leert alle Konnektor-Zugangsdaten und schaltet automatische Aktualisierungen für alle Plugins und Themes ein. Fortfahren?"
+msgid "This closes comments on every entry, asks search engines not to index the site and empties all connector credentials. Continue?"
+msgstr "Das schließt Kommentare bei jedem Eintrag, rät Suchmaschinen von der Indexierung ab und leert alle Konnektor-Zugangsdaten. Fortfahren?"
 
 #: features/consent-blocking-engine/admin/views/settings-tab.php:522
 msgid "Apply privacy hardening and defaults"
@@ -396,46 +392,46 @@ msgstr "DSGVO-Härtung & Standardwerte anwenden"
 msgid "The same routine runs from the command line as %s."
 msgstr "Dieselbe Routine läuft auf der Kommandozeile als %s."
 
-#: features/consent-blocking-engine/admin/views/settings-tab.php:534
+#: features/consent-blocking-engine/admin/views/settings-tab.php:535
 msgid "Consent log"
 msgstr "Consent-Protokoll"
 
 #. translators: %s: number of rows.
-#: features/consent-blocking-engine/admin/views/settings-tab.php:540
+#: features/consent-blocking-engine/admin/views/settings-tab.php:541
 #, php-format
 msgid "The log holds %s decisions. Every change writes a new row; nothing is ever overwritten, so the history can be reconstructed. It contains no IP address and no user id — only the random id from the visitor’s cookie, and each row is deleted once the retention period set above has passed."
 msgstr "Das Log enthält %s Entscheidungen. Jede Änderung schreibt eine neue Zeile; nichts wird überschrieben, sodass sich der Verlauf nachvollziehen lässt. Es enthält keine IP-Adresse und keine Benutzer-ID – nur die zufällige ID aus dem Cookie des Besuchers, und jede Zeile wird gelöscht, sobald die oben eingestellte Aufbewahrungsfrist abgelaufen ist."
 
-#: features/consent-blocking-engine/admin/views/settings-tab.php:548
+#: features/consent-blocking-engine/admin/views/settings-tab.php:549
 msgid "Export before you delete this plugin."
 msgstr "Exportiere vor dem Löschen dieses Plugins."
 
-#: features/consent-blocking-engine/admin/views/settings-tab.php:550
+#: features/consent-blocking-engine/admin/views/settings-tab.php:551
 msgid "Deleting it drops the log table, and with it the record you would need to demonstrate that consent was given."
 msgstr "Beim Löschen wird die Protokolltabelle entfernt – und damit der Nachweis, dass eine Zustimmung vorlag."
 
-#: features/consent-blocking-engine/admin/views/settings-tab.php:561
+#: features/consent-blocking-engine/admin/views/settings-tab.php:562
 msgid "Export as CSV"
 msgstr "Als CSV exportieren"
 
-#: features/consent-blocking-engine/admin/views/settings-tab.php:562
+#: features/consent-blocking-engine/admin/views/settings-tab.php:563
 msgid "Export as JSON"
 msgstr "Als JSON exportieren"
 
-#: features/consent-blocking-engine/admin/views/settings-tab.php:565
+#: features/consent-blocking-engine/admin/views/settings-tab.php:566
 msgid "Maintenance"
 msgstr "Wartung"
 
-#: features/consent-blocking-engine/admin/views/settings-tab.php:570
+#: features/consent-blocking-engine/admin/views/settings-tab.php:571
 msgid "Clear the asset list and scan"
 msgstr "Asset-Liste leeren und scannen"
 
-#: features/consent-blocking-engine/admin/views/settings-tab.php:573
+#: features/consent-blocking-engine/admin/views/settings-tab.php:574
 msgid "Forgets every handle recorded so far and records every visitor’s page views for the next 30 minutes, not only yours. The categories you assigned are kept. Useful after removing a plugin whose handles are still listed."
 msgstr "Vergisst alle bisher erfassten Handles und erfasst in den nächsten 30 Minuten die Seitenaufrufe aller Besucher, nicht nur deine. Die zugewiesenen Kategorien bleiben erhalten. Nützlich, nachdem du ein Plugin entfernt hast, dessen Handles noch aufgeführt sind."
 
 #. translators: %s: time of day.
-#: features/consent-blocking-engine/admin/views/settings-tab.php:584
+#: features/consent-blocking-engine/admin/views/settings-tab.php:585
 #, php-format
 msgid "A scan is running until %s."
 msgstr "Ein Scan läuft bis %s."
@@ -488,123 +484,103 @@ msgstr "Marketing"
 msgid "Tracks visitors across sites to build advertising profiles."
 msgstr "Verfolgt Besucher über Websites hinweg, um Werbeprofile zu bilden."
 
-#: features/consent-blocking-engine/includes/class-hardening.php:113
+#: features/consent-blocking-engine/includes/class-hardening.php:111
 msgid "Comments and pings on existing content"
 msgstr "Kommentare und Pings bei bestehenden Inhalten"
 
-#: features/consent-blocking-engine/includes/class-hardening.php:125
+#: features/consent-blocking-engine/includes/class-hardening.php:123
 msgid "Already closed everywhere."
 msgstr "Überall bereits geschlossen."
 
 #. translators: %s: number of entries.
-#: features/consent-blocking-engine/includes/class-hardening.php:144
+#: features/consent-blocking-engine/includes/class-hardening.php:142
 #, php-format
 msgid "%s entry closed."
 msgid_plural "%s entries closed."
 msgstr[0] "%s Eintrag geschlossen."
 msgstr[1] "%s Einträge geschlossen."
 
-#: features/consent-blocking-engine/includes/class-hardening.php:156
+#: features/consent-blocking-engine/includes/class-hardening.php:154
 msgid "WordPress settings"
 msgstr "WordPress-Einstellungen"
 
-#: features/consent-blocking-engine/includes/class-hardening.php:173
+#: features/consent-blocking-engine/includes/class-hardening.php:171
 msgid "All already set."
 msgstr "Alle bereits gesetzt."
 
-#: features/consent-blocking-engine/includes/class-hardening.php:194
+#: features/consent-blocking-engine/includes/class-hardening.php:192
 msgid "Connectors"
 msgstr "Konnektoren"
 
-#: features/consent-blocking-engine/includes/class-hardening.php:197
+#: features/consent-blocking-engine/includes/class-hardening.php:195
 msgid "This WordPress version has no connectors."
 msgstr "Diese WordPress-Version kennt keine Konnektoren."
 
-#: features/consent-blocking-engine/includes/class-hardening.php:236
+#: features/consent-blocking-engine/includes/class-hardening.php:234
 msgid "Nothing was connected."
 msgstr "Es war nichts verbunden."
 
 #. translators: %s: comma separated list of connector names.
-#: features/consent-blocking-engine/includes/class-hardening.php:242
+#: features/consent-blocking-engine/includes/class-hardening.php:240
 #, php-format
 msgid "still configured outside the database and untouched: %s"
 msgstr "weiterhin außerhalb der Datenbank hinterlegt und unangetastet: %s"
 
-#: features/consent-blocking-engine/includes/class-hardening.php:264
-msgid "Automatic updates"
-msgstr "Automatische Aktualisierungen"
-
-#: features/consent-blocking-engine/includes/class-hardening.php:298
-msgid "Switched off for this site by a constant or filter."
-msgstr "Für diese Website durch eine Konstante oder einen Filter abgeschaltet."
-
-#: features/consent-blocking-engine/includes/class-hardening.php:302
-msgid "Already on for every plugin and theme."
-msgstr "Bereits für alle Plugins und Themes aktiv."
-
-#. translators: %s: number of plugins and themes.
-#: features/consent-blocking-engine/includes/class-hardening.php:310
-#, php-format
-msgid "Switched on for %s plugin or theme."
-msgid_plural "Switched on for %s plugins and themes."
-msgstr[0] "Für %s Plugin oder Theme eingeschaltet."
-msgstr[1] "Für %s Plugins und Themes eingeschaltet."
-
-#: features/consent-blocking-engine/includes/class-hardening.php:339
+#: features/consent-blocking-engine/includes/class-hardening.php:271
 msgid "All already active."
 msgstr "Alle bereits aktiv."
 
-#: features/consent-blocking-engine/includes/class-privacy-audit.php:116
+#: features/consent-blocking-engine/includes/class-privacy-audit.php:111
 msgid "No route was found matching the URL and request method."
 msgstr "Es wurde keine Route gefunden, die mit der URL und der Request-Methode übereinstimmt."
 
-#: features/consent-blocking-engine/includes/class-privacy-audit.php:258
+#: features/consent-blocking-engine/includes/class-privacy-audit.php:252
 msgid "This site is not served over HTTPS."
 msgstr "Diese Website läuft nicht über HTTPS."
 
 #. translators: %s: comma separated list of option names.
-#: features/consent-blocking-engine/includes/class-privacy-audit.php:262
+#: features/consent-blocking-engine/includes/class-privacy-audit.php:256
 #, php-format
 msgid "Consent decisions, logins and everything else travel unencrypted while %s still use http."
 msgstr "Zustimmungen, Anmeldungen und alles andere werden unverschlüsselt übertragen, solange %s auf http stehen."
 
-#: features/consent-blocking-engine/includes/class-privacy-audit.php:267
+#: features/consent-blocking-engine/includes/class-privacy-audit.php:261
 msgid "Change the site address"
 msgstr "Website-Adresse ändern"
 
-#: features/consent-blocking-engine/includes/class-rest-controller.php:108
+#: features/consent-blocking-engine/includes/class-rest-controller.php:113
 msgid "Consent can only be given on this site."
 msgstr "Eine Einwilligung kann nur auf dieser Website erteilt werden."
 
-#: features/consent-blocking-engine/includes/class-rest-controller.php:116
+#: features/consent-blocking-engine/includes/class-rest-controller.php:128
 msgid "Too many consent updates. Please try again in a few minutes."
 msgstr "Zu viele Consent-Änderungen. Bitte versuche es in ein paar Minuten erneut."
 
-#: features/consent-blocking-engine/includes/class-settings-tab.php:80
+#: features/consent-blocking-engine/includes/class-settings-tab.php:89
 msgid "Consent"
 msgstr "Consent"
 
-#: features/consent-blocking-engine/includes/class-settings-tab.php:152
+#: features/consent-blocking-engine/includes/class-settings-tab.php:161
 #: features/content-visibility/includes/class-settings-tab.php:120
-#: features/login-legal-pages/includes/class-settings-tab.php:142
+#: features/login-legal-pages/includes/class-settings-tab.php:161
 msgid "Settings saved."
 msgstr "Einstellungen gespeichert."
 
-#: features/consent-blocking-engine/includes/class-settings-tab.php:169
+#: features/consent-blocking-engine/includes/class-settings-tab.php:178
 msgid "The list was cleared. For the next 30 minutes every page view is recorded, not only yours — open the pages that matter to fill it again."
 msgstr "Die Liste wurde geleert. In den nächsten 30 Minuten wird jeder Seitenaufruf erfasst, nicht nur deiner – öffne die wichtigen Seiten, um sie wieder zu füllen."
 
-#: features/consent-blocking-engine/includes/class-settings-tab.php:202
+#: features/consent-blocking-engine/includes/class-settings-tab.php:211
 msgid "Nothing to do — the site was already hardened."
 msgstr "Nichts zu tun — die Website war bereits gehärtet."
 
 #. translators: 1: number of changed steps, 2: total number of steps.
-#: features/consent-blocking-engine/includes/class-settings-tab.php:205
+#: features/consent-blocking-engine/includes/class-settings-tab.php:214
 #, php-format
 msgid "Hardening applied: %1$d of %2$d steps changed something."
 msgstr "Härtung angewendet: %1$d von %2$d Schritten haben etwas geändert."
 
-#: features/consent-blocking-engine/includes/class-settings-tab.php:263
+#: features/consent-blocking-engine/includes/class-settings-tab.php:273
 #: features/content-visibility/includes/class-settings-tab.php:187
 #: features/login-legal-pages/includes/class-settings-tab.php:99
 msgid "You are not allowed to change these settings."
@@ -860,82 +836,86 @@ msgstr "Die Login-Adresse braucht sprechende Permalinks. Solange sie unter <a hr
 msgid "The content “%s” uses the same address and cannot be opened while the login screen answers there. Pick a different login address, or change that content's permalink."
 msgstr "Der Inhalt „%s“ nutzt dieselbe Adresse und kann nicht geöffnet werden, solange dort die Login-Seite antwortet. Wähle eine andere Login-Adresse oder ändere den Permalink dieses Inhalts."
 
+#: features/login-legal-pages/admin/views/settings-tab.php:204
+msgid "Leave this empty to keep wp-login.php. An address that is already used by a page or another plugin is not accepted."
+msgstr "Leer lassen, um bei wp-login.php zu bleiben. Eine Adresse, die schon eine Seite oder ein anderes Plugin verwendet, wird nicht angenommen."
+
 #. translators: %s: the login URL.
-#: features/login-legal-pages/admin/views/settings-tab.php:206
+#: features/login-legal-pages/admin/views/settings-tab.php:211
 #, php-format
 msgid "Every login link and form now points at %s. Opening wp-login.php redirects there; it is not blocked, so nobody can be locked out."
 msgstr "Jeder Login-Link und jedes Formular zeigt jetzt auf %s. Der Aufruf von wp-login.php leitet dorthin weiter; blockiert wird nichts, es kann sich also niemand aussperren."
 
-#: features/login-legal-pages/admin/views/settings-tab.php:212
+#: features/login-legal-pages/admin/views/settings-tab.php:218
 msgid "A readable address is not a security feature. The rate limit below is."
 msgstr "Eine lesbare Adresse ist keine Sicherheitsfunktion. Das Rate-Limit unten schon."
 
-#: features/login-legal-pages/admin/views/settings-tab.php:219
+#: features/login-legal-pages/admin/views/settings-tab.php:225
 msgid "Failed sign-ins"
 msgstr "Fehlgeschlagene Anmeldungen"
 
-#: features/login-legal-pages/admin/views/settings-tab.php:223
+#: features/login-legal-pages/admin/views/settings-tab.php:229
 msgid "Counts failed sign-ins per IP address — on this login address, on wp-login.php, over XML-RPC and with application passwords alike — and refuses every attempt from that address for a while once the limit is reached, even with the correct password. Each further lockout within a day doubles the wait, up to 24 hours. Addresses are only stored hashed, and never per user name, so nobody can lock another user out."
 msgstr "Zählt fehlgeschlagene Anmeldungen pro IP-Adresse – über diese Login-Adresse, über wp-login.php, über XML-RPC und mit Anwendungspasswörtern gleichermaßen – und weist nach Erreichen des Limits eine Zeit lang jeden Versuch von dieser Adresse ab, auch mit dem richtigen Passwort. Jede weitere Sperre innerhalb eines Tages verdoppelt die Wartezeit, höchstens bis 24 Stunden. Adressen werden nur gehasht gespeichert und nie pro Benutzername gesperrt, damit niemand einen anderen Benutzer aussperren kann."
 
-#: features/login-legal-pages/admin/views/settings-tab.php:233
+#: features/login-legal-pages/admin/views/settings-tab.php:239
 msgid "Rate limit"
 msgstr "Rate-Limit"
 
-#: features/login-legal-pages/admin/views/settings-tab.php:244
+#: features/login-legal-pages/admin/views/settings-tab.php:250
 msgid "Lock out an address after repeated failed sign-ins"
 msgstr "Adresse nach wiederholten Fehlversuchen sperren"
 
-#: features/login-legal-pages/admin/views/settings-tab.php:250
+#: features/login-legal-pages/admin/views/settings-tab.php:256
 msgid "Failed attempts"
 msgstr "Fehlversuche"
 
-#: features/login-legal-pages/admin/views/settings-tab.php:262
-#: features/login-legal-pages/admin/views/settings-tab.php:323
+#: features/login-legal-pages/admin/views/settings-tab.php:268
+#: features/login-legal-pages/admin/views/settings-tab.php:329
 msgid "within"
 msgstr "innerhalb von"
 
-#: features/login-legal-pages/admin/views/settings-tab.php:270
-#: features/login-legal-pages/admin/views/settings-tab.php:324
+#: features/login-legal-pages/admin/views/settings-tab.php:276
+#: features/login-legal-pages/admin/views/settings-tab.php:330
 msgid "Window in minutes"
 msgstr "Zeitfenster in Minuten"
 
-#: features/login-legal-pages/admin/views/settings-tab.php:273
-#: features/login-legal-pages/admin/views/settings-tab.php:290
-#: features/login-legal-pages/admin/views/settings-tab.php:325
-#: features/login-legal-pages/admin/views/settings-tab.php:334
+#: features/login-legal-pages/admin/views/settings-tab.php:279
+#: features/login-legal-pages/admin/views/settings-tab.php:296
+#: features/login-legal-pages/admin/views/settings-tab.php:331
+#: features/login-legal-pages/admin/views/settings-tab.php:340
 msgid "minutes"
 msgstr "Minuten"
 
-#: features/login-legal-pages/admin/views/settings-tab.php:278
+#: features/login-legal-pages/admin/views/settings-tab.php:284
 msgid "First lockout"
 msgstr "Erste Sperre"
 
-#: features/login-legal-pages/admin/views/settings-tab.php:292
+#: features/login-legal-pages/admin/views/settings-tab.php:298
 msgid "Password reset requests are limited as well, to three per address and hour."
 msgstr "Anfragen zum Zurücksetzen des Passworts sind ebenfalls begrenzt, auf drei pro Adresse und Stunde."
 
-#: features/login-legal-pages/admin/views/settings-tab.php:299
+#: features/login-legal-pages/admin/views/settings-tab.php:305
 msgid "Passwords of protected pages"
 msgstr "Passwörter geschützter Seiten"
 
-#: features/login-legal-pages/admin/views/settings-tab.php:302
+#: features/login-legal-pages/admin/views/settings-tab.php:308
 msgid "A page or card protected with a password can be guessed at without limit, because WordPress checks the password only when the page is shown. This counts every password submitted per IP address, right or wrong, and answers with HTTP 429 once the limit is reached. Addresses are only stored hashed."
 msgstr "Eine mit Passwort geschützte Seite oder Karte lässt sich unbegrenzt erraten, weil WordPress das Passwort erst beim Anzeigen der Seite prüft. Gezählt wird jedes eingegebene Passwort je IP-Adresse, richtig oder falsch; ab dem Limit antwortet die Seite mit HTTP 429. Adressen werden nur gehasht gespeichert."
 
-#: features/login-legal-pages/admin/views/settings-tab.php:308
+#: features/login-legal-pages/admin/views/settings-tab.php:314
 msgid "Limit"
 msgstr "Begrenzung"
 
-#: features/login-legal-pages/admin/views/settings-tab.php:313
+#: features/login-legal-pages/admin/views/settings-tab.php:319
 msgid "Refuse further attempts from an address"
 msgstr "Weitere Versuche einer Adresse abweisen"
 
-#: features/login-legal-pages/admin/views/settings-tab.php:319
+#: features/login-legal-pages/admin/views/settings-tab.php:325
 msgid "Attempts"
 msgstr "Versuche"
 
-#: features/login-legal-pages/admin/views/settings-tab.php:330
+#: features/login-legal-pages/admin/views/settings-tab.php:336
 msgid "Lockout"
 msgstr "Sperre"
 
@@ -970,6 +950,12 @@ msgstr "Zu viele fehlgeschlagene Anmeldeversuche. Bitte versuche es später erne
 #: features/login-legal-pages/includes/class-settings-tab.php:65
 msgid "Login & Legal"
 msgstr "Login & Rechtliches"
+
+#. translators: %s: the address that was entered.
+#: features/login-legal-pages/includes/class-settings-tab.php:154
+#, php-format
+msgid "The login address was not changed: “%s” is already used by other content or by another plugin. Everything else was saved."
+msgstr "Die Login-Adresse wurde nicht geändert: „%s“ wird schon von anderen Inhalten oder einem anderen Plugin verwendet. Alles andere wurde gespeichert."
 
 #: includes/class-admin.php:64
 msgid "Baukasten"
@@ -1045,6 +1031,6 @@ msgstr "Installiert, nicht aktiv"
 msgid "Not installed"
 msgstr "Nicht installiert"
 
-#: includes/class-features.php:222
+#: includes/class-features.php:230
 msgid "These plugins are now part of Baukasten - Privacy Toolkit and have been deactivated. Remove their folders from wp-content/plugins by FTP or SSH. Do not delete them on the Plugins screen: their uninstall routine would delete the settings and data the toolkit now uses."
 msgstr "Diese Plugins sind jetzt Teil von Baukasten - Privacy Toolkit und wurden deaktiviert. Entferne ihre Ordner per FTP oder SSH aus wp-content/plugins. Lösche sie nicht in der Plugin-Liste: Ihre Deinstallationsroutine würde die Einstellungen und Daten löschen, die das Toolkit jetzt verwendet."

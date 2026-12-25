@@ -108,6 +108,40 @@ class ConsentOriginTest extends WP_UnitTestCase {
 	}
 
 	/**
+	 * The same host on another port or scheme is another origin.
+	 */
+	public function test_other_port_or_scheme_is_forbidden(): void {
+		$host = wp_parse_url( home_url(), PHP_URL_HOST );
+
+		foreach ( array( "https://$host", "http://$host:8081", "https://$host:8443" ) as $origin ) {
+			$response = rest_get_server()->dispatch(
+				$this->request( 'application/json', array( 'origin' => $origin ) )
+			);
+
+			$this->assertSame( 403, $response->get_status(), $origin );
+		}
+	}
+
+	/**
+	 * A host added by the filter counts with the site's scheme and default port.
+	 */
+	public function test_filtered_host_is_accepted(): void {
+		add_filter( 'baukasten/consent/allowed_hosts', static fn( $hosts ) => array_merge( $hosts, array( 'second.example' ) ) );
+
+		foreach ( array(
+			'http://second.example'      => 200,
+			'http://second.example:8081' => 403,
+			'https://second.example'     => 403,
+		) as $origin => $status ) {
+			$response = rest_get_server()->dispatch(
+				$this->request( 'application/json', array( 'origin' => $origin ) )
+			);
+
+			$this->assertSame( $status, $response->get_status(), $origin );
+		}
+	}
+
+	/**
 	 * Sec-Fetch-Site: same-origin stands in for a missing Origin.
 	 */
 	public function test_sec_fetch_site_is_accepted(): void {

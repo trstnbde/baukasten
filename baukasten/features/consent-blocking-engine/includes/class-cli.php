@@ -35,8 +35,7 @@ final class CLI {
 	 *
 	 * Closes comments and pings on all existing content, writes the privacy
 	 * related core options, empties the credentials on Settings > Connectors,
-	 * turns on automatic updates for every installed plugin and theme, and
-	 * switches on every blocking and hardening measure.
+	 * and switches on every blocking and hardening measure.
 	 *
 	 * Safe to run repeatedly: each step reports whether it changed anything.
 	 *
@@ -58,7 +57,7 @@ final class CLI {
 		unset( $args );
 
 		\WP_CLI::confirm(
-			'This closes comments on every entry, tells search engines to stay away, empties all connector credentials and turns on automatic updates for every plugin and theme. Continue?',
+			'This closes comments on every entry, tells search engines to stay away and empties all connector credentials. Continue?',
 			$assoc_args
 		);
 
