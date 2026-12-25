@@ -224,6 +224,24 @@ defined( 'ABSPATH' ) || exit;
 
 	<h2><?php esc_html_e( 'Failed sign-ins', 'ownpremises' ); ?></h2>
 
+	<?php if ( ( $rate_limit['enabled'] || $postpass['enabled'] ) && Rate_Limit::shares_proxy_address() ) : ?>
+		<div class="notice notice-warning inline">
+			<p>
+				<strong><?php esc_html_e( 'This site seems to be behind a proxy, and all visitors arrive with its address.', 'ownpremises' ); ?></strong>
+				<?php esc_html_e( 'The limits below then count everybody together: a few failed attempts by one person lock out all, you included.', 'ownpremises' ); ?>
+			</p>
+			<p>
+				<?php
+				printf(
+					/* translators: %s: name of a filter hook. */
+					esc_html__( 'Ask your host to pass on the visitor\'s address (mod_remoteip on Apache, real_ip on nginx), or set it with the filter %s. Until then, switch the limits off.', 'ownpremises' ),
+					'<code>baukasten/login/client_ip</code>'
+				);
+				?>
+			</p>
+		</div>
+	<?php endif; ?>
+
 	<p>
 		<?php
 		esc_html_e(

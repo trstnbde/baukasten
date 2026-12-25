@@ -64,6 +64,7 @@ final class Domain_Router {
 		add_filter( 'script_loader_src', array( __CLASS__, 'filter_url' ) );
 		add_filter( 'style_loader_src', array( __CLASS__, 'filter_url' ) );
 		add_filter( 'redirect_canonical', array( __CLASS__, 'filter_canonical' ), 10, 2 );
+		add_filter( 'wp_redirect_status', array( __CLASS__, 'filter_redirect_status' ) );
 	}
 
 	/**
@@ -181,6 +182,38 @@ final class Domain_Router {
 	}
 
 	/**
+	 * Makes the redirect from a domain whose page is not published temporary.
+	 *
+	 * WordPress sends such a request to the site's own address with a 301.
+	 * Browsers remember that, and would keep skipping the domain after the
+	 * page has been published.
+	 *
+	 * @param int $status HTTP status of the redirect.
+	 * @return int Filtered status.
+	 */
+	public static function filter_redirect_status( $status ): int {
+		$host    = Domain::current();
+		$waiting = 301 === (int) $status
+			&& ! self::is_own_host( $host )
+			&& Domain_Map::page_for( $host ) > 0
+			&& 0 === self::page_id();
+
+		return $waiting ? 302 : (int) $status;
+	}
+
+	/**
+	 * Whether a host is this site's own address, with or without `www.`.
+	 *
+	 * @param string $host Sanitised host name.
+	 * @return bool True if so.
+	 */
+	public static function is_own_host( string $host ): bool {
+		$bare = static fn( string $name ): string => (string) preg_replace( '/^www\./', '', $name );
+
+		return '' !== $host && in_array( $bare( $host ), array_map( $bare, self::original_hosts() ), true );
+	}
+
+	/**
 	 * Stops WordPress redirecting the mapped front page somewhere else.
 	 *
 	 * `redirect_canonical()` likes to send a request for `/` on to the "real"
@@ -232,9 +265,11 @@ final class Domain_Router {
 			return 0;
 		}
 
-		$page_id = Domain_Map::page_for( $host );
+		$page_id = self::is_own_host( $host ) ? 0 : Domain_Map::page_for( $host );
 
-		if ( $page_id <= 0 ) {
+		// Without a published page the domain is not routed, and WordPress
+		// redirects it to the site's own address.
+		if ( $page_id <= 0 || 'publish' !== get_post_field( 'post_status', $page_id ) ) {
 			return 0;
 		}
 

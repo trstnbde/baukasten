@@ -411,6 +411,34 @@ final class Rate_Limit {
 	}
 
 	/**
+	 * Whether every visitor seems to arrive with the address of a proxy.
+	 *
+	 * True if this request was forwarded, the server still reports another
+	 * address than the forwarded ones, and nobody has set the filter. Only
+	 * used to warn: the header can be made up by whoever sends the request.
+	 *
+	 * @return bool True if the limits would count all visitors as one.
+	 */
+	public static function shares_proxy_address(): bool {
+		if ( has_filter( 'baukasten/login/client_ip' ) ) {
+			return false;
+		}
+
+		$remote = self::client_ip();
+
+		foreach ( array( 'HTTP_X_FORWARDED_FOR', 'HTTP_X_REAL_IP', 'HTTP_CF_CONNECTING_IP', 'HTTP_FORWARDED' ) as $header ) {
+			$value = isset( $_SERVER[ $header ] ) ? sanitize_text_field( wp_unslash( (string) $_SERVER[ $header ] ) ) : '';
+
+			// The web server has already put the visitor's address in place.
+			if ( '' !== $value && ! str_contains( $value, $remote ) ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
 	 * The client address.
 	 *
 	 * @return string IP address, or an empty string.

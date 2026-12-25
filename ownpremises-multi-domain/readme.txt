@@ -28,6 +28,8 @@ In the page list, where the pages already are:
 
 Whatever you type is reduced to a host name: `https://www.Kunde.DE/pfad/` and `kunde.de:8080` both become `kunde.de`. The `www.` variant is covered for you.
 
+Assigning a domain takes the right to change the site's settings (administrators). Editors see the column, but cannot change it. The site's own address cannot be assigned; its front page is set under Settings → Reading.
+
 = One domain, one page =
 
 A domain belongs to exactly one page. Assign it to a second page and it is taken off the first, in the list and in the page's own settings — so the page list never shows two pages claiming the same address.
@@ -67,7 +69,7 @@ That can happen after a database import or if another plugin wrote the meta dire
 
 = What if the assigned page is not published? =
 
-Visitors will not see it. The overview marks those rows so you can spot it before somebody else does.
+Until it is, the domain redirects to the site's own address, temporarily (302), so browsers do not remember it. The overview marks those rows so you can spot it before somebody else does.
 
 = Does it work with a subdirectory install or HTTPS? =
 

@@ -19,7 +19,7 @@ Der private Status des Kerns hängt an `read_private_posts`, sodass ihn nur Reda
 
 ## Wie „privat“ durchgesetzt wird
 
-Den Link zu verbergen ist keine Zugriffskontrolle; das Kennzeichen wird deshalb in jeder Schicht angewendet, die Inhalt preisgeben kann:
+Den Link zu verbergen ist keine Zugriffskontrolle; das Kennzeichen wird deshalb an diesen Stellen angewendet:
 
 | Schicht | Hook |
 |---|---|
@@ -40,6 +40,7 @@ Die Spalte im Admin und die Mehrfachaktionen schreiben Post-Meta über `Visibili
 ## Bekannte Lücken
 
 - **Mediendateien.** An einen privaten Eintrag angehängte Uploads bleiben unter ihrer direkten URL erreichbar, weil der Webserver sie ausliefert, ohne PHP auszuführen. Content Visibility verbirgt den Eintrag, nicht die Dateien in `wp-content/uploads/`.
+- **Fremder Code.** Ein Theme oder Plugin, das die Datenbank mit eigenem SQL liest oder Beiträge über eine eigene REST-Route ausgibt, läuft an diesen Hooks vorbei.
 
 ## Vorhandener Inhalt
 

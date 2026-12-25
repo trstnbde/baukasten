@@ -115,4 +115,27 @@ class RateLimitTest extends WP_UnitTestCase {
 
 		$this->assertEqualsWithDelta( 2 * $first, $second, 5 );
 	}
+
+	/**
+	 * The tab warns about a proxy, unless the visitor's address is known.
+	 */
+	public function test_proxy_warning(): void {
+		$server = $_SERVER;
+
+		$_SERVER['REMOTE_ADDR'] = '10.0.0.1';
+		unset( $_SERVER['HTTP_X_FORWARDED_FOR'] );
+		$this->assertFalse( \Baukasten\LoginLegalPages\Rate_Limit::shares_proxy_address() );
+
+		$_SERVER['HTTP_X_FORWARDED_FOR'] = '203.0.113.7';
+		$this->assertTrue( \Baukasten\LoginLegalPages\Rate_Limit::shares_proxy_address() );
+
+		$_SERVER['REMOTE_ADDR'] = '203.0.113.7';
+		$this->assertFalse( \Baukasten\LoginLegalPages\Rate_Limit::shares_proxy_address(), 'The web server has replaced it.' );
+
+		$_SERVER['REMOTE_ADDR'] = '10.0.0.1';
+		add_filter( 'baukasten/login/client_ip', static fn () => '203.0.113.7' );
+		$this->assertFalse( \Baukasten\LoginLegalPages\Rate_Limit::shares_proxy_address() );
+
+		$_SERVER = $server;
+	}
 }

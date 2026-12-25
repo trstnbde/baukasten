@@ -22,9 +22,11 @@ In der Seitenliste, nicht auf einer eigenen Einstellungsseite. Eine Domain zuzuw
 - `quick_edit_custom_box` – aus der Zeile vorbelegt durch `assets/js/admin-quick-edit.js`, das `inlineEditPost.edit` so umhüllt, wie es die Skripte des Kerns selbst tun
 - `add_meta_boxes_page` für den klassischen Editor und `register_post_meta( …, show_in_rest )` für den Block-Editor und alles andere, was die REST-API nutzt
 
+Zum Schreiben braucht es `manage_options`, wie für die Startseite unter *Einstellungen → Lesen*; alle anderen sehen die Spalte ohne Feld. Die eigenen Hosts der Website werden mit und ohne `www.` abgelehnt, und auf eine unveröffentlichte Seite wird nicht geroutet: Ihre Domain leitet mit 302 auf die eigene Adresse der Website um.
+
 ## Wie die Daten gehalten werden
 
-Die Post-Meta `_baukasten_domain` ist die maßgebliche Quelle – sie ist es, was ein Redakteur bearbeitet. Das Frontend darf sie nicht lesen: Die Frage „welche Seite gehört zu diesem Host?“ mit einer `meta_query` zu beantworten, würde vor jede Anfrage eine Datenbankabfrage setzen.
+Die Post-Meta `_baukasten_domain` ist die maßgebliche Quelle – sie ist es, was das Feld bearbeitet. Das Frontend darf sie nicht lesen: Die Frage „welche Seite gehört zu diesem Host?“ mit einer `meta_query` zu beantworten, würde vor jede Anfrage eine Datenbankabfrage setzen.
 
 Deshalb wird dieselbe Information in `baukasten_domain_map` gespiegelt, eine automatisch geladene Option der Form `[ 'domain.tld' => id, 'www.domain.tld' => id ]`. `Domain_Map` hängt sich an `added_post_meta`, `updated_post_meta` und `deleted_post_meta`, sodass **jeder** Schreibweg die Karte nachführt – Schnellbearbeitung, Meta-Box, REST – und nichts die Karte direkt beschreibt.
 

@@ -38,7 +38,7 @@ Five failures within fifteen minutes lock the address for fifteen minutes; every
 
 - Per address only, never per user name, or anybody could lock the administrator out by typing their name.
 - The message is the same whether the user name exists or not.
-- The address is `REMOTE_ADDR`. Behind a reverse proxy you control, `baukasten/login/client_ip` may return the forwarded one — never trust `X-Forwarded-For` from anybody. The limits of the consent endpoint, Two-Factor Approval, New Tab Page and Wishlist use the same address.
+- The address is `REMOTE_ADDR`. Behind a reverse proxy you control, `baukasten/login/client_ip` may return the forwarded one — never trust `X-Forwarded-For` from anybody. The tab warns when a request was forwarded and neither the web server nor the filter supplies the visitor's address. The limits of the consent endpoint, Two-Factor Approval, New Tab Page and Wishlist use the same address.
 - The address is hashed with `wp_hash()` and only ever part of a transient name; expired transients are removed by core's daily cleanup.
 - No `sleep()`: it would tie up a PHP-FPM worker.
 - **Two Factor 0.16.0** fires `wp_login_failed` for a wrong second-factor code (`Two_Factor_Core::_login_form_validate_2fa()` and `_login_form_revalidate_2fa()`), so failed codes count towards the same limit — on top of Two Factor's own per-user delay.

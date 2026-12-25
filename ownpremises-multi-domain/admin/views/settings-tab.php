@@ -66,7 +66,7 @@ defined( 'ABSPATH' ) || exit;
 						echo esc_html(
 							$baukasten_md_page instanceof \WP_Post && 'publish' === $baukasten_md_page->post_status
 								? __( 'Published', 'ownpremises-multi-domain' )
-								: __( 'Not published — visitors will not see it', 'ownpremises-multi-domain' )
+								: __( 'Not published — visitors are redirected to the main address', 'ownpremises-multi-domain' )
 						);
 						?>
 					</td>

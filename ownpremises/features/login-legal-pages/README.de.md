@@ -38,7 +38,7 @@ Fünf Fehlversuche innerhalb von fünfzehn Minuten sperren die Adresse für fün
 
 - Nur je Adresse, nie je Benutzername, sonst könnte jeder den Administrator aussperren, indem er dessen Namen eintippt.
 - Die Meldung ist dieselbe, ob der Benutzername existiert oder nicht.
-- Die Adresse ist `REMOTE_ADDR`. Hinter einem Reverse Proxy, den du kontrollierst, darf `baukasten/login/client_ip` die weitergeleitete zurückgeben – vertraue nie `X-Forwarded-For` von irgendwem. Die Begrenzungen des Consent-Endpunkts, von Two-Factor Approval, New Tab Page und Wishlist nutzen dieselbe Adresse.
+- Die Adresse ist `REMOTE_ADDR`. Hinter einem Reverse Proxy, den du kontrollierst, darf `baukasten/login/client_ip` die weitergeleitete zurückgeben – vertraue nie `X-Forwarded-For` von irgendwem. Der Tab warnt, wenn eine Anfrage weitergeleitet wurde und weder Webserver noch Filter die Besucheradresse liefern. Die Begrenzungen des Consent-Endpunkts, von Two-Factor Approval, New Tab Page und Wishlist nutzen dieselbe Adresse.
 - Die Adresse wird mit `wp_hash()` gehasht und ist immer nur Teil eines Transient-Namens; abgelaufene Transients entfernt die tägliche Bereinigung des Kerns.
 - Kein `sleep()`: Es würde einen PHP-FPM-Worker blockieren.
 - **Two Factor 0.16.0** löst `wp_login_failed` bei einem falschen Code des zweiten Faktors aus (`Two_Factor_Core::_login_form_validate_2fa()` und `_login_form_revalidate_2fa()`), sodass falsche Codes zum selben Limit zählen – zusätzlich zur eigenen Verzögerung je Benutzer von Two Factor.
