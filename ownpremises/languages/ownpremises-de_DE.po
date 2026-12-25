@@ -42,53 +42,39 @@ msgstr "Torsten B."
 msgid "https://github.com/trstnbde"
 msgstr "https://github.com/trstnbde"
 
-#: admin/views/overview.php:20
-msgid "Consent Blocking Engine, Content Visibility and Login Legal Pages are part of this plugin and always on; nothing that changes the whole site is on until you switch it on. The rows called Addon are separate plugins: install the ones you need, activate them, and each adds its own tab here."
-msgstr "Consent Blocking Engine, Content Visibility und Login Legal Pages sind Teil dieses Plugins und immer aktiv; nichts, was die ganze Website verändert, ist an, bis du es einschaltest. Die Zeilen mit „Addon“ sind eigene Plugins: Installiere die, die du brauchst, aktiviere sie, und jedes bekommt hier seinen eigenen Tab."
+#: admin/views/addons-delete.php:15
+msgid "Delete addons"
+msgstr "Addons löschen"
 
-#: admin/views/overview.php:28
-msgid "OwnPremises addons"
-msgstr "OwnPremises-Addons"
+#: admin/views/addons-delete.php:17
+msgid "You are about to delete these addons and everything they stored: settings, tables, uploads and, where an addon has its own content type, its entries."
+msgstr "Du bist dabei, diese Addons samt allem zu löschen, was sie gespeichert haben: Einstellungen, Tabellen, Uploads und, wo ein Addon einen eigenen Inhaltstyp hat, dessen Einträge."
 
-#: admin/views/overview.php:31
-#: admin/views/overview.php:93
-msgid "Addon"
-msgstr "Addon"
+#: admin/views/addons-delete.php:31
+msgid "This cannot be undone. If you only want to switch an addon off, leave it deactivated: its data stays."
+msgstr "Das lässt sich nicht rückgängig machen. Willst du ein Addon nur abschalten, lass es deaktiviert: Seine Daten bleiben dann erhalten."
 
-#: admin/views/overview.php:32
-#: admin/views/overview.php:94
-#: features/consent-blocking-engine/admin/views/settings-tab.php:320
-msgid "Description"
-msgstr "Beschreibung"
+#: admin/views/addons-delete.php:41
+msgid "Yes, delete addons and data"
+msgstr "Ja, Addons und Daten löschen"
 
-#. translators: %s: addon version number.
-#: admin/views/overview.php:44
-#, php-format
-msgid "Version %s"
-msgstr "Version %s"
+#: admin/views/addons-delete.php:42
+msgid "No, back to the list"
+msgstr "Nein, zurück zur Liste"
 
-#: admin/views/overview.php:56
-#: includes/class-admin.php:91
-msgid "Settings"
-msgstr "Einstellungen"
+#: admin/views/overview.php:19
+msgid "Consent Blocking Engine, Content Visibility and Login Legal Pages are part of this plugin and always on; nothing that changes the whole site is on until you switch it on. The rows called Addon are separate plugins that you activate, deactivate and delete here. Those you do not have are greyed out and link to their page on GitHub."
+msgstr "Consent Blocking Engine, Content Visibility und Login Legal Pages gehören zu diesem Plugin und sind immer aktiv; nichts, was die ganze Website verändert, ist an, bevor du es einschaltest. Die Zeilen mit Addon im Namen sind eigene Plugins, die du hier aktivierst, deaktivierst und löschst. Fehlende sind ausgegraut und verlinken auf ihre Seite bei GitHub."
 
-#: admin/views/overview.php:63
-msgid "Install"
-msgstr "Installieren"
-
-#: admin/views/overview.php:70
-msgid "Activate"
-msgstr "Aktivieren"
-
-#: admin/views/overview.php:77
-msgid "Show more details"
-msgstr "Weitere Details anzeigen"
+#: admin/views/overview.php:33
+msgid "Search addons"
+msgstr "Addons suchen"
 
 #. translators: %s: link to the installed plugins screen.
-#: admin/views/overview.php:105
+#: admin/views/overview.php:46
 #, php-format
-msgid "Addons are managed like any other plugin, on the <a href=\"%s\">Plugins</a> screen."
-msgstr "Addons werden wie jedes andere Plugin auf der Seite <a href=\"%s\">Plugins</a> verwaltet."
+msgid "Updates for the addons are on the <a href=\"%s\">Plugins</a> screen, like those of any other plugin."
+msgstr "Aktualisierungen der Addons findest du unter <a href=\"%s\">Plugins</a>, wie die aller anderen Plugins."
 
 #: admin/views/settings-page.php:28
 msgid "OwnPremises settings tabs"
@@ -266,6 +252,11 @@ msgstr "Kategorie"
 #: features/consent-blocking-engine/admin/views/settings-tab.php:319
 msgid "Slug"
 msgstr "Slug"
+
+#: features/consent-blocking-engine/admin/views/settings-tab.php:320
+#: includes/class-addons-table.php:102
+msgid "Description"
+msgstr "Beschreibung"
 
 #: features/consent-blocking-engine/admin/views/settings-tab.php:330
 msgid "always allowed"
@@ -724,21 +715,25 @@ msgid_plural "%s items were skipped because you may not edit them."
 msgstr[0] "%s Eintrag wurde übersprungen, weil du ihn nicht bearbeiten darfst."
 msgstr[1] "%s Einträge wurden übersprungen, weil du sie nicht bearbeiten darfst."
 
-#: features/content-visibility/includes/class-frontend-guard.php:140
-#: features/content-visibility/includes/class-frontend-guard.php:321
-#: features/content-visibility/includes/class-frontend-guard.php:472
+#: features/content-visibility/includes/class-frontend-guard.php:151
+#: features/content-visibility/includes/class-frontend-guard.php:462
+#: features/content-visibility/includes/class-frontend-guard.php:626
 msgid "This content is available to logged-in users only."
 msgstr "Dieser Inhalt ist nur für angemeldete Benutzer verfügbar."
 
-#: features/content-visibility/includes/class-frontend-guard.php:141
+#: features/content-visibility/includes/class-frontend-guard.php:152
 msgid "Login required"
 msgstr "Anmeldung erforderlich"
 
-#: features/content-visibility/includes/class-frontend-guard.php:455
+#: features/content-visibility/includes/class-frontend-guard.php:587
+msgid "Invalid comment ID."
+msgstr "Ungültige Kommentar-ID."
+
+#: features/content-visibility/includes/class-frontend-guard.php:609
 msgid "Invalid post ID."
 msgstr "Ungültige Beitrags-ID."
 
-#: features/content-visibility/includes/class-frontend-guard.php:474
+#: features/content-visibility/includes/class-frontend-guard.php:628
 msgid "Log in"
 msgstr "Anmelden"
 
@@ -957,79 +952,248 @@ msgstr "Login & Rechtliches"
 msgid "The login address was not changed: “%s” is already used by other content or by another plugin. Everything else was saved."
 msgstr "Die Login-Adresse wurde nicht geändert: „%s“ wird schon von anderen Inhalten oder einem anderen Plugin verwendet. Alles andere wurde gespeichert."
 
+#: includes/class-addon-actions.php:76
+#: includes/class-admin.php:144
+msgid "You are not allowed to manage OwnPremises."
+msgstr "Du hast keine Berechtigung, OwnPremises zu verwalten."
+
+#: includes/class-addon-actions.php:96
+msgid "No addon was selected."
+msgstr "Es wurde kein Addon ausgewählt."
+
+#. translators: %s: addon name.
+#: includes/class-addon-actions.php:201
+#, php-format
+msgid "%s: you are not allowed to do that."
+msgstr "%s: Dazu fehlt dir die Berechtigung."
+
+#. translators: %s: addon name.
+#: includes/class-addon-actions.php:206
+#, php-format
+msgid "%s: in a network, plugins are deleted in the network administration."
+msgstr "%s: In einem Netzwerk werden Plugins in der Netzwerkverwaltung gelöscht."
+
+#. translators: %s: addon name.
+#: includes/class-addon-actions.php:211
+#, php-format
+msgid "%s: deactivate the addon before you delete it."
+msgstr "%s: Deaktiviere das Addon, bevor du es löschst."
+
+#. translators: %s: addon name.
+#: includes/class-addon-actions.php:217
+#, php-format
+msgid "%s: this is the old version. Its uninstall routine would delete the data its successor uses. Remove its folder by FTP or SSH."
+msgstr "%s: Das ist die alte Version. Ihre Deinstallation würde die Daten löschen, die der Nachfolger nutzt. Entferne den Ordner per FTP oder SSH."
+
+#. translators: %s: addon name.
+#: includes/class-addon-actions.php:222
+#, php-format
+msgid "%s: active for the whole network, and deactivated in the network administration."
+msgstr "%s: Im ganzen Netzwerk aktiv; deaktivieren lässt es sich in der Netzwerkverwaltung."
+
+#. translators: %s: addon name.
+#: includes/class-addon-actions.php:227
+#, php-format
+msgid "%s: another active plugin requires this addon."
+msgstr "%s: Ein anderes aktives Plugin braucht dieses Addon."
+
+#. translators: %s: addon name.
+#: includes/class-addon-actions.php:321
+#, php-format
+msgid "%s could not be activated: it triggered a fatal error."
+msgstr "%s konnte nicht aktiviert werden: Es hat einen fatalen Fehler ausgelöst."
+
+#. translators: %s: addon name.
+#: includes/class-addon-actions.php:361
+#, php-format
+msgid "%s: that did not work. Please try it on the Plugins screen."
+msgstr "%s: Das hat nicht geklappt. Bitte versuch es unter „Plugins“."
+
+#. translators: %s: comma separated addon names.
+#: includes/class-addon-actions.php:389
+#, php-format
+msgid "Activated: %s."
+msgstr "Aktiviert: %s."
+
+#. translators: %s: comma separated addon names.
+#: includes/class-addon-actions.php:393
+#, php-format
+msgid "Deactivated: %s."
+msgstr "Deaktiviert: %s."
+
+#. translators: %s: comma separated addon names.
+#: includes/class-addon-actions.php:397
+#, php-format
+msgid "Deleted, together with their data: %s."
+msgstr "Samt Daten gelöscht: %s."
+
+#: includes/class-addons-table.php:101
+msgid "Addon"
+msgstr "Addon"
+
+#: includes/class-addons-table.php:112
+msgid "No addons found."
+msgstr "Keine Addons gefunden."
+
+#: includes/class-addons-table.php:145
+msgid "All"
+msgstr "Alle"
+
+#: includes/class-addons-table.php:146
+msgid "Active"
+msgstr "Aktiv"
+
+#: includes/class-addons-table.php:147
+msgid "Inactive"
+msgstr "Inaktiv"
+
+#: includes/class-addons-table.php:148
+#: includes/class-addons-table.php:353
+msgid "Not installed"
+msgstr "Nicht installiert"
+
+#. translators: %s: addon name.
+#: includes/class-addons-table.php:181
+#: includes/class-addons-table.php:293
+msgid "Activate"
+msgstr "Aktivieren"
+
+#. translators: %s: addon name.
+#: includes/class-addons-table.php:185
+#: includes/class-addons-table.php:288
+msgid "Deactivate"
+msgstr "Deaktivieren"
+
+#. translators: %s: addon name.
+#: includes/class-addons-table.php:189
+#: includes/class-addons-table.php:298
+msgid "Delete"
+msgstr "Löschen"
+
+#. translators: %s: comma separated plugin names.
+#: includes/class-addons-table.php:248
+#, php-format
+msgid "Cannot be activated yet. Install and activate first: %s"
+msgstr "Lässt sich noch nicht aktivieren. Installiere und aktiviere zuerst: %s"
+
+#. translators: %s: addon name.
+#: includes/class-addons-table.php:273
+#: includes/class-addons-table.php:362
+msgid "View on GitHub"
+msgstr "Auf GitHub ansehen"
+
+#. translators: %s: addon name.
+#: includes/class-addons-table.php:273
+#: includes/class-addons-table.php:362
+#, php-format
+msgid "View %s on GitHub"
+msgstr "%s auf GitHub ansehen"
+
+#. translators: %s: addon name.
+#: includes/class-addons-table.php:278
+#: includes/class-admin.php:92
+msgid "Settings"
+msgstr "Einstellungen"
+
+#. translators: %s: addon name.
+#: includes/class-addons-table.php:278
+#, php-format
+msgid "Settings of %s"
+msgstr "Einstellungen von %s"
+
+#. translators: %s: addon name.
+#: includes/class-addons-table.php:288
+#, php-format
+msgid "Deactivate %s"
+msgstr "%s deaktivieren"
+
+#. translators: %s: addon name.
+#: includes/class-addons-table.php:293
+#, php-format
+msgid "Activate %s"
+msgstr "%s aktivieren"
+
+#. translators: %s: addon name.
+#: includes/class-addons-table.php:298
+#, php-format
+msgid "Delete %s"
+msgstr "%s löschen"
+
+#. translators: %s: addon name.
+#: includes/class-addons-table.php:331
+#, php-format
+msgid "Select %s"
+msgstr "%s auswählen"
+
+#. translators: %s: addon version number.
+#: includes/class-addons-table.php:347
+#, php-format
+msgid "Version %s"
+msgstr "Version %s"
+
+#: includes/class-addons-table.php:351
+msgid "Included"
+msgstr "Enthalten"
+
+#. translators: %s: author name.
+#: includes/class-addons-table.php:358
+#, php-format
+msgid "By %s"
+msgstr "Von %s"
+
 #: includes/class-admin.php:64
 msgid "OwnPremises"
 msgstr "OwnPremises"
 
-#: includes/class-admin.php:143
-msgid "You are not allowed to manage OwnPremises."
-msgstr "Du hast keine Berechtigung, OwnPremises zu verwalten."
-
 #. translators: %s: tab id from the address.
-#: includes/class-admin.php:159
+#: includes/class-admin.php:160
 #, php-format
 msgid "There is no \"%s\" tab: the addon that owns it is not active. The overview is shown instead."
 msgstr "Es gibt keinen Tab „%s“: Das Addon, zu dem er gehört, ist nicht aktiv. Stattdessen wird die Übersicht gezeigt."
 
-#: includes/class-admin.php:216
+#: includes/class-admin.php:227
 msgid "Overview"
 msgstr "Übersicht"
 
-#: includes/class-catalog.php:76
+#: includes/class-catalog.php:81
 msgid "A public/private switch on every post and page. Private content is readable by logged-in users only, whatever their role."
 msgstr "Ein Schalter öffentlich/privat auf jedem Beitrag und jeder Seite. Private Inhalte sind nur für angemeldete Benutzer lesbar, unabhängig von ihrer Rolle."
 
-#: includes/class-catalog.php:82
+#: includes/class-catalog.php:87
 msgid "Privacy policy, terms and imprint under the login form, no WordPress header on the screen, a login address people can read, and a rate limit on failed sign-ins."
 msgstr "Datenschutzerklärung, Nutzungsbedingungen und Impressum unter dem Login-Formular, kein WordPress-Kopf auf dem Bildschirm, eine lesbare Login-Adresse und ein Rate-Limit für fehlgeschlagene Anmeldungen."
 
-#: includes/class-catalog.php:88
+#: includes/class-catalog.php:93
 msgid "Blocks third-party scripts, styles, embeds, resource hints, Gravatar and emoji until the visitor consents, keeps an auditable log, and offers hardening measures that stay off until you switch them on."
 msgstr "Blockiert Skripte, Styles, Einbettungen, Resource Hints, Gravatar und Emoji von Drittanbietern bis zur Einwilligung, führt ein prüfbares Log und bietet Maßnahmen zur Absicherung der Website, die aus bleiben, bis du sie einschaltest."
 
-#: includes/class-catalog.php:94
+#: includes/class-catalog.php:99
 msgid "Give a page its own domain. One WordPress install serves a different front page under each domain you point at it."
 msgstr "Gib einer Seite ihre eigene Domain. Eine WordPress-Installation liefert unter jeder Domain, die du darauf richtest, eine andere Startseite aus."
 
-#: includes/class-catalog.php:100
+#: includes/class-catalog.php:105
 msgid "A digital business card on its own short link, built for a phone and detached from your theme. With vCard download and a QR code."
 msgstr "Eine digitale Visitenkarte unter einem eigenen kurzen Link, für das Handy gebaut und vom Theme abgekoppelt. Mit vCard-Download und QR-Code."
 
-#: includes/class-catalog.php:106
+#: includes/class-catalog.php:111
 msgid "Adds a two-factor method that asks a second, already signed-in browser session to approve the login from the WordPress admin bar."
 msgstr "Ergänzt eine Zwei-Faktor-Methode, die eine zweite, bereits angemeldete Browser-Sitzung über die WordPress-Adminleiste um Bestätigung der Anmeldung bittet."
 
-#: includes/class-catalog.php:112
+#: includes/class-catalog.php:117
 msgid "Contact Form 7 without the leaks: its files only where a form is, no IP address, no address book, a retention period, and spam protection without a third party."
 msgstr "Contact Form 7 ohne Datenlecks: seine Dateien nur dort, wo ein Formular ist, keine IP-Adresse, kein Adressbuch, eine Löschfrist und Spamschutz ohne Drittanbieter."
 
-#: includes/class-catalog.php:118
+#: includes/class-catalog.php:123
 msgid "Turns one page into a browser start page: search with a choice of engines, favourites in groups, a greeting and a background, detached from the theme."
 msgstr "Macht eine Seite zur Startseite des Browsers: Suche mit wählbarer Suchmaschine, Favoriten in Gruppen, ein Gruß und ein Hintergrund, vom Theme gelöst."
 
-#: includes/class-catalog.php:124
+#: includes/class-catalog.php:129
 msgid "Wishlists for birthdays and other occasions: wishes with image, quantity, price, priority and shop link in a page or post, where guests mark anonymously what they bought."
 msgstr "Wunschlisten für Geburtstage und andere Anlässe: Wünsche mit Bild, Menge, Preis, Priorität und Shop-Link in einer Seite oder einem Beitrag, wo Gäste anonym markieren, was sie gekauft haben."
 
-#: includes/class-catalog.php:131
+#: includes/class-catalog.php:136
 msgid "Publishes AI artifacts as HTML or Markdown, each on its own random address, from an editor with a file tree on a password-protected page."
 msgstr "Veröffentlicht KI-Artefakte als HTML oder Markdown, jedes unter einer eigenen zufälligen Adresse, aus einem Editor mit Verzeichnisbaum auf einer passwortgeschützten Seite."
-
-#: includes/class-catalog.php:279
-msgid "Included"
-msgstr "Enthalten"
-
-#: includes/class-catalog.php:282
-msgid "Active"
-msgstr "Aktiv"
-
-#: includes/class-catalog.php:285
-msgid "Installed, not active"
-msgstr "Installiert, nicht aktiv"
-
-#: includes/class-catalog.php:288
-msgid "Not installed"
-msgstr "Nicht installiert"
 
 #: includes/class-features.php:264
 msgid "These plugins have been replaced by OwnPremises - Privacy and Business Tools and its addons. Remove their folders from wp-content/plugins by FTP or SSH. They cannot be deleted on the Plugins screen: their uninstall routine would delete the settings and data their successors use."

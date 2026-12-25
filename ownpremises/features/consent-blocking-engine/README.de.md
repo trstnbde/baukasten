@@ -99,7 +99,7 @@ POST /wp-json/baukasten-consent/v1/consent      { "categories": ["functional"] }
 - **Origin.** Der `Origin`-Header muss einer der eigenen Ursprünge der Website sein, verglichen nach Schema, Host und Port – `home_url()`, `site_url()` und was `baukasten/consent/allowed_hosts` hinzufügt (das Addon Multi-Domain fügt seine Domains hinzu; ein bloßer Hostname steht für das Schema der Website auf dessen Standardport). Ohne `Origin` wird `Sec-Fetch-Site: same-origin` akzeptiert. Alles andere ist ein 403, ebenso eine Anfrage ohne beide Header.
 - **Nur JSON.** `Content-Type: application/json`. Ein HTML-Formular auf einer anderen Website kann das nicht senden. Ein Skript kann es: WordPress beantwortet CORS-Preflights für REST-Routen von jedem Ursprung, deshalb hält erst die Origin-Prüfung es auf.
 - **Eine Positivliste** registrierter Kategorien, nie freier Text.
-- **Eine Ratenbegrenzung** von 30 Schreibvorgängen je fünf Minuten, geschlüsselt mit `wp_hash( REMOTE_ADDR )`. Der Hash, nicht die Adresse, ist fünf Minuten lang Teil des Namens eines Transients in `wp_options`; die Adresse selbst wird nicht gespeichert.
+- **Eine Ratenbegrenzung** von 30 Schreibvorgängen je fünf Minuten, geschlüsselt mit einem Hash der Besucheradresse (hinter einem Proxy: `baukasten/login/client_ip`, siehe Login Legal Pages). Der Hash, nicht die Adresse, ist fünf Minuten lang Teil des Namens eines Transients in `wp_options`; die Adresse selbst wird nicht gespeichert.
 
 ## Das Protokoll
 

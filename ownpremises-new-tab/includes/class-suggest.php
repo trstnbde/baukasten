@@ -159,15 +159,13 @@ final class Suggest {
 	 * @return bool True when within the limit.
 	 */
 	public static function within_rate_limit(): bool {
-		$address = isset( $_SERVER['REMOTE_ADDR'] )
-			? sanitize_text_field( wp_unslash( (string) $_SERVER['REMOTE_ADDR'] ) )
-			: '';
+		$client = self::address_key();
 
-		if ( '' === $address ) {
+		if ( '' === $client ) {
 			return true;
 		}
 
-		$key    = self::RATE_PREFIX . wp_hash( $address );
+		$key    = self::RATE_PREFIX . $client;
 		$bucket = get_transient( $key );
 		$now    = time();
 
@@ -189,5 +187,26 @@ final class Suggest {
 		set_transient( $key, $bucket, max( 1, self::RATE_WINDOW - ( $now - (int) $bucket['start'] ) ) );
 
 		return true;
+	}
+
+	/**
+	 * The hashed visitor address.
+	 *
+	 * Taken from Login Legal Pages where it is running, so a site behind a
+	 * proxy sets the address once, through `baukasten/login/client_ip`.
+	 * Without that every visitor would share the allowance of the proxy.
+	 *
+	 * @return string Hash, or an empty string without an address.
+	 */
+	private static function address_key(): string {
+		if ( class_exists( '\Baukasten\LoginLegalPages\Rate_Limit' ) ) {
+			return \Baukasten\LoginLegalPages\Rate_Limit::key();
+		}
+
+		$address = isset( $_SERVER['REMOTE_ADDR'] )
+			? sanitize_text_field( wp_unslash( (string) $_SERVER['REMOTE_ADDR'] ) )
+			: '';
+
+		return '' === $address ? '' : wp_hash( $address );
 	}
 }

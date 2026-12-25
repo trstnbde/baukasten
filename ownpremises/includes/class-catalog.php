@@ -33,6 +33,11 @@ defined( 'ABSPATH' ) || exit;
 final class Catalog {
 
 	/**
+	 * The repository all addons live in.
+	 */
+	public const REPOSITORY = 'https://github.com/trstnbde/ownpremises';
+
+	/**
 	 * A feature built into this plugin, always running.
 	 */
 	public const BUILT_IN = 'built-in';
@@ -225,67 +230,15 @@ final class Catalog {
 	}
 
 	/**
-	 * Where to send someone who wants an addon this site does not have.
+	 * Where the source and the releases of an addon are.
 	 *
-	 * A search rather than the plugin's own information screen: the directory
-	 * answers a search for something it has not listed with an empty result,
-	 * and answers a request for an unknown slug with an error. An empty result
-	 * is the better of the two while a release is still in review.
+	 * Stands in for an install action until every addon is in the plugin
+	 * directory. Only a link: nothing is fetched from GitHub.
 	 *
 	 * @param array<string, mixed> $addon Addon from `all()`.
-	 * @return string Admin URL.
+	 * @return string Address of the addon's folder in the repository.
 	 */
-	public static function install_url( array $addon ): string {
-		return add_query_arg(
-			array(
-				'tab'  => 'search',
-				'type' => 'term',
-				's'    => rawurlencode( (string) $addon['title'] ),
-			),
-			admin_url( 'plugin-install.php' )
-		);
-	}
-
-	/**
-	 * Where to send someone who wants to switch an installed addon on.
-	 *
-	 * @param array<string, mixed> $addon Addon from `all()`.
-	 * @return string Nonced admin URL.
-	 */
-	public static function activate_url( array $addon ): string {
-		$file = (string) $addon['file'];
-
-		return wp_nonce_url(
-			add_query_arg(
-				array(
-					'action' => 'activate',
-					'plugin' => rawurlencode( $file ),
-				),
-				admin_url( 'plugins.php' )
-			),
-			'activate-plugin_' . $file
-		);
-	}
-
-	/**
-	 * The label shown for a status.
-	 *
-	 * @param string $status One of the class constants.
-	 * @return string Translated label.
-	 */
-	public static function status_label( string $status ): string {
-		switch ( $status ) {
-			case self::BUILT_IN:
-				return __( 'Included', 'ownpremises' );
-
-			case self::ACTIVE:
-				return __( 'Active', 'ownpremises' );
-
-			case self::INACTIVE:
-				return __( 'Installed, not active', 'ownpremises' );
-
-			default:
-				return __( 'Not installed', 'ownpremises' );
-		}
+	public static function github_url( array $addon ): string {
+		return self::REPOSITORY . '/tree/main/' . (string) $addon['slug'];
 	}
 }

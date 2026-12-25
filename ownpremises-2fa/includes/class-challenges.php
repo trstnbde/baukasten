@@ -518,8 +518,10 @@ final class Challenges {
 	/**
 	 * Whether this user may open another challenge right now.
 	 *
-	 * Superseded rows are left out of the count: reloading the login form
-	 * should not eat the user's allowance.
+	 * Every request counts, a superseded one too: each of them put a prompt in
+	 * front of the user, and somebody who knows the password could otherwise
+	 * repeat "Send again" until one is approved by mistake. Reloading the
+	 * login form uses up the allowance as well; the other methods stay open.
 	 *
 	 * @param int $user_id User to check.
 	 * @return bool True when within the limit.
@@ -533,11 +535,10 @@ final class Challenges {
 		$count = (int) $wpdb->get_var(
 			$wpdb->prepare(
 				// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-				'SELECT COUNT(*) FROM %i WHERE user_id = %d AND created_at > %s AND status <> %s',
+				'SELECT COUNT(*) FROM %i WHERE user_id = %d AND created_at > %s',
 				$table,
 				$user_id,
-				gmdate( 'Y-m-d H:i:s', time() - Settings::rate_window() ),
-				self::STATUS_SUPERSEDED
+				gmdate( 'Y-m-d H:i:s', time() - Settings::rate_window() )
 			)
 		);
 

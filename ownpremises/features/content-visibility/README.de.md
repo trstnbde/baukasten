@@ -29,6 +29,8 @@ Den Link zu verbergen ist keine Zugriffskontrolle; das Kennzeichen wird deshalb 
 | Archive, Blog-Index, Suche, Nebenabfragen | `pre_get_posts`, `posts_where` |
 | Inhalt und Auszüge | `the_content`, `the_content_feed`, `the_excerpt_rss` mit `PHP_INT_MAX` |
 | Sitemaps | `wp_sitemaps_posts_query_args` |
+| Links zum vorigen/nächsten Beitrag, `wp_get_archives()` | `get_next_post_where`, `get_previous_post_where`, `getarchives_where` |
+| Kommentare | `comments_clauses` mit eigener `cache_domain`, `comment_feed_where` und ein 404 für `/wp/v2/comments/<id>` |
 | REST-API | `rest_pre_dispatch` für einzelne Einträge, `rest_{$post_type}_query` für Sammlungen |
 
 ## Seiten-Caches

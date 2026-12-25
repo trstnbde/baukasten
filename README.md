@@ -93,7 +93,7 @@ php -d extension=zip bin/build.php baukasten-tt5-fork    # just one
 php -d extension=gd  bin/make-assets.php ownpremises     # directory icon and banner
 ```
 
-CI runs PHPCS per plugin, `php -l` over everything on PHP 8.0 through 8.4, and integration tests against the WordPress test suite in `wp-env` (`tests/`).
+CI runs PHPCS per plugin, `php -l` over everything on PHP 8.1 through 8.4, and integration tests against the WordPress test suite in `wp-env` (`tests/`).
 
 ## Documentation
 

@@ -45,6 +45,17 @@ final class Frontend_Guard {
 		// The oEmbed endpoint is not a post type route, so the REST guards
 		// above never see it. It answers with title, author and thumbnail.
 		add_filter( 'oembed_request_post_id', array( __CLASS__, 'guard_oembed' ), PHP_INT_MAX );
+
+		// Neither of these goes through WP_Query, and both print titles.
+		add_filter( 'get_next_post_where', array( __CLASS__, 'filter_adjacent' ) );
+		add_filter( 'get_previous_post_where', array( __CLASS__, 'filter_adjacent' ) );
+		add_filter( 'getarchives_where', array( __CLASS__, 'filter_archives' ) );
+
+		// Comments are queried on their own, past everything above: by the
+		// REST API, the comment feed and the "recent comments" blocks.
+		add_action( 'pre_get_comments', array( __CLASS__, 'mark_comment_query' ) );
+		add_filter( 'comments_clauses', array( __CLASS__, 'filter_comments' ), 10, 2 );
+		add_filter( 'comment_feed_where', array( __CLASS__, 'filter_comment_feed' ) );
 	}
 
 	/**
@@ -192,6 +203,103 @@ final class Frontend_Guard {
 	}
 
 	/**
+	 * Whether comments on private entries have to be left out.
+	 *
+	 * Cron jobs and WP-CLI run without a user, but on behalf of the site.
+	 *
+	 * @return bool True if so.
+	 */
+	private static function hides_comments(): bool {
+		return ! wp_doing_cron() && ! ( defined( 'WP_CLI' ) && WP_CLI ) && ! self::viewer_may_see_private();
+	}
+
+	/**
+	 * Gives a filtered comment query a cache entry of its own.
+	 *
+	 * Core caches comment ids by query arguments, before the SQL is filtered.
+	 * With a persistent object cache a visitor would otherwise be served the
+	 * list a logged-in user has just asked for.
+	 *
+	 * @param \WP_Comment_Query $query Comment query, passed by reference.
+	 * @return void
+	 */
+	public static function mark_comment_query( $query ): void {
+		if ( $query instanceof \WP_Comment_Query && self::hides_comments() ) {
+			$query->query_vars['cache_domain'] = 'baukasten-public|' . ( $query->query_vars['cache_domain'] ?? '' );
+		}
+	}
+
+	/**
+	 * Leaves comments on private entries out of comment queries.
+	 *
+	 * @param array<string, string> $clauses SQL clauses.
+	 * @param \WP_Comment_Query     $query   Comment query.
+	 * @return array<string, string> Filtered clauses.
+	 */
+	public static function filter_comments( $clauses, $query ): array {
+		$clauses = (array) $clauses;
+		$marked  = $query instanceof \WP_Comment_Query && str_starts_with( (string) ( $query->query_vars['cache_domain'] ?? '' ), 'baukasten-public|' );
+
+		if ( $marked ) {
+			$where            = trim( (string) ( $clauses['where'] ?? '' ) );
+			$clauses['where'] = ( '' === $where ? '1=1' : $where ) . self::public_comments_sql();
+		}
+
+		return $clauses;
+	}
+
+	/**
+	 * Leaves comments on private entries out of the comment feeds.
+	 *
+	 * @param string $where The WHERE clause, keyword included.
+	 * @return string Filtered clause.
+	 */
+	public static function filter_comment_feed( $where ): string {
+		$where = (string) $where;
+
+		if ( ! self::hides_comments() ) {
+			return $where;
+		}
+
+		return ( '' === trim( $where ) ? 'WHERE 1=1' : $where ) . self::public_comments_sql();
+	}
+
+	/**
+	 * SQL condition that keeps comments on entries a visitor may read.
+	 *
+	 * @return string Condition starting with AND, or an empty string.
+	 */
+	private static function public_comments_sql(): string {
+		global $wpdb;
+
+		$post_types = Visibility::get_post_types();
+
+		if ( empty( $post_types ) ) {
+			return '';
+		}
+
+		$placeholders = implode( ', ', array_fill( 0, count( $post_types ), '%s' ) );
+
+		// The placeholder list is built from a count, as in `public_posts_sql()`.
+		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
+		return (string) $wpdb->prepare(
+			" AND NOT EXISTS (
+				SELECT 1 FROM {$wpdb->posts} AS bkcp
+				WHERE bkcp.ID = {$wpdb->comments}.comment_post_ID
+				  AND bkcp.post_type IN ( {$placeholders} )
+				  AND NOT EXISTS (
+					SELECT 1 FROM {$wpdb->postmeta} AS bkcv
+					WHERE bkcv.post_id = bkcp.ID
+					  AND bkcv.meta_key = %s
+					  AND bkcv.meta_value = %s
+				)
+			) ",
+			array_merge( $post_types, array( Visibility::META_KEY, Visibility::VISIBILITY_PUBLIC ) )
+		);
+		// phpcs:enable
+	}
+
+	/**
 	 * Flags front end, feed, search and archive queries for filtering.
 	 *
 	 * Single post queries are deliberately left alone, so that
@@ -258,10 +366,44 @@ final class Frontend_Guard {
 			return $where;
 		}
 
+		return $where . self::public_posts_sql( $wpdb->posts );
+	}
+
+	/**
+	 * Keeps private entries out of the links to the next and previous post.
+	 *
+	 * @param string $where The WHERE clause, with the posts table called `p`.
+	 * @return string Filtered clause.
+	 */
+	public static function filter_adjacent( $where ): string {
+		return (string) $where . ( self::viewer_may_see_private() ? '' : self::public_posts_sql( 'p' ) );
+	}
+
+	/**
+	 * Keeps private entries out of `wp_get_archives()`, which can list titles.
+	 *
+	 * @param string $where The WHERE clause.
+	 * @return string Filtered clause.
+	 */
+	public static function filter_archives( $where ): string {
+		global $wpdb;
+
+		return (string) $where . ( self::viewer_may_see_private() ? '' : self::public_posts_sql( $wpdb->posts ) );
+	}
+
+	/**
+	 * SQL condition that keeps entries a visitor may read.
+	 *
+	 * @param string $table Name or alias of the posts table, never user input.
+	 * @return string Condition starting with AND, or an empty string.
+	 */
+	private static function public_posts_sql( string $table ): string {
+		global $wpdb;
+
 		$post_types = Visibility::get_post_types();
 
 		if ( empty( $post_types ) ) {
-			return $where;
+			return '';
 		}
 
 		$placeholders = implode( ', ', array_fill( 0, count( $post_types ), '%s' ) );
@@ -269,20 +411,19 @@ final class Frontend_Guard {
 		// The placeholder list is built from a count, so the sniff cannot match
 		// placeholders against the flattened argument array.
 		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
-		$clause = $wpdb->prepare(
-			" AND ( {$wpdb->posts}.post_type NOT IN ( {$placeholders} )
+		return (string) $wpdb->prepare(
+			" AND ( {$table}.post_type NOT IN ( {$placeholders} )
 				OR EXISTS (
 					SELECT 1 FROM {$wpdb->postmeta} AS bkcv
-					WHERE bkcv.post_id = {$wpdb->posts}.ID
+					WHERE bkcv.post_id = {$table}.ID
 					  AND bkcv.meta_key = %s
 					  AND bkcv.meta_value = %s
 				) ) ",
 			array_merge( $post_types, array( Visibility::META_KEY, Visibility::VISIBILITY_PUBLIC ) )
 		);
 		// phpcs:enable
-
-		return $where . $clause;
 	}
+
 
 	/**
 	 * Replaces the content of a private post as a last line of defence.
@@ -435,6 +576,19 @@ final class Frontend_Guard {
 		}
 
 		$route = (string) $request->get_route();
+
+		// A single comment is read by its id, without a query to filter.
+		if ( preg_match( '#^/wp/v2/comments/(\d+)#', $route, $matches ) ) {
+			$comment = get_comment( (int) $matches[1] );
+
+			if ( $comment instanceof \WP_Comment && self::is_blocked( get_post( (int) $comment->comment_post_ID ) ) ) {
+				return new WP_Error(
+					'rest_comment_invalid_id',
+					__( 'Invalid comment ID.', 'ownpremises' ),
+					array( 'status' => 404 )
+				);
+			}
+		}
 
 		foreach ( self::rest_route_prefixes() as $prefix => $post_type ) {
 			if ( 0 !== strpos( $route, $prefix ) ) {

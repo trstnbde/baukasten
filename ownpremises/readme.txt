@@ -53,7 +53,7 @@ The hardening routine never runs on its own — not on activation, not on update
 
 WordPress already has a "Private" post status, but it is tied to the `read_private_posts` capability. This adds a second, independent flag: private means logged in, any role; logged out means not at all.
 
-The switch appears as a column on every list table, as bulk actions, and as a box in the editor. The flag is enforced in every layer that can leak content: single views, the embed view and the oEmbed endpoint, archives, search, feeds, sitemaps and the REST API. Making content private also empties the page cache of WP Super Cache, W3 Total Cache, WP Rocket and LiteSpeed Cache.
+The switch appears as a column on every list table, as bulk actions, and as a box in the editor. The flag is enforced in every layer that can leak content: single views, the embed view and the oEmbed endpoint, archives, search, feeds, sitemaps, comments and the REST API. Making content private also empties the page cache of WP Super Cache, W3 Total Cache, WP Rocket and LiteSpeed Cache.
 
 An entry with no stored flag counts as private, so installing the plugin marks every entry that already exists as public. Only content created afterwards defaults to private.
 
@@ -138,7 +138,7 @@ The plugin makes no request to any third party. The consent endpoint (`/wp-json/
 == Screenshots ==
 
 1. The Consent tab: what is blocked until a visitor consents, and the measures that do not depend on consent.
-2. The overview tab, listing the built-in parts and every addon.
+2. The overview tab, where the addons are activated, deactivated and deleted.
 
 == Changelog ==
 

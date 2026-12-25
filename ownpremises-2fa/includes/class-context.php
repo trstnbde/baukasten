@@ -38,6 +38,11 @@ final class Context {
 			? sanitize_text_field( wp_unslash( (string) $_SERVER['REMOTE_ADDR'] ) )
 			: '';
 
+		// Behind a proxy the prompt would otherwise name the proxy.
+		if ( class_exists( '\Baukasten\LoginLegalPages\Rate_Limit' ) ) {
+			$address = \Baukasten\LoginLegalPages\Rate_Limit::client_ip();
+		}
+
 		if ( '' === $address ) {
 			return '';
 		}

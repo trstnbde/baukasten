@@ -245,7 +245,7 @@ final class Consent_Log {
 			return;
 		}
 
-		fputcsv( $out, array( 'id', 'anonymous_id', 'categories', 'policy_version', 'created_at' ) );
+		fputcsv( $out, array( 'id', 'anonymous_id', 'categories', 'policy_version', 'created_at' ), ',', '"', '' );
 
 		foreach ( self::batches() as $row ) {
 			fputcsv(
@@ -256,7 +256,10 @@ final class Consent_Log {
 					implode( ' ', (array) json_decode( (string) $row['categories'], true ) ),
 					$row['policy_version'],
 					$row['created_at'],
-				)
+				),
+				',',
+				'"',
+				''
 			);
 		}
 

@@ -23,7 +23,8 @@ function baukasten_wishlist_uninstall_site() {
 	$baukasten_wl_posts = get_posts(
 		array(
 			'post_type'              => array( 'baukasten_wishlist', 'baukasten_wish_item' ),
-			'post_status'            => 'any',
+			// 'any' alone leaves the trash behind.
+			'post_status'            => array( 'any', 'trash' ),
 			'numberposts'            => -1,
 			'fields'                 => 'ids',
 			'update_post_meta_cache' => false,

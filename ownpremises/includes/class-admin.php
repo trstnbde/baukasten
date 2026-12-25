@@ -71,6 +71,7 @@ final class Admin {
 			$this->hook = $hook;
 
 			add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_assets' ) );
+			add_action( 'load-' . $hook, array( Addon_Actions::class, 'handle' ) );
 		}
 	}
 
@@ -145,7 +146,7 @@ final class Admin {
 
 		$tabs    = self::tabs();
 		$current = self::current_tab();
-		$notice  = self::current_notice();
+		$notice  = self::current_notice() ?? Addon_Actions::fatal_notice();
 
 		// A bookmark to the tab of an addon that is no longer active would otherwise land on the overview without a word.
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
@@ -176,6 +177,13 @@ final class Admin {
 	 * @return void
 	 */
 	public static function render_overview(): void {
+		$addons = Addon_Actions::to_confirm();
+
+		if ( array() !== $addons ) {
+			require PLUGIN_DIR . 'admin/views/addons-delete.php';
+			return;
+		}
+
 		$addons = Catalog::all();
 
 		foreach ( Addons::all() as $baukasten_id => $baukasten_addon ) {
@@ -197,6 +205,9 @@ final class Admin {
 				'has_tab'     => true,
 			);
 		}
+
+		$table = new Addons_Table( $addons );
+		$table->prepare_items();
 
 		require PLUGIN_DIR . 'admin/views/overview.php';
 	}

@@ -99,7 +99,7 @@ POST /wp-json/baukasten-consent/v1/consent      { "categories": ["functional"] }
 - **Origin.** The `Origin` header must be one of the site's own origins, compared by scheme, host and port — `home_url()`, `site_url()`, and whatever `baukasten/consent/allowed_hosts` adds (the Multi-Domain addon adds its domains; a bare host stands for the site's scheme on its default port). Without `Origin`, `Sec-Fetch-Site: same-origin` is accepted. Anything else is a 403, and so is a request with neither header.
 - **JSON only.** `Content-Type: application/json`. An HTML form on another site cannot send that. A script can: WordPress answers CORS preflights for REST routes from any origin, so the origin check is what stops it.
 - **A whitelist** of registered categories, never free text.
-- **A rate limit** of 30 writes per five minutes, keyed by `wp_hash( REMOTE_ADDR )`. The hash, not the address, is part of a transient's name in `wp_options` for five minutes; the address itself is not stored.
+- **A rate limit** of 30 writes per five minutes, keyed by a hash of the visitor's address (behind a proxy: `baukasten/login/client_ip`, see Login Legal Pages). The hash, not the address, is part of a transient's name in `wp_options` for five minutes; the address itself is not stored.
 
 ## The log
 
