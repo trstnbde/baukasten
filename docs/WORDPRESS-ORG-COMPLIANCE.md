@@ -2,20 +2,20 @@
 
 State of 20 December 2026, checked against the [detailed plugin guidelines](https://developer.wordpress.org/plugins/wordpress-org/detailed-plugin-guidelines/), the [plugin developer FAQ](https://developer.wordpress.org/plugins/wordpress-org/plugin-developer-faq/) and Plugin Check 2.2.0 (results in [`docs/plugin-check.md`](plugin-check.md)).
 
-**Status.** The core was submitted on 20 December 2026 as `baukasten-1.0.0.zip` (the archive of the GitHub release), the slug was corrected from `baukasten-privacy-toolkit` to `baukasten`, and the review is pending ("Awaiting Review"). The addons are submitted after it, one at a time.
+**Status.** The core was submitted on 20 December 2026 as "Baukasten - Privacy Toolkit", slug `baukasten`. The review of 25 December 2026 asked for changes, among them a more distinctive name. The plugin is now called "OwnPremises - Privacy and Business Tools"; the slug `ownpremises` has to be requested in the reply to the review mail. The addons are submitted after it, one at a time.
 
-**What goes to WordPress.org.** The directory reviews one plugin per author at a time, so the core `baukasten` is submitted first and the addons follow one after another, once the core is approved (they declare `Requires Plugins: baukasten`). Planned order: Wishlist, New Tab Page, Multi-Domain, Two-Factor Approval, Form Privacy, Business Cards. The **Artifact Editor stays on GitHub**: it publishes arbitrary HTML and JavaScript behind a password, which the directory lists among the common reasons for refusal (plugins that execute code). The theme is not part of the plugin review.
+**What goes to WordPress.org.** The directory reviews one plugin per author at a time, so the core `ownpremises` is submitted first and the addons follow one after another, once the core is approved (they declare `Requires Plugins: ownpremises`). Planned order: New Tab Page, Multi-Domain, Two-Factor Approval, Form Privacy, Business Cards. **Wishlist and Artifact Editor are not submitted from here**: they will move to a repository of their own. The Artifact Editor could not be submitted anyway, it publishes arbitrary HTML and JavaScript behind a password, which the directory lists among the common reasons for refusal (plugins that execute code). The theme is not part of the plugin review.
 
 | | Slug | Version | Requires WP | Requires PHP | Directory |
 |---|---|---|---|---|---|
-| Baukasten - Privacy Toolkit (Consent Blocking Engine, Content Visibility and Login Legal Pages built in) | `baukasten` | 1.0.0 | 6.5 | 8.1 | first |
-| Baukasten Addon: Wishlist | `baukasten-wishlist` | 1.0.0 | 6.5 | 8.1 | after the core |
-| Baukasten Addon: New Tab Page | `baukasten-new-tab` | 1.0.0 | 6.5 | 8.1 | after the core |
-| Baukasten Addon: Multi-Domain Landingpage | `baukasten-multi-domain` | 1.0.0 | 6.5 | 8.1 | after the core |
-| Baukasten Addon: Two-Factor Approval | `baukasten-2fa` | 1.0.0 | 6.5 | 8.1 | after the core |
-| Baukasten Addon: Form Privacy | `baukasten-form-privacy` | 1.0.0 | 6.5 | 8.1 | after the core |
-| Baukasten Addon: Business Cards | `baukasten-business-cards` | 1.0.0 | 6.5 | 8.1 | after the core |
-| Baukasten Addon: Artifact Editor | `baukasten-artifact-editor` | 1.0.0 | 6.5 | 8.1 | GitHub only |
+| OwnPremises - Privacy and Business Tools (Consent Blocking Engine, Content Visibility and Login Legal Pages built in) | `ownpremises` | 1.0.0 | 6.5 | 8.1 | first |
+| Baukasten Addon: Wishlist | `baukasten-wishlist` | 1.0.1 | 6.5 | 8.1 | to be split off |
+| OwnPremises Addon: New Tab Page | `ownpremises-new-tab` | 1.0.0 | 6.5 | 8.1 | after the core |
+| OwnPremises Addon: Multi-Domain Landingpage | `ownpremises-multi-domain` | 1.0.0 | 6.5 | 8.1 | after the core |
+| OwnPremises Addon: Two-Factor Approval | `ownpremises-2fa` | 1.0.0 | 6.5 | 8.1 | after the core |
+| OwnPremises Addon: Form Privacy | `ownpremises-form-privacy` | 1.0.0 | 6.5 | 8.1 | after the core |
+| OwnPremises Addon: Business Cards | `ownpremises-business-cards` | 1.0.0 | 6.5 | 8.1 | after the core |
+| Baukasten Addon: Artifact Editor | `baukasten-artifact-editor` | 1.0.1 | 6.5 | 8.1 | to be split off |
 
 WordPress.org derives the slug from the `Plugin Name` header, and none of these derives to the slug above; the slug can be changed **once** after the upload, before the review starts (see [RELEASING.md](RELEASING.md)). Each text domain equals the slug, which translate.wordpress.org requires.
 
@@ -41,7 +41,7 @@ WordPress.org derives the slug from the `Plugin Name` header, and none of these 
 | 14 | SVN is a release repository | ⬜ At release. |
 | 15 | Version numbers increment | ✅ 1.0.0 for the first release. |
 | 16 | Complete, functional plugin | ✅ Every addon works with the core; Business Cards and Form Privacy also need Contact Form 7, Two-Factor Approval needs Two Factor (`Requires Plugins`). |
-| 17 | Respect trademarks | ✅ "Baukasten" is the author's own name; third-party names appear only as compatibility statements ("for Contact Form 7"), never as the first part of a slug. |
+| 17 | Respect trademarks | ✅ "OwnPremises" is a coined name; no plugin of that name was found in the directory and no product on the web (25 December 2026). Trademark registers were not searched; third-party names appear only as compatibility statements ("for Contact Form 7"), never as the first part of a slug. |
 | 18 | WordPress may change the guidelines | — |
 
 ## Things a reviewer may ask about
@@ -66,5 +66,5 @@ CI runs PHPCS per plugin, the release checks, `php -l` on PHP 8.0 to 8.4 and the
 
 1. **Screenshots** for the submitted plugins in `.wordpress-org/assets/`.
 2. **The slug**, once, right after the upload.
-3. **A fallback slug** for the core, in case the team finds `baukasten` too generic.
+3. **A fallback slug** for the core, in case the team finds `ownpremises` too generic.
 4. **Contributors** in each `readme.txt` must be a wordpress.org username.

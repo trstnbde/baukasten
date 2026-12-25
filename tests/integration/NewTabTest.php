@@ -21,7 +21,7 @@ use Baukasten\NewTab\Settings;
 use Baukasten\NewTab\Suggest;
 
 /**
- * Baukasten Addon: New Tab Page.
+ * OwnPremises Addon: New Tab Page.
  */
 class NewTabTest extends WP_UnitTestCase {
 

@@ -22,7 +22,7 @@ if ( ! extension_loaded( 'gd' ) ) {
 }
 
 $repo = dirname( __DIR__ );
-$slug = isset( $argv[1] ) ? basename( rtrim( str_replace( '\\', '/', (string) $argv[1] ), '/' ) ) : 'baukasten';
+$slug = isset( $argv[1] ) ? basename( rtrim( str_replace( '\\', '/', (string) $argv[1] ), '/' ) ) : 'ownpremises';
 $dir  = $repo . '/' . $slug;
 $main = $dir . '/' . $slug . '.php';
 

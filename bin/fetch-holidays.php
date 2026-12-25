@@ -23,8 +23,8 @@
  *
  * Usage: php -d extension=openssl bin/fetch-holidays.php [<first-year> <last-year>]
  *
- * Defaults to 2026–2040. Writes baukasten-new-tab/data/holidays-islamic.php
- * and baukasten-new-tab/data/holidays-jewish.php.
+ * Defaults to 2026–2040. Writes ownpremises-new-tab/data/holidays-islamic.php
+ * and ownpremises-new-tab/data/holidays-jewish.php.
  *
  * @package Baukasten
  */
@@ -40,10 +40,10 @@ if ( $first < 2000 || $last < $first || $last > 2100 ) {
 	exit( 1 );
 }
 
-$data = $repo . '/baukasten-new-tab/data';
+$data = $repo . '/ownpremises-new-tab/data';
 
 if ( ! is_dir( $data ) ) {
-	fwrite( STDERR, "No directory at baukasten-new-tab/data\n" );
+	fwrite( STDERR, "No directory at ownpremises-new-tab/data\n" );
 	exit( 1 );
 }
 
@@ -59,7 +59,7 @@ function fetch_json( string $url ): array {
 			'http' => array(
 				'timeout'       => 20,
 				'ignore_errors' => true,
-				'header'        => "Accept: application/json\r\nUser-Agent: baukasten-fetch-holidays (+https://github.com/trstnbde/baukasten)\r\n",
+				'header'        => "Accept: application/json\r\nUser-Agent: ownpremises-fetch-holidays (+https://github.com/trstnbde/ownpremises)\r\n",
 			),
 		)
 	);

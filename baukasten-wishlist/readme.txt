@@ -4,8 +4,8 @@ Tags: wishlist, gift list, birthday, registry, gifts
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Requires Plugins: baukasten
-Stable tag: 1.0.0
+Requires Plugins: ownpremises
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -30,7 +30,7 @@ Reporting a purchase asks for no name and stores none — not even you can see w
 
 == Installation ==
 
-1. Install and activate Baukasten - Privacy Toolkit, then this plugin.
+1. Install and activate OwnPremises - Privacy and Business Tools, then this plugin.
 2. Open **Wishlists → Add list**, fill in the occasion, and save.
 3. Add wishes from the list's screen ("Add wish") or under **Wishlists → Wishes**. The product image is the featured image.
 4. Add the **Wishlist** block to a page, choose the list, and publish the page.
@@ -43,7 +43,7 @@ The list has no address of its own; the page it is on decides. Give that page a 
 
 = What stops somebody from ticking off everything? =
 
-Nothing, ultimately — the list is meant for people you sent the link to. A rate limit (20 reports per address in ten minutes by default, under **Settings → Baukasten → Wishlist**) stops a script, and every report can be reset in the admin.
+Nothing, ultimately — the list is meant for people you sent the link to. A rate limit (20 reports per address in ten minutes by default, under **Settings → OwnPremises → Wishlist**) stops a script, and every report can be reset in the admin.
 
 = What is the shortcode? =
 
@@ -55,12 +55,18 @@ Yes, with "Show: All wishes" or "Already bought". The list starts with the wishe
 
 == Changelog ==
 
+= 1.0.1 =
+* Requires OwnPremises - Privacy and Business Tools, the new name of Baukasten - Privacy Toolkit.
+
 = 1.0.0 =
 * First release.
 * Wishlists for birthdays and other occasions, with wishes (image, quantity, price, priority, shop link), shown in a page or post.
 * Guests mark what they bought, anonymously.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Install together with OwnPremises, the renamed Baukasten - Privacy Toolkit.
 
 = 1.0.0 =
 First release.

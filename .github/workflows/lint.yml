@@ -18,12 +18,12 @@ jobs:
       fail-fast: false
       matrix:
         plugin:
-          - baukasten
-          - baukasten-multi-domain
-          - baukasten-business-cards
-          - baukasten-2fa
-          - baukasten-form-privacy
-          - baukasten-new-tab
+          - ownpremises
+          - ownpremises-multi-domain
+          - ownpremises-business-cards
+          - ownpremises-2fa
+          - ownpremises-form-privacy
+          - ownpremises-new-tab
           - baukasten-wishlist
           - baukasten-artifact-editor
 

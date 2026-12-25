@@ -4,8 +4,8 @@ Tags: html, markdown, publishing, editor, ai
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Requires Plugins: baukasten
-Stable tag: 1.0.0
+Requires Plugins: ownpremises
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -29,7 +29,7 @@ Artifacts are not indexed, and are in no sitemap, feed or search; they send no r
 
 == Installation ==
 
-1. Install and activate Baukasten - Privacy Toolkit, then this plugin.
+1. Install and activate OwnPremises - Privacy and Business Tools, then this plugin.
 2. Create a page with the shortcode `[baukasten_artifact_editor]`.
 3. Set the page's visibility to **Password protected**, choose a password, and publish it.
 4. Open the page, enter the password, and create the first file.
@@ -42,7 +42,7 @@ It is unlisted: whoever has the address can open it, nobody else finds it. Six w
 
 = What can a published HTML artifact do? =
 
-Anything a web page can do in its own sandbox: run scripts, load from CDNs, submit forms, open windows. It cannot read this site's cookies, act in its admin, or use `localStorage`. If the web server replaces the security header the plugin sends, the plugin notices and serves HTML inside a sandboxed frame instead; **Settings → Baukasten → Artifact Editor** shows which.
+Anything a web page can do in its own sandbox: run scripts, load from CDNs, submit forms, open windows. It cannot read this site's cookies, act in its admin, or use `localStorage`. If the web server replaces the security header the plugin sends, the plugin notices and serves HTML inside a sandboxed frame instead; **Settings → OwnPremises → Artifact Editor** shows which.
 
 = Why is the editor closed on my page? =
 
@@ -65,6 +65,9 @@ The plugin calls no third-party service. It makes one request to your own site (
 
 == Changelog ==
 
+= 1.0.1 =
+* Requires OwnPremises - Privacy and Business Tools, the new name of Baukasten - Privacy Toolkit.
+
 = 1.0.0 =
 * First release.
 * Publish HTML and Markdown artifacts, each on its own random six-word address.
@@ -72,6 +75,9 @@ The plugin calls no third-party service. It makes one request to your own site (
 * HTML artifacts run in a sandboxed frame.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Install together with OwnPremises, the renamed Baukasten - Privacy Toolkit.
 
 = 1.0.0 =
 First release.

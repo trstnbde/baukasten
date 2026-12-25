@@ -14,6 +14,7 @@ name: Release
 on:
   push:
     tags:
+      - 'ownpremises-*'
       - 'baukasten-*'
 
 permissions:
@@ -50,7 +51,7 @@ jobs:
           slug="${tag%-*}"
 
           case "$slug" in
-            baukasten|baukasten-multi-domain|baukasten-business-cards|baukasten-2fa|baukasten-form-privacy|baukasten-new-tab|baukasten-wishlist|baukasten-artifact-editor|baukasten-tt5-fork)
+            ownpremises|ownpremises-multi-domain|ownpremises-business-cards|ownpremises-2fa|ownpremises-form-privacy|ownpremises-new-tab|baukasten-wishlist|baukasten-artifact-editor|baukasten-tt5-fork)
               plugins="$slug"
               ;;
             *)

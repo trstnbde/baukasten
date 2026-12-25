@@ -1,12 +1,12 @@
 <?php
 /**
  * Plugin Name:       Baukasten Addon: Artifact Editor
- * Plugin URI:        https://github.com/trstnbde/baukasten/tree/main/baukasten-artifact-editor
+ * Plugin URI:        https://github.com/trstnbde/ownpremises/tree/main/baukasten-artifact-editor
  * Description:       Publishes AI artifacts as HTML or Markdown, each on its own random address, from a file tree editor on a password-protected page.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.5
  * Requires PHP:      8.1
- * Requires Plugins:  baukasten
+ * Requires Plugins:  ownpremises
  * Author:            Torsten B.
  * Author URI:        https://github.com/trstnbde
  * License:           GPLv2 or later
@@ -21,7 +21,7 @@ namespace Baukasten\ArtifactEditor;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION    = '1.0.0';
+const VERSION    = '1.0.1';
 const TEXTDOMAIN = 'baukasten-artifact-editor';
 
 /**

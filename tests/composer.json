@@ -1,6 +1,6 @@
 {
-	"name": "trstnbde/baukasten-tests",
-	"description": "Integration tests for the Baukasten plugins, run against the WordPress test suite in wp-env.",
+	"name": "trstnbde/ownpremises-tests",
+	"description": "Integration tests for the OwnPremises plugins, run against the WordPress test suite in wp-env.",
 	"type": "project",
 	"license": "GPL-2.0-or-later",
 	"require-dev": {

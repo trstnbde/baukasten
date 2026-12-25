@@ -2,6 +2,8 @@
 
 **English** · [Deutsch](README.de.md)
 
+> **Marked for a repository of its own.** This addon will leave the OwnPremises repository together with Wishlist. Until then it keeps its `baukasten-*` slug and needs the core `ownpremises`.
+
 Publishes AI artifacts – HTML documents and Markdown texts – each on an address of its own made of six random words, from an editor with a file tree that runs on a password-protected page.
 
 Slug, directory and text domain: `baukasten-artifact-editor`. Namespace `Baukasten\ArtifactEditor`. Tab position 100.
@@ -19,7 +21,7 @@ Slug, directory and text domain: `baukasten-artifact-editor`. Namespace `Baukast
 | Markdown rendering: Parsedown, task lists, `wp_kses()` | `includes/class-markdown.php`, `lib/parsedown/` |
 | The shortcode and the full-screen editor | `includes/class-editor-page.php`, `templates/editor.php`, `assets/src/editor.js` |
 | Admin columns and the details box | `includes/class-admin-screens.php` |
-| The Baukasten tab | `includes/class-settings-tab.php`, `admin/views/settings-tab.php` |
+| The OwnPremises tab | `includes/class-settings-tab.php`, `admin/views/settings-tab.php` |
 
 ### Access
 
