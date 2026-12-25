@@ -2,15 +2,17 @@
 
 [English](README.md) · **Deutsch**
 
+> **Zur Abspaltung in ein eigenes Repository vorgemerkt.** Dieses Addon verlässt das Repository OwnPremises zusammen mit Artifact Editor. Bis dahin behält es seinen Slug `baukasten-*` und braucht den Kern `ownpremises`.
+
 Wunschlisten für Geburtstage und andere Anlässe: Wünsche mit Bild, Menge, Preis, Priorität und Shop-Link, in einer Seite oder einem Beitrag gezeigt, wo Gäste markieren, was sie gekauft haben.
 
-Ein Addon für [Baukasten - Privacy Toolkit](../baukasten).
+Ein Addon für [OwnPremises - Privacy and Business Tools](../ownpremises).
 
 | | |
 |---|---|
 | Benötigt WordPress | 6.5 |
 | Benötigt PHP | 8.1 |
-| Benötigt Plugin | `baukasten` |
+| Benötigt Plugin | `ownpremises` |
 | Tab | `wishlist`, Position 90 |
 | Lizenz | GPLv2 oder neuer |
 
@@ -90,7 +92,7 @@ Die Karten nutzen eine eigene Größe `baukasten-wishlist-card` (480 × 480, nic
 - Wünsche: Priorität und Preis sortierbar (eine benannte `OR`-Meta-Klausel behält Wünsche ohne Preis), vollständig gekaufte Wünsche hervorgehoben, Schnellbearbeitung für Liste, Menge, Preis und Priorität (`admin/views/quick-edit.php`, `assets/js/admin-quick-edit.js`; gespeichert von `Meta_Boxes::save_item()` mit demselben Nonce).
 - Die Boxen für Produkt- und Kopfbild stehen oben in der Seitenleiste.
 - Jede Liste zeigt, wo sie erscheint (`Items::embedded_on()`: ein SQL-Vorfilter auf `post_content`, dann `parse_blocks()` und der Shortcode-Regex), in ihrer Box „Auf einer Seite zeigen“, einer Spalte „Gezeigt auf“ und im Tab.
-- **Einstellungen → Baukasten → Wunschliste**: Übersicht aller Listen, „Käufe zurücksetzen“ je Liste, Währungssymbol (`baukasten_wishlist_currency`), Ratenbegrenzung.
+- **Einstellungen → OwnPremises → Wunschliste**: Übersicht aller Listen, „Käufe zurücksetzen“ je Liste, Währungssymbol (`baukasten_wishlist_currency`), Ratenbegrenzung.
 
 ## Deinstallation
 

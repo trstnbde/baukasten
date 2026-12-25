@@ -2,15 +2,17 @@
 
 **English** · [Deutsch](README.de.md)
 
+> **Marked for a repository of its own.** This addon will leave the OwnPremises repository together with Artifact Editor. Until then it keeps its `baukasten-*` slug and needs the core `ownpremises`.
+
 Wishlists for birthdays and other occasions: wishes with image, quantity, price, priority and shop link, shown in a page or post, where guests mark what they bought.
 
-An addon for [Baukasten - Privacy Toolkit](../baukasten).
+An addon for [OwnPremises - Privacy and Business Tools](../ownpremises).
 
 | | |
 |---|---|
 | Requires WordPress | 6.5 |
 | Requires PHP | 8.1 |
-| Requires plugin | `baukasten` |
+| Requires plugin | `ownpremises` |
 | Tab | `wishlist`, position 90 |
 | License | GPLv2 or later |
 
@@ -90,7 +92,7 @@ Cards use their own size `baukasten-wishlist-card` (480 × 480, not cropped) wit
 - Wishes: priority and price sortable (a named `OR` meta clause keeps wishes without a price), fully bought wishes highlighted, Quick Edit for list, quantity, price and priority (`admin/views/quick-edit.php`, `assets/js/admin-quick-edit.js`; saved by `Meta_Boxes::save_item()` with the same nonce).
 - The product and header image boxes sit at the top of the sidebar.
 - Every list shows where it appears (`Items::embedded_on()`: an SQL pre-filter on `post_content`, then `parse_blocks()` and the shortcode regex), in its "Show on a page" box, a "Shown on" column and the tab.
-- **Settings → Baukasten → Wishlist**: overview of every list, "Reset purchases" per list, currency symbol (`baukasten_wishlist_currency`), rate limit.
+- **Settings → OwnPremises → Wishlist**: overview of every list, "Reset purchases" per list, currency symbol (`baukasten_wishlist_currency`), rate limit.
 
 ## Uninstall
 

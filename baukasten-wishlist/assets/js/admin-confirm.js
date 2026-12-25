@@ -1,5 +1,5 @@
 /**
- * Baukasten Wishlist - asks before a link marked `data-baukasten-confirm` is followed.
+ * OwnPremises Wishlist - asks before a link marked `data-baukasten-confirm` is followed.
  */
 ( function () {
 	'use strict';

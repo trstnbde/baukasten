@@ -2,6 +2,8 @@
 
 [English](README.md) · **Deutsch**
 
+> **Zur Abspaltung in ein eigenes Repository vorgemerkt.** Dieses Addon verlässt das Repository OwnPremises zusammen mit Wishlist. Bis dahin behält es seinen Slug `baukasten-*` und braucht den Kern `ownpremises`.
+
 Veröffentlicht KI-Artefakte – HTML-Dokumente und Markdown-Texte –, jedes unter einer eigenen Adresse aus sechs zufälligen Wörtern, aus einem Editor mit Dateibaum, der auf einer passwortgeschützten Seite läuft.
 
 Slug, Verzeichnis und Text Domain: `baukasten-artifact-editor`. Namensraum `Baukasten\ArtifactEditor`. Tab-Position 100.
@@ -19,7 +21,7 @@ Slug, Verzeichnis und Text Domain: `baukasten-artifact-editor`. Namensraum `Bauk
 | Markdown-Darstellung: Parsedown, Aufgabenlisten, `wp_kses()` | `includes/class-markdown.php`, `lib/parsedown/` |
 | Der Shortcode und der Vollbild-Editor | `includes/class-editor-page.php`, `templates/editor.php`, `assets/src/editor.js` |
 | Admin-Spalten und die Detail-Box | `includes/class-admin-screens.php` |
-| Der Baukasten-Tab | `includes/class-settings-tab.php`, `admin/views/settings-tab.php` |
+| Der OwnPremises-Tab | `includes/class-settings-tab.php`, `admin/views/settings-tab.php` |
 
 ### Zugriff
 

@@ -1,6 +1,6 @@
 <?php
 /**
- * The Baukasten tab.
+ * The OwnPremises tab.
  *
  * @package Baukasten\Wishlist
  */
@@ -113,7 +113,7 @@ final class Settings_Tab {
 
 		printf(
 			'<div class="notice notice-warning is-dismissible"><p>%s</p></div>',
-			esc_html__( 'Wishlist works, but its settings need the Baukasten - Privacy Toolkit plugin. Lists can still be edited under Wishlists.', 'baukasten-wishlist' )
+			esc_html__( 'Wishlist works, but its settings need the OwnPremises - Privacy and Business Tools plugin. Lists can still be edited under Wishlists.', 'baukasten-wishlist' )
 		);
 	}
 

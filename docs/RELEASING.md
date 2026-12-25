@@ -7,8 +7,8 @@ directory asks for.
 **Two channels.** Every plugin and the theme are released on GitHub (a ZIP per tag,
 installed by upload). The plugins are also submitted to WordPress.org, one after
 the other: the directory reviews one plugin per author at a time, so the core goes
-first and each addon follows once the previous one is approved. The Artifact
-Editor stays on GitHub. See `WORDPRESS-ORG-COMPLIANCE.md`.
+first and each addon follows once the previous one is approved. Wishlist and
+Artifact Editor stay on GitHub until they move to a repository of their own. See `WORDPRESS-ORG-COMPLIANCE.md`.
 
 No header names another place to update from: **`Update URI` is not used**
 (WordPress.org does not accept it), `bin/build.php` refuses to build with it and
@@ -21,14 +21,14 @@ One tag, one plugin or theme, one ZIP:
 
 | Tag | Plugin |
 | --- | --- |
-| `baukasten-<version>` | `baukasten` — the core, with Consent Blocking Engine, Content Visibility and Login Legal Pages built in |
-| `baukasten-multi-domain-<version>` | `baukasten-multi-domain` |
-| `baukasten-business-cards-<version>` | `baukasten-business-cards` |
-| `baukasten-2fa-<version>` | `baukasten-2fa` |
-| `baukasten-form-privacy-<version>` | `baukasten-form-privacy` |
-| `baukasten-new-tab-<version>` | `baukasten-new-tab` |
-| `baukasten-wishlist-<version>` | `baukasten-wishlist` |
-| `baukasten-artifact-editor-<version>` | `baukasten-artifact-editor` |
+| `ownpremises-<version>` | `ownpremises` — the core, with Consent Blocking Engine, Content Visibility and Login Legal Pages built in |
+| `ownpremises-multi-domain-<version>` | `ownpremises-multi-domain` |
+| `ownpremises-business-cards-<version>` | `ownpremises-business-cards` |
+| `ownpremises-2fa-<version>` | `ownpremises-2fa` |
+| `ownpremises-form-privacy-<version>` | `ownpremises-form-privacy` |
+| `ownpremises-new-tab-<version>` | `ownpremises-new-tab` |
+| `baukasten-wishlist-<version>` | `baukasten-wishlist` — to be split off |
+| `baukasten-artifact-editor-<version>` | `baukasten-artifact-editor` — to be split off |
 | `baukasten-tt5-fork-<version>` | `baukasten-tt5-fork` — the theme, Baukasten Theme: TT5 Fork |
 
 Tags are always `<slug>-<version>`. The core used to ship together with three
@@ -61,7 +61,7 @@ ZIP like the others.
    php -d extension=zip bin/build.php --all
    ```
 
-   `--all` only picks up directories whose name starts with `baukasten`, so a
+   `--all` only picks up directories whose name starts with `ownpremises` or `baukasten`, so a
    third-party plugin checked out beside them (`two-factor/`) is never packaged.
 
    For the WordPress.org upload add `--wporg`: the archive goes to
@@ -90,8 +90,8 @@ Read this before uploading anything to WordPress.org. The directory takes one pl
 **The directory derives the slug from the `Plugin Name` header, not from our
 directory name, and after approval it can never be changed.** That slug becomes
 the plugin's URL, the folder name on every site that installs it, the SVN
-repository, and the text domain. Left alone, "Baukasten - Privacy Toolkit" would
-become `baukasten-privacy-toolkit`, and every `__( '…', 'baukasten' )` call in
+repository, and the text domain. Left alone, "OwnPremises - Privacy and Business Tools" would
+become `ownpremises-privacy-and-business-tools`, and every `__( '…', 'ownpremises' )` call in
 the codebase would be addressing a domain that no longer exists.
 
 There is exactly one chance to correct it: **immediately after uploading, before
@@ -101,22 +101,22 @@ plugin is approved nothing can be done at all.
 
 | Plugin Name | What the directory would derive | What it must be |
 | --- | --- | --- |
-| Baukasten - Privacy Toolkit | `baukasten-privacy-toolkit` | `baukasten` |
-| Baukasten Addon: Multi-Domain Landingpage | `baukasten-addon-multi-domain-landingpage` | `baukasten-multi-domain` |
-| Baukasten Addon: Business Cards | `baukasten-addon-business-cards` | `baukasten-business-cards` |
-| Baukasten Addon: Two-Factor Approval | `baukasten-addon-two-factor-approval` | `baukasten-2fa` |
-| Baukasten Addon: Form Privacy | `baukasten-addon-form-privacy` | `baukasten-form-privacy` |
-| Baukasten Addon: New Tab Page | `baukasten-addon-new-tab-page` | `baukasten-new-tab` |
-| Baukasten Addon: Wishlist | `baukasten-addon-wishlist` | `baukasten-wishlist` |
-| Baukasten Addon: Artifact Editor | `baukasten-addon-artifact-editor` | `baukasten-artifact-editor` |
+| OwnPremises - Privacy and Business Tools | `ownpremises-privacy-and-business-tools` | `ownpremises` |
+| OwnPremises Addon: Multi-Domain Landingpage | `ownpremises-addon-multi-domain-landingpage` | `ownpremises-multi-domain` |
+| OwnPremises Addon: Business Cards | `ownpremises-addon-business-cards` | `ownpremises-business-cards` |
+| OwnPremises Addon: Two-Factor Approval | `ownpremises-addon-two-factor-approval` | `ownpremises-2fa` |
+| OwnPremises Addon: Form Privacy | `ownpremises-addon-form-privacy` | `ownpremises-form-privacy` |
+| OwnPremises Addon: New Tab Page | `ownpremises-addon-new-tab-page` | `ownpremises-new-tab` |
 
 **Submit the core first and wait for it to be approved.** Every addon declares
-`Requires Plugins: baukasten`, and that header is matched against the directory
-slug. If the core ends up under a different slug, four plugins have to be edited
+`Requires Plugins: ownpremises`, and that header is matched against the directory
+slug. If the core ends up under a different slug, every addon has to be edited
 before they can be submitted at all.
 
-`baukasten` is a single common word, and the plugins team may object to a slug
-that generic. Decide the fallback before you need it rather than under review.
+The core was submitted as `baukasten`. The review of 25 December 2026 asked for
+another name; the slug of a plugin under review is changed by asking for it in the
+reply to the review mail, together with the upload of the renamed plugin. The
+reviewers check display name, header and readme against each other.
 
 Other things a reviewer will look at first, in the order they are listed on the
 submission page: unescaped output, unvalidated input, form handling without a

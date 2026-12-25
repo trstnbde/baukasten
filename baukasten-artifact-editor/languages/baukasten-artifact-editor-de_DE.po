@@ -1,7 +1,7 @@
 
 msgid ""
 msgstr ""
-"Project-Id-Version: Baukasten Addon: Artifact Editor 1.0.0\n"
+"Project-Id-Version: Baukasten Addon: Artifact Editor 1.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/baukasten-artifact-editor\n"
 "Last-Translator: Torsten B.\n"
 "Language-Team: Deutsch\n"
@@ -22,8 +22,8 @@ msgstr "Baukasten Addon: Artifact Editor"
 
 #. Plugin URI of the plugin
 #: baukasten-artifact-editor.php
-msgid "https://github.com/trstnbde/baukasten/tree/main/baukasten-artifact-editor"
-msgstr "https://github.com/trstnbde/baukasten/tree/main/baukasten-artifact-editor"
+msgid "https://github.com/trstnbde/ownpremises/tree/main/baukasten-artifact-editor"
+msgstr "https://github.com/trstnbde/ownpremises/tree/main/baukasten-artifact-editor"
 
 #. Description of the plugin
 #: baukasten-artifact-editor.php
@@ -632,8 +632,8 @@ msgid "Artifact Editor"
 msgstr "Artifact Editor"
 
 #: includes/class-settings-tab.php:118
-msgid "Artifact Editor works, but its settings need the Baukasten - Privacy Toolkit plugin. Artifacts can still be looked after under Artifacts."
-msgstr "Artifact Editor funktioniert, aber seine Einstellungen brauchen das Plugin Baukasten - Privacy Toolkit. Artefakte lassen sich weiterhin unter „Artefakte“ verwalten."
+msgid "Artifact Editor works, but its settings need the OwnPremises - Privacy and Business Tools plugin. Artifacts can still be looked after under Artifacts."
+msgstr "Artifact Editor funktioniert, aber seine Einstellungen brauchen das Plugin OwnPremises - Privacy and Business Tools. Artefakte lassen sich weiterhin unter „Artefakte“ verwalten."
 
 #: includes/class-settings-tab.php:138
 msgid "Settings saved."

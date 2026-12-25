@@ -47,7 +47,7 @@ if ( array( '--all' ) === $args ) {
 	 * by name, which keeps the guard out of the way of anyone who means it.
 	 */
 	foreach ( (array) scandir( $repo ) as $entry ) {
-		if ( ! is_string( $entry ) || ! str_starts_with( $entry, 'baukasten' ) ) {
+		if ( ! is_string( $entry ) || 1 !== preg_match( '/^(?:ownpremises|baukasten)(?:-|$)/', $entry ) ) {
 			continue;
 		}
 

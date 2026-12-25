@@ -5,10 +5,10 @@
 	"plugins": [
 		"https://downloads.wordpress.org/plugin/contact-form-7.6.1.7.zip",
 		"https://downloads.wordpress.org/plugin/flamingo.2.6.4.zip",
-		"./baukasten",
-		"./baukasten-business-cards",
-		"./baukasten-form-privacy",
-		"./baukasten-new-tab",
+		"./ownpremises",
+		"./ownpremises-business-cards",
+		"./ownpremises-form-privacy",
+		"./ownpremises-new-tab",
 		"./baukasten-wishlist",
 		"./baukasten-artifact-editor"
 	],

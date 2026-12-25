@@ -3,7 +3,7 @@
 	"description": "Wishlists for birthdays and other occasions: wishes with image, quantity, price, priority and shop link, shown in a page or post, where guests mark what they bought.",
 	"type": "wordpress-plugin",
 	"license": "GPL-2.0-or-later",
-	"homepage": "https://github.com/trstnbde/baukasten",
+	"homepage": "https://github.com/trstnbde/ownpremises",
 	"authors": [
 		{
 			"name": "Torsten B.",

@@ -1,7 +1,7 @@
 
 msgid ""
 msgstr ""
-"Project-Id-Version: Baukasten Addon: Wishlist 1.1.0\n"
+"Project-Id-Version: Baukasten Addon: Wishlist 1.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/baukasten-wishlist\n"
 "Last-Translator: Torsten B.\n"
 "Language-Team: Deutsch\n"
@@ -22,8 +22,8 @@ msgstr "Baukasten Addon: Wishlist"
 
 #. Plugin URI of the plugin
 #: baukasten-wishlist.php
-msgid "https://github.com/trstnbde/baukasten/tree/main/baukasten-wishlist"
-msgstr "https://github.com/trstnbde/baukasten/tree/main/baukasten-wishlist"
+msgid "https://github.com/trstnbde/ownpremises/tree/main/baukasten-wishlist"
+msgstr "https://github.com/trstnbde/ownpremises/tree/main/baukasten-wishlist"
 
 #. Description of the plugin
 #: baukasten-wishlist.php
@@ -673,8 +673,8 @@ msgid "This report cannot be taken back from here."
 msgstr "Diese Meldung lässt sich von hier aus nicht zurücknehmen."
 
 #: includes/class-settings-tab.php:116
-msgid "Wishlist works, but its settings need the Baukasten - Privacy Toolkit plugin. Lists can still be edited under Wishlists."
-msgstr "Wishlist funktioniert, aber für die Einstellungen wird das Plugin Baukasten - Privacy Toolkit gebraucht. Listen lassen sich weiterhin unter Wunschlisten bearbeiten."
+msgid "Wishlist works, but its settings need the OwnPremises - Privacy and Business Tools plugin. Lists can still be edited under Wishlists."
+msgstr "Wishlist funktioniert, aber für die Einstellungen wird das Plugin OwnPremises - Privacy and Business Tools gebraucht. Listen lassen sich weiterhin unter Wunschlisten bearbeiten."
 
 #: includes/class-settings-tab.php:127
 #: includes/class-settings-tab.php:148

@@ -3,7 +3,7 @@
 	"description": "Publishes AI artifacts as HTML or Markdown, each on its own random address, from a file tree editor on a password-protected page.",
 	"type": "wordpress-plugin",
 	"license": "GPL-2.0-or-later",
-	"homepage": "https://github.com/trstnbde/baukasten",
+	"homepage": "https://github.com/trstnbde/ownpremises",
 	"authors": [
 		{
 			"name": "Torsten B.",

@@ -1,6 +1,6 @@
 <?php
 /**
- * The Baukasten tab.
+ * The OwnPremises tab.
  *
  * @package Baukasten\ArtifactEditor
  */
@@ -115,7 +115,7 @@ final class Settings_Tab {
 
 		printf(
 			'<div class="notice notice-warning is-dismissible"><p>%s</p></div>',
-			esc_html__( 'Artifact Editor works, but its settings need the Baukasten - Privacy Toolkit plugin. Artifacts can still be looked after under Artifacts.', 'baukasten-artifact-editor' )
+			esc_html__( 'Artifact Editor works, but its settings need the OwnPremises - Privacy and Business Tools plugin. Artifacts can still be looked after under Artifacts.', 'baukasten-artifact-editor' )
 		);
 	}
 
