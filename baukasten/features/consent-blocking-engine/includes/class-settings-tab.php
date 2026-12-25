@@ -55,6 +55,15 @@ final class Settings_Tab {
 	const CAPABILITY = 'manage_baukasten';
 
 	/**
+	 * Capability required to run the hardening routine.
+	 *
+	 * It writes WordPress's own settings, closes comments on every entry and
+	 * empties connector credentials. `manage_baukasten` may be granted to an
+	 * editor; that must not hand over those as well.
+	 */
+	const CAPABILITY_HARDEN = 'manage_options';
+
+	/**
 	 * Registers the tab and its form handlers.
 	 *
 	 * @return void
@@ -180,7 +189,7 @@ final class Settings_Tab {
 	 * @return void
 	 */
 	public static function harden(): void {
-		self::check_capability();
+		self::check_capability( self::CAPABILITY_HARDEN );
 
 		check_admin_referer( self::NONCE );
 
@@ -255,10 +264,11 @@ final class Settings_Tab {
 	/**
 	 * Ends the request unless the user may change these settings.
 	 *
+	 * @param string $capability Capability to check.
 	 * @return void
 	 */
-	private static function check_capability(): void {
-		if ( ! current_user_can( self::CAPABILITY ) ) {
+	private static function check_capability( string $capability = self::CAPABILITY ): void {
+		if ( ! current_user_can( $capability ) ) {
 			wp_die(
 				esc_html__( 'You are not allowed to change these settings.', 'baukasten' ),
 				403

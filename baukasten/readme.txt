@@ -14,15 +14,15 @@ Blocks third parties until consent, hardens the site, makes content public or pr
 
 Baukasten is a privacy toolkit in one plugin. Everything is configured on one screen under **Settings → Baukasten**, with a tab per part:
 
-* **Consent Blocking Engine** — blocks non-essential scripts, styles, embeds, resource hints, Gravatar and emoji until the visitor has consented, keeps an auditable consent log, and hardens the site.
+* **Consent Blocking Engine** — blocks non-essential scripts, styles, embeds, resource hints, Gravatar and emoji until the visitor has consented, keeps an auditable consent log, and offers optional hardening measures.
 * **Content Visibility** — a public/private switch for every post, page and public custom post type. Private content is readable by logged-in users only, regardless of their role.
-* **Login Legal Pages** — links to your privacy policy, terms and imprint on the login screen, a readable `/login/` address, and a rate limit on failed sign-ins.
+* **Login Legal Pages** — links to your privacy policy, terms and imprint on the login screen, an optional login address of your own such as `/login/`, and a rate limit on failed sign-ins.
 
-All three are always on. More features come as separate addon plugins, which add their own tabs to the same screen: Multi-Domain Landingpage, Business Cards, Two-Factor Approval, Form Privacy, New Tab Page and Wishlist.
+All three parts load when the plugin is active. Consent blocking, the visibility switch, the login screen's legal links and the rate limit work right away; the hardening measures and the login address are off until you switch them on. More features come as separate addon plugins, which add their own tabs to the same screen: Multi-Domain Landingpage, Business Cards, Two-Factor Approval, Form Privacy, New Tab Page and Wishlist.
 
 = Consent: what it blocks =
 
-Most consent plugins show a banner and then ask the tracker nicely not to run. This one does the opposite: it makes sure nothing reaches a third party in the first place, and leaves the banner to somebody else.
+The plugin keeps requests from reaching third parties until the visitor has consented. It does not include a consent banner: a banner from your theme or from another plugin hands the visitor's decision to this plugin (see the FAQ). Without one, blocked embeds still carry their own two buttons, and everything else from other hosts stays blocked. It covers:
 
 * **Scripts and stylesheets** from other hosts, or any handle you assign to a category. A blocked script gets `type="text/plain"`, so the browser neither fetches nor runs it. Inline configuration attached to a blocked handle is blocked with it.
 * **ES modules**, including Interactivity API block scripts.
@@ -37,13 +37,13 @@ Every response is rendered in the same blocked state for every visitor, so a ful
 
 Every decision is appended to its own table; nothing is ever updated in place, so the history of a visitor's decisions can be reconstructed — which is what Article 7(1) GDPR asks a controller to be able to do. It holds no IP address, no user id and no user agent, only a random id from the visitor's own cookie, the categories, the policy version and the time. Rows older than the retention period (24 months by default, never less than 13) are deleted once a day. Export the log as CSV or JSON at any time.
 
-The consent endpoint only accepts JSON sent from a page of this site, so another site cannot forge a decision.
+The consent endpoint only accepts JSON sent from a page of this site (same scheme, host and port), so another site cannot forge a decision.
 
 = Site hardening =
 
-Some leaks are not a decision a visitor could sensibly make, so they are simply switched off: the commenter's IP address never reaches the database, and the dashboard stops calling api.wordpress.org for its news widget and browser check. The REST user list, author archives, the author fields of oEmbed responses and the users sitemap no longer publish the name an administrator logs in with, and XML-RPC is switched off. Every plugin and theme — including ones installed later — is updated automatically.
+Some leaks are not a decision a visitor could sensibly make. For those the Consent tab has a list of measures, **each of them off until you switch it on**: do not store the commenter's IP address, stop the dashboard from calling api.wordpress.org for its news widget and browser check, hide the REST user list, author archives, the author fields of oEmbed responses and the users sitemap (they publish the name an administrator logs in with), and switch off XML-RPC or application passwords.
 
-**Apply privacy hardening and defaults** puts the whole site into a defensible default state in one pass: comments and pings closed on every entry, registration off, search engines discouraged, every discussion option off, avatars off, the credentials on Settings → Connectors emptied, automatic updates on for every installed plugin and theme, and every blocking and hardening measure switched on. `wp baukasten harden` does the same from the command line.
+The button **Apply privacy hardening and defaults** switches on the blocking and hardening measures (except speculative loading and application passwords, which stay as they are) and puts the whole site into a defensible default state in one pass: comments and pings closed on every entry, registration off, search engines discouraged, every discussion option off, avatars off, the credentials on Settings → Connectors emptied. It needs the `manage_options` capability. `wp baukasten harden` does the same from the command line.
 
 The hardening routine never runs on its own — not on activation, not on update — only from the button on the settings tab or the WP-CLI command. It reports what it changed and is safe to run again. It changes the site rather than the plugin, which is why the button asks first.
 
@@ -57,9 +57,11 @@ An entry with no stored flag counts as private, so installing the plugin marks e
 
 = Login Legal Pages =
 
-The login screen becomes one card with your privacy policy, terms and imprint under the form. The WordPress header and the "Go to <site>" link are removed. The login screen is served from `/login/` instead of `/wp-login.php`; `wp-login.php` keeps working and redirects. That address is a convenience, not a security feature.
+The login screen becomes one card with your privacy policy, terms and imprint under the form. The WordPress header and the "Go to <site>" link are removed.
 
-The rate limit is. Five failed sign-ins within fifteen minutes lock the IP address out for fifteen minutes, even with the correct password, and every further lockout within a day doubles the wait, up to 24 hours. It counts on `/login/`, `wp-login.php`, XML-RPC and application passwords alike, and wrong two-factor codes from the Two Factor plugin count too. Addresses are stored hashed and only for as long as the lock lasts, and never per user name, so nobody can lock another user out. Password reset requests are limited to three per address and hour.
+On the Login & Legal tab you can give the login screen an address of its own, such as `/login/`. This is off by default, and an address already used by a page or another plugin is not accepted. `wp-login.php` keeps working and redirects there. That address is a convenience, not a security feature.
+
+The rate limit is. Five failed sign-ins within fifteen minutes lock the IP address out for fifteen minutes, even with the correct password, and every further lockout within a day doubles the wait, up to 24 hours. It counts on the login screen, XML-RPC and application passwords alike, and wrong two-factor codes from the Two Factor plugin count too. Addresses are stored hashed and only for as long as the lock lasts, and never per user name, so nobody can lock another user out. Password reset requests are limited to three per address and hour.
 
 = Writing an addon =
 
@@ -79,9 +81,9 @@ add_action( 'baukasten/register_addons', function () {
 == Installation ==
 
 1. Install and activate **Baukasten - Privacy Toolkit**.
-2. Open **Settings → Baukasten**. Consent blocking starts immediately, with third-party assets in the "Functional" category.
+2. Open **Settings → Baukasten**. Consent blocking starts immediately, with third-party assets in the "Functional" category. If you want visitors to be able to allow them, connect a consent banner (see the FAQ).
 3. Browse a few front end pages while logged in, so the Consent tab can list which scripts and styles your site actually loads, and put each in the right category.
-4. Pick your terms and imprint pages on the **Login & Legal** tab. The privacy policy is set under **Settings → Privacy**, where WordPress keeps it.
+4. Pick your terms and imprint pages on the **Login & Legal** tab, and enter a login address there if you want one. The privacy policy is set under **Settings → Privacy**, where WordPress keeps it.
 
 == Frequently Asked Questions ==
 
@@ -95,7 +97,7 @@ Assets served from your own domain are never blocked; only third-party ones are,
 
 = Where is the banner? =
 
-There isn't one. This plugin is the enforcement layer; a banner from your theme or another plugin writes the decision to `POST /wp-json/baukasten-consent/v1/consent` as JSON. Blocked embeds carry their own two buttons.
+The plugin does not include one. A banner from your theme or another plugin sends the decision as JSON to `POST /wp-json/baukasten-consent/v1/consent`, for example `{ "categories": ["functional"] }`; the full address is shown on the Consent tab. Blocked embeds carry their own two buttons and work without a banner.
 
 = Does the hardening button undo itself when I deactivate the plugin? =
 
@@ -103,7 +105,9 @@ No. It changes WordPress settings and your posts, not plugin settings.
 
 = Does the plugin change my site on its own? =
 
-No. Consent blocking is what the plugin is for, and it starts working once it is active. Everything else that changes the site as a whole (automatic updates for all plugins and themes, switching off XML-RPC, hiding the REST user list, author archives, the user sitemap, oEmbed author names, storing commenters' IP addresses, dashboard requests) is **off until you switch it on** on the Consent tab. Nothing is changed behind your back.
+Four things work as soon as the plugin is active: third-party assets are blocked until consent, content you create from then on is private until you make it public (existing content stays public), the login screen gets its simpler look, and failed sign-ins are rate limited. Which assets are blocked, which post types get the visibility switch and how the rate limit counts can be changed on the tabs.
+
+Everything else is **off until you switch it on**: the login address, switching off XML-RPC, hiding the REST user list, author archives, the user sitemap and oEmbed author names, not storing commenters' IP addresses, and blocking dashboard requests. Automatic updates are left entirely to WordPress.
 
 = Can this lock me out? =
 
@@ -111,7 +115,7 @@ The login address cannot: `wp-login.php` keeps working. The rate limit locks out
 
 = Can I let an editor manage these settings? =
 
-Yes. Grant the `manage_baukasten` capability to any role. Content Visibility additionally checks `manage_options`, Login & Legal `manage_privacy_options`.
+Yes. Grant the `manage_baukasten` capability to any role. The hardening button and Content Visibility additionally check `manage_options`, Login & Legal `manage_privacy_options`.
 
 = Does the plugin phone home? =
 
@@ -123,7 +127,7 @@ Its options, the visibility flags and the consent log table are removed. Export 
 
 == External services ==
 
-The plugin makes no request to any third party. It does the opposite: it keeps requests from reaching third parties until a visitor has consented. The banner and the consent endpoint (`/wp-json/baukasten/…`) are on your own site, and the consent log stays in your own database.
+The plugin makes no request to any third party. The consent endpoint (`/wp-json/baukasten-consent/v1/`) is on your own site, and the consent log stays in your own database.
 
 == Screenshots ==
 
@@ -135,9 +139,9 @@ The plugin makes no request to any third party. It does the opposite: it keeps r
 = 1.0.0 =
 * First release.
 * Consent Blocking Engine: blocks scripts, styles, ES modules, resource hints, embeds, Gravatar and emoji until the visitor consents, with an auditable consent log.
-* Site hardening measures (comment IP addresses, dashboard requests, XML-RPC, REST user list, author archives, automatic updates and more). All off until you switch them on.
+* Site hardening measures (comment IP addresses, dashboard requests, XML-RPC, REST user list, author archives and more). All off until you switch them on.
 * Content Visibility: a public/private switch for posts, pages and public custom post types.
-* Login Legal Pages: legal links on the login screen, a readable /login/ address and a rate limit for sign-ins and page passwords.
+* Login Legal Pages: legal links on the login screen, an optional login address and a rate limit for sign-ins and page passwords.
 * One settings screen under Settings → Baukasten with a tab for every addon.
 
 == Upgrade Notice ==

@@ -64,7 +64,7 @@ function boot(): void {
 function install(): void {
 	add_option( Legal_Pages::OPTION_TERMS, 0, '', false );
 	add_option( Legal_Pages::OPTION_IMPRINT, 0, '', false );
-	add_option( Login_URL::OPTION_SLUG, Login_URL::DEFAULT_SLUG, '', true );
+	add_option( Login_URL::OPTION_SLUG, '', '', true );
 	add_option( Rate_Limit::OPTION, Rate_Limit::defaults(), '', true );
 }
 

@@ -202,10 +202,18 @@ final class Features {
 	/**
 	 * Tells an administrator to remove the old plugin folders by hand.
 	 *
+	 * Only on the Plugins screen and on the plugin's own.
+	 *
 	 * @return void
 	 */
 	public static function render_legacy_notice(): void {
 		if ( ! current_user_can( 'activate_plugins' ) ) {
+			return;
+		}
+
+		$screen = get_current_screen();
+
+		if ( ! Admin::is_plugin_screen() && ( null === $screen || 'plugins' !== $screen->id ) ) {
 			return;
 		}
 

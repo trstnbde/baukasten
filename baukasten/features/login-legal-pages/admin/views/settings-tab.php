@@ -196,18 +196,24 @@ defined( 'ABSPATH' ) || exit;
 						id="<?php echo esc_attr( Login_URL::OPTION_SLUG ); ?>"
 						name="<?php echo esc_attr( Login_URL::OPTION_SLUG ); ?>"
 						value="<?php echo esc_attr( $slug ); ?>"
+						placeholder="login"
 					/>
 					<code>/</code>
 
 					<p class="description">
-						<?php
-						printf(
-							/* translators: %s: the login URL. */
-							esc_html__( 'Every login link and form now points at %s. Opening wp-login.php redirects there; it is not blocked, so nobody can be locked out.', 'baukasten' ),
-							esc_url( $login_url )
-						);
-						?>
+						<?php esc_html_e( 'Leave this empty to keep wp-login.php. An address that is already used by a page or another plugin is not accepted.', 'baukasten' ); ?>
 					</p>
+					<?php if ( '' !== $login_url ) : ?>
+						<p class="description">
+							<?php
+							printf(
+								/* translators: %s: the login URL. */
+								esc_html__( 'Every login link and form now points at %s. Opening wp-login.php redirects there; it is not blocked, so nobody can be locked out.', 'baukasten' ),
+								esc_url( $login_url )
+							);
+							?>
+						</p>
+					<?php endif; ?>
 					<p class="description">
 						<?php esc_html_e( 'A readable address is not a security feature. The rate limit below is.', 'baukasten' ); ?>
 					</p>

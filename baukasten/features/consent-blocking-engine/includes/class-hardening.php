@@ -74,7 +74,6 @@ final class Hardening {
 		'block_comment_ip',
 		'block_dashboard_requests',
 		'warn_insecure_urls',
-		'auto_update_all',
 		'hide_rest_users',
 		'disable_author_archives',
 		'strip_oembed_author',
@@ -92,7 +91,6 @@ final class Hardening {
 			self::close_comments_on_all_posts(),
 			self::set_core_options(),
 			self::disconnect_connectors(),
-			self::enable_auto_updates(),
 			self::enable_measures(),
 		);
 	}
@@ -245,72 +243,6 @@ final class Hardening {
 		}
 
 		return self::row( $label, array() !== $cleared, $detail );
-	}
-
-	/**
-	 * Turns on automatic updates for every installed plugin and theme.
-	 *
-	 * Writes the same two site options the "Enable auto-updates" links on the
-	 * Plugins and Themes screens write, so the choice stays visible there and
-	 * can be undone per item. Plugins and themes installed later are covered
-	 * by the `auto_update_all` measure, which `enable_measures()` switches on
-	 * right after this step.
-	 *
-	 * Public so it can be run on its own, without the rest of the routine.
-	 *
-	 * @return array{label: string, changed: bool, detail: string} Report row.
-	 */
-	public static function enable_auto_updates(): array {
-		$label = __( 'Automatic updates', 'baukasten' );
-
-		if ( ! function_exists( 'get_plugins' ) ) {
-			require_once ABSPATH . 'wp-admin/includes/plugin.php';
-		}
-
-		$wanted = array(
-			'plugin' => array_keys( get_plugins() ),
-			'theme'  => array_keys( wp_get_themes() ),
-		);
-
-		$added    = 0;
-		$disabled = array();
-
-		foreach ( $wanted as $type => $items ) {
-			if ( function_exists( 'wp_is_auto_update_enabled_for_type' ) && ! wp_is_auto_update_enabled_for_type( $type ) ) {
-				$disabled[] = $type;
-				continue;
-			}
-
-			$option  = 'auto_update_' . $type . 's';
-			$current = array_values( array_filter( (array) get_site_option( $option, array() ), 'is_string' ) );
-			$missing = array_values( array_diff( $items, $current ) );
-
-			if ( array() === $missing ) {
-				continue;
-			}
-
-			update_site_option( $option, array_values( array_unique( array_merge( $current, $missing ) ) ) );
-
-			$added += count( $missing );
-		}
-
-		if ( array() !== $disabled && count( $disabled ) === count( $wanted ) ) {
-			return self::row( $label, false, __( 'Switched off for this site by a constant or filter.', 'baukasten' ) );
-		}
-
-		if ( 0 === $added ) {
-			return self::row( $label, false, __( 'Already on for every plugin and theme.', 'baukasten' ) );
-		}
-
-		return self::row(
-			$label,
-			true,
-			sprintf(
-				/* translators: %s: number of plugins and themes. */
-				_n( 'Switched on for %s plugin or theme.', 'Switched on for %s plugins and themes.', $added, 'baukasten' ),
-				number_format_i18n( $added )
-			)
-		);
 	}
 
 	/**

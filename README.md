@@ -8,7 +8,7 @@ Eight plugins and one theme live in this repository, each with its own release. 
 
 | Directory | Plugin | Tab | What it does |
 |---|---|---|---|
-| [`baukasten`](baukasten) | Baukasten - Privacy Toolkit | 10, 30, 40 | The core, with three built-in features: **Content Visibility** (a public/private switch on all content), **Login Legal Pages** (legal links on a tidy, rate-limited `/login/` screen) and the **Consent Blocking Engine** (third parties blocked until consent, an auditable log, site hardening and automatic updates). One tabbed screen under *Settings → Baukasten*. |
+| [`baukasten`](baukasten) | Baukasten - Privacy Toolkit | 10, 30, 40 | The core, with three built-in features: **Content Visibility** (a public/private switch on all content), **Login Legal Pages** (legal links on a tidy, rate-limited login screen) and the **Consent Blocking Engine** (third parties blocked until consent, an auditable log, site hardening). One tabbed screen under *Settings → Baukasten*. |
 | [`baukasten-multi-domain`](baukasten-multi-domain) | Baukasten Addon: Multi-Domain Landingpage | 60 | Gives a page its own domain, so one install serves a different front page under each domain. |
 | [`baukasten-business-cards`](baukasten-business-cards) | Baukasten Addon: Business Cards | 70 | A digital business card on its own short link, built for a phone and detached from the theme, with a vCard download, a QR code and a contact form that mails the card's owner. |
 | [`baukasten-2fa`](baukasten-2fa) | Baukasten Addon: Two-Factor Approval | 50 | A second factor that asks another already signed-in session to confirm the login from its admin bar. Needs the Two Factor plugin as well as the core. |

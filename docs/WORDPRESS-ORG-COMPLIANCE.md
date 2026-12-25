@@ -35,7 +35,7 @@ WordPress.org derives the slug from the `Plugin Name` header, and none of these 
 | 8 | No executable code from third parties | ✅ No updater and no `Update URI` header. Every script, stylesheet and font is served from the plugin folder. |
 | 9 | Nothing illegal, dishonest or offensive | ✅ |
 | 10 | No "powered by" credits | ✅ None. |
-| 11 | Do not hijack the admin | ✅ One submenu under Settings, no notices outside the plugin's own screen apart from the "core missing" warning of an addon. **Nothing changes the site as a whole until the administrator switches it on:** automatic updates, XML-RPC, the REST user list, author archives, the user sitemap, oEmbed author names, comment IP addresses and dashboard requests are all off by default (the hardening button on the Consent tab is an explicit action). |
+| 11 | Do not hijack the admin | ✅ One submenu under Settings, no notices outside the plugin's own screen apart from the "core missing" warning of an addon. **Nothing changes the site as a whole until the administrator switches it on:** the login address, XML-RPC, the REST user list, author archives, the user sitemap, oEmbed author names, comment IP addresses and dashboard requests are all off by default (the hardening button on the Consent tab is an explicit action). |
 | 12 | No readme spam | ✅ Five tags at most, no affiliate links, short descriptions of at most 150 characters (checked by `bin/check-release.php`). |
 | 13 | Use the bundled libraries | ✅ Nothing WordPress ships is duplicated. jQuery UI Sortable and touch punch (New Tab manager) are WordPress's own. |
 | 14 | SVN is a release repository | ⬜ At release. |
@@ -49,7 +49,7 @@ WordPress.org derives the slug from the `Plugin Name` header, and none of these 
 - **Standalone pages without `wp_head()`.** New Tab Page and the Artifact Editor print their own `<script>` and `<link>` tags: those pages are complete documents of their own on purpose (a start page opened dozens of times a day should carry nothing of the theme; the editor must run under its own policy). The files are the plugin's own, versioned by content, and the pages send a Content Security Policy without `unsafe-inline`.
 - **The service worker of New Tab Page** is served from the site's root through a query argument, caches only a public page and removes it again when the page turns private or gets a password.
 - **Two inline-style hashes** in the New Tab policy are computed in PHP, not shipped.
-- **Translations.** Every plugin carries `languages/*.pot`, a complete German `.po` and a `.mo`; the readme.txt stays English, as the plugin team requires.
+- **Translations.** Every plugin carries `languages/*.pot`, a complete German `.po` and a `.mo` in the repository; `bin/build.php --wporg` leaves the `.po` and `.mo` out of the archive for the directory; the readme.txt stays English, as the plugin team requires.
 
 ## Automated checks
 

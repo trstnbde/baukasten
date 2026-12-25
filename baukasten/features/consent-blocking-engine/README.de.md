@@ -39,9 +39,9 @@ Manches gibt Daten auf eine Weise preis, in die kein Besucher sinnvoll einwillig
 | Die IP-Adresse des Kommentierenden erreicht `wp_comments` nicht | `pre_comment_user_ip` |
 | Speculative Loading (Prefetch- und Prerender-Regeln) ist abgeschaltet; die Regeln laden nur URLs desselben Ursprungs vor | `wp_speculation_rules_configuration` |
 | Das Dashboard ruft `api.wordpress.org` nicht mehr auf – News-Widget und Browser-Prüfung | `wp_dashboard_setup`, `pre_site_transient_browser_*` |
-| Eine Dashboard-Warnung, wenn `siteurl` oder `home` nicht HTTPS ist | `admin_notices` |
+| Eine Warnung auf dem eigenen Bildschirm des Plugins, wenn `siteurl` oder `home` nicht HTTPS ist | `admin_notices` |
 
-Update-Prüfungen für Kern, Plugins und Themes werden bewusst **nicht** angefasst. Sie abzuschalten würde Sicherheits-Updates von der Website fernhalten, und keine Lesart des Datenschutzrechts macht das zu einem guten Tausch.
+Update-Prüfungen für Kern, Plugins und Themes werden bewusst **nicht** angefasst. Sie abzuschalten würde Sicherheits-Updates von der Website fernhalten, und keine Lesart des Datenschutzrechts macht das zu einem guten Tausch. Das Plugin schaltet automatische Updates auch nicht ein: WordPress.org erlaubt es einem Plugin nicht, diese Entscheidungen zu übersteuern.
 
 ## Absicherung der Website
 
@@ -55,9 +55,6 @@ Dieselbe Klasse schaltet ab, was verrät, wer die Website betreibt, und was eine
 | `disable_users_sitemap` | keine Benutzer-Sitemap | `wp_sitemaps_add_provider` |
 | `disable_xmlrpc` | XML-RPC aus, seine Methoden geleert, kein `X-Pingback`-Header, kein RSD-Link | `xmlrpc_enabled`, `xmlrpc_methods`, `wp_headers`, `rsd_link` |
 | `disable_application_passwords` | Anwendungspasswörter aus – Integrationen brauchen sie | `wp_is_application_passwords_available` |
-| `auto_update_all` | jedes Plugin und Theme, auch später installierte, aktualisiert sich automatisch | `auto_update_plugin`, `auto_update_theme` mit `PHP_INT_MAX` |
-
-`auto_update_all` registriert sich vor der Aufteilung nach `is_admin()`, weil automatische Updates aus WP-Cron laufen. Die Bildschirme Plugins und Themes zeigen „Auto-Updates aktiviert“ ohne Schalter, solange es an ist.
 
 Die HTTPS-Warnung entfällt, wenn `wp_get_environment_type()` `local` zurückgibt. WordPress weiß das nur, wenn `WP_ENVIRONMENT_TYPE` gesetzt ist; ein Entwicklungsrechner unter `http://localhost` sieht die Warnung also, bis diese Konstante existiert.
 
@@ -76,9 +73,9 @@ Eine blockierte Einbettung ist keine Sackgasse. Ihr Platzhalter trägt zwei Scha
 wp baukasten harden
 ```
 
-Es schließt Kommentare und Pings an jedem Eintrag, der nicht im Papierkorb liegt, mit einem einzigen `UPDATE`, schreibt die datenschutzrelevanten Kernoptionen (Registrierung aus, Suchmaschinen abgeraten, jede Diskussionsoption aus, Avatare aus), leert die Zugangsdaten unter **Einstellungen → Konnektoren**, trägt jedes installierte Plugin und Theme in die Website-Optionen `auto_update_plugins` / `auto_update_themes` ein (`Hardening::enable_auto_updates()`, öffentlich, damit es allein laufen kann) und schaltet jede Maßnahme oben ein, außer Speculative Loading und Anwendungspasswörtern.
+Es schließt Kommentare und Pings an jedem Eintrag, der nicht im Papierkorb liegt, mit einem einzigen `UPDATE`, schreibt die datenschutzrelevanten Kernoptionen (Registrierung aus, Suchmaschinen abgeraten, jede Diskussionsoption aus, Avatare aus), leert die Zugangsdaten unter **Einstellungen → Konnektoren** und schaltet jede Maßnahme oben ein, außer Speculative Loading und Anwendungspasswörtern.
 
-**Die Absicherungsroutine läuft nie von allein – nicht bei der Aktivierung, nicht bei einem Update –, nur über die Schaltfläche im Einstellungs-Tab oder den WP-CLI-Befehl.** `blog_public` gehört dazu; eine Website, die gefunden werden will, darf sie also nicht erneut ausführen, nachdem sie „Suchmaschinen davon abhalten“ abgewählt hat.
+**Die Absicherungsroutine läuft nie von allein – nicht bei der Aktivierung, nicht bei einem Update –, nur über die Schaltfläche im Einstellungs-Tab oder den WP-CLI-Befehl.** Die Schaltfläche verlangt `manage_options`, `manage_baukasten` genügt nicht. `blog_public` gehört dazu; eine Website, die gefunden werden will, darf sie also nicht erneut ausführen, nachdem sie „Suchmaschinen davon abhalten“ abgewählt hat.
 
 Jeder Schritt vergleicht, bevor er schreibt, und meldet, ob er etwas geändert hat; deshalb ist sie gefahrlos wiederholbar, und der zweite Lauf sagt dir, dass nichts mehr zu tun war. Zugangsdaten, die über eine PHP-Konstante oder eine Umgebungsvariable geliefert werden, liegen außerhalb der Reichweite einer Datenbankroutine und werden im Bericht genannt, statt stillschweigend übersehen zu werden.
 
@@ -97,10 +94,10 @@ GET  /wp-json/baukasten-consent/v1/consent-state
 POST /wp-json/baukasten-consent/v1/consent      { "categories": ["functional"] }
 ```
 
-`POST` hat mit Absicht keine Fähigkeitsprüfung – die Personen, auf deren Einwilligung es ankommt, sind nicht angemeldet. Ein `wp_rest`-Nonce würde hier nichts schützen: Der Kern prüft einen nur, wenn er gesendet wird, er ist für jeden abgemeldeten Besucher derselbe, und hinter einem Seiten-Cache veraltet er. Stattdessen bewacht die Route (`REST_Controller::is_same_origin()`):
+`POST` hat mit Absicht keine Fähigkeitsprüfung – die Personen, auf deren Einwilligung es ankommt, sind nicht angemeldet. Ein `wp_rest`-Nonce würde hier nichts schützen: Der Kern prüft einen nur, wenn er gesendet wird, er ist für jeden abgemeldeten Besucher derselbe, und hinter einem Seiten-Cache veraltet er. Stattdessen bewacht die Route (`REST_Controller::check_origin()`, der `permission_callback` der Route):
 
-- **Origin.** Der `Origin`-Header muss einer der eigenen Hosts der Website sein – `home_url()`, `site_url()` und was `baukasten/consent/allowed_hosts` hinzufügt (das Addon Multi-Domain fügt seine Domains hinzu). Ohne `Origin` wird `Sec-Fetch-Site: same-origin` akzeptiert. Alles andere ist ein 403, ebenso eine Anfrage ohne beide Header.
-- **Nur JSON.** `Content-Type: application/json`. Ein HTML-Formular auf einer anderen Website kann das nicht senden, und ein Skript kann es nicht ohne Preflight über Domaingrenzen senden, den diese Route nie beantwortet.
+- **Origin.** Der `Origin`-Header muss einer der eigenen Ursprünge der Website sein, verglichen nach Schema, Host und Port – `home_url()`, `site_url()` und was `baukasten/consent/allowed_hosts` hinzufügt (das Addon Multi-Domain fügt seine Domains hinzu; ein bloßer Hostname steht für das Schema der Website auf dessen Standardport). Ohne `Origin` wird `Sec-Fetch-Site: same-origin` akzeptiert. Alles andere ist ein 403, ebenso eine Anfrage ohne beide Header.
+- **Nur JSON.** `Content-Type: application/json`. Ein HTML-Formular auf einer anderen Website kann das nicht senden. Ein Skript kann es: WordPress beantwortet CORS-Preflights für REST-Routen von jedem Ursprung, deshalb hält erst die Origin-Prüfung es auf.
 - **Eine Positivliste** registrierter Kategorien, nie freier Text.
 - **Eine Ratenbegrenzung** von 30 Schreibvorgängen je fünf Minuten, geschlüsselt mit `wp_hash( REMOTE_ADDR )`. Der Hash, nicht die Adresse, ist fünf Minuten lang Teil des Namens eines Transients in `wp_options`; die Adresse selbst wird nicht gespeichert.
 

@@ -78,9 +78,9 @@ final class Settings_Tab {
 	public static function render(): void {
 		$unreachable  = self::unreachable_pages();
 		$slug         = Login_URL::slug();
-		$login_url    = Login_URL::url();
-		$permalinks   = Login_URL::is_enabled();
-		$slug_taken   = self::page_with_slug( $slug );
+		$login_url    = Login_URL::is_enabled() ? Login_URL::url() : '';
+		$permalinks   = Login_URL::has_permalinks();
+		$slug_taken   = '' === $slug ? '' : self::page_with_slug( $slug );
 		$privacy_page = (int) get_option( 'wp_page_for_privacy_policy', 0 );
 		$rate_limit   = Rate_Limit::settings();
 		$postpass     = Rate_Limit::postpass_settings();
@@ -121,10 +121,18 @@ final class Settings_Tab {
 			update_option( $option, $value, false );
 		}
 
+		$refused = '';
+
 		if ( isset( $_POST[ Login_URL::OPTION_SLUG ] ) ) {
 			$slug = sanitize_title( wp_unslash( (string) $_POST[ Login_URL::OPTION_SLUG ] ) );
 
-			update_option( Login_URL::OPTION_SLUG, '' === $slug ? Login_URL::DEFAULT_SLUG : $slug, true );
+			// A slug already in use here is only warned about on the tab: the
+			// other settings of the form must stay saveable.
+			if ( '' !== $slug && Login_URL::slug() !== $slug && self::is_slug_taken( $slug ) ) {
+				$refused = $slug;
+			} else {
+				update_option( Login_URL::OPTION_SLUG, $slug, true );
+			}
 		}
 
 		if ( isset( $_POST['rate_limit'] ) && is_array( $_POST['rate_limit'] ) ) {
@@ -139,18 +147,30 @@ final class Settings_Tab {
 			update_option( Rate_Limit::OPTION_POSTPASS, Rate_Limit::sanitize_postpass( (array) $postpass ), true );
 		}
 
+		if ( '' !== $refused ) {
+			self::redirect_back(
+				sprintf(
+					/* translators: %s: the address that was entered. */
+					__( 'The login address was not changed: “%s” is already used by other content or by another plugin. Everything else was saved.', 'baukasten' ),
+					$refused
+				),
+				'error'
+			);
+		}
+
 		self::redirect_back( __( 'Settings saved.', 'baukasten' ) );
 	}
 
 	/**
-	 * Returns to the tab with a success notice, and ends the request.
+	 * Returns to the tab with a notice, and ends the request.
 	 *
 	 * @param string $message Notice text.
+	 * @param string $type    Notice type.
 	 * @return void
 	 */
-	private static function redirect_back( string $message ): void {
+	private static function redirect_back( string $message, string $type = 'success' ): void {
 		if ( class_exists( '\\Baukasten\\Admin' ) ) {
-			\Baukasten\Admin::redirect_to_tab( self::TAB, 'success', $message );
+			\Baukasten\Admin::redirect_to_tab( self::TAB, $type, $message );
 		}
 
 		wp_safe_redirect( admin_url() );
@@ -214,6 +234,32 @@ final class Settings_Tab {
 		}
 
 		return (bool) call_user_func( $helper, $page_id );
+	}
+
+	/**
+	 * Whether something on this site already answers on an address.
+	 *
+	 * Content, a file or directory of the WordPress root (`wp-admin`), and any
+	 * rewrite rule that starts with the slug, which is how other plugins
+	 * register routes of their own.
+	 *
+	 * @param string $slug Slug to look for.
+	 * @return bool True when it is taken.
+	 */
+	public static function is_slug_taken( string $slug ): bool {
+		global $wp_rewrite;
+
+		if ( null !== get_page_by_path( $slug, OBJECT, array( 'page', 'post' ) ) || file_exists( ABSPATH . $slug ) ) {
+			return true;
+		}
+
+		foreach ( array_keys( (array) $wp_rewrite->wp_rewrite_rules() ) as $rule ) {
+			if ( preg_match( '#^\^?' . preg_quote( $slug, '#' ) . '(?![\w-])#', (string) $rule ) ) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	/**

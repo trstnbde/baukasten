@@ -58,6 +58,7 @@ function baukasten_uninstall_site(): void {
 	delete_option( 'baukasten_page_for_imprint' );
 	delete_option( 'baukasten_login_slug' );
 	delete_option( 'baukasten_login_rate_limit' );
+	delete_option( 'baukasten_login_postpass_limit' );
 
 	// The bulk delete above bypassed the object cache, so drop it wholesale
 	// rather than leaving stale post meta behind.

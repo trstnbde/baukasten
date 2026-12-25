@@ -39,9 +39,9 @@ Some things leak in a way no visitor can meaningfully consent to, so `Privacy_Au
 | The commenter's IP address does not reach `wp_comments` | `pre_comment_user_ip` |
 | Speculative loading (prefetch and prerender rules) is disabled; the rules only prefetch same-origin URLs | `wp_speculation_rules_configuration` |
 | The dashboard stops calling `api.wordpress.org` — news widget and browser check | `wp_dashboard_setup`, `pre_site_transient_browser_*` |
-| A dashboard warning when `siteurl` or `home` is not HTTPS | `admin_notices` |
+| A warning on the plugin's own screen when `siteurl` or `home` is not HTTPS | `admin_notices` |
 
-Update checks for core, plugins and themes are deliberately **not** touched. Switching those off would stop security updates reaching the site, and no reading of data protection law makes that a good trade.
+Update checks for core, plugins and themes are deliberately **not** touched. Switching those off would stop security updates reaching the site, and no reading of data protection law makes that a good trade. Nor does the plugin switch automatic updates on: WordPress.org does not allow a plugin to override those decisions.
 
 ## Site hardening
 
@@ -55,9 +55,6 @@ The same class switches off what gives away who runs the site, and what gives an
 | `disable_users_sitemap` | no users sitemap | `wp_sitemaps_add_provider` |
 | `disable_xmlrpc` | XML-RPC off, its methods emptied, no `X-Pingback` header, no RSD link | `xmlrpc_enabled`, `xmlrpc_methods`, `wp_headers`, `rsd_link` |
 | `disable_application_passwords` | application passwords off — integrations need them | `wp_is_application_passwords_available` |
-| `auto_update_all` | every plugin and theme, including ones installed later, updates automatically | `auto_update_plugin`, `auto_update_theme` at `PHP_INT_MAX` |
-
-`auto_update_all` registers before the `is_admin()` split, because automatic updates run from WP-Cron. The Plugins and Themes screens show "Auto-updates enabled" without a toggle while it is on.
 
 The HTTPS warning is skipped when `wp_get_environment_type()` returns `local`. WordPress only knows that if `WP_ENVIRONMENT_TYPE` is set, so a development machine on `http://localhost` will see the warning until that constant exists.
 
@@ -76,9 +73,9 @@ A blocked embed is not a dead end. Its placeholder carries two buttons:
 wp baukasten harden
 ```
 
-It closes comments and pings on every entry that is not in the trash with a single `UPDATE`, writes the privacy related core options (registration off, search engines discouraged, every discussion option off, avatars off), empties the credentials on **Settings → Connectors**, adds every installed plugin and theme to the `auto_update_plugins` / `auto_update_themes` site options (`Hardening::enable_auto_updates()`, public so it can run on its own), and switches on every measure above except speculative loading and application passwords.
+It closes comments and pings on every entry that is not in the trash with a single `UPDATE`, writes the privacy related core options (registration off, search engines discouraged, every discussion option off, avatars off), empties the credentials on **Settings → Connectors**, and switches on every measure above except speculative loading and application passwords.
 
-**The hardening routine never runs on its own — not on activation, not on update — only from the button on the settings tab or the WP-CLI command.** `blog_public` is part of it, so a site that wants to be found must not run it again after unticking "Discourage search engines".
+**The hardening routine never runs on its own — not on activation, not on update — only from the button on the settings tab or the WP-CLI command.** The button needs `manage_options`, not only `manage_baukasten`. `blog_public` is part of it, so a site that wants to be found must not run it again after unticking "Discourage search engines".
 
 Every step compares before it writes and reports whether it changed anything, so it is safe to run repeatedly and the second run tells you there was nothing left to do. Credentials supplied through a PHP constant or an environment variable are out of reach of a database routine and are named in the report rather than silently missed.
 
@@ -97,10 +94,10 @@ GET  /wp-json/baukasten-consent/v1/consent-state
 POST /wp-json/baukasten-consent/v1/consent      { "categories": ["functional"] }
 ```
 
-`POST` has no capability check on purpose — the people whose consent matters are not logged in. A `wp_rest` nonce would protect nothing here: core only checks one when it is sent, it is the same for every logged-out visitor, and behind a page cache it goes stale. What guards the route instead (`REST_Controller::is_same_origin()`):
+`POST` has no capability check on purpose — the people whose consent matters are not logged in. A `wp_rest` nonce would protect nothing here: core only checks one when it is sent, it is the same for every logged-out visitor, and behind a page cache it goes stale. What guards the route instead (`REST_Controller::check_origin()`, the route's `permission_callback`):
 
-- **Origin.** The `Origin` header must be one of the site's own hosts — `home_url()`, `site_url()`, and whatever `baukasten/consent/allowed_hosts` adds (the Multi-Domain addon adds its domains). Without `Origin`, `Sec-Fetch-Site: same-origin` is accepted. Anything else is a 403, and so is a request with neither header.
-- **JSON only.** `Content-Type: application/json`. An HTML form on another site cannot send that, and a script cannot send it cross-origin without a preflight this route never answers.
+- **Origin.** The `Origin` header must be one of the site's own origins, compared by scheme, host and port — `home_url()`, `site_url()`, and whatever `baukasten/consent/allowed_hosts` adds (the Multi-Domain addon adds its domains; a bare host stands for the site's scheme on its default port). Without `Origin`, `Sec-Fetch-Site: same-origin` is accepted. Anything else is a 403, and so is a request with neither header.
+- **JSON only.** `Content-Type: application/json`. An HTML form on another site cannot send that. A script can: WordPress answers CORS preflights for REST routes from any origin, so the origin check is what stops it.
 - **A whitelist** of registered categories, never free text.
 - **A rate limit** of 30 writes per five minutes, keyed by `wp_hash( REMOTE_ADDR )`. The hash, not the address, is part of a transient's name in `wp_options` for five minutes; the address itself is not stored.
 

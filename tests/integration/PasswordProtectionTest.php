@@ -398,6 +398,7 @@ class PasswordProtectionTest extends WP_UnitTestCase {
 	 */
 	public function test_password_form_posts_to_the_login_address(): void {
 		$this->set_permalink_structure( '/%postname%/' );
+		update_option( Login_URL::OPTION_SLUG, 'login' );
 
 		$url = site_url( 'wp-login.php?action=postpass', 'login_post' );
 

@@ -68,7 +68,6 @@ class AdminTabsTest extends WP_UnitTestCase {
 		foreach ( array(
 			'block_comment_ip',
 			'block_dashboard_requests',
-			'auto_update_all',
 			'hide_rest_users',
 			'disable_author_archives',
 			'strip_oembed_author',

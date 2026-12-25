@@ -10,7 +10,7 @@ namespace Baukasten;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Wires up the plugin: translations, the addon registry and the admin surface.
+ * Wires up the plugin: the features, the addon registry and the admin surface.
  */
 final class Loader {
 
@@ -28,7 +28,6 @@ final class Loader {
 	 */
 	public function run(): void {
 		add_action( 'wp_loaded', array( Installer::class, 'maybe_install_features' ), 1 );
-		add_action( 'init', array( $this, 'load_textdomain' ), 1 );
 		add_action( 'init', array( Addons::class, 'collect' ), 20 );
 
 		if ( is_admin() ) {
@@ -37,19 +36,6 @@ final class Loader {
 			$this->admin = new Admin();
 			$this->admin->register();
 		}
-	}
-
-	/**
-	 * Loads the plugin translations.
-	 *
-	 * @return void
-	 */
-	public function load_textdomain(): void {
-		load_plugin_textdomain(
-			'baukasten',
-			false,
-			dirname( plugin_basename( PLUGIN_FILE ) ) . '/languages'
-		);
 	}
 
 	/**

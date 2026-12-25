@@ -245,6 +245,19 @@ final class Admin {
 	}
 
 	/**
+	 * Whether the current admin request shows the plugin's own screen.
+	 *
+	 * Notices ask this, so that none of them turns up all over the dashboard.
+	 *
+	 * @return bool True on Settings → Baukasten.
+	 */
+	public static function is_plugin_screen(): bool {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+
+		return null !== $screen && 'settings_page_' . self::PAGE_SLUG === $screen->id;
+	}
+
+	/**
 	 * Returns the URL of the settings page.
 	 *
 	 * @param string $tab Optional. Tab to link to.

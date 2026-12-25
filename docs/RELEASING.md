@@ -63,6 +63,10 @@ ZIP like the others.
 
    `--all` only picks up directories whose name starts with `baukasten`, so a
    third-party plugin checked out beside them (`two-factor/`) is never packaged.
+
+   For the WordPress.org upload add `--wporg`: the archive goes to
+   `build/wporg/` and leaves out the `.po` and `.mo` files, which the directory
+   generates from translate.wordpress.org. The `.pot` stays.
 5. **Directory assets.** Icon and banner are generated:
 
    ```bash
