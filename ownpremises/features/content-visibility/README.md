@@ -19,7 +19,7 @@ Core's private status is gated behind `read_private_posts`, so only editors and 
 
 ## How private is enforced
 
-Hiding the link is not access control, so the flag is applied in every layer that can leak content:
+Hiding the link is not access control, so the flag is applied in these places:
 
 | Layer | Hook |
 |---|---|
@@ -40,6 +40,7 @@ The admin column and the bulk actions write post meta through `Visibility::set()
 ## Known gaps
 
 - **Media files.** Uploads attached to a private entry stay reachable under their direct URL, because the web server delivers them without running PHP. Content Visibility hides the entry, not the files in `wp-content/uploads/`.
+- **Foreign code.** A theme or plugin that reads the database with its own SQL, or prints posts through a REST route of its own, does not pass these hooks.
 
 ## Existing content
 

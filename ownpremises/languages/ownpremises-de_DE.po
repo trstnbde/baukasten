@@ -325,7 +325,7 @@ msgstr "Dieses Plugin setzt selbst genau ein Cookie: %s. Es enthält die Entsche
 
 #: features/consent-blocking-engine/admin/views/settings-tab.php:458
 #: features/content-visibility/admin/views/settings-tab.php:115
-#: features/login-legal-pages/admin/views/settings-tab.php:346
+#: features/login-legal-pages/admin/views/settings-tab.php:364
 msgid "Save settings"
 msgstr "Einstellungen speichern"
 
@@ -849,68 +849,82 @@ msgstr "Eine lesbare Adresse ist keine Sicherheitsfunktion. Das Rate-Limit unten
 msgid "Failed sign-ins"
 msgstr "Fehlgeschlagene Anmeldungen"
 
-#: features/login-legal-pages/admin/views/settings-tab.php:229
+#: features/login-legal-pages/admin/views/settings-tab.php:230
+msgid "This site seems to be behind a proxy, and all visitors arrive with its address."
+msgstr "Diese Website steht offenbar hinter einem Proxy, und alle Besucher kommen mit dessen Adresse an."
+
+#: features/login-legal-pages/admin/views/settings-tab.php:231
+msgid "The limits below then count everybody together: a few failed attempts by one person lock out all, you included."
+msgstr "Die Begrenzungen unten zählen dann alle zusammen: Wenige Fehlversuche einer Person sperren alle aus, auch dich."
+
+#. translators: %s: name of a filter hook.
+#: features/login-legal-pages/admin/views/settings-tab.php:237
+#, php-format
+msgid "Ask your host to pass on the visitor's address (mod_remoteip on Apache, real_ip on nginx), or set it with the filter %s. Until then, switch the limits off."
+msgstr "Bitte deinen Hoster, die Besucheradresse durchzureichen (mod_remoteip bei Apache, real_ip bei nginx), oder setze sie mit dem Filter %s. Schalte die Begrenzungen bis dahin aus."
+
+#: features/login-legal-pages/admin/views/settings-tab.php:247
 msgid "Counts failed sign-ins per IP address — on this login address, on wp-login.php, over XML-RPC and with application passwords alike — and refuses every attempt from that address for a while once the limit is reached, even with the correct password. Each further lockout within a day doubles the wait, up to 24 hours. Addresses are only stored hashed, and never per user name, so nobody can lock another user out."
 msgstr "Zählt fehlgeschlagene Anmeldungen pro IP-Adresse – über diese Login-Adresse, über wp-login.php, über XML-RPC und mit Anwendungspasswörtern gleichermaßen – und weist nach Erreichen des Limits eine Zeit lang jeden Versuch von dieser Adresse ab, auch mit dem richtigen Passwort. Jede weitere Sperre innerhalb eines Tages verdoppelt die Wartezeit, höchstens bis 24 Stunden. Adressen werden nur gehasht gespeichert und nie pro Benutzername gesperrt, damit niemand einen anderen Benutzer aussperren kann."
 
-#: features/login-legal-pages/admin/views/settings-tab.php:239
+#: features/login-legal-pages/admin/views/settings-tab.php:257
 msgid "Rate limit"
 msgstr "Rate-Limit"
 
-#: features/login-legal-pages/admin/views/settings-tab.php:250
+#: features/login-legal-pages/admin/views/settings-tab.php:268
 msgid "Lock out an address after repeated failed sign-ins"
 msgstr "Adresse nach wiederholten Fehlversuchen sperren"
 
-#: features/login-legal-pages/admin/views/settings-tab.php:256
+#: features/login-legal-pages/admin/views/settings-tab.php:274
 msgid "Failed attempts"
 msgstr "Fehlversuche"
 
-#: features/login-legal-pages/admin/views/settings-tab.php:268
-#: features/login-legal-pages/admin/views/settings-tab.php:329
+#: features/login-legal-pages/admin/views/settings-tab.php:286
+#: features/login-legal-pages/admin/views/settings-tab.php:347
 msgid "within"
 msgstr "innerhalb von"
 
-#: features/login-legal-pages/admin/views/settings-tab.php:276
-#: features/login-legal-pages/admin/views/settings-tab.php:330
+#: features/login-legal-pages/admin/views/settings-tab.php:294
+#: features/login-legal-pages/admin/views/settings-tab.php:348
 msgid "Window in minutes"
 msgstr "Zeitfenster in Minuten"
 
-#: features/login-legal-pages/admin/views/settings-tab.php:279
-#: features/login-legal-pages/admin/views/settings-tab.php:296
-#: features/login-legal-pages/admin/views/settings-tab.php:331
-#: features/login-legal-pages/admin/views/settings-tab.php:340
+#: features/login-legal-pages/admin/views/settings-tab.php:297
+#: features/login-legal-pages/admin/views/settings-tab.php:314
+#: features/login-legal-pages/admin/views/settings-tab.php:349
+#: features/login-legal-pages/admin/views/settings-tab.php:358
 msgid "minutes"
 msgstr "Minuten"
 
-#: features/login-legal-pages/admin/views/settings-tab.php:284
+#: features/login-legal-pages/admin/views/settings-tab.php:302
 msgid "First lockout"
 msgstr "Erste Sperre"
 
-#: features/login-legal-pages/admin/views/settings-tab.php:298
+#: features/login-legal-pages/admin/views/settings-tab.php:316
 msgid "Password reset requests are limited as well, to three per address and hour."
 msgstr "Anfragen zum Zurücksetzen des Passworts sind ebenfalls begrenzt, auf drei pro Adresse und Stunde."
 
-#: features/login-legal-pages/admin/views/settings-tab.php:305
+#: features/login-legal-pages/admin/views/settings-tab.php:323
 msgid "Passwords of protected pages"
 msgstr "Passwörter geschützter Seiten"
 
-#: features/login-legal-pages/admin/views/settings-tab.php:308
+#: features/login-legal-pages/admin/views/settings-tab.php:326
 msgid "A page or card protected with a password can be guessed at without limit, because WordPress checks the password only when the page is shown. This counts every password submitted per IP address, right or wrong, and answers with HTTP 429 once the limit is reached. Addresses are only stored hashed."
 msgstr "Eine mit Passwort geschützte Seite oder Karte lässt sich unbegrenzt erraten, weil WordPress das Passwort erst beim Anzeigen der Seite prüft. Gezählt wird jedes eingegebene Passwort je IP-Adresse, richtig oder falsch; ab dem Limit antwortet die Seite mit HTTP 429. Adressen werden nur gehasht gespeichert."
 
-#: features/login-legal-pages/admin/views/settings-tab.php:314
+#: features/login-legal-pages/admin/views/settings-tab.php:332
 msgid "Limit"
 msgstr "Begrenzung"
 
-#: features/login-legal-pages/admin/views/settings-tab.php:319
+#: features/login-legal-pages/admin/views/settings-tab.php:337
 msgid "Refuse further attempts from an address"
 msgstr "Weitere Versuche einer Adresse abweisen"
 
-#: features/login-legal-pages/admin/views/settings-tab.php:325
+#: features/login-legal-pages/admin/views/settings-tab.php:343
 msgid "Attempts"
 msgstr "Versuche"
 
-#: features/login-legal-pages/admin/views/settings-tab.php:336
+#: features/login-legal-pages/admin/views/settings-tab.php:354
 msgid "Lockout"
 msgstr "Sperre"
 

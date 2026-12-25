@@ -22,9 +22,11 @@ In the page list, not on a settings screen of its own. Assigning a domain is a o
 - `quick_edit_custom_box` — prefilled from the row by `assets/js/admin-quick-edit.js`, which wraps `inlineEditPost.edit` the way core's own scripts do
 - `add_meta_boxes_page` for the classic editor, and `register_post_meta( …, show_in_rest )` for the block editor and anything else using the REST API
 
+Writing it takes `manage_options`, like the front page under *Settings → Reading*; everybody else sees the column without a field. The site's own hosts, with and without `www.`, are refused, and a page that is not published is not routed to: its domain redirects to the site's own address with a 302.
+
 ## How the data is kept
 
-Post meta `_baukasten_domain` is the source of truth — it is what an editor edits. The front end must not read it: answering "which page belongs to this host" with a `meta_query` would put a database round trip in front of every request.
+Post meta `_baukasten_domain` is the source of truth — it is what the field edits. The front end must not read it: answering "which page belongs to this host" with a `meta_query` would put a database round trip in front of every request.
 
 So the same information is mirrored into `baukasten_domain_map`, one autoloaded option shaped `[ 'domain.tld' => id, 'www.domain.tld' => id ]`. `Domain_Map` hooks `added_post_meta`, `updated_post_meta` and `deleted_post_meta`, so **every** write path keeps it in step — quick edit, meta box, REST — and nothing writes the map directly.
 

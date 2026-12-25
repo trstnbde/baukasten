@@ -129,7 +129,7 @@ final class Page_List {
 	 * @return void
 	 */
 	public static function render_quick_edit( $column, $post_type ): void {
-		if ( self::COLUMN !== $column || 'page' !== $post_type ) {
+		if ( self::COLUMN !== $column || 'page' !== $post_type || ! current_user_can( Domain_Map::CAPABILITY ) ) {
 			return;
 		}
 
@@ -195,7 +195,7 @@ final class Page_List {
 
 		check_ajax_referer( 'inlineeditnonce', '_inline_edit' );
 
-		if ( ! current_user_can( 'edit_post', $post_id ) ) {
+		if ( ! current_user_can( Domain_Map::CAPABILITY ) || ! current_user_can( 'edit_post', $post_id ) ) {
 			return;
 		}
 
@@ -205,6 +205,6 @@ final class Page_List {
 
 		$raw = sanitize_text_field( wp_unslash( (string) $_POST[ self::COLUMN ] ) );
 
-		Domain_Map::assign( $post_id, Domain::sanitize( $raw ) );
+		Domain_Map::assign( $post_id, $raw );
 	}
 }

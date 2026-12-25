@@ -35,6 +35,14 @@ final class Domain_Map {
 	const META_KEY = '_baukasten_domain';
 
 	/**
+	 * Right to assign a domain.
+	 *
+	 * Deciding what an address shows is what Settings → Reading does, so it
+	 * takes the same right. Being allowed to edit the page is not enough.
+	 */
+	const CAPABILITY = 'manage_options';
+
+	/**
 	 * Guards against the recursion of a sync that clears another page's meta.
 	 *
 	 * @var bool
@@ -106,6 +114,20 @@ final class Domain_Map {
 	}
 
 	/**
+	 * Reduces input to a host that can be assigned.
+	 *
+	 * The site's own address cannot: it has a front page already.
+	 *
+	 * @param mixed $raw Raw input.
+	 * @return string Host name, or an empty string.
+	 */
+	public static function sanitize( $raw ): string {
+		$domain = Domain::sanitize( is_scalar( $raw ) ? (string) $raw : '' );
+
+		return Domain_Router::is_own_host( $domain ) ? '' : $domain;
+	}
+
+	/**
 	 * Assigns a domain to a page, or clears it.
 	 *
 	 * The single entry point for every screen. Writing the meta is enough;
@@ -116,6 +138,8 @@ final class Domain_Map {
 	 * @return void
 	 */
 	public static function assign( int $page_id, string $domain ): void {
+		$domain = self::sanitize( $domain );
+
 		if ( '' === $domain ) {
 			delete_post_meta( $page_id, self::META_KEY );
 
@@ -278,7 +302,8 @@ final class Domain_Map {
 	 * @return string[] Host names.
 	 */
 	private static function hosts_for( string $domain ): array {
-		if ( '' === $domain ) {
+		// The site's own address may still be in the meta, from an import or an earlier version.
+		if ( '' === $domain || Domain_Router::is_own_host( $domain ) ) {
 			return array();
 		}
 

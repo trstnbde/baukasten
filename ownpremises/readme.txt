@@ -53,7 +53,7 @@ The hardening routine never runs on its own — not on activation, not on update
 
 WordPress already has a "Private" post status, but it is tied to the `read_private_posts` capability. This adds a second, independent flag: private means logged in, any role; logged out means not at all.
 
-The switch appears as a column on every list table, as bulk actions, and as a box in the editor. The flag is enforced in every layer that can leak content: single views, the embed view and the oEmbed endpoint, archives, search, feeds, sitemaps, comments and the REST API. Making content private also empties the page cache of WP Super Cache, W3 Total Cache, WP Rocket and LiteSpeed Cache.
+The switch appears as a column on every list table, as bulk actions, and as a box in the editor. The flag is enforced in single views, the embed view and the oEmbed endpoint, archives, search, feeds, sitemaps, previous/next links, comments and WordPress' own REST API. It does not cover files in the uploads folder, which stay reachable under their direct address, nor themes and plugins that read the database themselves. Making content private also empties the page cache of WP Super Cache, W3 Total Cache, WP Rocket and LiteSpeed Cache.
 
 An entry with no stored flag counts as private, so installing the plugin marks every entry that already exists as public. Only content created afterwards defaults to private.
 

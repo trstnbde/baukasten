@@ -30,6 +30,7 @@ tests_add_filter(
 		require_once $plugins . 'ownpremises-2fa/ownpremises-2fa.php';
 		require_once $plugins . 'ownpremises-business-cards/ownpremises-business-cards.php';
 		require_once $plugins . 'ownpremises-form-privacy/ownpremises-form-privacy.php';
+		require_once $plugins . 'ownpremises-multi-domain/ownpremises-multi-domain.php';
 		require_once $plugins . 'ownpremises-new-tab/ownpremises-new-tab.php';
 		require_once $plugins . 'baukasten-wishlist/baukasten-wishlist.php';
 		require_once $plugins . 'baukasten-artifact-editor/baukasten-artifact-editor.php';

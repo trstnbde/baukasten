@@ -62,7 +62,7 @@ msgid "Domains and the pages they serve"
 msgstr "Domains und die Seiten, die sie ausliefern"
 
 #: admin/views/settings-tab.php:40
-#: includes/class-meta-box.php:101
+#: includes/class-meta-box.php:136
 #: includes/class-page-list.php:140
 msgid "Domain"
 msgstr "Domain"
@@ -84,8 +84,8 @@ msgid "Published"
 msgstr "Veröffentlicht"
 
 #: admin/views/settings-tab.php:69
-msgid "Not published — visitors will not see it"
-msgstr "Nicht veröffentlicht — Besucher sehen sie nicht"
+msgid "Not published — visitors are redirected to the main address"
+msgstr "Nicht veröffentlicht – Besucher werden zur Hauptadresse umgeleitet"
 
 #: admin/views/settings-tab.php:79
 msgid "Maintenance"
@@ -99,20 +99,20 @@ msgstr "Diese Tabelle ist eine Kopie dessen, was an den Seiten steht, als eine e
 msgid "Rebuild the map from the pages"
 msgstr "Zuordnung aus den Seiten neu aufbauen"
 
-#: includes/class-meta-box.php:79
+#: includes/class-meta-box.php:114
 #: includes/class-page-list.php:51
 #: includes/class-page-list.php:58
 msgid "Front page for domain"
 msgstr "Startseite für Domain"
 
-#: includes/class-meta-box.php:110
+#: includes/class-meta-box.php:145
 #: includes/class-page-list.php:147
 msgid "kunde.example"
 msgstr "kunde.example"
 
-#: includes/class-meta-box.php:115
-msgid "Visitors arriving on this domain see this page as the front page. The scheme, a port and any path are stripped; www is covered automatically."
-msgstr "Besucher, die über diese Domain kommen, sehen diese Seite als Startseite. Schema, Port und Pfad werden entfernt; www wird automatisch mit abgedeckt."
+#: includes/class-meta-box.php:150
+msgid "Visitors arriving on this domain see this page as the front page. The scheme, a port and any path are stripped; www is covered automatically. The address of this site itself is not accepted; its front page is set under Settings → Reading."
+msgstr "Besucher dieser Domain sehen diese Seite als Startseite. Schema, Port und Pfad werden entfernt; www ist automatisch dabei. Die Adresse dieser Website selbst wird nicht angenommen; ihre Startseite legst du unter Einstellungen → Lesen fest."
 
 #: includes/class-page-list.php:82
 msgid "No domain assigned"

@@ -40,6 +40,7 @@ final class Meta_Box {
 	 */
 	public static function register(): void {
 		add_action( 'init', array( __CLASS__, 'register_meta' ) );
+		add_filter( 'rest_request_before_callbacks', array( __CLASS__, 'drop_from_request' ), 10, 3 );
 		add_action( 'add_meta_boxes_page', array( __CLASS__, 'add_meta_box' ) );
 		add_action( 'save_post_page', array( __CLASS__, 'save' ) );
 	}
@@ -58,14 +59,44 @@ final class Meta_Box {
 				'single'            => true,
 				'default'           => '',
 				'show_in_rest'      => true,
-				'sanitize_callback' => array( Domain::class, 'sanitize' ),
+				'sanitize_callback' => array( Domain_Map::class, 'sanitize' ),
 				'auth_callback'     => static function ( $allowed, $meta_key, $post_id ): bool {
 					unset( $allowed, $meta_key );
 
-					return current_user_can( 'edit_post', (int) $post_id );
+					return current_user_can( Domain_Map::CAPABILITY ) && current_user_can( 'edit_post', (int) $post_id );
 				},
 			)
 		);
+	}
+
+	/**
+	 * Drops the domain from a REST request of somebody who may not set it.
+	 *
+	 * The block editor sends all meta it knows at once, so refusing the field
+	 * would stop an editor from saving the page at all. Not decided when the
+	 * meta is registered: a user signing in with an application password is
+	 * not known yet on `init`.
+	 *
+	 * @param mixed            $response Response so far, passed through.
+	 * @param array            $handler  Route handler.
+	 * @param \WP_REST_Request $request  The request.
+	 * @return mixed Unchanged response.
+	 */
+	public static function drop_from_request( $response, $handler, $request ) {
+		unset( $handler );
+
+		if ( ! str_starts_with( $request->get_route(), '/wp/v2/pages' ) || current_user_can( Domain_Map::CAPABILITY ) ) {
+			return $response;
+		}
+
+		$meta = $request->get_param( 'meta' );
+
+		if ( is_array( $meta ) && array_key_exists( Domain_Map::META_KEY, $meta ) ) {
+			unset( $meta[ Domain_Map::META_KEY ] );
+			$request->set_param( 'meta', $meta );
+		}
+
+		return $response;
 	}
 
 	/**
@@ -74,6 +105,10 @@ final class Meta_Box {
 	 * @return void
 	 */
 	public static function add_meta_box(): void {
+		if ( ! current_user_can( Domain_Map::CAPABILITY ) ) {
+			return;
+		}
+
 		add_meta_box(
 			self::ID,
 			__( 'Front page for domain', 'ownpremises-multi-domain' ),
@@ -113,7 +148,7 @@ final class Meta_Box {
 		<p class="description">
 			<?php
 			esc_html_e(
-				'Visitors arriving on this domain see this page as the front page. The scheme, a port and any path are stripped; www is covered automatically.',
+				'Visitors arriving on this domain see this page as the front page. The scheme, a port and any path are stripped; www is covered automatically. The address of this site itself is not accepted; its front page is set under Settings → Reading.',
 				'ownpremises-multi-domain'
 			);
 			?>
@@ -140,7 +175,7 @@ final class Meta_Box {
 			return;
 		}
 
-		if ( ! current_user_can( 'edit_post', $post_id ) ) {
+		if ( ! current_user_can( Domain_Map::CAPABILITY ) || ! current_user_can( 'edit_post', $post_id ) ) {
 			return;
 		}
 
@@ -148,6 +183,6 @@ final class Meta_Box {
 			? sanitize_text_field( wp_unslash( (string) $_POST[ Page_List::COLUMN ] ) )
 			: '';
 
-		Domain_Map::assign( $post_id, Domain::sanitize( $raw ) );
+		Domain_Map::assign( $post_id, $raw );
 	}
 }
