@@ -23,9 +23,10 @@ Bericht zum Website-Zustand.txt
 
 # A local checkout of a third-party dependency, kept beside the plugins so the
 # site can run them. Not our code, so it never enters this repository; see
-# baukasten-2fa, which requires it.
+# ownpremises-2fa, which requires it.
 two-factor/
 
 # Test dependencies
 tests/vendor/
 tests/composer.lock
+tests/.phpunit.result.cache

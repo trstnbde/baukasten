@@ -29,6 +29,8 @@ Hiding the link is not access control, so the flag is applied in every layer tha
 | Archives, blog index, search, secondary queries | `pre_get_posts`, `posts_where` |
 | Content and excerpts | `the_content`, `the_content_feed`, `the_excerpt_rss` at `PHP_INT_MAX` |
 | Sitemaps | `wp_sitemaps_posts_query_args` |
+| Previous/next links, `wp_get_archives()` | `get_next_post_where`, `get_previous_post_where`, `getarchives_where` |
+| Comments | `comments_clauses` with its own `cache_domain`, `comment_feed_where`, and a 404 for `/wp/v2/comments/<id>` |
 | REST API | `rest_pre_dispatch` for single items, `rest_{$post_type}_query` for collections |
 
 ## Page caches

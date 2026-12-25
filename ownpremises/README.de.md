@@ -9,7 +9,7 @@ Der Datenschutz-Kern von OwnPremises: einwilligungsbasiertes Blockieren von Drit
 | | |
 |---|---|
 | Benötigt WordPress | 6.5 |
-| Getestet bis | 7.1 |
+| Getestet bis | 7.2 |
 | Benötigt PHP | 8.1 |
 | Lizenz | GPLv2 oder neuer |
 
@@ -41,7 +41,7 @@ Getrennte Plugins, die `Requires Plugins: ownpremises` angeben und einen Tab hin
 
 ## Was der Kern bereitstellt
 
-- **Einen Einstellungsbildschirm mit Tabs** unter *Einstellungen → OwnPremises*. Ein Tab je Funktion und je aktivem Addon, dazu eine Übersicht, die die eingebauten Funktionen und jedes Addon auflistet, das es gibt – aktiv, installiert, aber ausgeschaltet oder gar nicht installiert, jedes mit dem einen Link, der es weiterbringt. Deaktiviere ein Addon, und sein Tab verschwindet mit ihm.
+- **Einen Einstellungsbildschirm mit Tabs** unter *Einstellungen → OwnPremises*. Ein Tab je Funktion und je aktivem Addon, dazu eine Übersicht, die die eingebauten Funktionen und jedes Addon auflistet, das es gibt – aktiv, installiert, aber ausgeschaltet oder gar nicht installiert. Sie ist aufgebaut wie der Plugin-Bildschirm: Addons werden dort einzeln oder gemeinsam aktiviert, deaktiviert und gelöscht, und die fehlenden sind ausgegraut und verlinken auf GitHub. Installieren von dort aus folgt, sobald alle im Plugin-Verzeichnis stehen. Deaktiviere ein Addon, und sein Tab verschwindet mit ihm.
 - **Einen fest eingetragenen Katalog** in `includes/class-catalog.php`. Er ist es, der der Übersicht erlaubt, ein Addon zu nennen, das die Website nicht hat. Ein Addon in die Familie aufzunehmen heißt, dort eine Zeile zu ergänzen; zur Laufzeit wird nichts aus dem Plugin-Verzeichnis geholt.
 - **Die Fähigkeit `manage_baukasten`**, bei der Aktivierung an Administratoren vergeben. Nicht an `manage_options` gebunden, sodass sie delegiert werden kann. Addons können zusätzlich eine Fähigkeit verlangen, die zu ihren Daten passt.
 - **`Baukasten\Admin`-Helfer**, die Addons für ihre eigenen Formulare nutzen: `page_url()`, `add_notice()` und `redirect_to_tab()`.

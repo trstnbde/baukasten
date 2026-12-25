@@ -27,6 +27,7 @@ tests_add_filter(
 		require_once $plugins . 'contact-form-7/wp-contact-form-7.php';
 		require_once $plugins . 'flamingo/flamingo.php';
 		require_once $plugins . 'ownpremises/ownpremises.php';
+		require_once $plugins . 'ownpremises-2fa/ownpremises-2fa.php';
 		require_once $plugins . 'ownpremises-business-cards/ownpremises-business-cards.php';
 		require_once $plugins . 'ownpremises-form-privacy/ownpremises-form-privacy.php';
 		require_once $plugins . 'ownpremises-new-tab/ownpremises-new-tab.php';

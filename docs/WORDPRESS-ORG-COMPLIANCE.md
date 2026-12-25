@@ -60,7 +60,7 @@ php bin/check-release.php --zips     # plus the archives in build/: size, one fo
 vendor/bin/phpcs                     # per plugin: WordPress Coding Standards
 ```
 
-CI runs PHPCS per plugin, the release checks, `php -l` on PHP 8.0 to 8.4 and the integration tests in `wp-env`.
+CI runs PHPCS per plugin, the release checks, `php -l` on PHP 8.1 to 8.4 and the integration tests in `wp-env`.
 
 ## Before submitting
 

@@ -13,6 +13,8 @@
 		"./baukasten-artifact-editor"
 	],
 	"mappings": {
-		"wp-content/baukasten-tests": "./tests"
+		"wp-content/baukasten-tests": "./tests",
+		"wp-content/plugins/ownpremises-2fa": "./ownpremises-2fa",
+		"wp-content/plugins/ownpremises-multi-domain": "./ownpremises-multi-domain"
 	}
 }

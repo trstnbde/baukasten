@@ -107,4 +107,28 @@ class ContentVisibilityTest extends WP_UnitTestCase {
 
 		$this->assertSame( $this->post_id, Frontend_Guard::guard_oembed( $this->post_id ) );
 	}
+
+	/**
+	 * Titles of private entries stay out of the links to neighbouring posts and out of the archive list.
+	 */
+	public function test_neighbours_and_archives_skip_private_entries(): void {
+		$first  = self::factory()->post->create( array( 'post_date' => '2026-01-01 10:00:00' ) );
+		$hidden = self::factory()->post->create( array( 'post_date' => '2026-01-02 10:00:00', 'post_title' => 'Hidden title' ) );
+		$last   = self::factory()->post->create( array( 'post_date' => '2026-01-03 10:00:00' ) );
+
+		\Baukasten\ContentVisibility\Visibility::set( $first, 'public' );
+		\Baukasten\ContentVisibility\Visibility::set( $hidden, 'private' );
+		\Baukasten\ContentVisibility\Visibility::set( $last, 'public' );
+
+		$GLOBALS['post'] = get_post( $first );
+		$archive         = array( 'type' => 'postbypost', 'echo' => 0 );
+
+		wp_set_current_user( self::factory()->user->create() );
+		$this->assertSame( $hidden, get_adjacent_post( false, '', false )->ID );
+		$this->assertStringContainsString( 'Hidden title', wp_get_archives( $archive ) );
+
+		wp_set_current_user( 0 );
+		$this->assertSame( $last, get_adjacent_post( false, '', false )->ID );
+		$this->assertStringNotContainsString( 'Hidden title', wp_get_archives( $archive ) );
+	}
 }

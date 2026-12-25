@@ -24,7 +24,8 @@ function baukasten_business_cards_uninstall_site() {
 	$baukasten_bc_cards = get_posts(
 		array(
 			'post_type'              => 'baukasten_card',
-			'post_status'            => 'any',
+			// 'any' alone leaves the trash behind.
+			'post_status'            => array( 'any', 'trash' ),
 			'numberposts'            => -1,
 			'fields'                 => 'ids',
 			'update_post_meta_cache' => false,
