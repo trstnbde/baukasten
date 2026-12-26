@@ -30,3 +30,7 @@ two-factor/
 tests/vendor/
 tests/composer.lock
 tests/.phpunit.result.cache
+
+# Notes and access data for local Claude Code sessions only
+CLAUDE.md
+CLAUDE.local.md
