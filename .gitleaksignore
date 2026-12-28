@@ -1,0 +1,3 @@
+# Fehlalarme: fester Namensvorsatz für den Transient des Anmelde-Ratenlimits, kein Schlüssel.
+7b858b0fe112663a943b71d311de682138519e4b:baukasten-2fa/includes/class-rest-controller.php:generic-api-key:303
+7f7e2ba6f313eebdfa6377cf83be69ae4a29ca51:ownpremises-2fa/includes/class-rest-controller.php:generic-api-key:301

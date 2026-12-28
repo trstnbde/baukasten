@@ -34,3 +34,19 @@ tests/.phpunit.result.cache
 # Notes and access data for local Claude Code sessions only
 CLAUDE.md
 CLAUDE.local.md
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.kdbx
+*.pem
+*.key
+keys.txt
+
+# Claude Code, personal
+.claude/settings.local.json
+
+# Coverage and bundles
+dist/
+coverage/

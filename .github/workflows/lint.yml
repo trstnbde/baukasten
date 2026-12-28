@@ -63,11 +63,17 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.1'
-          extensions: mbstring
+          extensions: mbstring, zip
           coverage: none
 
       - name: Check every plugin and the theme
         run: php bin/check-release.php
+
+      - name: Build every archive
+        run: php bin/build.php --all
+
+      - name: Check the archives
+        run: php bin/check-release.php --zips
 
   php-syntax:
     name: PHP syntax (${{ matrix.php }})
