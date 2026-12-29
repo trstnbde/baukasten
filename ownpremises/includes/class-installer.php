@@ -72,6 +72,10 @@ final class Installer {
 	 * @return void
 	 */
 	public static function activate(): void {
+		// Data stored under the former name moves first; otherwise the defaults
+		// below would take the place of the site's own settings.
+		Rename::maybe_run();
+
 		add_option( self::OPTION_SETTINGS, self::default_settings(), '', false );
 
 		update_option( self::OPTION_VERSION, VERSION, false );

@@ -289,6 +289,25 @@ final class Rename {
 			$has_from = $from === $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $from ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			$has_to   = $to === $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $to ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 
+			if ( $has_from && $has_to ) {
+				// An empty current table next to a former one with rows was created
+				// by an activation that ran before the move: the former one wins.
+				// A former table that is empty, recreated by a former plugin still
+				// active, is dropped.
+				$rows_from = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i', $from ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				$rows_to   = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i', $to ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+
+				if ( 0 === $rows_from ) {
+					$wpdb->query( $wpdb->prepare( 'DROP TABLE %i', $from ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange
+					continue;
+				}
+
+				if ( 0 === $rows_to ) {
+					$wpdb->query( $wpdb->prepare( 'DROP TABLE %i', $to ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange
+					$has_to = false;
+				}
+			}
+
 			if ( $has_from && ! $has_to ) {
 				$wpdb->query( $wpdb->prepare( 'RENAME TABLE %i TO %i', $from, $to ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange
 			}

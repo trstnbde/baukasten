@@ -182,4 +182,21 @@ class RenameTest extends WP_UnitTestCase {
 		$this->assertFalse( get_option( 'theme_mods_baukasten-tt5-fork' ) );
 		$this->assertStringContainsString( '"slug":"ownpremises-tt5-fork/hero"', get_post_field( 'post_content', $page ) );
 	}
+	/**
+	 * Activating the core over a site that still has the former plugin keeps
+	 * the site's settings: the move runs before the defaults are added.
+	 */
+	public function test_activation_moves_before_adding_defaults(): void {
+		delete_option( Rename::DONE );
+		delete_option( 'ownpremises_page_for_terms' );
+		delete_option( 'ownpremises_login_slug' );
+		add_option( 'baukasten_page_for_terms', 2 );
+		add_option( 'baukasten_login_slug', 'anmelden' );
+
+		\OwnPremises\Installer::activate();
+
+		$this->assertSame( 2, (int) get_option( 'ownpremises_page_for_terms' ) );
+		$this->assertSame( 'anmelden', get_option( 'ownpremises_login_slug' ) );
+		$this->assertFalse( get_option( 'baukasten_login_slug' ) );
+	}
 }
