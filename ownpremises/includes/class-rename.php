@@ -31,6 +31,12 @@ final class Rename {
 	const DONE = 'ownpremises_renamed';
 
 	/**
+	 * Transient that spaces out the check for names written again by addons
+	 * that are not updated yet.
+	 */
+	const CHECKED = 'ownpremises_rename_checked';
+
+	/**
 	 * The former and the current word, in every spelling that was stored.
 	 */
 	const OLD = 'baukasten';
@@ -107,17 +113,25 @@ final class Rename {
 
 	/**
 	 * Runs the move once per site, before anything installs under the new
-	 * names.
+	 * names, and switches the theme as soon as its new folder is there.
 	 *
 	 * @return void
 	 */
 	public static function maybe_run(): void {
-		if ( get_option( self::DONE ) ) {
-			return;
-		}
+		if ( ! get_option( self::DONE ) ) {
+			self::run();
+			update_option( self::DONE, VERSION, true );
+			set_transient( self::CHECKED, 1, HOUR_IN_SECONDS );
+		} elseif ( false === get_transient( self::CHECKED ) ) {
+			// An addon updated after the core writes its former names until it
+			// is updated too; those are moved here, at most once an hour.
+			if ( self::leftovers() ) {
+				self::run();
+			}
 
-		self::run();
-		update_option( self::DONE, VERSION, true );
+			set_transient( self::CHECKED, 1, HOUR_IN_SECONDS );
+		}
+		self::maybe_switch_theme();
 	}
 
 	/**
@@ -136,9 +150,34 @@ final class Rename {
 		self::move_capability();
 		self::move_cron();
 		self::move_uploads();
-		self::move_theme();
 
 		wp_cache_flush();
+	}
+
+	/**
+	 * Whether anything still carries a former name: options, the card post
+	 * type, or a scheduled task.
+	 *
+	 * @return bool True when another run is needed.
+	 */
+	private static function leftovers(): bool {
+		global $wpdb;
+
+		foreach ( array_keys( self::CRON ) as $old ) {
+			if ( wp_next_scheduled( $old ) ) {
+				return true;
+			}
+		}
+
+		$names = $wpdb->get_col( $wpdb->prepare( 'SELECT option_name FROM %i WHERE option_name LIKE %s LIMIT 50', $wpdb->options, $wpdb->esc_like( self::OLD . '_' ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+
+		foreach ( (array) $names as $name ) {
+			if ( ! self::skipped( (string) $name ) ) {
+				return true;
+			}
+		}
+
+		return (bool) $wpdb->get_var( $wpdb->prepare( 'SELECT ID FROM %i WHERE post_type = %s LIMIT 1', $wpdb->posts, 'baukasten_card' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 	}
 
 	/**
@@ -168,7 +207,7 @@ final class Rename {
 	}
 
 	/**
-	 * Options `baukasten_*` and the theme's `theme_mods_baukasten-tt5-fork`.
+	 * Options `baukasten_*`. The theme's own options move when it is switched.
 	 *
 	 * @return void
 	 */
@@ -177,10 +216,9 @@ final class Rename {
 
 		$names = $wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			$wpdb->prepare(
-				'SELECT option_name FROM %i WHERE option_name LIKE %s OR option_name = %s',
+				'SELECT option_name FROM %i WHERE option_name LIKE %s',
 				$wpdb->options,
-				$wpdb->esc_like( self::OLD . '_' ) . '%',
-				'theme_mods_' . self::THEME[0]
+				$wpdb->esc_like( self::OLD . '_' ) . '%'
 			)
 		);
 
@@ -258,8 +296,7 @@ final class Rename {
 	}
 
 	/**
-	 * Post type `baukasten_card`, and the theme's slug in saved content:
-	 * pattern references, block bindings and Site Editor templates.
+	 * Post type `baukasten_card`, and Business Cards' mail tags in Contact Form 7.
 	 *
 	 * @return void
 	 */
@@ -267,28 +304,6 @@ final class Rename {
 		global $wpdb;
 
 		$wpdb->update( $wpdb->posts, array( 'post_type' => 'ownpremises_card' ), array( 'post_type' => 'baukasten_card' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-
-		$replacements = array(
-			self::THEME[0]                          => self::THEME[1],
-			str_replace( '-', '_', self::THEME[0] ) => str_replace( '-', '_', self::THEME[1] ),
-		);
-
-		foreach ( $replacements as $old => $new ) {
-			foreach ( array( 'post_content', 'post_name' ) as $column ) {
-				$wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-					$wpdb->prepare(
-						'UPDATE %i SET %i = REPLACE( %i, %s, %s ) WHERE %i LIKE %s',
-						$wpdb->posts,
-						$column,
-						$column,
-						$old,
-						$new,
-						$column,
-						'%' . $wpdb->esc_like( $old ) . '%'
-					)
-				);
-			}
-		}
 
 		// Business Cards' mail tags in Contact Form 7 forms.
 		$forms = $wpdb->get_col( $wpdb->prepare( 'SELECT ID FROM %i WHERE post_type = %s', $wpdb->posts, 'wpcf7_contact_form' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
@@ -300,20 +315,6 @@ final class Rename {
 			$wpdb->query( $wpdb->prepare( "UPDATE %i SET post_content = REPLACE( post_content, %s, %s ) WHERE ID IN ( $ids )", $wpdb->posts, self::MAIL_TAG[0], self::MAIL_TAG[1] ) );
 			$wpdb->query( $wpdb->prepare( "UPDATE %i SET meta_value = REPLACE( meta_value, %s, %s ) WHERE post_id IN ( $ids )", $wpdb->postmeta, self::MAIL_TAG[0], self::MAIL_TAG[1] ) );
 			// phpcs:enable
-		}
-
-		// The theme's Site Editor templates and global styles belong to it by term.
-		$term = get_term_by( 'slug', self::THEME[0], 'wp_theme' );
-
-		if ( $term instanceof \WP_Term && ! term_exists( self::THEME[1], 'wp_theme' ) ) {
-			wp_update_term(
-				$term->term_id,
-				'wp_theme',
-				array(
-					'slug' => self::THEME[1],
-					'name' => self::THEME[1],
-				)
-			);
 		}
 	}
 
@@ -403,13 +404,24 @@ final class Rename {
 	}
 
 	/**
-	 * Unschedules the former hooks; each plugin schedules its task again
-	 * under the current name on the next request.
+	 * Moves each scheduled task to its current hook, with the same next run and
+	 * interval, then removes the former one. Some tasks are only scheduled on
+	 * install, so dropping them would lose them.
 	 *
 	 * @return void
 	 */
 	private static function move_cron(): void {
-		foreach ( array_keys( self::CRON ) as $old ) {
+		foreach ( self::CRON as $old => $new ) {
+			$event = wp_get_scheduled_event( $old );
+
+			if ( false !== $event && ! wp_next_scheduled( $new ) ) {
+				if ( $event->schedule ) {
+					wp_schedule_event( (int) $event->timestamp, (string) $event->schedule, $new );
+				} else {
+					wp_schedule_single_event( (int) $event->timestamp, $new );
+				}
+			}
+
 			wp_clear_scheduled_hook( $old );
 		}
 	}
@@ -436,12 +448,18 @@ final class Rename {
 	}
 
 	/**
-	 * Switches to the renamed theme folder where the former one is active and
-	 * the new one is installed. Its customizations moved with the options.
+	 * Switches from the theme's former folder to the new one, as soon as the
+	 * former one is active and the new one is installed.
+	 *
+	 * Runs on every request until then, so the order of installing core and
+	 * theme does not matter. Until the switch the former theme keeps its
+	 * customizations; on the switch they move along with the Site Editor's
+	 * templates and styles (tied to the folder by the `wp_theme` term) and the
+	 * theme's slug in saved content (pattern references, block bindings).
 	 *
 	 * @return void
 	 */
-	private static function move_theme(): void {
+	public static function maybe_switch_theme(): void {
 		if ( get_option( 'stylesheet' ) !== self::THEME[0] && get_option( 'template' ) !== self::THEME[0] ) {
 			return;
 		}
@@ -452,6 +470,51 @@ final class Rename {
 			return;
 		}
 
+		global $wpdb;
+
+		$mods = get_option( 'theme_mods_' . self::THEME[0] );
+
+		if ( false !== $mods && false === get_option( 'theme_mods_' . self::THEME[1] ) ) {
+			add_option( 'theme_mods_' . self::THEME[1], $mods );
+		}
+
+		delete_option( 'theme_mods_' . self::THEME[0] );
+
+		$term = get_term_by( 'slug', self::THEME[0], 'wp_theme' );
+
+		if ( $term instanceof \WP_Term && ! term_exists( self::THEME[1], 'wp_theme' ) ) {
+			wp_update_term(
+				$term->term_id,
+				'wp_theme',
+				array(
+					'slug' => self::THEME[1],
+					'name' => self::THEME[1],
+				)
+			);
+		}
+
+		$replacements = array(
+			self::THEME[0]                          => self::THEME[1],
+			str_replace( '-', '_', self::THEME[0] ) => str_replace( '-', '_', self::THEME[1] ),
+		);
+
+		foreach ( $replacements as $old => $new ) {
+			foreach ( array( 'post_content', 'post_name' ) as $column ) {
+				$wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+					$wpdb->prepare(
+						'UPDATE %i SET %i = REPLACE( %i, %s, %s ) WHERE %i LIKE %s',
+						$wpdb->posts,
+						$column,
+						$column,
+						$old,
+						$new,
+						$column,
+						'%' . $wpdb->esc_like( $old ) . '%'
+					)
+				);
+			}
+		}
+
 		foreach ( array( 'stylesheet', 'template' ) as $option ) {
 			if ( get_option( $option ) === self::THEME[0] ) {
 				update_option( $option, self::THEME[1] );
@@ -459,6 +522,7 @@ final class Rename {
 		}
 
 		update_option( 'current_theme', $theme->get( 'Name' ) );
+		wp_cache_flush();
 	}
 
 	/**

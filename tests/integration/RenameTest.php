@@ -67,7 +67,7 @@ class RenameTest extends WP_UnitTestCase {
 		$this->assertSame( 42, (int) get_option( 'ownpremises_page_for_terms' ) );
 		$this->assertFalse( get_option( 'baukasten_page_for_terms' ) );
 		$this->assertSame( 'CHF', get_option( 'baukasten_wishlist_currency' ), 'Wunschliste moves its own options.' );
-		$this->assertSame( array( 'custom_logo' => 7 ), get_option( 'theme_mods_ownpremises-tt5-fork' ) );
+		$this->assertSame( array( 'custom_logo' => 7 ), get_option( 'theme_mods_baukasten-tt5-fork' ), 'Theme options move only on the switch.' );
 		$this->assertFalse( get_transient( 'baukasten_login_rl_abc' ) );
 
 		$this->assertSame( 'ownpremises_card', get_post_type( $card ) );
@@ -76,7 +76,7 @@ class RenameTest extends WP_UnitTestCase {
 		$this->assertSame( 'private', get_post_meta( $page, '_ownpremises_visibility', true ) );
 
 		$content = get_post_field( 'post_content', $page );
-		$this->assertStringContainsString( '"slug":"ownpremises-tt5-fork/hero"', $content );
+		$this->assertStringContainsString( '"slug":"baukasten-tt5-fork/hero"', $content, 'The theme slug changes only on the switch.' );
 		$this->assertStringContainsString( 'Ein Baukasten aus Holz.', $content, 'Text of the site is left alone.' );
 
 		$this->assertSame( 'To: [_opbc_card_email]', get_post_field( 'post_content', $form ) );
@@ -144,5 +144,42 @@ class RenameTest extends WP_UnitTestCase {
 
 		add_filter( 'query', array( $this, '_create_temporary_tables' ) );
 		add_filter( 'query', array( $this, '_drop_temporary_tables' ) );
+	}
+	/**
+	 * Without the new theme folder nothing about the theme changes; once it is
+	 * installed, the switch takes customizations, templates and content along.
+	 */
+	public function test_switches_the_theme_only_when_the_new_folder_exists(): void {
+		$root = get_temp_dir() . 'op-themes-' . wp_generate_password( 6, false );
+		wp_mkdir_p( $root . '/baukasten-tt5-fork' );
+		file_put_contents( $root . '/baukasten-tt5-fork/style.css', "/*\nTheme Name: Former\n*/" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+		file_put_contents( $root . '/baukasten-tt5-fork/index.php', '<?php' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+		register_theme_directory( $root );
+		search_theme_directories( true );
+
+		update_option( 'stylesheet', 'baukasten-tt5-fork' );
+		update_option( 'template', 'baukasten-tt5-fork' );
+		update_option( 'theme_mods_baukasten-tt5-fork', array( 'background_color' => 'abcdef' ) );
+		delete_option( 'theme_mods_ownpremises-tt5-fork' );
+		$page = self::factory()->post->create( array( 'post_type' => 'page', 'post_content' => '<!-- wp:pattern {"slug":"baukasten-tt5-fork/hero"} /-->' ) );
+
+		Rename::maybe_switch_theme();
+		$this->assertSame( 'baukasten-tt5-fork', get_option( 'stylesheet' ), 'No new folder yet: nothing switches.' );
+		$this->assertSame( array( 'background_color' => 'abcdef' ), get_option( 'theme_mods_baukasten-tt5-fork' ) );
+
+		wp_mkdir_p( $root . '/ownpremises-tt5-fork' );
+		file_put_contents( $root . '/ownpremises-tt5-fork/style.css', "/*\nTheme Name: OwnPremises Theme: TT5 Fork\n*/" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+		file_put_contents( $root . '/ownpremises-tt5-fork/index.php', '<?php' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+		search_theme_directories( true );
+		wp_clean_themes_cache();
+
+		Rename::maybe_switch_theme();
+		clean_post_cache( $page );
+
+		$this->assertSame( 'ownpremises-tt5-fork', get_option( 'stylesheet' ) );
+		$this->assertSame( 'ownpremises-tt5-fork', get_option( 'template' ) );
+		$this->assertSame( array( 'background_color' => 'abcdef' ), get_option( 'theme_mods_ownpremises-tt5-fork' ) );
+		$this->assertFalse( get_option( 'theme_mods_baukasten-tt5-fork' ) );
+		$this->assertStringContainsString( '"slug":"ownpremises-tt5-fork/hero"', get_post_field( 'post_content', $page ) );
 	}
 }
