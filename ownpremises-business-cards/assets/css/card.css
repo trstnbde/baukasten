@@ -12,15 +12,15 @@
  *
  * A note on the `.bkbc ` prefixes further down: `.bkbc a` is one class plus one
  * element, which outranks a bare component class, so an unprefixed
- * `.bkbc-button { color: … }` loses to it and every button comes out
+ * `.opbc-button { color: … }` loses to it and every button comes out
  * accent-on-accent — that is, invisible.
  */
 
 /* ══════════════════════════════════════════════════ tokens and the two grounds
  *
  * A skin owns a light ground and a dark ground and says which of the two it
- * starts from; the document carries the design under [data-bkbc-skin] and that
- * starting point under [data-bkbc-default]. What follows picks one of the two
+ * starts from; the document carries the design under [data-opbc-skin] and that
+ * starting point under [data-opbc-default]. What follows picks one of the two
  * pairs, in four rules whose order is the whole design:
  *
  *   1  light, for everyone
@@ -34,7 +34,7 @@
  * order decides, which is exactly the priority wanted, so no `!important` and no
  * selector padding is needed. Rule 4 is one higher because of its `:not()`, and
  * that is harmless — the `:not()` excludes the only case rule 5 would have had
- * to win, and its `[data-bkbc-scheme="system"]` excludes rule 3's.
+ * to win, and its `[data-opbc-scheme="system"]` excludes rule 3's.
  *
  * The values below are a safety net, not the design — they are what a card falls
  * back to if its skin file failed to load, so it is still legible rather than
@@ -42,57 +42,57 @@
  */
 
 :root {
-	--bkbc-edge: clamp(20px, 6vw, 48px);
+	--opbc-edge: clamp(20px, 6vw, 48px);
 
-	--bkbc-light-bg: #f3f2f2;
-	--bkbc-light-surface: #eae9e9;
-	--bkbc-light-text: #201e1d;
-	--bkbc-light-divider: rgba(32, 30, 29, 0.4);
+	--opbc-light-bg: #f3f2f2;
+	--opbc-light-surface: #eae9e9;
+	--opbc-light-text: #201e1d;
+	--opbc-light-divider: rgba(32, 30, 29, 0.4);
 
-	--bkbc-dark-bg: #2d2b2b;
-	--bkbc-dark-surface: #444141;
-	--bkbc-dark-text: #f8f4f4;
-	--bkbc-dark-divider: rgba(248, 244, 244, 0.4);
+	--opbc-dark-bg: #2d2b2b;
+	--opbc-dark-surface: #444141;
+	--opbc-dark-text: #f8f4f4;
+	--opbc-dark-divider: rgba(248, 244, 244, 0.4);
 
-	--bkbc-accent: #2f55d4;
-	--bkbc-accent-strong: #23409f;
-	--bkbc-accent-soft: rgba(47, 85, 212, 0.12);
-	--bkbc-on-accent: #ffffff;
+	--opbc-accent: #2f55d4;
+	--opbc-accent-strong: #23409f;
+	--opbc-accent-soft: rgba(47, 85, 212, 0.12);
+	--opbc-on-accent: #ffffff;
 
-	--bkbc-font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
-	--bkbc-font-heading: system-ui, -apple-system, "Segoe UI", sans-serif;
-	--bkbc-font-heading-weight: 700;
+	--opbc-font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+	--opbc-font-heading: system-ui, -apple-system, "Segoe UI", sans-serif;
+	--opbc-font-heading-weight: 700;
 
-	--bkbc-space-1: 4px;
-	--bkbc-space-2: 8px;
-	--bkbc-space-3: 12px;
-	--bkbc-space-4: 16px;
-	--bkbc-space-6: 24px;
-	--bkbc-space-8: 32px;
+	--opbc-space-1: 4px;
+	--opbc-space-2: 8px;
+	--opbc-space-3: 12px;
+	--opbc-space-4: 16px;
+	--opbc-space-6: 24px;
+	--opbc-space-8: 32px;
 
-	--bkbc-radius-sm: 0px;
-	--bkbc-radius-md: 0px;
-	--bkbc-radius-lg: 0px;
-	--bkbc-avatar-radius: 0px;
+	--opbc-radius-sm: 0px;
+	--opbc-radius-md: 0px;
+	--opbc-radius-lg: 0px;
+	--opbc-avatar-radius: 0px;
 
-	--bkbc-shadow: 0 1px 2px rgba(16, 20, 28, 0.06), 0 16px 40px rgba(16, 20, 28, 0.12);
+	--opbc-shadow: 0 1px 2px rgba(16, 20, 28, 0.06), 0 16px 40px rgba(16, 20, 28, 0.12);
 
 	color-scheme: light;
 
-	--bkbc-bg: var(--bkbc-light-bg);
-	--bkbc-surface: var(--bkbc-light-surface);
-	--bkbc-text: var(--bkbc-light-text);
-	--bkbc-divider: var(--bkbc-light-divider);
+	--opbc-bg: var(--opbc-light-bg);
+	--opbc-surface: var(--opbc-light-surface);
+	--opbc-text: var(--opbc-light-text);
+	--opbc-divider: var(--opbc-light-divider);
 }
 
 /* 2 — a design that starts dark. */
-:root[data-bkbc-default="dark"] {
+:root[data-opbc-default="dark"] {
 	color-scheme: dark;
 
-	--bkbc-bg: var(--bkbc-dark-bg);
-	--bkbc-surface: var(--bkbc-dark-surface);
-	--bkbc-text: var(--bkbc-dark-text);
-	--bkbc-divider: var(--bkbc-dark-divider);
+	--opbc-bg: var(--opbc-dark-bg);
+	--opbc-surface: var(--opbc-dark-surface);
+	--opbc-text: var(--opbc-dark-text);
+	--opbc-divider: var(--opbc-dark-divider);
 }
 
 /* 3 — a card pinned to one of the two.
@@ -101,22 +101,22 @@
    head has already written `data-theme` and rule 5 says the same thing; without
    it, this is the only thing that honours the setting, and a card pinned to dark
    would otherwise come out light on a light phone. */
-:root[data-bkbc-scheme="light"] {
+:root[data-opbc-scheme="light"] {
 	color-scheme: light;
 
-	--bkbc-bg: var(--bkbc-light-bg);
-	--bkbc-surface: var(--bkbc-light-surface);
-	--bkbc-text: var(--bkbc-light-text);
-	--bkbc-divider: var(--bkbc-light-divider);
+	--opbc-bg: var(--opbc-light-bg);
+	--opbc-surface: var(--opbc-light-surface);
+	--opbc-text: var(--opbc-light-text);
+	--opbc-divider: var(--opbc-light-divider);
 }
 
-:root[data-bkbc-scheme="dark"] {
+:root[data-opbc-scheme="dark"] {
 	color-scheme: dark;
 
-	--bkbc-bg: var(--bkbc-dark-bg);
-	--bkbc-surface: var(--bkbc-dark-surface);
-	--bkbc-text: var(--bkbc-dark-text);
-	--bkbc-divider: var(--bkbc-dark-divider);
+	--opbc-bg: var(--opbc-dark-bg);
+	--opbc-surface: var(--opbc-dark-surface);
+	--opbc-text: var(--opbc-dark-text);
+	--opbc-divider: var(--opbc-dark-divider);
 }
 
 /* 4 — the reader's own setting, for a card that was left on "follow the reader"
@@ -126,13 +126,13 @@
    design, like a poster's ink, and the switch is there for anyone who disagrees. */
 @media (prefers-color-scheme: dark) {
 
-	:root[data-bkbc-scheme="system"]:not([data-theme="light"]) {
+	:root[data-opbc-scheme="system"]:not([data-theme="light"]) {
 		color-scheme: dark;
 
-		--bkbc-bg: var(--bkbc-dark-bg);
-		--bkbc-surface: var(--bkbc-dark-surface);
-		--bkbc-text: var(--bkbc-dark-text);
-		--bkbc-divider: var(--bkbc-dark-divider);
+		--opbc-bg: var(--opbc-dark-bg);
+		--opbc-surface: var(--opbc-dark-surface);
+		--opbc-text: var(--opbc-dark-text);
+		--opbc-divider: var(--opbc-dark-divider);
 	}
 }
 
@@ -140,28 +140,28 @@
 :root[data-theme="light"] {
 	color-scheme: light;
 
-	--bkbc-bg: var(--bkbc-light-bg);
-	--bkbc-surface: var(--bkbc-light-surface);
-	--bkbc-text: var(--bkbc-light-text);
-	--bkbc-divider: var(--bkbc-light-divider);
+	--opbc-bg: var(--opbc-light-bg);
+	--opbc-surface: var(--opbc-light-surface);
+	--opbc-text: var(--opbc-light-text);
+	--opbc-divider: var(--opbc-light-divider);
 }
 
 :root[data-theme="dark"] {
 	color-scheme: dark;
 
-	--bkbc-bg: var(--bkbc-dark-bg);
-	--bkbc-surface: var(--bkbc-dark-surface);
-	--bkbc-text: var(--bkbc-dark-text);
-	--bkbc-divider: var(--bkbc-dark-divider);
+	--opbc-bg: var(--opbc-dark-bg);
+	--opbc-surface: var(--opbc-dark-surface);
+	--opbc-text: var(--opbc-dark-text);
+	--opbc-divider: var(--opbc-dark-divider);
 }
 
 /* ══════════════════════════════════════════════════════════════════════ shell */
 
 body.bkbc {
 	margin: 0;
-	background: var(--bkbc-bg);
-	color: var(--bkbc-text);
-	font-family: var(--bkbc-font-body);
+	background: var(--opbc-bg);
+	color: var(--opbc-text);
+	font-family: var(--opbc-font-body);
 	font-size: 15px;
 	line-height: 1.55;
 	-webkit-text-size-adjust: 100%;
@@ -180,7 +180,7 @@ body.bkbc {
 }
 
 .bkbc a {
-	color: var(--bkbc-accent);
+	color: var(--opbc-accent);
 	text-decoration: none;
 	text-underline-offset: 3px;
 }
@@ -195,14 +195,14 @@ body.bkbc {
 }
 
 .bkbc :focus-visible {
-	outline: 2px solid var(--bkbc-accent);
+	outline: 2px solid var(--opbc-accent);
 	outline-offset: 2px;
 }
 
 .bkbc h1,
 .bkbc h2 {
-	font-family: var(--bkbc-font-heading);
-	font-weight: var(--bkbc-font-heading-weight);
+	font-family: var(--opbc-font-heading);
+	font-weight: var(--opbc-font-heading-weight);
 	line-height: 1.12;
 	letter-spacing: -0.015em;
 	margin: 0;
@@ -221,7 +221,7 @@ body.bkbc {
 	border: 0;
 }
 
-.bkbc-stage {
+.opbc-stage {
 	min-height: 100vh;
 	display: flex;
 	justify-content: center;
@@ -230,43 +230,43 @@ body.bkbc {
 
 @supports (min-height: 100dvh) {
 
-	.bkbc-stage {
+	.opbc-stage {
 		min-height: 100dvh;
 	}
 }
 
-.bkbc-card {
+.opbc-card {
 	position: relative;
 	width: 100%;
 	max-width: 640px;
 	display: flex;
 	flex-direction: column;
-	background: var(--bkbc-bg);
-	padding-bottom: var(--bkbc-space-8);
+	background: var(--opbc-bg);
+	padding-bottom: var(--opbc-space-8);
 }
 
-.bkbc-body {
+.opbc-body {
 	display: flex;
 	flex-direction: column;
-	padding: 0 var(--bkbc-edge);
+	padding: 0 var(--opbc-edge);
 }
 
-.bkbc-section {
+.opbc-section {
 	margin: 0;
 	padding: 0;
 }
 
 /* A full line of air under a heading, not a nudge: the heading introduces what
-   follows, and at var(--bkbc-space-2) it read as part of it.
+   follows, and at var(--opbc-space-2) it read as part of it.
 
    Prefixed with `.bkbc ` because `.bkbc h2` above is one class plus one element
    and would otherwise win — the same trap this file's header warns about. */
-.bkbc .bkbc-section__title {
+.bkbc .opbc-section__title {
 	font-size: 20px;
-	margin: 0 0 var(--bkbc-space-6);
+	margin: 0 0 var(--opbc-space-6);
 }
 
-.bkbc-icon {
+.opbc-icon {
 	width: 18px;
 	height: 18px;
 	flex: 0 0 auto;
@@ -274,37 +274,37 @@ body.bkbc {
 
 /* ═════════════════════════════════════════════════════════ banner and tools */
 
-.bkbc-banner {
+.opbc-banner {
 	position: relative;
 	width: 100%;
 	height: clamp(160px, 28vw, 240px);
 }
 
-.bkbc-banner--empty {
+.opbc-banner--empty {
 	height: auto;
 	min-height: 56px;
 }
 
-.bkbc-banner__media,
-.bkbc-banner__media img {
+.opbc-banner__media,
+.opbc-banner__media img {
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
 }
 
-.bkbc-tools {
+.opbc-tools {
 	position: absolute;
-	inset: var(--bkbc-space-3) var(--bkbc-edge) auto auto;
+	inset: var(--opbc-space-3) var(--opbc-edge) auto auto;
 	z-index: 3;
 	display: flex;
-	gap: var(--bkbc-space-2);
+	gap: var(--opbc-space-2);
 }
 
 /*
  * Hard-coded on purpose, and not a token: these sit on an arbitrary photograph,
  * and a themed pair would disappear against a light banner in light mode.
  */
-.bkbc-tools__button {
+.opbc-tools__button {
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -312,57 +312,57 @@ body.bkbc {
 	height: 40px;
 	padding: 0;
 	border: none;
-	border-radius: var(--bkbc-radius-md);
+	border-radius: var(--opbc-radius-md);
 	background: rgba(0, 0, 0, 0.55);
 	color: #ffffff;
 	cursor: pointer;
 }
 
-.bkbc-tools__button:hover {
+.opbc-tools__button:hover {
 	background: rgba(0, 0, 0, 0.72);
 }
 
 /* ══════════════════════════════════════════════════════ avatar and identity */
 
-.bkbc-avatar {
+.opbc-avatar {
 	position: relative;
 	z-index: 2;
 	width: 112px;
 	height: 112px;
-	margin: -56px 0 0 var(--bkbc-edge);
-	border: 4px solid var(--bkbc-bg);
-	border-radius: var(--bkbc-avatar-radius);
+	margin: -56px 0 0 var(--opbc-edge);
+	border: 4px solid var(--opbc-bg);
+	border-radius: var(--opbc-avatar-radius);
 	overflow: hidden;
-	background: var(--bkbc-surface);
+	background: var(--opbc-surface);
 }
 
-.bkbc-avatar__image {
+.opbc-avatar__image {
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
 }
 
-.bkbc-banner--empty + .bkbc-body .bkbc-avatar,
-.bkbc-card > .bkbc-body:first-child .bkbc-avatar {
-	margin-top: var(--bkbc-space-4);
+.opbc-banner--empty + .opbc-body .opbc-avatar,
+.opbc-card > .opbc-body:first-child .opbc-avatar {
+	margin-top: var(--opbc-space-4);
 }
 
-.bkbc-identity {
-	padding-top: var(--bkbc-space-3);
+.opbc-identity {
+	padding-top: var(--opbc-space-3);
 }
 
-.bkbc-identity__name {
+.opbc-identity__name {
 	font-size: clamp(28px, 5.5vw, 38px);
 }
 
-.bkbc-identity__position {
+.opbc-identity__position {
 	margin: 6px 0 0;
 	font-size: 16px;
 	font-weight: 600;
-	color: var(--bkbc-accent-strong);
+	color: var(--opbc-accent-strong);
 }
 
-.bkbc-identity__company {
+.opbc-identity__company {
 	margin: 2px 0 0;
 	font-size: 15px;
 	opacity: 0.75;
@@ -370,82 +370,82 @@ body.bkbc {
 
 /* ═════════════════════════════════════════════════════════════════ buttons */
 
-.bkbc .bkbc-button {
+.bkbc .opbc-button {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	gap: 6px;
 	min-height: 40px;
-	padding: var(--bkbc-space-2) calc(var(--bkbc-space-3) * 1.2);
+	padding: var(--opbc-space-2) calc(var(--opbc-space-3) * 1.2);
 	border: 1px solid transparent;
-	border-radius: var(--bkbc-radius-md);
-	font-family: var(--bkbc-font-heading);
-	font-weight: var(--bkbc-font-heading-weight);
+	border-radius: var(--opbc-radius-md);
+	font-family: var(--opbc-font-heading);
+	font-weight: var(--opbc-font-heading-weight);
 	font-size: 14px;
 	line-height: 1.2;
-	color: var(--bkbc-text);
+	color: var(--opbc-text);
 	cursor: pointer;
 	text-decoration: none;
 }
 
-.bkbc .bkbc-button:hover,
-.bkbc .bkbc-button:focus-visible {
+.bkbc .opbc-button:hover,
+.bkbc .opbc-button:focus-visible {
 	text-decoration: none;
 }
 
-.bkbc .bkbc-button--primary {
-	background: var(--bkbc-accent);
-	color: var(--bkbc-on-accent);
+.bkbc .opbc-button--primary {
+	background: var(--opbc-accent);
+	color: var(--opbc-on-accent);
 }
 
-.bkbc .bkbc-button--primary:hover {
-	background: var(--bkbc-accent-strong);
+.bkbc .opbc-button--primary:hover {
+	background: var(--opbc-accent-strong);
 }
 
-.bkbc .bkbc-button--secondary {
-	border-color: var(--bkbc-divider);
+.bkbc .opbc-button--secondary {
+	border-color: var(--opbc-divider);
 }
 
-.bkbc .bkbc-button--secondary:hover {
-	background: var(--bkbc-accent-soft);
+.bkbc .opbc-button--secondary:hover {
+	background: var(--opbc-accent-soft);
 }
 
-.bkbc .bkbc-button--block {
+.bkbc .opbc-button--block {
 	width: 100%;
 	justify-content: flex-start;
 	text-align: left;
 }
 
-.bkbc .bkbc-button--spread {
+.bkbc .opbc-button--spread {
 	justify-content: space-between;
-	gap: var(--bkbc-space-3);
+	gap: var(--opbc-space-3);
 }
 
 /* ═════════════════════════════════════════════════════════════════ actions */
 
-.bkbc-actions {
+.opbc-actions {
 	display: flex;
 	flex-wrap: wrap;
-	gap: var(--bkbc-space-2);
-	padding-top: var(--bkbc-space-4);
+	gap: var(--opbc-space-2);
+	padding-top: var(--opbc-space-4);
 }
 
 /* ═══════════════════════════════════════════════════════════ quick actions */
 
-.bkbc-quick {
-	padding-top: var(--bkbc-space-6);
+.opbc-quick {
+	padding-top: var(--opbc-space-6);
 }
 
-.bkbc-quick__list {
+.opbc-quick__list {
 	list-style: none;
 	margin: 0;
 	padding: 0;
 	display: grid;
 	grid-template-columns: repeat(4, minmax(0, 1fr));
-	gap: var(--bkbc-space-2);
+	gap: var(--opbc-space-2);
 }
 
-.bkbc .bkbc-quick__link {
+.bkbc .opbc-quick__link {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -453,41 +453,41 @@ body.bkbc {
 	gap: 6px;
 	width: 100%;
 	min-height: 68px;
-	padding: var(--bkbc-space-3) 4px;
-	border: 1px solid var(--bkbc-divider);
-	border-radius: var(--bkbc-radius-md);
-	color: var(--bkbc-text);
+	padding: var(--opbc-space-3) 4px;
+	border: 1px solid var(--opbc-divider);
+	border-radius: var(--opbc-radius-md);
+	color: var(--opbc-text);
 	font-size: 12px;
 	text-align: center;
 	text-decoration: none;
 }
 
-.bkbc .bkbc-quick__link:hover,
-.bkbc .bkbc-quick__link:focus-visible {
+.bkbc .opbc-quick__link:hover,
+.bkbc .opbc-quick__link:focus-visible {
 	text-decoration: none;
-	background: var(--bkbc-accent-soft);
+	background: var(--opbc-accent-soft);
 }
 
 /* ═════════════════════════════════════════════════════════════════ contact */
 
-.bkbc-contact__list {
+.opbc-contact__list {
 	margin: 0;
 }
 
-.bkbc-contact__row {
+.opbc-contact__row {
 	display: flex;
 	justify-content: space-between;
 	align-items: baseline;
-	gap: var(--bkbc-space-3);
-	padding: var(--bkbc-space-2) 0;
-	border-bottom: 1px solid var(--bkbc-divider);
+	gap: var(--opbc-space-3);
+	padding: var(--opbc-space-2) 0;
+	border-bottom: 1px solid var(--opbc-divider);
 }
 
-.bkbc-contact__row:last-child {
+.opbc-contact__row:last-child {
 	border-bottom: 0;
 }
 
-.bkbc-contact__label {
+.opbc-contact__label {
 	flex: none;
 	margin: 0;
 	font-size: 11px;
@@ -496,18 +496,18 @@ body.bkbc {
 	opacity: 0.6;
 }
 
-.bkbc .bkbc-contact__value {
+.bkbc .opbc-contact__value {
 	margin: 0;
 	font-size: 14px;
 	text-align: right;
 	overflow-wrap: anywhere;
 }
 
-.bkbc .bkbc-contact__value a {
-	color: var(--bkbc-text);
+.bkbc .opbc-contact__value a {
+	color: var(--opbc-text);
 }
 
-.bkbc-contact__value address {
+.opbc-contact__value address {
 	font-style: normal;
 }
 
@@ -518,42 +518,42 @@ body.bkbc {
    and one link or download; the breakpoint at the end of this file doubles
    both. Networks can afford the narrower column because a logo carries most of
    the meaning; a free link or a file name has only its words. */
-.bkbc-networks__list,
-.bkbc-links__list,
-.bkbc-downloads__list {
+.opbc-networks__list,
+.opbc-links__list,
+.opbc-downloads__list {
 	list-style: none;
 	margin: 0;
 	padding: 0;
 	display: grid;
-	gap: var(--bkbc-space-2);
+	gap: var(--opbc-space-2);
 }
 
-.bkbc-networks__list {
+.opbc-networks__list {
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.bkbc-links__list,
-.bkbc-downloads__list {
+.opbc-links__list,
+.opbc-downloads__list {
 	grid-template-columns: minmax(0, 1fr);
 }
 
 /* A grid item stretches to its row's height, and the button inside has to
    follow it, or two neighbours with labels of different length come out
    different heights. */
-.bkbc-networks__list > li,
-.bkbc-links__list > li,
-.bkbc-downloads__list > li {
+.opbc-networks__list > li,
+.opbc-links__list > li,
+.opbc-downloads__list > li {
 	display: flex;
 	min-width: 0;
 }
 
-.bkbc .bkbc-networks__list .bkbc-button,
-.bkbc .bkbc-links__list .bkbc-button {
+.bkbc .opbc-networks__list .opbc-button,
+.bkbc .opbc-links__list .opbc-button {
 	overflow: hidden;
 }
 
-.bkbc-networks__list .bkbc-button > span:last-child,
-.bkbc-links__list .bkbc-button > span:last-child {
+.opbc-networks__list .opbc-button > span:last-child,
+.opbc-links__list .opbc-button > span:last-child {
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
@@ -562,23 +562,23 @@ body.bkbc {
 /* In two columns a file name and its "PDF · 1.2 MB" tag rarely both fit. The
    tag moves under the name rather than cutting the name short: the name is what
    tells the reader which file this is. */
-.bkbc .bkbc-downloads__list .bkbc-button {
+.bkbc .opbc-downloads__list .opbc-button {
 	flex-wrap: wrap;
-	row-gap: var(--bkbc-space-1);
+	row-gap: var(--opbc-space-1);
 }
 
-.bkbc-downloads__name {
+.opbc-downloads__name {
 	display: flex;
 	align-items: center;
-	gap: var(--bkbc-space-2);
+	gap: var(--opbc-space-2);
 	min-width: 0;
 }
 
-.bkbc-tag {
+.opbc-tag {
 	flex: none;
 	padding: 2px 8px;
-	border-radius: var(--bkbc-radius-sm);
-	background: var(--bkbc-surface);
+	border-radius: var(--opbc-radius-sm);
+	background: var(--opbc-surface);
 	font-size: 11px;
 	font-weight: 400;
 	opacity: 0.8;
@@ -586,123 +586,123 @@ body.bkbc {
 
 /* ═════════════════════════════════════════════════════════════════════ bio */
 
-.bkbc-bio p {
-	margin: 0 0 var(--bkbc-space-3);
+.opbc-bio p {
+	margin: 0 0 var(--opbc-space-3);
 	font-size: 15px;
 	line-height: 1.6;
 	opacity: 0.85;
 }
 
-.bkbc-bio p:last-child {
+.opbc-bio p:last-child {
 	margin-bottom: 0;
 }
 
 /* ════════════════════════════════════════════════════════════════════ form */
 
-.bkbc-form input[type="text"],
-.bkbc-form input[type="email"],
-.bkbc-form input[type="tel"],
-.bkbc-form input[type="url"],
-.bkbc-form textarea,
-.bkbc-form select {
+.opbc-form input[type="text"],
+.opbc-form input[type="email"],
+.opbc-form input[type="tel"],
+.opbc-form input[type="url"],
+.opbc-form textarea,
+.opbc-form select {
 	width: 100%;
 	min-height: 36px;
 	padding: 6px 10px;
-	border: 1px solid var(--bkbc-divider);
-	border-radius: var(--bkbc-radius-md);
-	background: var(--bkbc-surface);
-	color: var(--bkbc-text);
-	caret-color: var(--bkbc-accent);
+	border: 1px solid var(--opbc-divider);
+	border-radius: var(--opbc-radius-md);
+	background: var(--opbc-surface);
+	color: var(--opbc-text);
+	caret-color: var(--opbc-accent);
 	font: inherit;
 	font-size: 14px;
 }
 
-.bkbc-form textarea {
+.opbc-form textarea {
 	min-height: 90px;
 	resize: vertical;
 }
 
-.bkbc-form label {
+.opbc-form label {
 	display: block;
-	margin-bottom: var(--bkbc-space-3);
+	margin-bottom: var(--opbc-space-3);
 	font-size: 12px;
 }
 
-.bkbc-form input[type="submit"],
-.bkbc-form button[type="submit"] {
+.opbc-form input[type="submit"],
+.opbc-form button[type="submit"] {
 	width: auto;
 	min-height: 40px;
-	padding: var(--bkbc-space-2) calc(var(--bkbc-space-3) * 1.2);
+	padding: var(--opbc-space-2) calc(var(--opbc-space-3) * 1.2);
 	border: 0;
-	border-radius: var(--bkbc-radius-md);
-	background: var(--bkbc-accent);
-	color: var(--bkbc-on-accent);
-	font-family: var(--bkbc-font-heading);
-	font-weight: var(--bkbc-font-heading-weight);
+	border-radius: var(--opbc-radius-md);
+	background: var(--opbc-accent);
+	color: var(--opbc-on-accent);
+	font-family: var(--opbc-font-heading);
+	font-weight: var(--opbc-font-heading-weight);
 	font-size: 14px;
 	cursor: pointer;
 }
 
-.bkbc-form .wpcf7-acceptance label {
+.opbc-form .wpcf7-acceptance label {
 	display: flex;
 	align-items: flex-start;
-	gap: var(--bkbc-space-2);
+	gap: var(--opbc-space-2);
 	font-size: 13px;
 	line-height: 1.5;
 }
 
-.bkbc-form .wpcf7-list-item {
+.opbc-form .wpcf7-list-item {
 	margin: 0;
 }
 
-.bkbc-form .wpcf7-not-valid-tip {
-	color: var(--bkbc-accent-strong);
+.opbc-form .wpcf7-not-valid-tip {
+	color: var(--opbc-accent-strong);
 	font-size: 12px;
 }
 
 /* `size:flexible` makes the widget fill its container, down to Cloudflare's
    300px minimum. A 320px phone has less than that inside the card's margins,
    so the overflow is clipped rather than pushing the whole card sideways. */
-.bkbc-form .wpcf7-turnstile {
+.opbc-form .wpcf7-turnstile {
 	max-width: 100%;
-	margin: 0 0 var(--bkbc-space-3);
+	margin: 0 0 var(--opbc-space-3);
 	overflow: hidden;
 }
 
-.bkbc-form .wpcf7-turnstile:empty {
+.opbc-form .wpcf7-turnstile:empty {
 	margin: 0;
 }
 
-.bkbc-form__notice {
-	margin: var(--bkbc-space-3) 0 0;
+.opbc-form__notice {
+	margin: var(--opbc-space-3) 0 0;
 	font-size: 12px;
 	line-height: 1.5;
 	opacity: 0.7;
 }
 
-.bkbc-form .wpcf7-response-output {
-	margin: var(--bkbc-space-3) 0 0;
-	padding: var(--bkbc-space-2) var(--bkbc-space-3);
-	border: 1px solid var(--bkbc-divider);
-	border-radius: var(--bkbc-radius-md);
+.opbc-form .wpcf7-response-output {
+	margin: var(--opbc-space-3) 0 0;
+	padding: var(--opbc-space-2) var(--opbc-space-3);
+	border: 1px solid var(--opbc-divider);
+	border-radius: var(--opbc-radius-md);
 	font-size: 13px;
 }
 
 /* ══════════════════════════════════════════════════════════════════ footer */
 
-.bkbc-footer {
-	padding-top: var(--bkbc-space-6);
-	margin-top: var(--bkbc-space-6);
-	border-top: 1px solid var(--bkbc-divider);
+.opbc-footer {
+	padding-top: var(--opbc-space-6);
+	margin-top: var(--opbc-space-6);
+	border-top: 1px solid var(--opbc-divider);
 }
 
-.bkbc-footer__list {
+.opbc-footer__list {
 	list-style: none;
 	display: flex;
 	flex-wrap: wrap;
 	justify-content: center;
 	align-items: center;
-	gap: var(--bkbc-space-1) var(--bkbc-space-2);
+	gap: var(--opbc-space-1) var(--opbc-space-2);
 	margin: 0;
 	padding: 0;
 	font-size: 13px;
@@ -712,14 +712,14 @@ body.bkbc {
 /* The separator is generated rather than marked up: it is punctuation between
    links, not a thing in the list. The empty alternative text after the slash
    keeps a screen reader from reading a pipe between every one of them. */
-.bkbc-footer__list li + li::before {
+.opbc-footer__list li + li::before {
 	content: "|" / "";
-	margin-right: var(--bkbc-space-2);
+	margin-right: var(--opbc-space-2);
 	opacity: 0.4;
 }
 
-.bkbc .bkbc-footer__list a {
-	color: var(--bkbc-text);
+.bkbc .opbc-footer__list a {
+	color: var(--opbc-text);
 	opacity: 0.7;
 }
 
@@ -729,7 +729,7 @@ body.bkbc {
    palettes and in every design — the same reasoning as the QR code staying
    black on white. Tinting it to match a card would make it something else. */
 
-.bkbc-w3w__mark {
+.opbc-w3w__mark {
 	color: #e11f26;
 	font-weight: 700;
 	letter-spacing: -0.04em;
@@ -737,29 +737,29 @@ body.bkbc {
 
 /* ══════════════════════════════════════════════════════════════════════ qr */
 
-.bkbc-qr {
+.opbc-qr {
 	width: min(92vw, 380px);
 	padding: 0;
 	border: 0;
-	border-radius: var(--bkbc-radius-lg);
-	background: var(--bkbc-bg);
-	color: var(--bkbc-text);
-	box-shadow: var(--bkbc-shadow);
+	border-radius: var(--opbc-radius-lg);
+	background: var(--opbc-bg);
+	color: var(--opbc-text);
+	box-shadow: var(--opbc-shadow);
 }
 
-.bkbc-qr::backdrop {
+.opbc-qr::backdrop {
 	background: rgba(10, 12, 16, 0.6);
 }
 
-.bkbc-qr__inner {
+.opbc-qr__inner {
 	position: relative;
-	padding: var(--bkbc-space-6);
+	padding: var(--opbc-space-6);
 	text-align: center;
 }
 
-.bkbc-qr__close {
+.opbc-qr__close {
 	position: absolute;
-	inset: var(--bkbc-space-2) var(--bkbc-space-2) auto auto;
+	inset: var(--opbc-space-2) var(--opbc-space-2) auto auto;
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -767,29 +767,29 @@ body.bkbc {
 	height: 36px;
 	padding: 0;
 	border: 0;
-	border-radius: var(--bkbc-radius-md);
+	border-radius: var(--opbc-radius-md);
 	background: transparent;
-	color: var(--bkbc-text);
+	color: var(--opbc-text);
 	cursor: pointer;
 }
 
 /* The code stays black on white in both palettes: a reader needs the contrast
    the way it was printed, not the way the page is dressed. */
-.bkbc-qr__code {
-	margin: var(--bkbc-space-2) auto var(--bkbc-space-3);
+.opbc-qr__code {
+	margin: var(--opbc-space-2) auto var(--opbc-space-3);
 	max-width: 280px;
 	padding: 8px;
-	border-radius: var(--bkbc-radius-sm);
+	border-radius: var(--opbc-radius-sm);
 	background: #ffffff;
 }
 
-.bkbc-qr__code svg {
+.opbc-qr__code svg {
 	display: block;
 	width: 100%;
 	height: auto;
 }
 
-.bkbc-qr__url {
+.opbc-qr__url {
 	margin: 0;
 	font-size: 13px;
 	opacity: 0.7;
@@ -798,60 +798,60 @@ body.bkbc {
 
 /* ═════════════════════════════════════════ the frame a design may ask for */
 
-.bkbc-corner {
+.opbc-corner {
 	position: absolute;
 	width: 11px;
 	height: 11px;
-	color: var(--bkbc-divider);
+	color: var(--opbc-divider);
 	display: none;
 }
 
-.bkbc-corner::before,
-.bkbc-corner::after {
+.opbc-corner::before,
+.opbc-corner::after {
 	content: "";
 	position: absolute;
 	background: currentColor;
 }
 
-.bkbc-corner::before {
+.opbc-corner::before {
 	left: 5px;
 	top: 0;
 	width: 1px;
 	height: 100%;
 }
 
-.bkbc-corner::after {
+.opbc-corner::after {
 	top: 5px;
 	left: 0;
 	width: 100%;
 	height: 1px;
 }
 
-.bkbc-corner--tl { top: -6px; left: -6px; }
-.bkbc-corner--tr { top: -6px; right: -6px; }
-.bkbc-corner--bl { bottom: -6px; left: -6px; }
-.bkbc-corner--br { bottom: -6px; right: -6px; }
+.opbc-corner--tl { top: -6px; left: -6px; }
+.opbc-corner--tr { top: -6px; right: -6px; }
+.opbc-corner--bl { bottom: -6px; left: -6px; }
+.opbc-corner--br { bottom: -6px; right: -6px; }
 
 /* ═════════════════════════════════════════════ one card, one breakpoint */
 
 @media (min-width: 641px) {
 
-	.bkbc-stage {
+	.opbc-stage {
 		padding: 40px 20px;
 	}
 
-	.bkbc-networks__list {
+	.opbc-networks__list {
 		grid-template-columns: repeat(4, minmax(0, 1fr));
 	}
 
-	.bkbc-links__list,
-	.bkbc-downloads__list {
+	.opbc-links__list,
+	.opbc-downloads__list {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 
-	.bkbc-card {
-		border-radius: var(--bkbc-radius-lg);
-		box-shadow: var(--bkbc-shadow);
+	.opbc-card {
+		border-radius: var(--opbc-radius-lg);
+		box-shadow: var(--opbc-shadow);
 		overflow: hidden;
 	}
 }
@@ -865,28 +865,28 @@ body.bkbc {
 }
 
 /* The lock page of a password protected card. */
-.bkbc-locked { display: grid; gap: 20px; padding-block: 48px; }
-.bkbc-locked__title { margin: 0; font-family: var(--bkbc-font-heading); font-weight: var(--bkbc-font-heading-weight); font-size: clamp(1.4rem, 5vw, 1.9rem); line-height: 1.2; }
-.bkbc-locked .post-password-form p { margin: 0 0 12px; }
-.bkbc-locked .post-password-form label { display: grid; gap: 6px; font-weight: 600; }
-.bkbc-locked .post-password-form input[type="password"] {
+.opbc-locked { display: grid; gap: 20px; padding-block: 48px; }
+.opbc-locked__title { margin: 0; font-family: var(--opbc-font-heading); font-weight: var(--opbc-font-heading-weight); font-size: clamp(1.4rem, 5vw, 1.9rem); line-height: 1.2; }
+.opbc-locked .post-password-form p { margin: 0 0 12px; }
+.opbc-locked .post-password-form label { display: grid; gap: 6px; font-weight: 600; }
+.opbc-locked .post-password-form input[type="password"] {
 	width: 100%;
 	padding: 12px 14px;
-	border: 1px solid var(--bkbc-divider);
-	border-radius: var(--bkbc-radius-sm);
-	background: var(--bkbc-surface);
-	color: var(--bkbc-text);
+	border: 1px solid var(--opbc-divider);
+	border-radius: var(--opbc-radius-sm);
+	background: var(--opbc-surface);
+	color: var(--opbc-text);
 	font: inherit;
 }
-.bkbc-locked .post-password-form input[type="submit"] {
+.opbc-locked .post-password-form input[type="submit"] {
 	padding: 12px 20px;
 	border: 0;
-	border-radius: var(--bkbc-radius-sm);
-	background: var(--bkbc-accent);
-	color: var(--bkbc-on-accent);
+	border-radius: var(--opbc-radius-sm);
+	background: var(--opbc-accent);
+	color: var(--opbc-on-accent);
 	font: inherit;
 	font-weight: 600;
 	cursor: pointer;
 }
-.bkbc-locked .post-password-form input[type="submit"]:hover { background: var(--bkbc-accent-strong); }
-.bkbc-locked .post-password-form-invalid-password p { color: inherit; font-weight: 600; }
+.opbc-locked .post-password-form input[type="submit"]:hover { background: var(--opbc-accent-strong); }
+.opbc-locked .post-password-form-invalid-password p { color: inherit; font-weight: 600; }

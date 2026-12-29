@@ -2,10 +2,10 @@
 /**
  * Stored settings.
  *
- * @package Baukasten\NewTab
+ * @package OwnPremises\NewTab
  */
 
-namespace Baukasten\NewTab;
+namespace OwnPremises\NewTab;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -14,11 +14,11 @@ defined( 'ABSPATH' ) || exit;
  *
  * Three options, kept apart on purpose:
  *
- * - `baukasten_new_tab_page`: which page it is. Registered in the `reading`
+ * - `ownpremises_new_tab_page`: which page it is. Registered in the `reading`
  *   group by `Page_Setting`, next to the homepage and the posts page.
- * - `baukasten_new_tab_settings`: everything else, autoloaded, because the
+ * - `ownpremises_new_tab_settings`: everything else, autoloaded, because the
  *   page reads it on every request.
- * - `baukasten_new_tab_unsplash_key`: the Unsplash access key, not autoloaded,
+ * - `ownpremises_new_tab_unsplash_key`: the Unsplash access key, not autoloaded,
  *   so it is not in memory on every request of the site and is only ever read
  *   by the one request that talks to Unsplash.
  */
@@ -27,17 +27,17 @@ final class Settings {
 	/**
 	 * Option holding the page ID.
 	 */
-	const OPTION_PAGE = 'baukasten_new_tab_page';
+	const OPTION_PAGE = 'ownpremises_new_tab_page';
 
 	/**
 	 * Option holding everything else.
 	 */
-	const OPTION = 'baukasten_new_tab_settings';
+	const OPTION = 'ownpremises_new_tab_settings';
 
 	/**
 	 * Option holding the Unsplash access key.
 	 */
-	const OPTION_KEY = 'baukasten_new_tab_unsplash_key';
+	const OPTION_KEY = 'ownpremises_new_tab_unsplash_key';
 
 	/**
 	 * Background modes.

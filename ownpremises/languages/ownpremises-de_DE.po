@@ -29,8 +29,8 @@ msgstr "https://github.com/trstnbde/ownpremises"
 
 #. Description of the plugin
 #: ownpremises.php
-msgid "Consent-based blocking of third parties, site hardening, a public/private switch on all content, and legal links on a tidy login screen. Business tools come as separate addons."
-msgstr "Blockiert Drittanbieter bis zur Einwilligung, härtet die Website, macht jeden Inhalt öffentlich oder privat und zeigt rechtliche Links auf einem aufgeräumten Login-Bildschirm. Business-Werkzeuge gibt es als eigene Addons."
+msgid "Consent-based blocking of third parties, a public/private switch on all content, legal links on a tidy login screen, and site hardening you switch on yourself. Business tools come as separate addons."
+msgstr "Einwilligungsbasiertes Blockieren von Drittanbietern, ein Schalter öffentlich/privat für alle Inhalte, rechtliche Links auf einem aufgeräumten Login-Bildschirm und eine Härtung der Website, die du selbst einschaltest. Business-Werkzeuge kommen als eigene Addons."
 
 #. Author of the plugin
 #: ownpremises.php
@@ -263,8 +263,8 @@ msgid "always allowed"
 msgstr "immer erlaubt"
 
 #: features/consent-blocking-engine/admin/views/settings-tab.php:344
-msgid "Add or rename categories with the <code>baukasten/consent/categories</code> filter."
-msgstr "Kategorien lassen sich über den Filter <code>baukasten/consent/categories</code> ergänzen oder umbenennen."
+msgid "Add or rename categories with the <code>ownpremises/consent/categories</code> filter."
+msgstr "Kategorien lassen sich über den Filter <code>ownpremises/consent/categories</code> ergänzen oder umbenennen."
 
 #: features/consent-blocking-engine/admin/views/settings-tab.php:350
 msgid "Assets on this site"
@@ -1169,50 +1169,42 @@ msgstr "Es gibt keinen Tab „%s“: Das Addon, zu dem er gehört, ist nicht akt
 msgid "Overview"
 msgstr "Übersicht"
 
-#: includes/class-catalog.php:81
+#: includes/class-catalog.php:77
 msgid "A public/private switch on every post and page. Private content is readable by logged-in users only, whatever their role."
 msgstr "Ein Schalter öffentlich/privat auf jedem Beitrag und jeder Seite. Private Inhalte sind nur für angemeldete Benutzer lesbar, unabhängig von ihrer Rolle."
 
-#: includes/class-catalog.php:87
+#: includes/class-catalog.php:83
 msgid "Privacy policy, terms and imprint under the login form, no WordPress header on the screen, a login address people can read, and a rate limit on failed sign-ins."
 msgstr "Datenschutzerklärung, Nutzungsbedingungen und Impressum unter dem Login-Formular, kein WordPress-Kopf auf dem Bildschirm, eine lesbare Login-Adresse und ein Rate-Limit für fehlgeschlagene Anmeldungen."
 
-#: includes/class-catalog.php:93
+#: includes/class-catalog.php:89
 msgid "Blocks third-party scripts, styles, embeds, resource hints, Gravatar and emoji until the visitor consents, keeps an auditable log, and offers hardening measures that stay off until you switch them on."
 msgstr "Blockiert Skripte, Styles, Einbettungen, Resource Hints, Gravatar und Emoji von Drittanbietern bis zur Einwilligung, führt ein prüfbares Log und bietet Maßnahmen zur Absicherung der Website, die aus bleiben, bis du sie einschaltest."
 
-#: includes/class-catalog.php:99
+#: includes/class-catalog.php:95
 msgid "Give a page its own domain. One WordPress install serves a different front page under each domain you point at it."
 msgstr "Gib einer Seite ihre eigene Domain. Eine WordPress-Installation liefert unter jeder Domain, die du darauf richtest, eine andere Startseite aus."
 
-#: includes/class-catalog.php:105
+#: includes/class-catalog.php:101
 msgid "A digital business card on its own short link, built for a phone and detached from your theme. With vCard download and a QR code."
 msgstr "Eine digitale Visitenkarte unter einem eigenen kurzen Link, für das Handy gebaut und vom Theme abgekoppelt. Mit vCard-Download und QR-Code."
 
-#: includes/class-catalog.php:111
+#: includes/class-catalog.php:107
 msgid "Adds a two-factor method that asks a second, already signed-in browser session to approve the login from the WordPress admin bar."
 msgstr "Ergänzt eine Zwei-Faktor-Methode, die eine zweite, bereits angemeldete Browser-Sitzung über die WordPress-Adminleiste um Bestätigung der Anmeldung bittet."
 
-#: includes/class-catalog.php:117
+#: includes/class-catalog.php:113
 msgid "Contact Form 7 without the leaks: its files only where a form is, no IP address, no address book, a retention period, and spam protection without a third party."
 msgstr "Contact Form 7 ohne Datenlecks: seine Dateien nur dort, wo ein Formular ist, keine IP-Adresse, kein Adressbuch, eine Löschfrist und Spamschutz ohne Drittanbieter."
 
-#: includes/class-catalog.php:123
+#: includes/class-catalog.php:119
 msgid "Turns one page into a browser start page: search with a choice of engines, favourites in groups, a greeting and a background, detached from the theme."
 msgstr "Macht eine Seite zur Startseite des Browsers: Suche mit wählbarer Suchmaschine, Favoriten in Gruppen, ein Gruß und ein Hintergrund, vom Theme gelöst."
 
-#: includes/class-catalog.php:129
-msgid "Wishlists for birthdays and other occasions: wishes with image, quantity, price, priority and shop link in a page or post, where guests mark anonymously what they bought."
-msgstr "Wunschlisten für Geburtstage und andere Anlässe: Wünsche mit Bild, Menge, Preis, Priorität und Shop-Link in einer Seite oder einem Beitrag, wo Gäste anonym markieren, was sie gekauft haben."
-
-#: includes/class-catalog.php:136
-msgid "Publishes AI artifacts as HTML or Markdown, each on its own random address, from an editor with a file tree on a password-protected page."
-msgstr "Veröffentlicht KI-Artefakte als HTML oder Markdown, jedes unter einer eigenen zufälligen Adresse, aus einem Editor mit Verzeichnisbaum auf einer passwortgeschützten Seite."
-
-#: includes/class-features.php:264
+#: includes/class-features.php:261
 msgid "These plugins have been replaced by OwnPremises - Privacy and Business Tools and its addons. Remove their folders from wp-content/plugins by FTP or SSH. They cannot be deleted on the Plugins screen: their uninstall routine would delete the settings and data their successors use."
 msgstr "Diese Plugins wurden durch OwnPremises - Privacy and Business Tools und dessen Addons ersetzt. Entferne ihre Ordner per FTP oder SSH aus wp-content/plugins. Über den Plugins-Bildschirm lassen sie sich nicht löschen: Ihre Deinstallation würde Einstellungen und Daten löschen, die ihre Nachfolger verwenden."
 
-#: includes/class-features.php:299
+#: includes/class-features.php:296
 msgid "This plugin has been replaced, and its uninstall routine would delete the settings and data its successor uses. Remove its folder from wp-content/plugins by FTP or SSH instead."
 msgstr "Dieses Plugin wurde ersetzt, und seine Deinstallation würde Einstellungen und Daten löschen, die sein Nachfolger verwendet. Entferne seinen Ordner stattdessen per FTP oder SSH aus wp-content/plugins."

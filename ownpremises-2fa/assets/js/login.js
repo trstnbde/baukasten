@@ -7,19 +7,19 @@
  * delay and, after thirty of them, resets the user's password outright. A
  * forgotten tab retrying every couple of minutes would get there on its own.
  *
- * @package Baukasten\TwoFactor
+ * @package OwnPremises\TwoFactor
  */
 
 ( function () {
 	'use strict';
 
-	var config = window.baukasten2faLogin;
+	var config = window.ownpremises2faLogin;
 
 	if ( ! config || ! config.endpoint ) {
 		return;
 	}
 
-	var status = document.getElementById( 'baukasten-2fa-status' );
+	var status = document.getElementById( 'ownpremises-2fa-status' );
 	var form = document.getElementById( 'loginform' );
 
 	if ( ! status || ! form ) {
@@ -34,7 +34,7 @@
 		// Drop the spinner once there is nothing left to wait for: an animation
 		// that keeps going after the answer arrived says the opposite of what
 		// the text says.
-		status.classList.toggle( 'baukasten-2fa-settled', true === settled );
+		status.classList.toggle( 'ownpremises-2fa-settled', true === settled );
 	}
 
 	function stop() {

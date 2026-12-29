@@ -27,12 +27,12 @@ Flamingo is kept and fenced in rather than replaced. Contact Form 7 writes to it
 | F2 No IP address | `Remote_Ip` | `wpcf7_remote_ip_addr` → `''` |
 | F3 No address book | `Address_Book` | `flamingo_add_contact` empties the address; `flamingo_map_meta_cap` maps `flamingo_edit_contact(s)` to `do_not_allow` |
 | F4 Less metadata | `Submissions` | `wpcf7_flamingo_inbound_message_parameters` at 20; `wpcf7_flamingo_submit_if` |
-| F5 Retention period | `Retention` | daily `baukasten/form_privacy/purge` |
+| F5 Retention period | `Retention` | daily `ownpremises/form_privacy/purge` |
 | F6 Cleanup | `Cleanup`, `CLI` | button on the tab, `wp ownpremises form-privacy clean` |
 | F7 Exporter | `Exporter` | `wp_privacy_personal_data_exporters` |
 | F8 Privacy policy text | `Policy_Text` | `wp_add_privacy_policy_content()` on `admin_init` |
 | F9 Honeypot and fill time | `Honeypot` | `wpcf7_form_elements`, `wpcf7_form_hidden_fields`, `wpcf7_spam` at 8 |
-| F10 Settings | `Settings_Tab` | `baukasten/register_addons` |
+| F10 Settings | `Settings_Tab` | `ownpremises/register_addons` |
 
 Filters are registered unconditionally; only calls into Flamingo are guarded with `class_exists()`.
 
@@ -42,7 +42,7 @@ Contact Form 7 registers its handles on `wp_enqueue_scripts` (priority 10). A bl
 
 On a page without a form, `cloudflare-turnstile`, `google-recaptcha` and `wpcf7-recaptcha` are dequeued. `wpcf7_load_js` does not cover those.
 
-`Assets::manages_cf7_assets()` is the interface for Business Cards, which then leaves the dequeueing to this plugin, and `baukasten/form_privacy/page_has_form` lets a plugin that prints a form from its own template — Business Cards again — say so.
+`Assets::manages_cf7_assets()` is the interface for Business Cards, which then leaves the dequeueing to this plugin, and `ownpremises/form_privacy/page_has_form` lets a plugin that prints a form from its own template — Business Cards again — say so.
 
 ### F3: the menu
 
@@ -58,11 +58,11 @@ Contact Form 7's special mail tags, without the underscore: `serial_number`, `re
 
 ### F9: the checks
 
-`_bk_hp` is a real text field, off screen with CSS, `tabindex="-1"`, `autocomplete="off"`, `aria-hidden` on the wrapper, labelled "Leave this field empty". `_bk_ts` is `{time}.{wp_hash( time . '|' . form_id )}`, with no maximum age, so cached pages and tabs left open keep working. `wpcf7_spam` at 8 — before Contact Form 7's own checks on 9 and 10 — logs `honeypot`, `timestamp missing`, `timestamp invalid` or `too fast` through `add_spam_log()`. Contact Form 7 leaves fields starting with an underscore out of the posted data, so neither field appears in a mail or in Flamingo.
+`_op_hp` is a real text field, off screen with CSS, `tabindex="-1"`, `autocomplete="off"`, `aria-hidden` on the wrapper, labelled "Leave this field empty". `_op_ts` is `{time}.{wp_hash( time . '|' . form_id )}`, with no maximum age, so cached pages and tabs left open keep working. `wpcf7_spam` at 8 — before Contact Form 7's own checks on 9 and 10 — logs `honeypot`, `timestamp missing`, `timestamp invalid` or `too fast` through `add_spam_log()`. Contact Form 7 leaves fields starting with an underscore out of the posted data, so neither field appears in a mail or in Flamingo.
 
 ## Settings
 
-Option `baukasten_form_privacy_settings`:
+Option `ownpremises_form_privacy_settings`:
 
 | Key | Type | Default |
 |---|---|---|

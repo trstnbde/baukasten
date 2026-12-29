@@ -4,7 +4,7 @@
 
 A public/private switch on every post, page and public custom post type. Private content is readable by logged-in users only, whatever their role.
 
-Part of [OwnPremises - Privacy and Business Tools](../../README.en.md), in `features/content-visibility/`. Until the merge it was the separate plugin `baukasten-content-visibility`; namespace, options and hooks are unchanged.
+Part of [OwnPremises - Privacy and Business Tools](../../README.en.md), in `features/content-visibility/`. Until the merge it was the separate plugin `ownpremises-content-visibility`; namespace, options and hooks are unchanged.
 
 ## Why not core's "Private" status
 
@@ -35,7 +35,7 @@ Hiding the link is not access control, so the flag is applied in these places:
 
 ## Page caches
 
-The admin column and the bulk actions write post meta through `Visibility::set()`; `save_post` never runs, so nothing else would invalidate a cached copy. `set()` calls `clean_post_cache()`, and when an entry turns private it empties the whole page cache of WP Super Cache (`wp_cache_clear_cache()`), W3 Total Cache (`w3tc_flush_all()`), WP Rocket (`rocket_clean_domain()`) and LiteSpeed Cache (`litespeed_purge_all`). The whole cache, not the one URL: archives, feeds and the front page may list the entry too. Any other cache can hook `baukasten/content_visibility/changed`.
+The admin column and the bulk actions write post meta through `Visibility::set()`; `save_post` never runs, so nothing else would invalidate a cached copy. `set()` calls `clean_post_cache()`, and when an entry turns private it empties the whole page cache of WP Super Cache (`wp_cache_clear_cache()`), W3 Total Cache (`w3tc_flush_all()`), WP Rocket (`rocket_clean_domain()`) and LiteSpeed Cache (`litespeed_purge_all`). The whole cache, not the one URL: archives, feeds and the front page may list the entry too. Any other cache can hook `ownpremises/content_visibility/changed`.
 
 ## Known gaps
 
@@ -49,9 +49,9 @@ An entry with no stored flag counts as private, which would take a live site's a
 ## For developers
 
 ```php
-use function Baukasten\ContentVisibility\is_private;
-use function Baukasten\ContentVisibility\get_visibility;
-use function Baukasten\ContentVisibility\viewer_may_see_private;
+use function OwnPremises\ContentVisibility\is_private;
+use function OwnPremises\ContentVisibility\get_visibility;
+use function OwnPremises\ContentVisibility\viewer_may_see_private;
 
 if ( is_private( $post ) ) {
 	// …
@@ -60,9 +60,9 @@ if ( is_private( $post ) ) {
 
 | Filter | Purpose |
 |---|---|
-| `baukasten/content_visibility/post_types` | The post types the switch applies to |
-| `baukasten/content_visibility/viewer_may_see_private` | Who counts as allowed; defaults to "logged in" |
-| `baukasten/content_visibility/login_redirect` | Where a blocked visitor goes; return `''` for a 403 |
-| `baukasten/content_visibility/changed` | Action, fired after a flag changed: `( $post_id, $value, $before )`. The place to purge a cache this plugin does not know |
+| `ownpremises/content_visibility/post_types` | The post types the switch applies to |
+| `ownpremises/content_visibility/viewer_may_see_private` | Who counts as allowed; defaults to "logged in" |
+| `ownpremises/content_visibility/login_redirect` | Where a blocked visitor goes; return `''` for a 403 |
+| `ownpremises/content_visibility/changed` | Action, fired after a flag changed: `( $post_id, $value, $before )`. The place to purge a cache this plugin does not know |
 
 The settings are applied *through* the first and third of those at the default priority, so a site filter still has the last word.

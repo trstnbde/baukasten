@@ -2,10 +2,10 @@
 /**
  * Consent categories and the mapping of assets onto them.
  *
- * @package Baukasten\ConsentBlockingEngine
+ * @package OwnPremises\ConsentBlockingEngine
  */
 
-namespace Baukasten\ConsentBlockingEngine;
+namespace OwnPremises\ConsentBlockingEngine;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -29,12 +29,12 @@ final class Categories {
 	/**
 	 * Option holding the category definitions.
 	 */
-	const OPTION_DEFINITIONS = 'baukasten_consent_category_definitions';
+	const OPTION_DEFINITIONS = 'ownpremises_consent_category_definitions';
 
 	/**
 	 * Option holding the handle to category mapping.
 	 */
-	const OPTION_MAP = 'baukasten_consent_categories';
+	const OPTION_MAP = 'ownpremises_consent_categories';
 
 	/**
 	 * The category that is always allowed and cannot be refused.
@@ -105,7 +105,7 @@ final class Categories {
 		 *
 		 * @param array<string, array{label: string, description: string, required: bool}> $categories Definitions.
 		 */
-		$stored = (array) apply_filters( 'baukasten/consent/categories', $stored );
+		$stored = (array) apply_filters( 'ownpremises/consent/categories', $stored );
 
 		$clean = array();
 
@@ -285,7 +285,7 @@ final class Categories {
 		 * @param string $handle   Script or style handle.
 		 * @param string $src      Asset URL, possibly empty.
 		 */
-		$category = (string) apply_filters( 'baukasten/consent/asset_category', $category, $handle, $src );
+		$category = (string) apply_filters( 'ownpremises/consent/asset_category', $category, $handle, $src );
 
 		return self::exists( $category ) ? $category : self::NECESSARY;
 	}
@@ -320,7 +320,7 @@ final class Categories {
 		 *
 		 * @param string[] $hosts Host names.
 		 */
-		$allowed = (array) apply_filters( 'baukasten/consent/first_party_hosts', array( $site ) );
+		$allowed = (array) apply_filters( 'ownpremises/consent/first_party_hosts', array( $site ) );
 		$allowed = array_map( 'strtolower', array_map( 'strval', $allowed ) );
 
 		return ! in_array( strtolower( $host ), $allowed, true );

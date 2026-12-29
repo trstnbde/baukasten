@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<ruleset name="Baukasten Multi-Domain">
+<ruleset name="OwnPremises Multi-Domain">
 	<description>WordPress Coding Standards for the Multi-Domain addon.</description>
 
 	<file>.</file>
@@ -23,7 +23,7 @@
 		     matching the host plugin. -->
 		<exclude name="WordPress.Files.FileName.InvalidClassFileName"/>
 
-		<!-- Hooks use the documented "baukasten/" namespace separator. -->
+		<!-- Hooks use the documented "ownpremises/" namespace separator. -->
 		<exclude name="WordPress.NamingConventions.ValidHookName.UseUnderscores"/>
 	</rule>
 
@@ -38,8 +38,8 @@
 	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
 		<properties>
 			<property name="prefixes" type="array">
-				<element value="baukasten"/>
-				<element value="Baukasten"/>
+				<element value="ownpremises"/>
+				<element value="OwnPremises"/>
 			</property>
 		</properties>
 	</rule>

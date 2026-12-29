@@ -2,7 +2,7 @@
 /**
  * Login & Legal tab.
  *
- * @package Baukasten\LoginLegalPages
+ * @package OwnPremises\LoginLegalPages
  *
  * @var string[] $unreachable  Titles of selected pages visitors cannot open.
  * @var string   $slug         Configured login slug.
@@ -14,12 +14,12 @@
  * @var array{enabled: bool, threshold: int, window: int, lockout: int} $postpass   Post password limit settings.
  */
 
-namespace Baukasten\LoginLegalPages;
+namespace OwnPremises\LoginLegalPages;
 
 defined( 'ABSPATH' ) || exit;
 
 ?>
-<p class="baukasten-intro">
+<p class="ownpremises-intro">
 	<?php
 	esc_html_e(
 		'The login screen links to your privacy policy, terms and imprint, and is served from a readable address. Its WordPress header and the link back to the site are removed.',
@@ -36,8 +36,8 @@ defined( 'ABSPATH' ) || exit;
 			</strong>
 		</p>
 		<ul class="ul-disc">
-			<?php foreach ( $unreachable as $baukasten_llp_title ) : ?>
-				<li><?php echo esc_html( $baukasten_llp_title ); ?></li>
+			<?php foreach ( $unreachable as $ownpremises_llp_title ) : ?>
+				<li><?php echo esc_html( $ownpremises_llp_title ); ?></li>
 			<?php endforeach; ?>
 		</ul>
 		<p>
@@ -235,7 +235,7 @@ defined( 'ABSPATH' ) || exit;
 				printf(
 					/* translators: %s: name of a filter hook. */
 					esc_html__( 'Ask your host to pass on the visitor\'s address (mod_remoteip on Apache, real_ip on nginx), or set it with the filter %s. Until then, switch the limits off.', 'ownpremises' ),
-					'<code>baukasten/login/client_ip</code>'
+					'<code>ownpremises/login/client_ip</code>'
 				);
 				?>
 			</p>
@@ -257,10 +257,10 @@ defined( 'ABSPATH' ) || exit;
 				<th scope="row"><?php esc_html_e( 'Rate limit', 'ownpremises' ); ?></th>
 				<td>
 					<input type="hidden" name="rate_limit[enabled]" value="0" />
-					<label for="baukasten-llp-rate-limit-enabled">
+					<label for="ownpremises-llp-rate-limit-enabled">
 						<input
 							type="checkbox"
-							id="baukasten-llp-rate-limit-enabled"
+							id="ownpremises-llp-rate-limit-enabled"
 							name="rate_limit[enabled]"
 							value="1"
 							<?php checked( $rate_limit['enabled'] ); ?>
@@ -271,13 +271,13 @@ defined( 'ABSPATH' ) || exit;
 			</tr>
 			<tr>
 				<th scope="row">
-					<label for="baukasten-llp-rate-limit-threshold"><?php esc_html_e( 'Failed attempts', 'ownpremises' ); ?></label>
+					<label for="ownpremises-llp-rate-limit-threshold"><?php esc_html_e( 'Failed attempts', 'ownpremises' ); ?></label>
 				</th>
 				<td>
 					<input
 						type="number"
 						class="small-text"
-						id="baukasten-llp-rate-limit-threshold"
+						id="ownpremises-llp-rate-limit-threshold"
 						name="rate_limit[threshold]"
 						min="1"
 						max="100"
@@ -287,7 +287,7 @@ defined( 'ABSPATH' ) || exit;
 					<input
 						type="number"
 						class="small-text"
-						id="baukasten-llp-rate-limit-window"
+						id="ownpremises-llp-rate-limit-window"
 						name="rate_limit[window]"
 						min="1"
 						max="1440"
@@ -299,13 +299,13 @@ defined( 'ABSPATH' ) || exit;
 			</tr>
 			<tr>
 				<th scope="row">
-					<label for="baukasten-llp-rate-limit-lockout"><?php esc_html_e( 'First lockout', 'ownpremises' ); ?></label>
+					<label for="ownpremises-llp-rate-limit-lockout"><?php esc_html_e( 'First lockout', 'ownpremises' ); ?></label>
 				</th>
 				<td>
 					<input
 						type="number"
 						class="small-text"
-						id="baukasten-llp-rate-limit-lockout"
+						id="ownpremises-llp-rate-limit-lockout"
 						name="rate_limit[lockout]"
 						min="1"
 						max="1440"
@@ -332,29 +332,29 @@ defined( 'ABSPATH' ) || exit;
 				<th scope="row"><?php esc_html_e( 'Limit', 'ownpremises' ); ?></th>
 				<td>
 					<input type="hidden" name="postpass_limit[enabled]" value="0" />
-					<label for="baukasten-llp-postpass-enabled">
-						<input type="checkbox" id="baukasten-llp-postpass-enabled" name="postpass_limit[enabled]" value="1" <?php checked( $postpass['enabled'] ); ?> />
+					<label for="ownpremises-llp-postpass-enabled">
+						<input type="checkbox" id="ownpremises-llp-postpass-enabled" name="postpass_limit[enabled]" value="1" <?php checked( $postpass['enabled'] ); ?> />
 						<?php esc_html_e( 'Refuse further attempts from an address', 'ownpremises' ); ?>
 					</label>
 				</td>
 			</tr>
 			<tr>
 				<th scope="row">
-					<label for="baukasten-llp-postpass-threshold"><?php esc_html_e( 'Attempts', 'ownpremises' ); ?></label>
+					<label for="ownpremises-llp-postpass-threshold"><?php esc_html_e( 'Attempts', 'ownpremises' ); ?></label>
 				</th>
 				<td>
-					<input type="number" class="small-text" id="baukasten-llp-postpass-threshold" name="postpass_limit[threshold]" min="1" max="100" value="<?php echo esc_attr( (string) $postpass['threshold'] ); ?>" />
+					<input type="number" class="small-text" id="ownpremises-llp-postpass-threshold" name="postpass_limit[threshold]" min="1" max="100" value="<?php echo esc_attr( (string) $postpass['threshold'] ); ?>" />
 					<?php esc_html_e( 'within', 'ownpremises' ); ?>
-					<input type="number" class="small-text" id="baukasten-llp-postpass-window" name="postpass_limit[window]" min="1" max="1440" aria-label="<?php esc_attr_e( 'Window in minutes', 'ownpremises' ); ?>" value="<?php echo esc_attr( (string) $postpass['window'] ); ?>" />
+					<input type="number" class="small-text" id="ownpremises-llp-postpass-window" name="postpass_limit[window]" min="1" max="1440" aria-label="<?php esc_attr_e( 'Window in minutes', 'ownpremises' ); ?>" value="<?php echo esc_attr( (string) $postpass['window'] ); ?>" />
 					<?php esc_html_e( 'minutes', 'ownpremises' ); ?>
 				</td>
 			</tr>
 			<tr>
 				<th scope="row">
-					<label for="baukasten-llp-postpass-lockout"><?php esc_html_e( 'Lockout', 'ownpremises' ); ?></label>
+					<label for="ownpremises-llp-postpass-lockout"><?php esc_html_e( 'Lockout', 'ownpremises' ); ?></label>
 				</th>
 				<td>
-					<input type="number" class="small-text" id="baukasten-llp-postpass-lockout" name="postpass_limit[lockout]" min="1" max="1440" value="<?php echo esc_attr( (string) $postpass['lockout'] ); ?>" />
+					<input type="number" class="small-text" id="ownpremises-llp-postpass-lockout" name="postpass_limit[lockout]" min="1" max="1440" value="<?php echo esc_attr( (string) $postpass['lockout'] ); ?>" />
 					<?php esc_html_e( 'minutes', 'ownpremises' ); ?>
 				</td>
 			</tr>

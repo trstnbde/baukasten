@@ -2,10 +2,10 @@
 /**
  * The random card slug.
  *
- * @package Baukasten\BusinessCards
+ * @package OwnPremises\BusinessCards
  */
 
-namespace Baukasten\BusinessCards;
+namespace OwnPremises\BusinessCards;
 
 defined( 'ABSPATH' ) || exit;
 

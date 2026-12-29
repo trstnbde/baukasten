@@ -2,10 +2,10 @@
 /**
  * No IP address (F2).
  *
- * @package Baukasten\FormPrivacy
+ * @package OwnPremises\FormPrivacy
  */
 
-namespace Baukasten\FormPrivacy;
+namespace OwnPremises\FormPrivacy;
 
 defined( 'ABSPATH' ) || exit;
 

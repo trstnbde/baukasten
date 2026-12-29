@@ -2,10 +2,10 @@
 /**
  * Front end enforcement across templates, queries, REST, feeds and sitemaps.
  *
- * @package Baukasten\ContentVisibility
+ * @package OwnPremises\ContentVisibility
  */
 
-namespace Baukasten\ContentVisibility;
+namespace OwnPremises\ContentVisibility;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -75,7 +75,7 @@ final class Frontend_Guard {
 		 *
 		 * @param bool $allowed True when private content may be shown.
 		 */
-		return (bool) apply_filters( 'baukasten/content_visibility/viewer_may_see_private', is_user_logged_in() );
+		return (bool) apply_filters( 'ownpremises/content_visibility/viewer_may_see_private', is_user_logged_in() );
 	}
 
 	/**
@@ -144,7 +144,7 @@ final class Frontend_Guard {
 		 * @param string  $redirect Login URL including the redirect_to argument.
 		 * @param WP_Post $post     The post that was blocked.
 		 */
-		$redirect = (string) apply_filters( 'baukasten/content_visibility/login_redirect', $redirect, $post );
+		$redirect = (string) apply_filters( 'ownpremises/content_visibility/login_redirect', $redirect, $post );
 
 		if ( '' === $redirect ) {
 			wp_die(
@@ -225,7 +225,7 @@ final class Frontend_Guard {
 	 */
 	public static function mark_comment_query( $query ): void {
 		if ( $query instanceof \WP_Comment_Query && self::hides_comments() ) {
-			$query->query_vars['cache_domain'] = 'baukasten-public|' . ( $query->query_vars['cache_domain'] ?? '' );
+			$query->query_vars['cache_domain'] = 'ownpremises-public|' . ( $query->query_vars['cache_domain'] ?? '' );
 		}
 	}
 
@@ -238,7 +238,7 @@ final class Frontend_Guard {
 	 */
 	public static function filter_comments( $clauses, $query ): array {
 		$clauses = (array) $clauses;
-		$marked  = $query instanceof \WP_Comment_Query && str_starts_with( (string) ( $query->query_vars['cache_domain'] ?? '' ), 'baukasten-public|' );
+		$marked  = $query instanceof \WP_Comment_Query && str_starts_with( (string) ( $query->query_vars['cache_domain'] ?? '' ), 'ownpremises-public|' );
 
 		if ( $marked ) {
 			$where            = trim( (string) ( $clauses['where'] ?? '' ) );
@@ -343,7 +343,7 @@ final class Frontend_Guard {
 			}
 		}
 
-		$query->set( 'baukasten_content_visibility', true );
+		$query->set( 'ownpremises_content_visibility', true );
 	}
 
 	/**
@@ -362,7 +362,7 @@ final class Frontend_Guard {
 
 		$where = (string) $where;
 
-		if ( ! $query instanceof WP_Query || ! $query->get( 'baukasten_content_visibility' ) ) {
+		if ( ! $query instanceof WP_Query || ! $query->get( 'ownpremises_content_visibility' ) ) {
 			return $where;
 		}
 
@@ -622,7 +622,7 @@ final class Frontend_Guard {
 	 */
 	private static function notice_markup(): string {
 		return sprintf(
-			'<p class="baukasten-visibility-notice">%1$s <a href="%2$s">%3$s</a></p>',
+			'<p class="ownpremises-visibility-notice">%1$s <a href="%2$s">%3$s</a></p>',
 			esc_html__( 'This content is available to logged-in users only.', 'ownpremises' ),
 			esc_url( wp_login_url( self::current_url() ) ),
 			esc_html__( 'Log in', 'ownpremises' )

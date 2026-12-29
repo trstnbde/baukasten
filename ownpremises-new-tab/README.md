@@ -16,7 +16,7 @@ Ein Addon für [OwnPremises - Privacy and Business Tools](../ownpremises). Es er
 
 ## Wie die Seite gewählt wird
 
-Auf dem Tab des Addons, **Einstellungen → OwnPremises → New Tab Page → Seite**, mit einem Feld `wp_dropdown_pages()` (Option `baukasten_new_tab_page`). Es ist kein Feld mehr unter Einstellungen → Lesen: Der Tab hält jede Einstellung des Addons.
+Auf dem Tab des Addons, **Einstellungen → OwnPremises → New Tab Page → Seite**, mit einem Feld `wp_dropdown_pages()` (Option `ownpremises_new_tab_page`). Es ist kein Feld mehr unter Einstellungen → Lesen: Der Tab hält jede Einstellung des Addons.
 
 - Nur eine veröffentlichte Seite. Die Beitragsseite wird abgelehnt (ihre Beiträge würden verschwinden), mit einer Meldung, und die alte Wahl bleibt; die Startseite ist erlaubt, dann ist die New-Tab-Seite die Startseite. `Page_Setting::validate()` entscheidet.
 - Die Seite trägt den Beitragsstatus „New-Tab-Seite“ in der Seitenliste und einen Hinweis in beiden Editoren.
@@ -29,15 +29,15 @@ Auf dem Tab des Addons, **Einstellungen → OwnPremises → New Tab Page → Sei
 
 Das Template hat kein `wp_head()` und kein `wp_footer()`. Folglich kein Theme, kein Block-CSS, keine Emojis, keine Admin-Leiste und kein Statify-Skript. Der serverseitige Zähler von Statify wird angewiesen, die Seite zu überspringen (`statify__skip_tracking`) – ein neuer Tab ist kein Besuch. Asset-URLs laufen über `plugins_url()`, damit Multi-Domain sie umschreiben kann, und tragen eine Version aus dem Inhalt der Datei (`?ver=1.0.0.<hash>`), sodass der Webserver Browsern erlauben darf, sie ein Jahr zu behalten; das Plugin liefert dafür keine `.htaccess` mit (das Verzeichnis erlaubt keine versteckten Dateien), das gehört in die Serverkonfiguration.
 
-Header: eine Content Security Policy ohne `unsafe-inline` (die zwei Inline-Stile sind per Hash erlaubt; `images.unsplash.com` nur im Unsplash-Modus), `Referrer-Policy: no-referrer`, `X-Robots-Tag: noindex, nofollow`, `Cache-Control: no-cache, private`. Das Skript liest seine Konfiguration aus `<script type="application/json" id="bk-config">`.
+Header: eine Content Security Policy ohne `unsafe-inline` (die zwei Inline-Stile sind per Hash erlaubt; `images.unsplash.com` nur im Unsplash-Modus), `Referrer-Policy: no-referrer`, `X-Robots-Tag: noindex, nofollow`, `Cache-Control: no-cache, private`. Das Skript liest seine Konfiguration aus `<script type="application/json" id="op-config">`.
 
 ## App (Manifest und Service Worker)
 
-`PWA` liefert zwei Dateien an `wp_loaded`, vom Wurzelverzeichnis der Website mit einem Query-Argument – `/?baukasten-new-tab=manifest` und `/?baukasten-new-tab=sw` –, weil eine Rewrite-Regel nicht auf eine Datei zeigen kann und ein Skript unter `wp-content/plugins/` die Seite nicht steuern könnte. Die Quelle des Workers ist `assets/sw.js`, eine Vorlage: `PWA::worker()` trägt ihren Cache-Namen ein (ein Hash der Dateien, die er bereithält, sodass eine geänderte Datei einen neuen Worker bedeutet und der alte Cache gelöscht wird), den Pfad der Seite und die drei Dateien, die er bereithält (Stylesheet, Skript, Schrift).
+`PWA` liefert zwei Dateien an `wp_loaded`, vom Wurzelverzeichnis der Website mit einem Query-Argument – `/?ownpremises-new-tab=manifest` und `/?ownpremises-new-tab=sw` –, weil eine Rewrite-Regel nicht auf eine Datei zeigen kann und ein Skript unter `wp-content/plugins/` die Seite nicht steuern könnte. Die Quelle des Workers ist `assets/sw.js`, eine Vorlage: `PWA::worker()` trägt ihren Cache-Namen ein (ein Hash der Dateien, die er bereithält, sodass eine geänderte Datei einen neuen Worker bedeutet und der alte Cache gelöscht wird), den Pfad der Seite und die drei Dateien, die er bereithält (Stylesheet, Skript, Schrift).
 
 Die Seite wird aus dem Cache gezeigt und im Hintergrund neu geholt (Stale-while-revalidate); die Dateien kommen zuerst aus dem Cache. Suchen, Adressen (`?q=`, `?e=`), REST und andere Hosts werden nie angefasst. Der Browser registriert den Worker aus `new-tab.js` – die Richtlinie erlaubt kein Inline-Skript –, und die Richtlinie hat `worker-src 'self'` und `manifest-src 'self'`.
 
-**Nur eine öffentliche Seite wird behalten.** `PWA::enabled()` ist wahr für eine veröffentlichte Seite ohne Passwort, die Content Visibility nicht privat macht, unter einer Adresse mit Pfad (nicht `?page_id=`). Dann trägt die Antwort `X-Baukasten-New-Tab-Cacheable: 1`, und ihr REST-Nonce entfällt (ein Nonce gehört einer Person und läuft ab; die REST-Routen sind öffentlich). Der Worker behält eine Antwort nur mit diesem Header und löscht, was er hat, wenn der Header fehlt, sodass eine Seite, die privat wird oder ein Passwort bekommt, höchstens noch einmal aus dem Cache gezeigt wird. Danach meldet das Skript den Worker ab, und die Worker-URL antwortet mit 404, was den Browser ihn von selbst verwerfen lässt. Das Manifest ist aus demselben Grund nach der Website benannt, nicht nach der Seite.
+**Nur eine öffentliche Seite wird behalten.** `PWA::enabled()` ist wahr für eine veröffentlichte Seite ohne Passwort, die Content Visibility nicht privat macht, unter einer Adresse mit Pfad (nicht `?page_id=`). Dann trägt die Antwort `X-OwnPremises-New-Tab-Cacheable: 1`, und ihr REST-Nonce entfällt (ein Nonce gehört einer Person und läuft ab; die REST-Routen sind öffentlich). Der Worker behält eine Antwort nur mit diesem Header und löscht, was er hat, wenn der Header fehlt, sodass eine Seite, die privat wird oder ein Passwort bekommt, höchstens noch einmal aus dem Cache gezeigt wird. Danach meldet das Skript den Worker ab, und die Worker-URL antwortet mit 404, was den Browser ihn von selbst verwerfen lässt. Das Manifest ist aus demselben Grund nach der Website benannt, nicht nach der Seite.
 
 Das Manifest wird je Anfrage gebaut, sodass Multi-Domain den Host bekommt, bei dem gefragt wurde. Die Icons stammen aus dem Website-Icon (192 und 512 px); ohne eines hat die Seite zwar ihren Worker, aber der Browser bietet keine Installation an.
 
@@ -48,27 +48,27 @@ Das Manifest wird je Anfrage gebaut, sodass Multi-Domain den Host bekommt, bei d
 - Eine Suche wird (303) an den Host der Suchmaschine weitergeleitet, der aus den Einstellungen kommt;
 - eine Adresse wird **nicht** weitergeleitet – `templates/address.php` zeigt stattdessen einen Link. Eine Seite, die `?q=<host>` weiterleitet, wäre ein offener Redirect auf der Domain dieser Website.
 
-Vorschläge: `GET /wp-json/baukasten-new-tab/v1/suggest?q=`. Der Server fragt Startpage (`osuggestions`, in der Sprache der Website) und reicht die Antwort weiter; für den Anbieter gibt es keine Einstellung. Zehn Minuten in einem Transient, `Cache-Control: private, max-age=300`, 60 Anfragen je Minute und `wp_hash( REMOTE_ADDR )` (die Adresse selbst wird nie gespeichert), `q` bis 120 Zeichen. Der Browser bricht veraltete Anfragen ab und wartet 110 ms.
+Vorschläge: `GET /wp-json/ownpremises-new-tab/v1/suggest?q=`. Der Server fragt Startpage (`osuggestions`, in der Sprache der Website) und reicht die Antwort weiter; für den Anbieter gibt es keine Einstellung. Zehn Minuten in einem Transient, `Cache-Control: private, max-age=300`, 60 Anfragen je Minute und `wp_hash( REMOTE_ADDR )` (die Adresse selbst wird nie gespeichert), `q` bis 120 Zeichen. Der Browser bricht veraltete Anfragen ab und wartet 110 ms.
 
 ## Hintergründe
 
 | Modus | Quelle |
 |---|---|
 | `media` (Standard) | im Medien-Dialog gewählte Bilder, ausgeliefert als `<img srcset sizes>` |
-| `unsplash` | API-Vorrat von 30 in der Option `baukasten_new_tab_unsplash_pool`, drei Stunden; direkt verlinkte Fotos in Bildschirmgröße |
+| `unsplash` | API-Vorrat von 30 in der Option `ownpremises_new_tab_unsplash_pool`, drei Stunden; direkt verlinkte Fotos in Bildschirmgröße |
 | `off` | Farbverlauf |
 
-Die dominante Farbe wird einmal aus der kleinsten Größe jedes Bildes berechnet (GD, dann Imagick) und in `_baukasten_new_tab_color` gespeichert.
+Die dominante Farbe wird einmal aus der kleinsten Größe jedes Bildes berechnet (GD, dann Imagick) und in `_ownpremises_new_tab_color` gespeichert.
 
 Unsplash-Fotos werden direkt von images.unsplash.com geladen, wie es die API-Richtlinien verlangen, und **es gibt keinen Einwilligungsschritt**: Der Browser des Besuchers kontaktiert in diesem Modus bei jedem Besuch Unsplash, was IP-Adresse und Browserdaten an Unsplash, Inc. (USA) sendet. Der Tab sagt das in einem Datenschutzhinweis, und der Website-Betreiber muss es in der Datenschutzerklärung nennen. Mit der Mediathek oder ohne Foto lädt die Seite nichts von Dritten.
 
-Der Zugriffsschlüssel liegt in `baukasten_new_tab_unsplash_key` (nicht automatisch geladen) und wird nur von der Anfrage gelesen, die die API aufruft. Er steht in keinem HTML und in keiner REST-Antwort; ein Test prüft beides.
+Der Zugriffsschlüssel liegt in `ownpremises_new_tab_unsplash_key` (nicht automatisch geladen) und wird nur von der Anfrage gelesen, die die API aufruft. Er steht in keinem HTML und in keiner REST-Antwort; ein Test prüft beides.
 
 ## Favoriten
 
-Titel und Adressen, nur `http`/`https`; Links stehen in der Leiste oder in Gruppen. Ein Link hat kein eigenes Icon: Die Seite zeigt das seiner Website oder seinen Anfangsbuchstaben. Beim Speichern und wöchentlich (WP-Cron `baukasten/new_tab/refresh_icons`) holt der Server das Icon jeder Website – `<link rel="icon">`, dann `/favicon.ico` – mit 3 s Zeitlimit, höchstens 100 KB, akzeptiert anhand von Magic Bytes (PNG, ICO, GIF, JPEG, WebP; **kein SVG**, das beim direkten Öffnen aus `uploads/` ausführbar wäre) und speichert es unter `uploads/baukasten-new-tab/icons/`, eines je Host. Ohne Icon zeichnet die Leiste ein Monogramm.
+Titel und Adressen, nur `http`/`https`; Links stehen in der Leiste oder in Gruppen. Ein Link hat kein eigenes Icon: Die Seite zeigt das seiner Website oder seinen Anfangsbuchstaben. Beim Speichern und wöchentlich (WP-Cron `ownpremises/new_tab/refresh_icons`) holt der Server das Icon jeder Website – `<link rel="icon">`, dann `/favicon.ico` – mit 3 s Zeitlimit, höchstens 100 KB, akzeptiert anhand von Magic Bytes (PNG, ICO, GIF, JPEG, WebP; **kein SVG**, das beim direkten Öffnen aus `uploads/` ausführbar wäre) und speichert es unter `uploads/ownpremises-new-tab/icons/`, eines je Host. Ohne Icon zeichnet die Leiste ein Monogramm.
 
-**Die Leiste.** Gespeichert in `baukasten_new_tab_settings['bar']`, einer geordneten Liste dessen, was die Leiste zeigt: `{type: link, title, url}`, `{type: separator}` und `{type: group, id, name, icon, links: [...]}`; die Links einer Gruppe können auch Trennlinien sein. Die `id` einer Gruppe wird auf dem Server erzeugt (`g` und sechs Hex-Ziffern) und bleibt beim Umbenennen; ihr `icon` ist eine Anhangs-ID, `0` für das Standardsymbol. Höchstens 40 Links insgesamt, 10 Gruppen (30 Zeichen je Name) und 20 Trennlinien; eine Gruppe über dem Limit gibt ihre Links an die Leiste ab, statt sie zu verlieren. Eine Trennlinie am Anfang oder Ende einer Liste und eine doppelte werden entfernt (`Settings::clean_bar()` und `Settings::trim_separators()`; der Tab speichert über die erste, die Tests decken beide ab). Links, die mit einer `icon`-Adresse aus früheren Versionen gespeichert wurden, werden ohne sie gelesen.
+**Die Leiste.** Gespeichert in `ownpremises_new_tab_settings['bar']`, einer geordneten Liste dessen, was die Leiste zeigt: `{type: link, title, url}`, `{type: separator}` und `{type: group, id, name, icon, links: [...]}`; die Links einer Gruppe können auch Trennlinien sein. Die `id` einer Gruppe wird auf dem Server erzeugt (`g` und sechs Hex-Ziffern) und bleibt beim Umbenennen; ihr `icon` ist eine Anhangs-ID, `0` für das Standardsymbol. Höchstens 40 Links insgesamt, 10 Gruppen (30 Zeichen je Name) und 20 Trennlinien; eine Gruppe über dem Limit gibt ihre Links an die Leiste ab, statt sie zu verlieren. Eine Trennlinie am Anfang oder Ende einer Liste und eine doppelte werden entfernt (`Settings::clean_bar()` und `Settings::trim_separators()`; der Tab speichert über die erste, die Tests decken beide ab). Links, die mit einer `icon`-Adresse aus früheren Versionen gespeichert wurden, werden ohne sie gelesen.
 
 **Migration.** Einstellungen, die gespeichert wurden, als die Leiste noch eine flache Liste war (`favorites`, jede Zeile mit einem optionalen `group`-Namen), werden als Leiste gelesen, bis der Tab erneut speichert: Eine Gruppe ist ein Name, dort platziert, wo ihr erster Link steht (`Settings::bar_from_favorites()`, IDs aus dem Namen abgeleitet). Bis dahin wird nichts geschrieben, und das Speichern entfernt `favorites`.
 
@@ -100,7 +100,7 @@ Ein Feiertag besitzt die ISO-Woche, in die sein Ankertag fällt (`o`/`W`, Zeitzo
 
 `bin/fetch-holidays.php` schreibt beide Tabellen: AlAdhan mit `calendarMethod=DIYANET` – der Kalender der Diyanet, dem die DITIB-Gemeinden in Deutschland folgen – und, nach dem Datum, bis zu dem AlAdhan dafür einsteht (Januar 2028), Umm al-Qura, jede solche Zeile markiert; Hebcal, dessen Inhalt CC BY 4.0 ist, für die jüdischen Daten. Während die Website läuft, wird nichts geholt.
 
-`?bk_date=YYYY-MM-DD` zeigt einen anderen Tag, nur für Benutzer mit `manage_options`. Filter: `baukasten/new_tab/now`.
+`?op_date=YYYY-MM-DD` zeigt einen anderen Tag, nur für Benutzer mit `manage_options`. Filter: `ownpremises/new_tab/now`.
 
 ## Schriften
 
@@ -135,13 +135,13 @@ Das eigene Icon der Seite ist das Website-Icon (`get_site_icon_url()`) oder `/fa
 
 | Hook | Art | Zweck |
 |---|---|---|
-| `baukasten/new_tab/template` | Filter | die Template-Datei |
-| `baukasten/new_tab/pwa` | Filter | ob die Seite eine App ist (Manifest, Service Worker, Cache) |
-| `baukasten/new_tab/greetings` | Filter | der Vorrat an Grüßen und die Feiertagsgrüße |
-| `baukasten/new_tab/holiday` | Filter | der Feiertag der Woche |
-| `baukasten/new_tab/now` | Filter | das Datum, für das die Seite gerendert wird |
-| `baukasten/new_tab/legal_links` | Filter | die Fußlinks |
-| `baukasten/new_tab/compute_jewish_dates` | Filter | `false` erzwingt die Tabelle |
+| `ownpremises/new_tab/template` | Filter | die Template-Datei |
+| `ownpremises/new_tab/pwa` | Filter | ob die Seite eine App ist (Manifest, Service Worker, Cache) |
+| `ownpremises/new_tab/greetings` | Filter | der Vorrat an Grüßen und die Feiertagsgrüße |
+| `ownpremises/new_tab/holiday` | Filter | der Feiertag der Woche |
+| `ownpremises/new_tab/now` | Filter | das Datum, für das die Seite gerendert wird |
+| `ownpremises/new_tab/legal_links` | Filter | die Fußlinks |
+| `ownpremises/new_tab/compute_jewish_dates` | Filter | `false` erzwingt die Tabelle |
 
 ## Nicht enthalten
 

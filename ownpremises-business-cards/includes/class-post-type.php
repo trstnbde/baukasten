@@ -2,21 +2,21 @@
 /**
  * The card post type and its route.
  *
- * @package Baukasten\BusinessCards
+ * @package OwnPremises\BusinessCards
  */
 
-namespace Baukasten\BusinessCards;
+namespace OwnPremises\BusinessCards;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Registers `baukasten_card` and keeps its rewrite rules in step with the base.
+ * Registers `ownpremises_card` and keeps its rewrite rules in step with the base.
  *
  * The route is the post type's own permastruct rather than an `add_rewrite_rule()`
  * of our own. That is not a style preference: `get_permalink()` reads
  * `WP_Rewrite::get_extra_permastruct()`, and only `WP_Post_Type::add_rewrite_rules()`
  * ever fills that in. A hand-written rule would serve the pretty URL and then
- * have `redirect_canonical()` bounce it straight back to `?baukasten_card=…`,
+ * have `redirect_canonical()` bounce it straight back to `?ownpremises_card=…`,
  * because that is what `get_permalink()` would still be returning.
  */
 final class Post_Type {
@@ -24,12 +24,12 @@ final class Post_Type {
 	/**
 	 * Post type key.
 	 */
-	const POST_TYPE = 'baukasten_card';
+	const POST_TYPE = 'ownpremises_card';
 
 	/**
 	 * Option recording which base and version the stored rewrite rules were built for.
 	 */
-	const OPTION_STAMP = 'baukasten_business_cards_rewrite_stamp';
+	const OPTION_STAMP = 'ownpremises_business_cards_rewrite_stamp';
 
 	/**
 	 * Registers the hooks the post type needs.
@@ -41,7 +41,7 @@ final class Post_Type {
 		add_action( 'init', array( __CLASS__, 'maybe_flush' ), 99 );
 
 		add_filter( 'use_block_editor_for_post_type', array( __CLASS__, 'disable_block_editor' ), 10, 2 );
-		add_filter( 'baukasten/content_visibility/post_types', array( __CLASS__, 'opt_out_of_content_visibility' ) );
+		add_filter( 'ownpremises/content_visibility/post_types', array( __CLASS__, 'opt_out_of_content_visibility' ) );
 		add_filter( 'wp_sitemaps_post_types', array( __CLASS__, 'hide_from_sitemap' ) );
 	}
 
@@ -143,7 +143,7 @@ final class Post_Type {
 		 *
 		 * @param bool $respect True to let Content Visibility treat cards like any other post type.
 		 */
-		if ( (bool) apply_filters( 'baukasten/business_cards/respect_content_visibility', false ) ) {
+		if ( (bool) apply_filters( 'ownpremises/business_cards/respect_content_visibility', false ) ) {
 			return $post_types;
 		}
 

@@ -14,12 +14,12 @@ the [Two Factor](https://wordpress.org/plugins/two-factor/) plugin.
 
 Two independent integration points:
 
-- **Two Factor** — `Baukasten_Two_Factor_Approve` registers on the
+- **Two Factor** — `OwnPremises_Two_Factor_Approve` registers on the
   `two_factor_providers` filter and shows up as one more method on every user's
   profile. The class is deliberately not namespaced; the reason is in its
   docblock.
 - **OwnPremises** — a settings tab at position 50, registered on
-  `baukasten/register_addons`, for the timing and privacy settings.
+  `ownpremises/register_addons`, for the timing and privacy settings.
 
 Neither depends on the other. The plugin activates and lints without either
 host plugin installed, and says what is missing.
@@ -60,15 +60,15 @@ something is waiting, and stops as soon as it is answered.
 ## Settings
 
 Settings → OwnPremises → Two-Factor. Every value also has a filter:
-`baukasten/2fa/expiry`, `baukasten/2fa/poll_interval`, `baukasten/2fa/rate_limit`,
-`baukasten/2fa/rate_window`, `baukasten/2fa/show_context`.
+`ownpremises/2fa/expiry`, `ownpremises/2fa/poll_interval`, `ownpremises/2fa/rate_limit`,
+`ownpremises/2fa/rate_window`, `ownpremises/2fa/show_context`.
 
-Actions fire on each decision: `baukasten/2fa/approved` and
-`baukasten/2fa/denied`, both passed the user id.
+Actions fire on each decision: `ownpremises/2fa/approved` and
+`ownpremises/2fa/denied`, both passed the user id.
 
 ## Renaming caution
 
-`Baukasten_Two_Factor_Approve` is not just a class name. Two Factor writes it to
+`OwnPremises_Two_Factor_Approve` is not just a class name. Two Factor writes it to
 user meta, to session meta and to its site-wide allowlist option, so renaming
 the class in a later version is a data migration, not a rename.
 

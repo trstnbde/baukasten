@@ -2,10 +2,10 @@
 /**
  * Where a login attempt came from.
  *
- * @package Baukasten\TwoFactor
+ * @package OwnPremises\TwoFactor
  */
 
-namespace Baukasten\TwoFactor;
+namespace OwnPremises\TwoFactor;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -39,8 +39,8 @@ final class Context {
 			: '';
 
 		// Behind a proxy the prompt would otherwise name the proxy.
-		if ( class_exists( '\Baukasten\LoginLegalPages\Rate_Limit' ) ) {
-			$address = \Baukasten\LoginLegalPages\Rate_Limit::client_ip();
+		if ( class_exists( '\OwnPremises\LoginLegalPages\Rate_Limit' ) ) {
+			$address = \OwnPremises\LoginLegalPages\Rate_Limit::client_ip();
 		}
 
 		if ( '' === $address ) {

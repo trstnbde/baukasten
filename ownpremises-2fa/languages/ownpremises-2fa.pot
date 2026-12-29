@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: OwnPremises Addon: Two-Factor Approval 1.0.0\n"
+"Project-Id-Version: OwnPremises Addon: Two-Factor Approval 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ownpremises-2fa\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-25T21:38:48+00:00\n"
+"POT-Creation-Date: 2026-12-29T11:59:40+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: ownpremises-2fa\n"
@@ -206,19 +206,6 @@ msgstr ""
 msgid "From %s"
 msgstr ""
 
-#: includes/class-baukasten-two-factor-approve.php:64
-msgctxt "Provider Label"
-msgid "Confirmation in another session"
-msgstr ""
-
-#: includes/class-baukasten-two-factor-approve.php:73
-msgid "Confirm in another signed-in session"
-msgstr ""
-
-#: includes/class-baukasten-two-factor-approve.php:146
-msgid "When you sign in, any other browser where you are already signed in shows a confirmation in the admin bar. Approving it there completes the sign-in."
-msgstr ""
-
 #: includes/class-login-screen.php:86
 msgid "Open one of your other signed-in browsers. A confirmation is waiting in its admin bar."
 msgstr ""
@@ -278,6 +265,19 @@ msgstr ""
 
 #: includes/class-notices.php:119
 msgid "You are not allowed to do this."
+msgstr ""
+
+#: includes/class-ownpremises-two-factor-approve.php:64
+msgctxt "Provider Label"
+msgid "Confirmation in another session"
+msgstr ""
+
+#: includes/class-ownpremises-two-factor-approve.php:73
+msgid "Confirm in another signed-in session"
+msgstr ""
+
+#: includes/class-ownpremises-two-factor-approve.php:146
+msgid "When you sign in, any other browser where you are already signed in shows a confirmation in the admin bar. Approving it there completes the sign-in."
 msgstr ""
 
 #: includes/class-rest-controller.php:127

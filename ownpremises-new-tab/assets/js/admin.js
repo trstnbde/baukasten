@@ -8,15 +8,15 @@
 ( function () {
 	'use strict';
 
-	var strings = window.baukastenNewTab && window.baukastenNewTab.i18n ? window.baukastenNewTab.i18n : {};
+	var strings = window.ownpremisesNewTab && window.ownpremisesNewTab.i18n ? window.ownpremisesNewTab.i18n : {};
 
 	/* Background images. */
 
-	var media = document.querySelector( '[data-baukasten-new-tab-media]' );
+	var media = document.querySelector( '[data-ownpremises-new-tab-media]' );
 
 	if ( media && window.wp && window.wp.media ) {
 		var field = media.querySelector( 'input[name="media_ids"]' );
-		var list = media.querySelector( '.baukasten-new-tab-media__list' );
+		var list = media.querySelector( '.ownpremises-new-tab-media__list' );
 		var frame = null;
 
 		var ids = function () {
@@ -39,7 +39,7 @@
 				image.width = 75;
 				image.height = 75;
 				remove.type = 'button';
-				remove.className = 'button-link baukasten-new-tab-media__remove';
+				remove.className = 'button-link ownpremises-new-tab-media__remove';
 				remove.setAttribute( 'aria-label', strings.removed || '' );
 				remove.textContent = '×';
 
@@ -58,14 +58,14 @@
 			var remove = document.createElement( 'button' );
 
 			remove.type = 'button';
-			remove.className = 'button-link baukasten-new-tab-media__remove';
+			remove.className = 'button-link ownpremises-new-tab-media__remove';
 			remove.setAttribute( 'aria-label', strings.removed || '' );
 			remove.textContent = '×';
 			item.appendChild( remove );
 		} );
 
 		list.addEventListener( 'click', function ( event ) {
-			var button = event.target.closest( '.baukasten-new-tab-media__remove' );
+			var button = event.target.closest( '.ownpremises-new-tab-media__remove' );
 
 			if ( ! button ) {
 				return;
@@ -80,7 +80,7 @@
 			} ).join( ',' );
 		} );
 
-		media.querySelector( '[data-baukasten-new-tab-choose]' ).addEventListener( 'click', function () {
+		media.querySelector( '[data-ownpremises-new-tab-choose]' ).addEventListener( 'click', function () {
 			if ( ! frame ) {
 				frame = window.wp.media( {
 					title: strings.choose,

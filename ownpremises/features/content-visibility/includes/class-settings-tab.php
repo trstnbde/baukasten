@@ -2,10 +2,10 @@
 /**
  * The plugin's tab on the OwnPremises settings screen.
  *
- * @package Baukasten\ContentVisibility
+ * @package OwnPremises\ContentVisibility
  */
 
-namespace Baukasten\ContentVisibility;
+namespace OwnPremises\ContentVisibility;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * The tab lives inside OwnPremises's settings page, so the form posts to
  * `admin-post.php` with its own nonce and capability check and comes back
- * through `Baukasten\Admin::redirect_to_tab()`.
+ * through `OwnPremises\Admin::redirect_to_tab()`.
  */
 final class Settings_Tab {
 
@@ -26,17 +26,17 @@ final class Settings_Tab {
 	/**
 	 * `admin_post` action that saves the form.
 	 */
-	const ACTION = 'baukasten_content_visibility_save';
+	const ACTION = 'ownpremises_content_visibility_save';
 
 	/**
 	 * `admin_post` action that runs the migration again.
 	 */
-	const ACTION_MIGRATE = 'baukasten_content_visibility_migrate';
+	const ACTION_MIGRATE = 'ownpremises_content_visibility_migrate';
 
 	/**
 	 * Nonce action for both forms.
 	 */
-	const NONCE = 'baukasten_content_visibility_settings';
+	const NONCE = 'ownpremises_content_visibility_settings';
 
 	/**
 	 * Capability required to change these settings.
@@ -52,7 +52,7 @@ final class Settings_Tab {
 		add_action( 'admin_post_' . self::ACTION, array( __CLASS__, 'save' ) );
 		add_action( 'admin_post_' . self::ACTION_MIGRATE, array( __CLASS__, 'migrate' ) );
 
-		add_action( 'baukasten/register_addons', array( __CLASS__, 'register_addon' ) );
+		add_action( 'ownpremises/register_addons', array( __CLASS__, 'register_addon' ) );
 	}
 
 	/**
@@ -61,7 +61,7 @@ final class Settings_Tab {
 	 * @return void
 	 */
 	public static function register_addon(): void {
-		\Baukasten\Addons::register(
+		\OwnPremises\Addons::register(
 			array(
 				'id'         => self::TAB,
 				'title'      => __( 'Content Visibility', 'ownpremises' ),
@@ -168,8 +168,8 @@ final class Settings_Tab {
 	 * @return void
 	 */
 	private static function redirect_back( string $message ): void {
-		if ( class_exists( '\\Baukasten\\Admin' ) ) {
-			\Baukasten\Admin::redirect_to_tab( self::TAB, 'success', $message );
+		if ( class_exists( '\\OwnPremises\\Admin' ) ) {
+			\OwnPremises\Admin::redirect_to_tab( self::TAB, 'success', $message );
 		}
 
 		wp_safe_redirect( admin_url() );

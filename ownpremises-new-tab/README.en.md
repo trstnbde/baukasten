@@ -16,7 +16,7 @@ An addon for [OwnPremises - Privacy and Business Tools](../ownpremises). It repl
 
 ## How the page is chosen
 
-On the addon's tab, **Settings → OwnPremises → New Tab Page → Page**, with a `wp_dropdown_pages()` field (option `baukasten_new_tab_page`). It is no longer a field on Settings → Reading: the tab holds every setting of the addon.
+On the addon's tab, **Settings → OwnPremises → New Tab Page → Page**, with a `wp_dropdown_pages()` field (option `ownpremises_new_tab_page`). It is no longer a field on Settings → Reading: the tab holds every setting of the addon.
 
 - Only a published page. The posts page is refused (its posts would disappear) with a message and the old choice stays; the homepage is allowed, then the new tab page is the homepage. `Page_Setting::validate()` decides.
 - The page carries the post state "New tab page" in the page list and a notice in both editors.
@@ -29,15 +29,15 @@ On the addon's tab, **Settings → OwnPremises → New Tab Page → Page**, with
 
 The template has no `wp_head()` and no `wp_footer()`. Consequently no theme, block CSS, emoji, admin bar or Statify script. Statify's server-side counter is told to skip the page (`statify__skip_tracking`) — a new tab is not a visit. Asset URLs go through `plugins_url()` so Multi-Domain can rewrite them, and they carry a version taken from the file's contents (`?ver=1.0.0.<hash>`), so the web server may let browsers keep them for a year; the plugin ships no `.htaccess` for that (the directory does not allow hidden files), set it in the server configuration.
 
-Headers: a Content Security Policy without `unsafe-inline` (the two inline styles are allowed by hash; `images.unsplash.com` only in the Unsplash mode), `Referrer-Policy: no-referrer`, `X-Robots-Tag: noindex, nofollow`, `Cache-Control: no-cache, private`. The script reads its configuration from `<script type="application/json" id="bk-config">`.
+Headers: a Content Security Policy without `unsafe-inline` (the two inline styles are allowed by hash; `images.unsplash.com` only in the Unsplash mode), `Referrer-Policy: no-referrer`, `X-Robots-Tag: noindex, nofollow`, `Cache-Control: no-cache, private`. The script reads its configuration from `<script type="application/json" id="op-config">`.
 
 ## App (manifest and service worker)
 
-`PWA` serves two files on `wp_loaded`, from the site's root with a query argument — `/?baukasten-new-tab=manifest` and `/?baukasten-new-tab=sw` — because a rewrite rule cannot point at a file, and a script under `wp-content/plugins/` could not control the page. The worker's source is `assets/sw.js`, a template: `PWA::worker()` fills in its cache name (a hash of the files it keeps, so a changed file means a new worker and the old cache is deleted), the page's path and the three files it keeps ready (style sheet, script, font).
+`PWA` serves two files on `wp_loaded`, from the site's root with a query argument — `/?ownpremises-new-tab=manifest` and `/?ownpremises-new-tab=sw` — because a rewrite rule cannot point at a file, and a script under `wp-content/plugins/` could not control the page. The worker's source is `assets/sw.js`, a template: `PWA::worker()` fills in its cache name (a hash of the files it keeps, so a changed file means a new worker and the old cache is deleted), the page's path and the three files it keeps ready (style sheet, script, font).
 
 The page is shown from the cache and fetched again in the background (stale-while-revalidate); the files are cache-first. Searches, addresses (`?q=`, `?e=`), REST and other hosts are never touched. The browser registers the worker from `new-tab.js` — the policy allows no inline script — and the policy has `worker-src 'self'` and `manifest-src 'self'`.
 
-**Only a public page is kept.** `PWA::enabled()` is true for a published page without a password that Content Visibility does not make private, at an address with a path (not `?page_id=`). Then the response carries `X-Baukasten-New-Tab-Cacheable: 1` and its REST nonce is left out (a nonce is one person's and runs out; the REST routes are public). The worker keeps a response only with that header, and deletes what it has when the header is missing, so a page that turns private or gets a password is shown from the cache at most once more. The script then unregisters the worker, and the worker URL answers 404, which makes a browser drop it by itself. The manifest is named after the site, not the page, for the same reason.
+**Only a public page is kept.** `PWA::enabled()` is true for a published page without a password that Content Visibility does not make private, at an address with a path (not `?page_id=`). Then the response carries `X-OwnPremises-New-Tab-Cacheable: 1` and its REST nonce is left out (a nonce is one person's and runs out; the REST routes are public). The worker keeps a response only with that header, and deletes what it has when the header is missing, so a page that turns private or gets a password is shown from the cache at most once more. The script then unregisters the worker, and the worker URL answers 404, which makes a browser drop it by itself. The manifest is named after the site, not the page, for the same reason.
 
 The manifest is built per request, so Multi-Domain gets the host it was asked on. Icons come from the site icon (192 and 512 px); without one the page still has its worker but the browser will not offer to install it.
 
@@ -48,27 +48,27 @@ The manifest is built per request, so Multi-Domain gets the host it was asked on
 - a search is forwarded (303) to the engine's host, which comes from the settings;
 - an address is **not** forwarded — `templates/address.php` shows a link instead. A page that forwards `?q=<host>` would be an open redirect on this site's domain.
 
-Suggestions: `GET /wp-json/baukasten-new-tab/v1/suggest?q=`. The server asks Startpage (`osuggestions`, in the site's language) and passes the answer on; there is no setting for the provider. Ten minutes in a transient, `Cache-Control: private, max-age=300`, 60 requests a minute per `wp_hash( REMOTE_ADDR )` (the address itself is never stored), `q` up to 120 characters. The browser aborts stale requests and waits 110 ms.
+Suggestions: `GET /wp-json/ownpremises-new-tab/v1/suggest?q=`. The server asks Startpage (`osuggestions`, in the site's language) and passes the answer on; there is no setting for the provider. Ten minutes in a transient, `Cache-Control: private, max-age=300`, 60 requests a minute per `wp_hash( REMOTE_ADDR )` (the address itself is never stored), `q` up to 120 characters. The browser aborts stale requests and waits 110 ms.
 
 ## Backgrounds
 
 | Mode | Source |
 |---|---|
 | `media` (default) | images chosen in the media dialog, served as `<img srcset sizes>` |
-| `unsplash` | API pool of 30 in the option `baukasten_new_tab_unsplash_pool`, three hours; hotlinked photos at screen size |
+| `unsplash` | API pool of 30 in the option `ownpremises_new_tab_unsplash_pool`, three hours; hotlinked photos at screen size |
 | `off` | gradient |
 
-The dominant colour is computed once from the smallest size of each image (GD, then Imagick) and stored in `_baukasten_new_tab_color`.
+The dominant colour is computed once from the smallest size of each image (GD, then Imagick) and stored in `_ownpremises_new_tab_color`.
 
 Unsplash photos are hotlinked from images.unsplash.com, as the API guidelines require, and **there is no consent step**: the visitor's browser contacts Unsplash on every visit in that mode, which sends the IP address and browser details to Unsplash, Inc. (USA). The tab says so in a privacy notice and the site owner has to name it in the privacy policy. With the media library or no photo, the page loads nothing from third parties.
 
-The access key lives in `baukasten_new_tab_unsplash_key` (not autoloaded) and is read only by the request that calls the API. It is in no HTML and no REST answer; a test checks both.
+The access key lives in `ownpremises_new_tab_unsplash_key` (not autoloaded) and is read only by the request that calls the API. It is in no HTML and no REST answer; a test checks both.
 
 ## Favourites
 
-Titles and addresses, `http`/`https` only; links sit in the bar or in groups. A link has no icon of its own: the page shows the one of its site, or its first letter. On saving and weekly (WP-Cron `baukasten/new_tab/refresh_icons`) the server fetches each site's icon — `<link rel="icon">`, then `/favicon.ico` — with a 3 s timeout, at most 100 KB, accepted by magic bytes (PNG, ICO, GIF, JPEG, WebP; **no SVG**, which would be executable when opened directly from `uploads/`), and stores it under `uploads/baukasten-new-tab/icons/`, one per host. Without one the bar draws a monogram.
+Titles and addresses, `http`/`https` only; links sit in the bar or in groups. A link has no icon of its own: the page shows the one of its site, or its first letter. On saving and weekly (WP-Cron `ownpremises/new_tab/refresh_icons`) the server fetches each site's icon — `<link rel="icon">`, then `/favicon.ico` — with a 3 s timeout, at most 100 KB, accepted by magic bytes (PNG, ICO, GIF, JPEG, WebP; **no SVG**, which would be executable when opened directly from `uploads/`), and stores it under `uploads/ownpremises-new-tab/icons/`, one per host. Without one the bar draws a monogram.
 
-**The bar.** Stored in `baukasten_new_tab_settings['bar']`, an ordered list of what the bar shows: `{type: link, title, url}`, `{type: separator}` and `{type: group, id, name, icon, links: [...]}`; the links of a group may be separators too. A group's `id` is generated on the server (`g` and six hex digits) and stays when it is renamed; its `icon` is an attachment ID, `0` for the standard symbol. At most 40 links in all, 10 groups (30 characters per name) and 20 separators; a group over the limit hands its links to the bar rather than losing them. A separator at the start or end of a list, and a doubled one, is dropped (`Settings::clean_bar()` and `Settings::trim_separators()`; the tab saves through the first, the tests cover both). Links stored with an `icon` address from earlier versions are read without it.
+**The bar.** Stored in `ownpremises_new_tab_settings['bar']`, an ordered list of what the bar shows: `{type: link, title, url}`, `{type: separator}` and `{type: group, id, name, icon, links: [...]}`; the links of a group may be separators too. A group's `id` is generated on the server (`g` and six hex digits) and stays when it is renamed; its `icon` is an attachment ID, `0` for the standard symbol. At most 40 links in all, 10 groups (30 characters per name) and 20 separators; a group over the limit hands its links to the bar rather than losing them. A separator at the start or end of a list, and a doubled one, is dropped (`Settings::clean_bar()` and `Settings::trim_separators()`; the tab saves through the first, the tests cover both). Links stored with an `icon` address from earlier versions are read without it.
 
 **Migration.** Settings saved while the bar was a flat list (`favorites`, each row with an optional `group` name) are read as a bar until the tab saves again: a group is a name, placed where its first link is (`Settings::bar_from_favorites()`, ids derived from the name). Nothing is written until then, and saving drops `favorites`.
 
@@ -100,7 +100,7 @@ A holiday owns the ISO week its anchor falls into (`o`/`W`, site time zone). Two
 
 `bin/fetch-holidays.php` writes both tables: AlAdhan with `calendarMethod=DIYANET` — the calendar of the Diyanet, which the DITIB congregations in Germany follow — and, after the date up to which AlAdhan vouches for it (January 2028), Umm al-Qura, each such line marked; Hebcal, whose content is CC BY 4.0, for the Jewish dates. Nothing is fetched while the site runs.
 
-`?bk_date=YYYY-MM-DD` shows another day, for users with `manage_options` only. Filter: `baukasten/new_tab/now`.
+`?op_date=YYYY-MM-DD` shows another day, for users with `manage_options` only. Filter: `ownpremises/new_tab/now`.
 
 ## Fonts
 
@@ -135,13 +135,13 @@ The page's own icon is the site icon (`get_site_icon_url()`), or `/favicon.ico`,
 
 | Hook | Type | Purpose |
 |---|---|---|
-| `baukasten/new_tab/template` | filter | the template file |
-| `baukasten/new_tab/pwa` | filter | whether the page is an app (manifest, service worker, cache) |
-| `baukasten/new_tab/greetings` | filter | the greeting pool and holiday greetings |
-| `baukasten/new_tab/holiday` | filter | the holiday of the week |
-| `baukasten/new_tab/now` | filter | the date the page is rendered for |
-| `baukasten/new_tab/legal_links` | filter | the footer links |
-| `baukasten/new_tab/compute_jewish_dates` | filter | `false` forces the table |
+| `ownpremises/new_tab/template` | filter | the template file |
+| `ownpremises/new_tab/pwa` | filter | whether the page is an app (manifest, service worker, cache) |
+| `ownpremises/new_tab/greetings` | filter | the greeting pool and holiday greetings |
+| `ownpremises/new_tab/holiday` | filter | the holiday of the week |
+| `ownpremises/new_tab/now` | filter | the date the page is rendered for |
+| `ownpremises/new_tab/legal_links` | filter | the footer links |
+| `ownpremises/new_tab/compute_jewish_dates` | filter | `false` forces the table |
 
 ## Not included
 

@@ -2,12 +2,12 @@
 /**
  * Multi-Domain: who may assign a domain, which one, and to what.
  *
- * @package Baukasten\Tests
+ * @package OwnPremises\Tests
  */
 
-use Baukasten\MultiDomain\Domain_Map;
-use Baukasten\MultiDomain\Domain_Router;
-use Baukasten\MultiDomain\Meta_Box;
+use OwnPremises\MultiDomain\Domain_Map;
+use OwnPremises\MultiDomain\Domain_Router;
+use OwnPremises\MultiDomain\Meta_Box;
 
 /**
  * Assignment and routing.
@@ -102,7 +102,7 @@ class MultiDomainTest extends WP_UnitTestCase {
 
 		$_POST = array(
 			Meta_Box::NONCE    => wp_create_nonce( Meta_Box::NONCE ),
-			'baukasten_domain' => 'kunde.example',
+			'ownpremises_domain' => 'kunde.example',
 		);
 		$_REQUEST = $_POST;
 		Meta_Box::save( $page );

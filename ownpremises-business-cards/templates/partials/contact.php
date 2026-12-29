@@ -5,17 +5,17 @@
  * Addresses and numbers go through `Obfuscate`, so the page carries no literal
  * copy of either — see that class for what this does and does not achieve.
  *
- * @package Baukasten\BusinessCards
+ * @package OwnPremises\BusinessCards
  *
- * @var array<string, mixed> $baukasten_bc_card Loaded card fields.
- * @var array<string, mixed> $baukasten_bc_skin The design being rendered.
+ * @var array<string, mixed> $ownpremises_bc_card Loaded card fields.
+ * @var array<string, mixed> $ownpremises_bc_skin The design being rendered.
  */
 
-namespace Baukasten\BusinessCards;
+namespace OwnPremises\BusinessCards;
 
 defined( 'ABSPATH' ) || exit;
 
-$baukasten_bc_rows = array(
+$ownpremises_bc_rows = array(
 	'email'           => array( __( 'Email', 'ownpremises-business-cards' ), 'mailto' ),
 	'email_2'         => array( __( 'Email 2', 'ownpremises-business-cards' ), 'mailto' ),
 	'phone'           => array( __( 'Phone', 'ownpremises-business-cards' ), 'tel' ),
@@ -26,45 +26,45 @@ $baukasten_bc_rows = array(
 	'contact_website' => array( __( 'Website', 'ownpremises-business-cards' ), 'url' ),
 );
 
-$baukasten_bc_any = Fields::has_any( $baukasten_bc_card, array_keys( $baukasten_bc_rows ) )
-	|| Fields::has_any( $baukasten_bc_card, array( 'contact_address', 'what3words_link' ) );
+$ownpremises_bc_any = Fields::has_any( $ownpremises_bc_card, array_keys( $ownpremises_bc_rows ) )
+	|| Fields::has_any( $ownpremises_bc_card, array( 'contact_address', 'what3words_link' ) );
 
-if ( ! $baukasten_bc_any ) {
+if ( ! $ownpremises_bc_any ) {
 	return;
 }
 
-Skins::open_section( $baukasten_bc_skin, 'contact', __( 'My details', 'ownpremises-business-cards' ) );
+Skins::open_section( $ownpremises_bc_skin, 'contact', __( 'My details', 'ownpremises-business-cards' ) );
 
 ?>
-<dl class="bkbc-contact__list">
-	<?php foreach ( $baukasten_bc_rows as $baukasten_bc_key => $baukasten_bc_row ) : ?>
-		<?php if ( isset( $baukasten_bc_card[ $baukasten_bc_key ] ) ) : ?>
+<dl class="opbc-contact__list">
+	<?php foreach ( $ownpremises_bc_rows as $ownpremises_bc_key => $ownpremises_bc_row ) : ?>
+		<?php if ( isset( $ownpremises_bc_card[ $ownpremises_bc_key ] ) ) : ?>
 			<?php
-			$baukasten_bc_value = (string) $baukasten_bc_card[ $baukasten_bc_key ];
+			$ownpremises_bc_value = (string) $ownpremises_bc_card[ $ownpremises_bc_key ];
 
-			if ( 'text' === $baukasten_bc_row[1] ) {
-				$baukasten_bc_href = '';
-				$baukasten_bc_text = esc_html( $baukasten_bc_value );
-			} elseif ( 'tel' === $baukasten_bc_row[1] ) {
-				$baukasten_bc_href = Obfuscate::tel( $baukasten_bc_value );
-				$baukasten_bc_text = Obfuscate::html( $baukasten_bc_value );
-			} elseif ( 'mailto' === $baukasten_bc_row[1] ) {
-				$baukasten_bc_href = Obfuscate::mailto( $baukasten_bc_value );
-				$baukasten_bc_text = Obfuscate::html( $baukasten_bc_value );
+			if ( 'text' === $ownpremises_bc_row[1] ) {
+				$ownpremises_bc_href = '';
+				$ownpremises_bc_text = esc_html( $ownpremises_bc_value );
+			} elseif ( 'tel' === $ownpremises_bc_row[1] ) {
+				$ownpremises_bc_href = Obfuscate::tel( $ownpremises_bc_value );
+				$ownpremises_bc_text = Obfuscate::html( $ownpremises_bc_value );
+			} elseif ( 'mailto' === $ownpremises_bc_row[1] ) {
+				$ownpremises_bc_href = Obfuscate::mailto( $ownpremises_bc_value );
+				$ownpremises_bc_text = Obfuscate::html( $ownpremises_bc_value );
 			} else {
-				$baukasten_bc_href = esc_url( $baukasten_bc_value );
-				$baukasten_bc_text = esc_html( $baukasten_bc_value );
+				$ownpremises_bc_href = esc_url( $ownpremises_bc_value );
+				$ownpremises_bc_text = esc_html( $ownpremises_bc_value );
 			}
 			?>
-			<div class="bkbc-contact__row">
-				<dt class="bkbc-contact__label"><?php echo esc_html( (string) $baukasten_bc_row[0] ); ?></dt>
-				<dd class="bkbc-contact__value">
+			<div class="opbc-contact__row">
+				<dt class="opbc-contact__label"><?php echo esc_html( (string) $ownpremises_bc_row[0] ); ?></dt>
+				<dd class="opbc-contact__value">
 					<?php /* Both sides are already escaped, or entity-encoded past the point of having anything to escape. */ ?>
-					<?php if ( '' === $baukasten_bc_href ) : ?>
-						<?php echo $baukasten_bc_text; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_html() above. ?>
+					<?php if ( '' === $ownpremises_bc_href ) : ?>
+						<?php echo $ownpremises_bc_text; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_html() above. ?>
 					<?php else : ?>
-						<a href="<?php echo $baukasten_bc_href; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- an escaped URL, or a fully entity-encoded one; see Obfuscate. ?>">
-							<?php echo $baukasten_bc_text; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- as above. ?>
+						<a href="<?php echo $ownpremises_bc_href; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- an escaped URL, or a fully entity-encoded one; see Obfuscate. ?>">
+							<?php echo $ownpremises_bc_text; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- as above. ?>
 						</a>
 					<?php endif; ?>
 				</dd>
@@ -72,7 +72,7 @@ Skins::open_section( $baukasten_bc_skin, 'contact', __( 'My details', 'ownpremis
 		<?php endif; ?>
 	<?php endforeach; ?>
 
-	<?php if ( isset( $baukasten_bc_card['what3words_link'] ) ) : ?>
+	<?php if ( isset( $ownpremises_bc_card['what3words_link'] ) ) : ?>
 		<?php
 		/*
 		 * what3words writes an address as ///three.little.words, and the three
@@ -81,29 +81,29 @@ Skins::open_section( $baukasten_bc_skin, 'contact', __( 'My details', 'ownpremis
 		 * end of it; anything that does not look like an address is shown as the
 		 * plain link rather than dressed up as one.
 		 */
-		$baukasten_bc_w3w   = (string) $baukasten_bc_card['what3words_link'];
-		$baukasten_bc_path  = trim( (string) wp_parse_url( $baukasten_bc_w3w, PHP_URL_PATH ), '/' );
-		$baukasten_bc_words = preg_match( '/^[^\/]+\.[^\/]+\.[^\/]+$/u', $baukasten_bc_path ) ? $baukasten_bc_path : '';
+		$ownpremises_bc_w3w   = (string) $ownpremises_bc_card['what3words_link'];
+		$ownpremises_bc_path  = trim( (string) wp_parse_url( $ownpremises_bc_w3w, PHP_URL_PATH ), '/' );
+		$ownpremises_bc_words = preg_match( '/^[^\/]+\.[^\/]+\.[^\/]+$/u', $ownpremises_bc_path ) ? $ownpremises_bc_path : '';
 		?>
-		<div class="bkbc-contact__row">
-			<dt class="bkbc-contact__label"><?php esc_html_e( 'what3words', 'ownpremises-business-cards' ); ?></dt>
-			<dd class="bkbc-contact__value">
-				<a href="<?php echo esc_url( $baukasten_bc_w3w ); ?>" rel="noopener">
-					<?php if ( '' !== $baukasten_bc_words ) : ?>
-						<span class="bkbc-w3w"><span class="bkbc-w3w__mark" aria-hidden="true">///</span><?php echo esc_html( $baukasten_bc_words ); ?></span>
+		<div class="opbc-contact__row">
+			<dt class="opbc-contact__label"><?php esc_html_e( 'what3words', 'ownpremises-business-cards' ); ?></dt>
+			<dd class="opbc-contact__value">
+				<a href="<?php echo esc_url( $ownpremises_bc_w3w ); ?>" rel="noopener">
+					<?php if ( '' !== $ownpremises_bc_words ) : ?>
+						<span class="opbc-w3w"><span class="opbc-w3w__mark" aria-hidden="true">///</span><?php echo esc_html( $ownpremises_bc_words ); ?></span>
 					<?php else : ?>
-						<?php echo esc_html( $baukasten_bc_w3w ); ?>
+						<?php echo esc_html( $ownpremises_bc_w3w ); ?>
 					<?php endif; ?>
 				</a>
 			</dd>
 		</div>
 	<?php endif; ?>
 
-	<?php if ( isset( $baukasten_bc_card['contact_address'] ) ) : ?>
-		<div class="bkbc-contact__row">
-			<dt class="bkbc-contact__label"><?php esc_html_e( 'Address', 'ownpremises-business-cards' ); ?></dt>
-			<dd class="bkbc-contact__value">
-				<address><?php echo nl2br( esc_html( (string) $baukasten_bc_card['contact_address'] ) ); ?></address>
+	<?php if ( isset( $ownpremises_bc_card['contact_address'] ) ) : ?>
+		<div class="opbc-contact__row">
+			<dt class="opbc-contact__label"><?php esc_html_e( 'Address', 'ownpremises-business-cards' ); ?></dt>
+			<dd class="opbc-contact__value">
+				<address><?php echo nl2br( esc_html( (string) $ownpremises_bc_card['contact_address'] ) ); ?></address>
 			</dd>
 		</div>
 	<?php endif; ?>

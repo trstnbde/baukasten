@@ -2,10 +2,10 @@
 /**
  * Addon registry.
  *
- * @package Baukasten
+ * @package OwnPremises
  */
 
-namespace Baukasten;
+namespace OwnPremises;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -16,10 +16,10 @@ defined( 'ABSPATH' ) || exit;
  * activates and deletes them; this class does nothing but remember which of
  * them asked for a tab, and with what.
  *
- * An addon registers itself on the `baukasten/register_addons` action:
+ * An addon registers itself on the `ownpremises/register_addons` action:
  *
- *     add_action( 'baukasten/register_addons', function () {
- *         Baukasten\Addons::register( array(
+ *     add_action( 'ownpremises/register_addons', function () {
+ *         OwnPremises\Addons::register( array(
  *             'id'          => 'my-addon',
  *             'title'       => __( 'My Addon', 'my-addon' ),
  *             'plugin_file' => MY_ADDON_FILE,
@@ -28,7 +28,7 @@ defined( 'ABSPATH' ) || exit;
  *     } );
  *
  * Nothing has to be inherited or implemented. An addon that only checks
- * `class_exists( 'Baukasten\Addons' )` before calling this keeps working when
+ * `class_exists( 'OwnPremises\Addons' )` before calling this keeps working when
  * the core plugin is not installed.
  */
 final class Addons {
@@ -70,7 +70,7 @@ final class Addons {
 		 *
 		 * @since 1.0.0
 		 */
-		do_action( 'baukasten/register_addons' );
+		do_action( 'ownpremises/register_addons' );
 	}
 
 	/**

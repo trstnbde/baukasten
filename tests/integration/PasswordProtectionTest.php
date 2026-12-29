@@ -3,19 +3,19 @@
  * Passwords on business cards and on the new tab page, and the link in the
  * admin bar.
  *
- * @package Baukasten\Tests
+ * @package OwnPremises\Tests
  */
 
-use Baukasten\BusinessCards\Forms;
-use Baukasten\BusinessCards\Post_Type;
-use Baukasten\BusinessCards\Renderer as Card_Renderer;
-use Baukasten\BusinessCards\VCard;
-use Baukasten\ContentVisibility\Visibility;
-use Baukasten\LoginLegalPages\Login_URL;
-use Baukasten\LoginLegalPages\Rate_Limit;
-use Baukasten\NewTab\Admin_Bar;
-use Baukasten\NewTab\Renderer;
-use Baukasten\NewTab\Settings;
+use OwnPremises\BusinessCards\Forms;
+use OwnPremises\BusinessCards\Post_Type;
+use OwnPremises\BusinessCards\Renderer as Card_Renderer;
+use OwnPremises\BusinessCards\VCard;
+use OwnPremises\ContentVisibility\Visibility;
+use OwnPremises\LoginLegalPages\Login_URL;
+use OwnPremises\LoginLegalPages\Rate_Limit;
+use OwnPremises\NewTab\Admin_Bar;
+use OwnPremises\NewTab\Renderer;
+use OwnPremises\NewTab\Settings;
 
 /**
  * A locked card or page shows a password form and nothing else.
@@ -68,7 +68,7 @@ class PasswordProtectionTest extends WP_UnitTestCase {
 			'phone'      => '+49 30 1234567',
 			'enable_vcf' => '1',
 		) as $key => $value ) {
-			update_post_meta( $this->card_id, '_baukasten_card_' . $key, $value );
+			update_post_meta( $this->card_id, '_ownpremises_card_' . $key, $value );
 		}
 
 		$this->page_id = self::factory()->post->create(
@@ -155,12 +155,12 @@ class PasswordProtectionTest extends WP_UnitTestCase {
 		$this->assertTrue( Card_Renderer::is_locked() );
 		$this->assertStringEndsWith( 'templates/card-locked.php', Card_Renderer::use_card_template( 'theme.php' ) );
 
-		$html = $this->render( \Baukasten\BusinessCards\PLUGIN_DIR . 'templates/card-locked.php' );
+		$html = $this->render( \OwnPremises\BusinessCards\PLUGIN_DIR . 'templates/card-locked.php' );
 
 		$this->assertStringContainsString( 'post_password', $html );
 		$this->assertStringContainsString( 'name="post_password"', $html );
 
-		foreach ( array( 'Lovelace', 'ada@example.org', '1234567', 'mailto:', 'tel:', 'action=vcf', 'bkbc-avatar' ) as $needle ) {
+		foreach ( array( 'Lovelace', 'ada@example.org', '1234567', 'mailto:', 'tel:', 'action=vcf', 'opbc-avatar' ) as $needle ) {
 			$this->assertStringNotContainsString( $needle, $html, $needle );
 		}
 
@@ -283,11 +283,11 @@ class PasswordProtectionTest extends WP_UnitTestCase {
 		$this->assertSame( '', Renderer::address() );
 		$this->assertStringEndsWith( 'templates/locked.php', Renderer::use_template( 'theme.php' ) );
 
-		$html = $this->render( \Baukasten\NewTab\PLUGIN_DIR . 'templates/locked.php' );
+		$html = $this->render( \OwnPremises\NewTab\PLUGIN_DIR . 'templates/locked.php' );
 
 		$this->assertStringContainsString( 'name="post_password"', $html );
 
-		foreach ( array( 'intranet.example.org', 'Intranet', 'bk-config', 'new-tab.js', 'evil.example.com', 'bk-search' ) as $needle ) {
+		foreach ( array( 'intranet.example.org', 'Intranet', 'op-config', 'new-tab.js', 'evil.example.com', 'op-search' ) as $needle ) {
 			$this->assertStringNotContainsString( $needle, $html, $needle );
 		}
 
@@ -338,7 +338,7 @@ class PasswordProtectionTest extends WP_UnitTestCase {
 			)
 		);
 
-		foreach ( array( '/baukasten-new-tab/v1/suggest', '/baukasten-new-tab/v1/backgrounds' ) as $route ) {
+		foreach ( array( '/ownpremises-new-tab/v1/suggest', '/ownpremises-new-tab/v1/backgrounds' ) as $route ) {
 			$request = new WP_REST_Request( 'GET', $route );
 			$request->set_query_params( array( 'q' => 'abc' ) );
 
@@ -347,7 +347,7 @@ class PasswordProtectionTest extends WP_UnitTestCase {
 
 		$this->enter_password();
 
-		foreach ( array( '/baukasten-new-tab/v1/suggest', '/baukasten-new-tab/v1/backgrounds' ) as $route ) {
+		foreach ( array( '/ownpremises-new-tab/v1/suggest', '/ownpremises-new-tab/v1/backgrounds' ) as $route ) {
 			$request = new WP_REST_Request( 'GET', $route );
 			$request->set_query_params( array( 'q' => 'abc' ) );
 

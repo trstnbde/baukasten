@@ -2,10 +2,10 @@
 /**
  * The OwnPremises tab.
  *
- * @package Baukasten\NewTab
+ * @package OwnPremises\NewTab
  */
 
-namespace Baukasten\NewTab;
+namespace OwnPremises\NewTab;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -42,22 +42,22 @@ final class Settings_Tab {
 	/**
 	 * `admin-post` action that saves the settings.
 	 */
-	const ACTION_SAVE = 'baukasten_new_tab_save';
+	const ACTION_SAVE = 'ownpremises_new_tab_save';
 
 	/**
 	 * `admin-post` action that creates and selects a page.
 	 */
-	const ACTION_CREATE_PAGE = 'baukasten_new_tab_create_page';
+	const ACTION_CREATE_PAGE = 'ownpremises_new_tab_create_page';
 
 	/**
 	 * `admin-post` action that empties the caches.
 	 */
-	const ACTION_CLEAR_CACHE = 'baukasten_new_tab_clear_cache';
+	const ACTION_CLEAR_CACHE = 'ownpremises_new_tab_clear_cache';
 
 	/**
 	 * Nonce action for the tab's forms.
 	 */
-	const NONCE = 'baukasten_new_tab_tab';
+	const NONCE = 'ownpremises_new_tab_tab';
 
 	/**
 	 * Slug of a page created from the tab.
@@ -67,7 +67,7 @@ final class Settings_Tab {
 	/**
 	 * Handle of the tab's script and stylesheet.
 	 */
-	const HANDLE = 'baukasten-new-tab-admin';
+	const HANDLE = 'ownpremises-new-tab-admin';
 
 	/**
 	 * Registers the hooks the tab needs.
@@ -80,13 +80,13 @@ final class Settings_Tab {
 		add_action( 'admin_post_' . self::ACTION_CLEAR_CACHE, array( __CLASS__, 'clear_cache' ) );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue' ) );
 
-		if ( ! class_exists( '\Baukasten\Addons' ) ) {
+		if ( ! class_exists( '\OwnPremises\Addons' ) ) {
 			add_action( 'admin_notices', array( __CLASS__, 'render_missing_core_notice' ) );
 
 			return;
 		}
 
-		add_action( 'baukasten/register_addons', array( __CLASS__, 'register_addon' ) );
+		add_action( 'ownpremises/register_addons', array( __CLASS__, 'register_addon' ) );
 	}
 
 	/**
@@ -95,7 +95,7 @@ final class Settings_Tab {
 	 * @return void
 	 */
 	public static function register_addon(): void {
-		\Baukasten\Addons::register(
+		\OwnPremises\Addons::register(
 			array(
 				'id'          => self::TAB,
 				'title'       => __( 'New Tab Page', 'ownpremises-new-tab' ),
@@ -130,7 +130,7 @@ final class Settings_Tab {
 	 * @return void
 	 */
 	public static function enqueue( $hook_suffix ): void {
-		if ( 'settings_page_ownpremises' !== $hook_suffix || ! class_exists( '\Baukasten\Admin' ) || self::TAB !== \Baukasten\Admin::current_tab() ) {
+		if ( 'settings_page_ownpremises' !== $hook_suffix || ! class_exists( '\OwnPremises\Admin' ) || self::TAB !== \OwnPremises\Admin::current_tab() ) {
 			return;
 		}
 
@@ -144,7 +144,7 @@ final class Settings_Tab {
 
 		wp_localize_script(
 			self::HANDLE,
-			'baukastenNewTab',
+			'ownpremisesNewTab',
 			array(
 				'i18n' => array(
 					'choose'  => __( 'Choose background images', 'ownpremises-new-tab' ),
@@ -548,8 +548,8 @@ final class Settings_Tab {
 	 * @return void
 	 */
 	private static function go_back( string $type, string $message ): void {
-		if ( class_exists( '\Baukasten\Admin' ) ) {
-			\Baukasten\Admin::redirect_to_tab( self::TAB, $type, $message );
+		if ( class_exists( '\OwnPremises\Admin' ) ) {
+			\OwnPremises\Admin::redirect_to_tab( self::TAB, $type, $message );
 		}
 
 		wp_safe_redirect( admin_url( 'options-reading.php' ) );

@@ -2,10 +2,10 @@
 /**
  * The Unsplash photo pool.
  *
- * @package Baukasten\NewTab
+ * @package OwnPremises\NewTab
  */
 
-namespace Baukasten\NewTab;
+namespace OwnPremises\NewTab;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -33,12 +33,12 @@ final class Unsplash {
 	 * An option rather than a transient, so a failed refresh can keep
 	 * serving the old pool instead of an empty one.
 	 */
-	const OPTION_POOL = 'baukasten_new_tab_unsplash_pool';
+	const OPTION_POOL = 'ownpremises_new_tab_unsplash_pool';
 
 	/**
 	 * Lock against two requests refreshing at once.
 	 */
-	const LOCK = 'baukasten_new_tab_unsplash_lock';
+	const LOCK = 'ownpremises_new_tab_unsplash_lock';
 
 	/**
 	 * How long a pool is fresh, in seconds.
@@ -143,7 +143,7 @@ final class Unsplash {
 		$data = json_decode( (string) wp_remote_retrieve_body( $response ), true );
 
 		if ( ! is_array( $data ) ) {
-			return new \WP_Error( 'baukasten_new_tab_unsplash_body', __( 'Unsplash answered with something that is not a list of photos.', 'ownpremises-new-tab' ) );
+			return new \WP_Error( 'ownpremises_new_tab_unsplash_body', __( 'Unsplash answered with something that is not a list of photos.', 'ownpremises-new-tab' ) );
 		}
 
 		$photos = array();
@@ -229,7 +229,7 @@ final class Unsplash {
 				$message = sprintf( __( 'Unsplash answered with HTTP status %d.', 'ownpremises-new-tab' ), $status );
 			}
 
-			return new \WP_Error( 'baukasten_new_tab_unsplash_status', $message );
+			return new \WP_Error( 'ownpremises_new_tab_unsplash_status', $message );
 		}
 
 		return $response;

@@ -5,12 +5,12 @@
  * Nothing is deleted here: in a development setup the plugin directories are
  * links into the repository, and deleting would follow them.
  *
- * @package Baukasten\Tests
+ * @package OwnPremises\Tests
  */
 
-use Baukasten\Addon_Actions;
-use Baukasten\Addons_Table;
-use Baukasten\Catalog;
+use OwnPremises\Addon_Actions;
+use OwnPremises\Addons_Table;
+use OwnPremises\Catalog;
 
 /**
  * Actions and rows of the addon list.
@@ -133,7 +133,7 @@ class AddonActionsTest extends WP_UnitTestCase {
 	 */
 	public function test_plugin_rights_are_needed(): void {
 		$user = self::factory()->user->create_and_get( array( 'role' => 'editor' ) );
-		$user->add_cap( Baukasten\CAPABILITY );
+		$user->add_cap( OwnPremises\CAPABILITY );
 		wp_set_current_user( $user->ID );
 
 		$this->assertSame( array(), Addons_Table::actions( self::addon( Catalog::INACTIVE ) ) );

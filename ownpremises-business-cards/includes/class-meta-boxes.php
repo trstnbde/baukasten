@@ -2,10 +2,10 @@
 /**
  * The card editing screen.
  *
- * @package Baukasten\BusinessCards
+ * @package OwnPremises\BusinessCards
  */
 
-namespace Baukasten\BusinessCards;
+namespace OwnPremises\BusinessCards;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -23,17 +23,17 @@ final class Meta_Boxes {
 	/**
 	 * Nonce action.
 	 */
-	const NONCE_ACTION = 'baukasten_business_cards_save';
+	const NONCE_ACTION = 'ownpremises_business_cards_save';
 
 	/**
 	 * Nonce field name.
 	 */
-	const NONCE_FIELD = 'baukasten_business_cards_nonce';
+	const NONCE_FIELD = 'ownpremises_business_cards_nonce';
 
 	/**
 	 * Script and style handle.
 	 */
-	const HANDLE = 'baukasten-business-cards-admin';
+	const HANDLE = 'ownpremises-business-cards-admin';
 
 	/**
 	 * Registers the hooks the editing screen needs.
@@ -60,7 +60,7 @@ final class Meta_Boxes {
 				// The site has one answer for all cards. A box that saves values
 				// nothing reads is a trap, so it is not offered at all.
 				add_meta_box(
-					'baukasten-card-legal',
+					'ownpremises-card-legal',
 					$box['title'],
 					array( __CLASS__, 'render_inherited_legal' ),
 					Post_Type::POST_TYPE,
@@ -72,7 +72,7 @@ final class Meta_Boxes {
 			}
 
 			add_meta_box(
-				'baukasten-card-' . $group,
+				'ownpremises-card-' . $group,
 				$box['title'],
 				array( __CLASS__, 'render' ),
 				Post_Type::POST_TYPE,
@@ -219,7 +219,7 @@ final class Meta_Boxes {
 
 		wp_localize_script(
 			self::HANDLE,
-			'baukastenBusinessCards',
+			'ownpremisesBusinessCards',
 			array(
 				'i18n' => array(
 					'chooseImage' => __( 'Choose an image', 'ownpremises-business-cards' ),
@@ -247,7 +247,7 @@ final class Meta_Boxes {
 			$out[ $key ] = $label;
 
 			if ( 'title' === $key ) {
-				$out['baukasten_card_address'] = __( 'Address', 'ownpremises-business-cards' );
+				$out['ownpremises_card_address'] = __( 'Address', 'ownpremises-business-cards' );
 			}
 		}
 
@@ -262,7 +262,7 @@ final class Meta_Boxes {
 	 * @return void
 	 */
 	public static function column( $column, $post_id ): void {
-		if ( 'baukasten_card_address' !== $column ) {
+		if ( 'ownpremises_card_address' !== $column ) {
 			return;
 		}
 
@@ -318,10 +318,10 @@ final class Meta_Boxes {
 			echo '</ul>';
 		}
 
-		if ( class_exists( '\Baukasten\Admin' ) ) {
+		if ( class_exists( '\OwnPremises\Admin' ) ) {
 			printf(
 				'<p><a href="%1$s">%2$s</a></p>',
-				esc_url( \Baukasten\Admin::page_url( 'login-legal-pages' ) ),
+				esc_url( \OwnPremises\Admin::page_url( 'login-legal-pages' ) ),
 				esc_html__( 'Change them', 'ownpremises-business-cards' )
 			);
 		}

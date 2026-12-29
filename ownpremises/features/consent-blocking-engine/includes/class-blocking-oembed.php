@@ -2,10 +2,10 @@
 /**
  * Blocking for oEmbeds.
  *
- * @package Baukasten\ConsentBlockingEngine
+ * @package OwnPremises\ConsentBlockingEngine
  */
 
-namespace Baukasten\ConsentBlockingEngine;
+namespace OwnPremises\ConsentBlockingEngine;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -68,7 +68,7 @@ final class Blocking_Oembed {
 
 		// Belt and braces against a doubly wrapped placeholder, whatever put
 		// the first one there.
-		if ( str_contains( $html, 'baukasten-consent-embed' ) ) {
+		if ( str_contains( $html, 'ownpremises-consent-embed' ) ) {
 			return $html;
 		}
 
@@ -103,7 +103,7 @@ final class Blocking_Oembed {
 		 * @param string $provider Provider host name.
 		 * @param string $category Category slug.
 		 */
-		$notice = (string) apply_filters( 'baukasten/consent/embed_notice', $notice, $provider, $category );
+		$notice = (string) apply_filters( 'ownpremises/consent/embed_notice', $notice, $provider, $category );
 
 		/*
 		 * The two buttons are what makes this a two-click solution rather
@@ -116,13 +116,13 @@ final class Blocking_Oembed {
 		 * is the same decision a banner would record.
 		 */
 		return sprintf(
-			'<div class="baukasten-consent-embed" %1$s="%2$s" data-baukasten-provider="%3$s">' .
-			'<p class="baukasten-consent-embed__notice">%4$s</p>' .
-			'<p class="baukasten-consent-embed__actions">' .
-			'<button type="button" class="baukasten-consent-embed__button" data-baukasten-action="load">%5$s</button>' .
-			'<button type="button" class="baukasten-consent-embed__button baukasten-consent-embed__button--link" data-baukasten-action="allow">%6$s</button>' .
+			'<div class="ownpremises-consent-embed" %1$s="%2$s" data-ownpremises-provider="%3$s">' .
+			'<p class="ownpremises-consent-embed__notice">%4$s</p>' .
+			'<p class="ownpremises-consent-embed__actions">' .
+			'<button type="button" class="ownpremises-consent-embed__button" data-ownpremises-action="load">%5$s</button>' .
+			'<button type="button" class="ownpremises-consent-embed__button ownpremises-consent-embed__button--link" data-ownpremises-action="allow">%6$s</button>' .
 			'</p>' .
-			'<template class="baukasten-consent-embed__payload">%7$s</template>' .
+			'<template class="ownpremises-consent-embed__payload">%7$s</template>' .
 			'</div>',
 			esc_attr( Blocking_Scripts::ATTRIBUTE ),
 			esc_attr( $category ),

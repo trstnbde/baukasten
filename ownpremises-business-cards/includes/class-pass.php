@@ -2,10 +2,10 @@
 /**
  * Uploading and serving an Apple Wallet pass.
  *
- * @package Baukasten\BusinessCards
+ * @package OwnPremises\BusinessCards
  */
 
-namespace Baukasten\BusinessCards;
+namespace OwnPremises\BusinessCards;
 
 defined( 'ABSPATH' ) || exit;
 

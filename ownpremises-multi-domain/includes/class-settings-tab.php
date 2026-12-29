@@ -2,10 +2,10 @@
 /**
  * The plugin's tab on the OwnPremises settings screen.
  *
- * @package Baukasten\MultiDomain
+ * @package OwnPremises\MultiDomain
  */
 
-namespace Baukasten\MultiDomain;
+namespace OwnPremises\MultiDomain;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -28,12 +28,12 @@ final class Settings_Tab {
 	/**
 	 * `admin_post` action that rebuilds the map.
 	 */
-	const ACTION_REBUILD = 'baukasten_multi_domain_rebuild';
+	const ACTION_REBUILD = 'ownpremises_multi_domain_rebuild';
 
 	/**
 	 * Nonce action.
 	 */
-	const NONCE = 'baukasten_multi_domain_settings';
+	const NONCE = 'ownpremises_multi_domain_settings';
 
 	/**
 	 * Capability required.
@@ -52,13 +52,13 @@ final class Settings_Tab {
 			array( __CLASS__, 'plugin_action_links' )
 		);
 
-		if ( ! class_exists( '\\Baukasten\\Addons' ) ) {
+		if ( ! class_exists( '\\OwnPremises\\Addons' ) ) {
 			add_action( 'admin_notices', array( __CLASS__, 'render_missing_core_notice' ) );
 
 			return;
 		}
 
-		add_action( 'baukasten/register_addons', array( __CLASS__, 'register_addon' ) );
+		add_action( 'ownpremises/register_addons', array( __CLASS__, 'register_addon' ) );
 	}
 
 	/**
@@ -67,7 +67,7 @@ final class Settings_Tab {
 	 * @return void
 	 */
 	public static function register_addon(): void {
-		\Baukasten\Addons::register(
+		\OwnPremises\Addons::register(
 			array(
 				'id'          => self::TAB,
 				'title'       => __( 'Multi-Domain', 'ownpremises-multi-domain' ),
@@ -86,7 +86,7 @@ final class Settings_Tab {
 	 * @return string[] Filtered action links.
 	 */
 	public static function plugin_action_links( array $links ): array {
-		if ( ! class_exists( '\\Baukasten\\Admin' ) || ! current_user_can( self::CAPABILITY ) ) {
+		if ( ! class_exists( '\\OwnPremises\\Admin' ) || ! current_user_can( self::CAPABILITY ) ) {
 			return $links;
 		}
 
@@ -94,7 +94,7 @@ final class Settings_Tab {
 			$links,
 			sprintf(
 				'<a href="%s">%s</a>',
-				esc_url( \Baukasten\Admin::page_url( self::TAB ) ),
+				esc_url( \OwnPremises\Admin::page_url( self::TAB ) ),
 				esc_html__( 'Settings', 'ownpremises-multi-domain' )
 			)
 		);
@@ -157,8 +157,8 @@ final class Settings_Tab {
 			number_format_i18n( $count )
 		);
 
-		if ( class_exists( '\\Baukasten\\Admin' ) ) {
-			\Baukasten\Admin::redirect_to_tab( self::TAB, 'success', $message );
+		if ( class_exists( '\\OwnPremises\\Admin' ) ) {
+			\OwnPremises\Admin::redirect_to_tab( self::TAB, 'success', $message );
 		}
 
 		wp_safe_redirect( admin_url( 'edit.php?post_type=page' ) );

@@ -2,17 +2,17 @@
 /**
  * Class autoloader.
  *
- * @package Baukasten
+ * @package OwnPremises
  */
 
-namespace Baukasten;
+namespace OwnPremises;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
  * Maps namespaced class names to WordPress style file names.
  *
- * `Baukasten\Module_Registry` resolves to `includes/class-module-registry.php`,
+ * `OwnPremises\Module_Registry` resolves to `includes/class-module-registry.php`,
  * interfaces to `includes/interface-*.php` and abstract classes to
  * `includes/abstract-*.php`.
  */

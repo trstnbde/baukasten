@@ -5,7 +5,7 @@ Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
 Requires Plugins: ownpremises, contact-form-7
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -99,7 +99,7 @@ Not per card, no. The base is configurable, the card part is not — that is the
 
 = Do cards show up in search results? =
 
-Not by default. Cards are left out of the sitemap and sent with `noindex`. A filter, `baukasten/business_cards/discourage_indexing`, turns that off if you want them indexed.
+Not by default. Cards are left out of the sitemap and sent with `noindex`. A filter, `ownpremises/business_cards/discourage_indexing`, turns that off if you want them indexed.
 
 = Why does this need Contact Form 7? =
 
@@ -153,12 +153,20 @@ The network logos in `includes/class-icons.php` are path data, not files. Linked
 
 == Changelog ==
 
+= 1.1.0 =
+* Renamed throughout: options, tables, post meta, scheduled tasks and other stored names change from "baukasten" to "ownpremises". The core moves existing data once on update.
+* The card post type is ownpremises_card, CSS classes start with opbc-, and the mail tags are [_opbc_card_email] and [_opbc_card_title]; existing Contact Form 7 forms are updated.
+* The bundled German translation loads from the package.
+
 = 1.0.0 =
 * First release.
 * Digital business cards on their own short link, built for a phone and detached from the theme.
 * vCard download, QR code, Apple and Google Wallet passes, contact form through Contact Form 7.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+Stored names and mail tags change; the core moves them. Update the core first.
 
 = 1.0.0 =
 First release.

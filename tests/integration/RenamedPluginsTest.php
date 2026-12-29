@@ -2,10 +2,10 @@
 /**
  * The handover from the plugins this family was called before December 2026.
  *
- * @package Baukasten\Tests
+ * @package OwnPremises\Tests
  */
 
-use Baukasten\Features;
+use OwnPremises\Features;
 
 /**
  * An old plugin is retired once its successor is active, and never uninstalled.

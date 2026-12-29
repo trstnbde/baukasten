@@ -2,10 +2,10 @@
 /**
  * No Flamingo address book (F3).
  *
- * @package Baukasten\FormPrivacy
+ * @package OwnPremises\FormPrivacy
  */
 
-namespace Baukasten\FormPrivacy;
+namespace OwnPremises\FormPrivacy;
 
 defined( 'ABSPATH' ) || exit;
 

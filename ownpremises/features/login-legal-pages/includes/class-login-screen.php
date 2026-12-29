@@ -2,10 +2,10 @@
 /**
  * The login screen itself.
  *
- * @package Baukasten\LoginLegalPages
+ * @package OwnPremises\LoginLegalPages
  */
 
-namespace Baukasten\LoginLegalPages;
+namespace OwnPremises\LoginLegalPages;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -27,7 +27,7 @@ final class Login_Screen {
 	/**
 	 * Stylesheet handle.
 	 */
-	const HANDLE = 'baukasten-login-legal-pages';
+	const HANDLE = 'ownpremises-login-legal-pages';
 
 	/**
 	 * Registers the login hooks.

@@ -26,9 +26,9 @@ Zum Schreiben braucht es `manage_options`, wie für die Startseite unter *Einste
 
 ## Wie die Daten gehalten werden
 
-Die Post-Meta `_baukasten_domain` ist die maßgebliche Quelle – sie ist es, was das Feld bearbeitet. Das Frontend darf sie nicht lesen: Die Frage „welche Seite gehört zu diesem Host?“ mit einer `meta_query` zu beantworten, würde vor jede Anfrage eine Datenbankabfrage setzen.
+Die Post-Meta `_ownpremises_domain` ist die maßgebliche Quelle – sie ist es, was das Feld bearbeitet. Das Frontend darf sie nicht lesen: Die Frage „welche Seite gehört zu diesem Host?“ mit einer `meta_query` zu beantworten, würde vor jede Anfrage eine Datenbankabfrage setzen.
 
-Deshalb wird dieselbe Information in `baukasten_domain_map` gespiegelt, eine automatisch geladene Option der Form `[ 'domain.tld' => id, 'www.domain.tld' => id ]`. `Domain_Map` hängt sich an `added_post_meta`, `updated_post_meta` und `deleted_post_meta`, sodass **jeder** Schreibweg die Karte nachführt – Schnellbearbeitung, Meta-Box, REST – und nichts die Karte direkt beschreibt.
+Deshalb wird dieselbe Information in `ownpremises_domain_map` gespiegelt, eine automatisch geladene Option der Form `[ 'domain.tld' => id, 'www.domain.tld' => id ]`. `Domain_Map` hängt sich an `added_post_meta`, `updated_post_meta` und `deleted_post_meta`, sodass **jeder** Schreibweg die Karte nachführt – Schnellbearbeitung, Meta-Box, REST – und nichts die Karte direkt beschreibt.
 
 Die Eindeutigkeit wird an derselben Stelle durchgesetzt: Wer eine Domain nimmt, gibt sie anderswo ab, samt Meta, sodass Karte und Seiten nie uneins darüber sein können, wem eine Adresse gehört. Wird eine Seite in den Papierkorb gelegt, entfallen ihre Routen; wird sie wiederhergestellt, kommen sie zurück. `Domain_Map::rebuild()` liest alle Seiten neu ein, wenn ein Import oder ein anderes Plugin beide auseinanderlaufen ließ.
 
@@ -59,9 +59,9 @@ Eine Domain zu dir führen. Das DNS muss auf den Server zeigen und der Webserver
 
 | Filter | Zweck |
 |---|---|
-| `baukasten/multi_domain/page_id` | die Seite, zu der ein Host geleitet wird; `0` zurückgeben, um nichts zu leiten |
+| `ownpremises/multi_domain/page_id` | die Seite, zu der ein Host geleitet wird; `0` zurückgeben, um nichts zu leiten |
 
-Außerdem hängt es sich an `baukasten/consent/allowed_hosts` des Kerns, sodass eine Einwilligung, die von einer zugeordneten Domain geschickt wird, vom Consent-Endpunkt angenommen wird.
+Außerdem hängt es sich an `ownpremises/consent/allowed_hosts` des Kerns, sodass eine Einwilligung, die von einer zugeordneten Domain geschickt wird, vom Consent-Endpunkt angenommen wird.
 
 ## Entwicklung
 

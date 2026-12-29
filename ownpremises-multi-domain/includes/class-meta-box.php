@@ -2,10 +2,10 @@
 /**
  * The editor side.
  *
- * @package Baukasten\MultiDomain
+ * @package OwnPremises\MultiDomain
  */
 
-namespace Baukasten\MultiDomain;
+namespace OwnPremises\MultiDomain;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -26,12 +26,12 @@ final class Meta_Box {
 	/**
 	 * Meta box id.
 	 */
-	const ID = 'baukasten-multi-domain';
+	const ID = 'ownpremises-multi-domain';
 
 	/**
 	 * Nonce action and field.
 	 */
-	const NONCE = 'baukasten_multi_domain_save';
+	const NONCE = 'ownpremises_multi_domain_save';
 
 	/**
 	 * Registers the hooks.
@@ -132,13 +132,13 @@ final class Meta_Box {
 
 		?>
 		<p>
-			<label class="screen-reader-text" for="baukasten-multi-domain-field">
+			<label class="screen-reader-text" for="ownpremises-multi-domain-field">
 				<?php esc_html_e( 'Domain', 'ownpremises-multi-domain' ); ?>
 			</label>
 			<input
 				type="text"
 				class="widefat"
-				id="baukasten-multi-domain-field"
+				id="ownpremises-multi-domain-field"
 				name="<?php echo esc_attr( Page_List::COLUMN ); ?>"
 				value="<?php echo esc_attr( $domain ); ?>"
 				autocomplete="off"

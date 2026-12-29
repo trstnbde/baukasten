@@ -16,7 +16,7 @@
  * a theme is a directory whose style.css carries a `Theme Name:` header, and
  * its version comes from that header.
  *
- * @package Baukasten
+ * @package OwnPremises
  */
 
 declare( strict_types = 1 );
@@ -47,7 +47,7 @@ if ( array( '--all' ) === $args ) {
 	 * by name, which keeps the guard out of the way of anyone who means it.
 	 */
 	foreach ( (array) scandir( $repo ) as $entry ) {
-		if ( ! is_string( $entry ) || 1 !== preg_match( '/^(?:ownpremises|baukasten)(?:-|$)/', $entry ) ) {
+		if ( ! is_string( $entry ) || 1 !== preg_match( '/^(?:ownpremises|ownpremises)(?:-|$)/', $entry ) ) {
 			continue;
 		}
 

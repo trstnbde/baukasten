@@ -2,10 +2,10 @@
 /**
  * Contact Form 7's assets, only where a form is (F1).
  *
- * @package Baukasten\FormPrivacy
+ * @package OwnPremises\FormPrivacy
  */
 
-namespace Baukasten\FormPrivacy;
+namespace OwnPremises\FormPrivacy;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -27,7 +27,7 @@ defined( 'ABSPATH' ) || exit;
  *   the like the form is known before `wp_enqueue_scripts` runs.
  * - For classic themes, which render after the head: a look at the content of
  *   the entry being shown, for the shortcode or the block.
- * - The `baukasten/form_privacy/page_has_form` filter, for plugins that print
+ * - The `ownpremises/form_privacy/page_has_form` filter, for plugins that print
  *   a form from a template of their own, as Business Cards does.
  *
  * Contact Form 7 registers its handles on `wp_enqueue_scripts`, so enqueueing
@@ -126,7 +126,7 @@ final class Assets {
 		 *
 		 * @param bool $has_form Whether a form was found.
 		 */
-		return (bool) apply_filters( 'baukasten/form_privacy/page_has_form', $has_form );
+		return (bool) apply_filters( 'ownpremises/form_privacy/page_has_form', $has_form );
 	}
 
 	/**

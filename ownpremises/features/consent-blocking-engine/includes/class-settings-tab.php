@@ -2,10 +2,10 @@
 /**
  * The plugin's tab on the OwnPremises settings screen.
  *
- * @package Baukasten\ConsentBlockingEngine
+ * @package OwnPremises\ConsentBlockingEngine
  */
 
-namespace Baukasten\ConsentBlockingEngine;
+namespace OwnPremises\ConsentBlockingEngine;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -22,43 +22,43 @@ final class Settings_Tab {
 	/**
 	 * `admin_post` action that saves the form.
 	 */
-	const ACTION = 'baukasten_consent_save';
+	const ACTION = 'ownpremises_consent_save';
 
 	/**
 	 * `admin_post` action that exports the log.
 	 */
-	const ACTION_EXPORT = 'baukasten_consent_export';
+	const ACTION_EXPORT = 'ownpremises_consent_export';
 
 	/**
 	 * `admin_post` action that clears the recorded handles.
 	 */
-	const ACTION_RESCAN = 'baukasten_consent_rescan';
+	const ACTION_RESCAN = 'ownpremises_consent_rescan';
 
 	/**
 	 * `admin_post` action that runs the privacy hardening.
 	 */
-	const ACTION_HARDEN = 'baukasten_consent_harden';
+	const ACTION_HARDEN = 'ownpremises_consent_harden';
 
 	/**
 	 * Transient holding the last hardening report, for the current user.
 	 */
-	const REPORT_TRANSIENT = 'baukasten_consent_hardening_report_';
+	const REPORT_TRANSIENT = 'ownpremises_consent_hardening_report_';
 
 	/**
 	 * Nonce action for the forms.
 	 */
-	const NONCE = 'baukasten_consent_settings';
+	const NONCE = 'ownpremises_consent_settings';
 
 	/**
 	 * Capability required to change these settings.
 	 */
-	const CAPABILITY = 'manage_baukasten';
+	const CAPABILITY = 'manage_ownpremises';
 
 	/**
 	 * Capability required to run the hardening routine.
 	 *
 	 * It writes WordPress's own settings, closes comments on every entry and
-	 * empties connector credentials. `manage_baukasten` may be granted to an
+	 * empties connector credentials. `manage_ownpremises` may be granted to an
 	 * editor; that must not hand over those as well.
 	 */
 	const CAPABILITY_HARDEN = 'manage_options';
@@ -74,7 +74,7 @@ final class Settings_Tab {
 		add_action( 'admin_post_' . self::ACTION_RESCAN, array( __CLASS__, 'rescan' ) );
 		add_action( 'admin_post_' . self::ACTION_HARDEN, array( __CLASS__, 'harden' ) );
 
-		add_action( 'baukasten/register_addons', array( __CLASS__, 'register_addon' ) );
+		add_action( 'ownpremises/register_addons', array( __CLASS__, 'register_addon' ) );
 	}
 
 	/**
@@ -83,7 +83,7 @@ final class Settings_Tab {
 	 * @return void
 	 */
 	public static function register_addon(): void {
-		\Baukasten\Addons::register(
+		\OwnPremises\Addons::register(
 			array(
 				'id'         => self::TAB,
 				'title'      => __( 'Consent', 'ownpremises' ),
@@ -106,7 +106,7 @@ final class Settings_Tab {
 		}
 
 		wp_enqueue_style(
-			'baukasten-consent-admin',
+			'ownpremises-consent-admin',
 			PLUGIN_URL . 'assets/css/admin.css',
 			array( 'common' ),
 			VERSION
@@ -231,7 +231,7 @@ final class Settings_Tab {
 		$format = isset( $_POST['format'] ) ? sanitize_key( wp_unslash( (string) $_POST['format'] ) ) : 'csv';
 		$format = 'json' === $format ? 'json' : 'csv';
 
-		$filename = 'baukasten-consent-log-' . gmdate( 'Y-m-d' ) . '.' . $format;
+		$filename = 'ownpremises-consent-log-' . gmdate( 'Y-m-d' ) . '.' . $format;
 
 		nocache_headers();
 		header( 'Content-Type: ' . ( 'json' === $format ? 'application/json' : 'text/csv' ) . '; charset=utf-8' );
@@ -253,8 +253,8 @@ final class Settings_Tab {
 	 * @return void
 	 */
 	private static function redirect_back( string $message ): void {
-		if ( class_exists( '\\Baukasten\\Admin' ) ) {
-			\Baukasten\Admin::redirect_to_tab( self::TAB, 'success', $message );
+		if ( class_exists( '\\OwnPremises\\Admin' ) ) {
+			\OwnPremises\Admin::redirect_to_tab( self::TAB, 'success', $message );
 		}
 
 		wp_safe_redirect( admin_url() );

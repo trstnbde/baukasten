@@ -2,10 +2,10 @@
 /**
  * Public helpers for themes and other modules.
  *
- * @package Baukasten\ContentVisibility
+ * @package OwnPremises\ContentVisibility
  */
 
-namespace Baukasten\ContentVisibility;
+namespace OwnPremises\ContentVisibility;
 
 defined( 'ABSPATH' ) || exit;
 

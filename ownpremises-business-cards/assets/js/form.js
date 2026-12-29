@@ -33,8 +33,8 @@
 ( function ( window, document ) {
 	'use strict';
 
-	var config = window.baukastenBusinessCardsForm || {};
-	var READY = 'baukastenBusinessCardsTurnstileReady';
+	var config = window.ownpremisesBusinessCardsForm || {};
+	var READY = 'ownpremisesBusinessCardsTurnstileReady';
 	var WIDGET = '.cf-turnstile';
 	var CONSENT = 'input[type="checkbox"][name="email-consent"]';
 	var ANY_CONSENT = '.wpcf7-acceptance input[type="checkbox"]';
@@ -164,7 +164,7 @@
 		for ( index = 0; index < widgets.length; index++ ) {
 			widget = widgets[ index ];
 
-			if ( widget.hasAttribute( 'data-bkbc-widget' ) ) {
+			if ( widget.hasAttribute( 'data-opbc-widget' ) ) {
 				continue;
 			}
 
@@ -184,7 +184,7 @@
 			copyOption( widget, options, 'data-appearance', 'appearance' );
 			copyOption( widget, options, 'data-language', 'language' );
 
-			widget.setAttribute( 'data-bkbc-widget', window.turnstile.render( widget, options ) );
+			widget.setAttribute( 'data-opbc-widget', window.turnstile.render( widget, options ) );
 		}
 	}
 
@@ -315,10 +315,10 @@
 			return;
 		}
 
-		widgets = event.target.querySelectorAll( WIDGET + '[data-bkbc-widget]' );
+		widgets = event.target.querySelectorAll( WIDGET + '[data-opbc-widget]' );
 
 		for ( index = 0; index < widgets.length; index++ ) {
-			window.turnstile.reset( widgets[ index ].getAttribute( 'data-bkbc-widget' ) );
+			window.turnstile.reset( widgets[ index ].getAttribute( 'data-opbc-widget' ) );
 		}
 	} );
 }( window, document ) );

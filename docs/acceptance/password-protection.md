@@ -1,6 +1,6 @@
 # Abnahme: Passwortschutz für Visitenkarten und Neuer-Tab-Seite, Admin-Bar-Link
 
-Geprüft am 24. Oktober 2026 auf https://bundeshub.de/ (WordPress 7.1.3, PHP 8.4). Core, Business Cards und New Tab Page in Version 1.0.1. Backup vor dem Deploy: `~/baukasten-backups/2026-10-24-4/`. CI (`integration.yml`, 94 Tests, `PasswordProtectionTest` neu) auf `work/password-protection` grün.
+Geprüft am 24. Oktober 2026 auf https://bundeshub.de/ (WordPress 7.1.3, PHP 8.4). Core, Business Cards und New Tab Page in Version 1.0.1. Backup vor dem Deploy: `~/ownpremises-backups/2026-10-24-4/`. CI (`integration.yml`, 94 Tests, `PasswordProtectionTest` neu) auf `work/password-protection` grün.
 
 ## Vorgehen
 

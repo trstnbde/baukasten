@@ -2,7 +2,7 @@
 /**
  * Removes everything this plugin stored.
  *
- * @package Baukasten\TwoFactor
+ * @package OwnPremises\TwoFactor
  */
 
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
@@ -15,26 +15,26 @@ require_once __DIR__ . '/includes/class-challenges.php';
  *
  * @return void
  */
-function baukasten_2fa_uninstall_site() {
-	delete_option( Baukasten\TwoFactor\Settings::OPTION );
-	delete_option( Baukasten\TwoFactor\Challenges::OPTION_DB_VERSION );
+function ownpremises_2fa_uninstall_site() {
+	delete_option( OwnPremises\TwoFactor\Settings::OPTION );
+	delete_option( OwnPremises\TwoFactor\Challenges::OPTION_DB_VERSION );
 }
 
 if ( is_multisite() ) {
-	$baukasten_2fa_sites = get_sites(
+	$ownpremises_2fa_sites = get_sites(
 		array(
 			'fields' => 'ids',
 			'number' => 0,
 		)
 	);
 
-	foreach ( $baukasten_2fa_sites as $baukasten_2fa_site_id ) {
-		switch_to_blog( (int) $baukasten_2fa_site_id );
-		baukasten_2fa_uninstall_site();
+	foreach ( $ownpremises_2fa_sites as $ownpremises_2fa_site_id ) {
+		switch_to_blog( (int) $ownpremises_2fa_site_id );
+		ownpremises_2fa_uninstall_site();
 		restore_current_blog();
 	}
 } else {
-	baukasten_2fa_uninstall_site();
+	ownpremises_2fa_uninstall_site();
 }
 
 /*
@@ -44,11 +44,11 @@ if ( is_multisite() ) {
  * browser happens to be on. Dropping it inside the loop would try the same
  * table on every iteration.
  */
-Baukasten\TwoFactor\Challenges::drop();
+OwnPremises\TwoFactor\Challenges::drop();
 
 // Literals rather than the class constants: pulling in the notice class and the
 // main plugin file just to read two strings would run their side effects during
 // an uninstall, which is the one request where nothing should be booting.
-delete_metadata( 'user', 0, 'baukasten_2fa_notice_dismissed', '', true );
+delete_metadata( 'user', 0, 'ownpremises_2fa_notice_dismissed', '', true );
 
-wp_clear_scheduled_hook( 'baukasten/2fa/purge' );
+wp_clear_scheduled_hook( 'ownpremises/2fa/purge' );

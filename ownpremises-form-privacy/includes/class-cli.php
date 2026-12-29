@@ -2,10 +2,10 @@
 /**
  * WP-CLI command.
  *
- * @package Baukasten\FormPrivacy
+ * @package OwnPremises\FormPrivacy
  */
 
-namespace Baukasten\FormPrivacy;
+namespace OwnPremises\FormPrivacy;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -25,9 +25,6 @@ final class CLI {
 		}
 
 		\WP_CLI::add_command( 'ownpremises form-privacy clean', array( __CLASS__, 'clean' ) );
-
-		// The name before the plugin was renamed, for existing scripts.
-		\WP_CLI::add_command( 'baukasten form-privacy clean', array( __CLASS__, 'clean' ) );
 	}
 
 	/**

@@ -2,10 +2,10 @@
 /**
  * Blocking for classic scripts and styles.
  *
- * @package Baukasten\ConsentBlockingEngine
+ * @package OwnPremises\ConsentBlockingEngine
  */
 
-namespace Baukasten\ConsentBlockingEngine;
+namespace OwnPremises\ConsentBlockingEngine;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -28,7 +28,7 @@ final class Blocking_Scripts {
 	/**
 	 * Attribute naming the category a blocked asset waits for.
 	 */
-	const ATTRIBUTE = 'data-baukasten-consent';
+	const ATTRIBUTE = 'data-ownpremises-consent';
 
 	/**
 	 * Registers the filters.
@@ -143,7 +143,7 @@ final class Blocking_Scripts {
 		// phpcs:disable WordPress.WP.EnqueuedResources.NonEnqueuedStylesheet
 		$blocked = str_replace(
 			array( " href='", ' href="', " rel='stylesheet'", ' rel="stylesheet"' ),
-			array( " data-baukasten-href='", ' data-baukasten-href="', '', '' ),
+			array( " data-ownpremises-href='", ' data-ownpremises-href="', '', '' ),
 			$tag
 		);
 		// phpcs:enable WordPress.WP.EnqueuedResources.NonEnqueuedStylesheet

@@ -1,6 +1,6 @@
-# Abnahme: Baukasten Addon: Wishlist
+# Abnahme: OwnPremises Addon: Wishlist
 
-Geprüft am 15. November 2026 auf https://bundeshub.de/ (WordPress 7.1.3, PHP 8.4, Theme `baukasten-tt5-fork` 1.5). Wishlist 1.0.0, Core 1.0.2. Backup vor dem Deploy: `~/baukasten-backups/2026-11-15/` (`db.sql`, `plugins.tgz`). CI (`integration.yml`, 108 Tests, `WishlistTest` mit 15 Tests neu) auf `work/wishlist` grün; PHPCS ohne Befund.
+Geprüft am 15. November 2026 auf https://bundeshub.de/ (WordPress 7.1.3, PHP 8.4, Theme `ownpremises-tt5-fork` 1.5). Wishlist 1.0.0, Core 1.0.2. Backup vor dem Deploy: `~/ownpremises-backups/2026-11-15/` (`db.sql`, `plugins.tgz`). CI (`integration.yml`, 108 Tests, `WishlistTest` mit 15 Tests neu) auf `work/wishlist` grün; PHPCS ohne Befund.
 
 ## Vorgehen
 
@@ -34,9 +34,9 @@ Screenshots (nicht im Repo, weil ein Testbild ein Porträt zeigt): `docs/accepta
 | Menge > 1 | ✅ Bilderbuch zählt von „3 von 3“ auf „2 von 3 noch gewünscht“ |
 | Anderer Besucher (Gast B, anderes Profil, mobil) | ✅ sieht „Bereits besorgt“ und „2 von 3“. Er hat keinen „Rückgängig“-Link und bei Besorgtem keinen Kauf-Button |
 | Rückgängig nur im meldenden Browser | ✅ A nimmt beide Meldungen zurück, danach ist `localStorage` leer; B sieht nach dem Neuladen wieder alles offen |
-| State-Route | ✅ `GET /wp-json/baukasten-wishlist/v1/lists/319` liefert nur Zahlen, keine Titel; `Cache-Control: no-store` |
+| State-Route | ✅ `GET /wp-json/ownpremises-wishlist/v1/lists/319` liefert nur Zahlen, keine Titel; `Cache-Control: no-store` |
 | Mobil 390 px | ✅ kein horizontales Scrollen. Zuerst war die Sortier-Auswahl abgeschnitten und ein Hochformatbild sprengte den 4:3-Rahmen; beides ist behoben (Sortierung volle Breite, Bild absolut positioniert) und neu ausgerollt |
-| Backend (als Administrator gerendert) | ✅ Box „Anlass“, „Wünsche auf dieser Liste“ mit „Wunsch hinzufügen“, Shortcode-Box `[baukasten_wishlist id="319"]`, Box „Details“ (Preis „34,90“, Liste vorausgewählt), Box „Gekauft“, Spalten „3 Wünsche / 0 von 5 gekauft“, Tab mit Listenübersicht und Einstellungen |
+| Backend (als Administrator gerendert) | ✅ Box „Anlass“, „Wünsche auf dieser Liste“ mit „Wunsch hinzufügen“, Shortcode-Box `[ownpremises_wishlist id="319"]`, Box „Details“ (Preis „34,90“, Liste vorausgewählt), Box „Gekauft“, Spalten „3 Wünsche / 0 von 5 gekauft“, Tab mit Listenübersicht und Einstellungen |
 | Rate-Limit | ✅ mit `wp eval-file` und Dokumentations-IP 198.51.100.7, Limit 2: durch, durch, gesperrt. Danach Zähler gelöscht und Limit zurückgesetzt (20) |
 | Leere Liste | ✅ nach dem Zurücksetzen der Testwünsche auf Entwurf: „Auf dieser Liste stehen noch keine Wünsche.“ |
 
@@ -58,7 +58,7 @@ Screenshots (nicht im Repo, weil ein Testbild ein Porträt zeigt): `docs/accepta
 1. **Backend im Browser.** Speichern einer Liste und eines Wunsches über das Formular, die Mediathek für das Beitragsbild, den Farbwähler und den Block im Editor (Listenauswahl, Vorschau per `ServerSideRender`) hat noch niemand im Browser gesehen. Das holt Torsten beim Eintragen der echten Wünsche nach, oder ich wiederhole es mit Claude in Chrome.
 2. **Echte Wünsche** für Leni eintragen; die drei Testwünsche (Entwurf) danach löschen.
 3. Die Seite `/wunschliste-leni/` ist öffentlich und nicht im Menü. Ob sie zusätzlich ein Passwort bekommen soll, entscheidet Torsten.
-4. Merge, Tags (`baukasten-1.0.2`, `baukasten-wishlist-1.0.0`, einzeln gepusht) und Releases nach Freigabe.
+4. Merge, Tags (`ownpremises-1.0.2`, `ownpremises-wishlist-1.0.0`, einzeln gepusht) und Releases nach Freigabe.
 
 ## Nachtrag: Version 1.0.1 (15. November 2026)
 
@@ -68,7 +68,7 @@ Befund: Gemeldete Wünsche blieben in der Liste sichtbar, weil Listen mit dem Fi
 - Nach einer Meldung blendet die Karte aus, und der Toast bietet zehn Sekunden lang „Rückgängig“.
 - Wiederkehrende Gäste sehen einen Hinweis auf ihre ausgeblendeten Meldungen.
 - Bei „Alle Wünsche“ stehen besorgte Wünsche in jeder Sortierung am Ende.
-- Das Token reist im Header `X-Baukasten-Wishlist-Token` statt in der URL.
+- Das Token reist im Header `X-OwnPremises-Wishlist-Token` statt in der URL.
 
 **Nicht auf bundeshub.de getestet** (auf Torstens Wunsch keine Testmeldungen gegen die Live-Seite) und noch nicht ausgerollt. Geprüft wurde lokal:
 
@@ -103,7 +103,7 @@ Neu in CI (PHPUnit):
 
 ## Nachtrag: Version 1.1.0 (15. November 2026)
 
-Auf bundeshub.de ausgerollt. Backups: `~/baukasten-backups/2026-11-15-4/` vor dem ersten und `2026-11-15-5/` vor dem zweiten Deploy. CI: 121 Tests grün. Getestet wurde in Torstens Chrome (eingeloggt, eigener Tab) und mit Playwright in Handy-Emulation. Jede Testmeldung wurde sofort zurückgenommen; am Ende zeigt `GET /lists/319` alle 10 Wünsche offen.
+Auf bundeshub.de ausgerollt. Backups: `~/ownpremises-backups/2026-11-15-4/` vor dem ersten und `2026-11-15-5/` vor dem zweiten Deploy. CI: 121 Tests grün. Getestet wurde in Torstens Chrome (eingeloggt, eigener Tab) und mit Playwright in Handy-Emulation. Jede Testmeldung wurde sofort zurückgenommen; am Ende zeigt `GET /lists/319` alle 10 Wünsche offen.
 
 **Gemeldeter Fehler „Ja, gekauft“ auf Handys: Ursache gefunden.** Liegt „Hab ich gekauft“ am unteren Bildschirmrand, öffnete sich die Rückfrage *unterhalb* des sichtbaren Bereichs. Gemessen auf dem iPhone 14 (Emulation): Button bei 712–752 px, Viewport 664 px hoch. Gleichzeitig verschwand „Hab ich gekauft“, und der Toast einer früheren Meldung deckte den unteren Rand ab. Für Gäste sah es aus, als passiere nichts.
 
@@ -130,4 +130,4 @@ Auf bundeshub.de ausgerollt. Backups: `~/baukasten-backups/2026-11-15-4/` vor de
 **Offen:**
 1. Torsten tippt die Meldung einmal auf seinem eigenen Handy durch. Safari auf iOS ließ sich hier nicht ausführen; die Emulation läuft mit Chromium.
 2. Die Seite „Wunschliste“ bindet Liste 319 ebenfalls ein; Torsten prüft, ob das gewollt ist.
-3. Merge, Tags (`baukasten-1.0.2`, `baukasten-wishlist-1.1.0`) und Releases nach Freigabe.
+3. Merge, Tags (`ownpremises-1.0.2`, `ownpremises-wishlist-1.1.0`) und Releases nach Freigabe.

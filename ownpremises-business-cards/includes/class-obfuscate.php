@@ -2,10 +2,10 @@
 /**
  * Keeping addresses and numbers out of a scraper's reach.
  *
- * @package Baukasten\BusinessCards
+ * @package OwnPremises\BusinessCards
  */
 
-namespace Baukasten\BusinessCards;
+namespace OwnPremises\BusinessCards;
 
 defined( 'ABSPATH' ) || exit;
 

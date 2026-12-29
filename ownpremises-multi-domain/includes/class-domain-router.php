@@ -2,10 +2,10 @@
 /**
  * Front end routing.
  *
- * @package Baukasten\MultiDomain
+ * @package OwnPremises\MultiDomain
  */
 
-namespace Baukasten\MultiDomain;
+namespace OwnPremises\MultiDomain;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -281,6 +281,6 @@ final class Domain_Router {
 		 * @param int    $page_id Page ID, or 0 for no routing.
 		 * @param string $host    Host name of the current request.
 		 */
-		return (int) apply_filters( 'baukasten/multi_domain/page_id', $page_id, $host );
+		return (int) apply_filters( 'ownpremises/multi_domain/page_id', $page_id, $host );
 	}
 }

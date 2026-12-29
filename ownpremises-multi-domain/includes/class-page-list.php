@@ -2,10 +2,10 @@
 /**
  * The page list column and quick edit.
  *
- * @package Baukasten\MultiDomain
+ * @package OwnPremises\MultiDomain
  */
 
-namespace Baukasten\MultiDomain;
+namespace OwnPremises\MultiDomain;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -22,7 +22,7 @@ final class Page_List {
 	/**
 	 * Column id, also the form field name.
 	 */
-	const COLUMN = 'baukasten_domain';
+	const COLUMN = 'ownpremises_domain';
 
 	/**
 	 * Registers the hooks.
@@ -86,7 +86,7 @@ final class Page_List {
 		}
 
 		printf(
-			'<div class="hidden" id="baukasten-domain-%1$d">%2$s</div>',
+			'<div class="hidden" id="ownpremises-domain-%1$d">%2$s</div>',
 			(int) $post_id,
 			esc_html( $domain )
 		);
@@ -141,7 +141,7 @@ final class Page_List {
 					<input
 						type="text"
 						name="<?php echo esc_attr( self::COLUMN ); ?>"
-						class="ptitle baukasten-domain-input"
+						class="ptitle ownpremises-domain-input"
 						value=""
 						autocomplete="off"
 						placeholder="<?php esc_attr_e( 'kunde.example', 'ownpremises-multi-domain' ); ?>"
@@ -167,7 +167,7 @@ final class Page_List {
 		}
 
 		wp_enqueue_script(
-			'baukasten-multi-domain-quick-edit',
+			'ownpremises-multi-domain-quick-edit',
 			PLUGIN_URL . 'assets/js/admin-quick-edit.js',
 			array( 'inline-edit-post' ),
 			VERSION,

@@ -1,4 +1,4 @@
-# Baukasten Theme: TT5 Fork
+# OwnPremises Theme: TT5 Fork
 
 A standalone fork of Twenty Twenty-Five (TT5) 1.5 that carries three design systems from Claude Design as style variations:
 
@@ -22,16 +22,16 @@ Twenty Twenty-Five's own eight variations (`01-evening` … `08-midnight`), its 
 | Theme version | 1.5 |
 | Requires at least | WordPress 6.9 (`settings.border.radiusSizes`) |
 | Tested up to | 7.1 |
-| Text domain | `baukasten-tt5-fork`, German in `languages/de_DE.po` |
+| Text domain | `ownpremises-tt5-fork`, German in `languages/de_DE.po` |
 
-The theme was previously a child theme, "Baukasten Theme: TT5 Organic" (`baukasten-tt5-organic`). The fork needs no parent; TT5 may stay installed or go.
+The theme was previously a child theme, "OwnPremises Theme: TT5 Organic" (`ownpremises-tt5-organic`). The fork needs no parent; TT5 may stay installed or go.
 
 ## What was changed against TT5 1.5
 
-- Every `twentytwentyfive` identifier renamed: text domain `baukasten-tt5-fork`, function prefix `baukasten_tt5_fork_`, pattern slugs `baukasten-tt5-fork/…`, pattern categories `baukasten_tt5_fork_page` and `…_post-format`, the block bindings source `baukasten-tt5-fork/format`, the style handle `baukasten-tt5-fork-style`.
+- Every `twentytwentyfive` identifier renamed: text domain `ownpremises-tt5-fork`, function prefix `ownpremises_tt5_fork_`, pattern slugs `ownpremises-tt5-fork/…`, pattern categories `ownpremises_tt5_fork_page` and `…_post-format`, the block bindings source `ownpremises-tt5-fork/format`, the style handle `ownpremises-tt5-fork-style`.
 - `functions.php` loads `style.css` directly (no `style.min.css`), registers it as a second editor stylesheet after `assets/css/editor-style.css`, and loads the bundled translations with `load_theme_textdomain()`.
 - `theme.json` is TT5's merged with the child's: the child's values win, its preset lists replace TT5's.
-- The footer placeholder "Twenty Twenty-Five" reads "Baukasten TT5 Fork".
+- The footer placeholder "Twenty Twenty-Five" reads "OwnPremises TT5 Fork".
 - `package.json`, `package-lock.json`, `contributing.txt` and `style.min.css` are gone.
 - `style.css` carries no `Update URI` (the directories do not accept it); the theme is installed from the GitHub release.
 

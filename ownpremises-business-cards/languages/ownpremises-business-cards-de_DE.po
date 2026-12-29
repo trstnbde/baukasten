@@ -235,10 +235,10 @@ msgstr "Nachricht"
 msgid "Send message"
 msgstr "Nachricht senden"
 
-#. translators: [_bkbc_card_title] is a mail tag, keep it as it is.
+#. translators: [_opbc_card_title] is a mail tag, keep it as it is.
 #: includes/class-forms.php:672
-msgid "Card: [_bkbc_card_title]"
-msgstr "Karte: [_bkbc_card_title]"
+msgid "Card: [_opbc_card_title]"
+msgstr "Karte: [_opbc_card_title]"
 
 #: includes/class-forms.php:675
 msgid "Sent from a business card at [_url]"
@@ -583,8 +583,8 @@ msgid "Card base"
 msgstr "Visitenkarten-Basis"
 
 #: includes/class-permalink-field.php:88
-msgid "With plain permalinks a card has no base. Cards stay reachable at ?baukasten_card=… until a permalink structure is chosen above."
-msgstr "Mit einfachen Permalinks hat eine Visitenkarte keine Basis. Karten bleiben unter ?baukasten_card=… erreichbar, bis oben eine Permalink-Struktur gewählt ist."
+msgid "With plain permalinks a card has no base. Cards stay reachable at ?ownpremises_card=… until a permalink structure is chosen above."
+msgstr "Mit einfachen Permalinks hat eine Visitenkarte keine Basis. Karten bleiben unter ?ownpremises_card=… erreichbar, bis oben eine Permalink-Struktur gewählt ist."
 
 #. translators: %s: an example card URL.
 #: includes/class-permalink-field.php:99

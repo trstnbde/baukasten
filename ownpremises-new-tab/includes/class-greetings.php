@@ -2,10 +2,10 @@
 /**
  * The line above the search box.
  *
- * @package Baukasten\NewTab
+ * @package OwnPremises\NewTab
  */
 
-namespace Baukasten\NewTab;
+namespace OwnPremises\NewTab;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -62,7 +62,7 @@ final class Greetings {
 		 * @param array{key: string, date: \DateTimeImmutable}|null $holiday The holiday of the week, or null.
 		 * @param \DateTimeImmutable                                $day     The day.
 		 */
-		$holiday = apply_filters( 'baukasten/new_tab/holiday', $holiday, $day );
+		$holiday = apply_filters( 'ownpremises/new_tab/holiday', $holiday, $day );
 
 		if ( is_array( $holiday ) && isset( $holiday['key'], $holiday['date'], $greetings['holidays'][ $holiday['key'] ] ) && $holiday['date'] instanceof \DateTimeImmutable ) {
 			return array(
@@ -126,7 +126,7 @@ final class Greetings {
 			 * @param array{random: string[], holidays: array<string, string>} $data   Greetings.
 			 * @param string                                                   $locale Locale they were loaded for.
 			 */
-			$data = (array) apply_filters( 'baukasten/new_tab/greetings', $data, $locale );
+			$data = (array) apply_filters( 'ownpremises/new_tab/greetings', $data, $locale );
 
 			self::$loaded[ $locale ] = array(
 				'random'   => array_values( array_filter( array_map( 'strval', (array) ( $data['random'] ?? array() ) ) ) ),

@@ -2,13 +2,13 @@
 /**
  * A consent decision cannot be forged from another site (Recommendation 4).
  *
- * @package Baukasten\Tests
+ * @package OwnPremises\Tests
  */
 
-use Baukasten\ConsentBlockingEngine\Consent_Log;
+use OwnPremises\ConsentBlockingEngine\Consent_Log;
 
 /**
- * POST /baukasten-consent/v1/consent.
+ * POST /ownpremises-consent/v1/consent.
  */
 class ConsentOriginTest extends WP_UnitTestCase {
 
@@ -20,7 +20,7 @@ class ConsentOriginTest extends WP_UnitTestCase {
 	 * @return WP_REST_Request Request.
 	 */
 	private function request( string $content_type, array $headers ): WP_REST_Request {
-		$request = new WP_REST_Request( 'POST', '/baukasten-consent/v1/consent' );
+		$request = new WP_REST_Request( 'POST', '/ownpremises-consent/v1/consent' );
 		$request->set_header( 'content-type', $content_type );
 
 		foreach ( $headers as $name => $value ) {
@@ -126,7 +126,7 @@ class ConsentOriginTest extends WP_UnitTestCase {
 	 * A host added by the filter counts with the site's scheme and default port.
 	 */
 	public function test_filtered_host_is_accepted(): void {
-		add_filter( 'baukasten/consent/allowed_hosts', static fn( $hosts ) => array_merge( $hosts, array( 'second.example' ) ) );
+		add_filter( 'ownpremises/consent/allowed_hosts', static fn( $hosts ) => array_merge( $hosts, array( 'second.example' ) ) );
 
 		foreach ( array(
 			'http://second.example'      => 200,

@@ -4,7 +4,7 @@
  * Only what the meta box view cannot express with core admin classes.
  */
 
-.baukasten-bc-media__preview img {
+.ownpremises-bc-media__preview img {
 	max-width: 240px;
 	height: auto;
 	display: block;
@@ -13,33 +13,33 @@
 	border-radius: 4px;
 }
 
-.baukasten-bc-media__preview:empty {
+.ownpremises-bc-media__preview:empty {
 	display: none;
 }
 
-.baukasten-bc-media p {
+.ownpremises-bc-media p {
 	margin: 0;
 }
 
-.baukasten-bc-radio {
+.ownpremises-bc-radio {
 	display: inline-block;
 	margin-right: 12px;
 }
 
 /* The three boxes in the sidebar are too narrow for a two-column table. */
-.baukasten-bc-fields--design th,
-.baukasten-bc-fields--design td,
-.baukasten-bc-fields--wallet th,
-.baukasten-bc-fields--wallet td,
-.baukasten-bc-fields--form th,
-.baukasten-bc-fields--form td {
+.ownpremises-bc-fields--design th,
+.ownpremises-bc-fields--design td,
+.ownpremises-bc-fields--wallet th,
+.ownpremises-bc-fields--wallet td,
+.ownpremises-bc-fields--form th,
+.ownpremises-bc-fields--form td {
 	display: block;
 	width: auto;
 	padding: 4px 0;
 }
 
-.baukasten-bc-fields--design .regular-text,
-.baukasten-bc-fields--wallet .regular-text,
-.baukasten-bc-fields--form select {
+.ownpremises-bc-fields--design .regular-text,
+.ownpremises-bc-fields--wallet .regular-text,
+.ownpremises-bc-fields--form select {
 	width: 100%;
 }

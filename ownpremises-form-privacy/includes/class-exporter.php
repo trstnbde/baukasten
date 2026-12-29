@@ -2,10 +2,10 @@
 /**
  * Personal data exporter for stored submissions (F7).
  *
- * @package Baukasten\FormPrivacy
+ * @package OwnPremises\FormPrivacy
  */
 
-namespace Baukasten\FormPrivacy;
+namespace OwnPremises\FormPrivacy;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -42,7 +42,7 @@ final class Exporter {
 	public static function add_exporter( $exporters ): array {
 		$exporters = (array) $exporters;
 
-		$exporters['baukasten-form-privacy'] = array(
+		$exporters['ownpremises-form-privacy'] = array(
 			'exporter_friendly_name' => __( 'Contact form messages (Flamingo)', 'ownpremises-form-privacy' ),
 			'callback'               => array( __CLASS__, 'export' ),
 		);
@@ -136,9 +136,9 @@ final class Exporter {
 		}
 
 		return array(
-			'group_id'    => 'baukasten-form-privacy',
+			'group_id'    => 'ownpremises-form-privacy',
 			'group_label' => __( 'Contact form messages', 'ownpremises-form-privacy' ),
-			'item_id'     => 'baukasten-form-privacy-' . $post_id,
+			'item_id'     => 'ownpremises-form-privacy-' . $post_id,
 			'data'        => $data,
 		);
 	}

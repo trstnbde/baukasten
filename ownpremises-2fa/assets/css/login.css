@@ -7,20 +7,20 @@
  * DOM order that the Enter key follows.
  */
 
-.login .baukasten-2fa-actions {
+.login .ownpremises-2fa-actions {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 8px;
 	margin: 16px 0 0;
 }
 
-.login .baukasten-2fa-actions button {
+.login .ownpremises-2fa-actions button {
 	float: none;
 	margin: 0;
 }
 
 /* Cancel is a way out, not a third equal option. */
-.login .baukasten-2fa-actions button[value="cancel"] {
+.login .ownpremises-2fa-actions button[value="cancel"] {
 	background: none;
 	border: 0;
 	box-shadow: none;
@@ -31,17 +31,17 @@
 	text-decoration: underline;
 }
 
-.login .baukasten-2fa-actions button[value="cancel"]:hover,
-.login .baukasten-2fa-actions button[value="cancel"]:focus {
+.login .ownpremises-2fa-actions button[value="cancel"]:hover,
+.login .ownpremises-2fa-actions button[value="cancel"]:focus {
 	color: #135e96;
 }
 
-.login .baukasten-2fa-status {
+.login .ownpremises-2fa-status {
 	color: #50575e;
 	margin: 12px 0 0;
 }
 
-.login .baukasten-2fa-status::before {
+.login .ownpremises-2fa-status::before {
 	content: "";
 	display: inline-block;
 	height: 14px;
@@ -51,27 +51,27 @@
 	border: 2px solid #c3c4c7;
 	border-radius: 50%;
 	border-top-color: #2271b1;
-	animation: baukasten-2fa-spin 0.9s linear infinite;
+	animation: ownpremises-2fa-spin 0.9s linear infinite;
 }
 
 /* A spinner that never stops is a lie once there is nothing left to wait for. */
-.login .baukasten-2fa-status.baukasten-2fa-settled::before {
+.login .ownpremises-2fa-status.ownpremises-2fa-settled::before {
 	display: none;
 }
 
-.login .baukasten-2fa-error {
+.login .ownpremises-2fa-error {
 	color: #b32d2e;
 	font-weight: 600;
 }
 
-@keyframes baukasten-2fa-spin {
+@keyframes ownpremises-2fa-spin {
 	to {
 		transform: rotate( 360deg );
 	}
 }
 
 @media ( prefers-reduced-motion: reduce ) {
-	.login .baukasten-2fa-status::before {
+	.login .ownpremises-2fa-status::before {
 		animation: none;
 	}
 }

@@ -2,10 +2,10 @@
 /**
  * The addon list on the overview.
  *
- * @package Baukasten
+ * @package OwnPremises
  */
 
-namespace Baukasten;
+namespace OwnPremises;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -25,7 +25,7 @@ final class Addons_Table extends \WP_List_Table {
 	/**
 	 * Plural name. Core derives the nonce action of the bulk form from it.
 	 */
-	const PLURAL = 'baukasten-addons';
+	const PLURAL = 'ownpremises-addons';
 
 	/**
 	 * Query argument of the filter links.
@@ -198,7 +198,7 @@ final class Addons_Table extends \WP_List_Table {
 	 * @return string[] Class names.
 	 */
 	protected function get_table_classes() {
-		return array( 'widefat', 'plugins', 'baukasten-addons' );
+		return array( 'widefat', 'plugins', 'ownpremises-addons' );
 	}
 
 	/**
@@ -221,7 +221,7 @@ final class Addons_Table extends \WP_List_Table {
 		$classes = Catalog::ACTIVE === $group ? 'active' : 'inactive';
 
 		if ( Catalog::MISSING === $group ) {
-			$classes .= ' baukasten-addon-missing';
+			$classes .= ' ownpremises-addon-missing';
 		}
 
 		$title    = (string) $item['title'];

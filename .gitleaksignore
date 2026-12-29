@@ -1,3 +1,4 @@
 # Fehlalarme: fester Namensvorsatz für den Transient des Anmelde-Ratenlimits, kein Schlüssel.
-7b858b0fe112663a943b71d311de682138519e4b:baukasten-2fa/includes/class-rest-controller.php:generic-api-key:303
-7f7e2ba6f313eebdfa6377cf83be69ae4a29ca51:ownpremises-2fa/includes/class-rest-controller.php:generic-api-key:301
+# Die aktuelle Zeile trägt `gitleaks:allow`; hier stehen die Fundstellen in älteren Commits.
+52ac7f1e903e8cc25d20e1f0f8394a23c62f9d53:ownpremises-2fa/includes/class-rest-controller.php:generic-api-key:301
+ddeacdb4fcf9307f95f69bc05564b5c7203768c6:baukasten-2fa/includes/class-rest-controller.php:generic-api-key:303

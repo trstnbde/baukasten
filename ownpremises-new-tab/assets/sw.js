@@ -34,7 +34,8 @@
 			caches.keys()
 				.then( function ( keys ) {
 					return Promise.all( keys.filter( function ( key ) {
-						return key.indexOf( 'baukasten-new-tab-' ) === 0 && key !== CACHE;
+						// Also the caches named "baukasten-new-tab-…" until 1.0.x.
+						return ( key.indexOf( 'ownpremises-new-tab-' ) === 0 || key.indexOf( 'baukasten-new-tab-' ) === 0 ) && key !== CACHE;
 					} ).map( function ( key ) {
 						return caches.delete( key );
 					} ) );

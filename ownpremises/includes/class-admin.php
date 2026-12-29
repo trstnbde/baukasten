@@ -2,10 +2,10 @@
 /**
  * Admin screen.
  *
- * @package Baukasten
+ * @package OwnPremises
  */
 
-namespace Baukasten;
+namespace OwnPremises;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -31,7 +31,7 @@ final class Admin {
 	/**
 	 * Query argument carrying the result of the last action.
 	 */
-	const NOTICE_ARG = 'baukasten_notice';
+	const NOTICE_ARG = 'ownpremises_notice';
 
 	/**
 	 * Hook suffix of the settings page.
@@ -109,15 +109,15 @@ final class Admin {
 		}
 
 		wp_enqueue_style(
-			'baukasten-admin',
+			'ownpremises-admin',
 			PLUGIN_URL . 'admin/css/admin.css',
 			array( 'common', 'list-tables' ),
 			VERSION
 		);
 
-		// Asks before the forms marked `data-baukasten-confirm` are sent, on every tab.
+		// Asks before the forms marked `data-ownpremises-confirm` are sent, on every tab.
 		wp_enqueue_script(
-			'baukasten-admin-confirm',
+			'ownpremises-admin-confirm',
 			PLUGIN_URL . 'admin/js/confirm.js',
 			array(),
 			VERSION,
@@ -126,7 +126,7 @@ final class Admin {
 
 		// Keeps the active tab in view where the tab bar scrolls.
 		wp_enqueue_script(
-			'baukasten-admin-tabs',
+			'ownpremises-admin-tabs',
 			PLUGIN_URL . 'admin/js/tabs.js',
 			array(),
 			VERSION,
@@ -186,22 +186,22 @@ final class Admin {
 
 		$addons = Catalog::all();
 
-		foreach ( Addons::all() as $baukasten_id => $baukasten_addon ) {
-			if ( isset( $addons[ $baukasten_id ] ) ) {
+		foreach ( Addons::all() as $ownpremises_id => $ownpremises_addon ) {
+			if ( isset( $addons[ $ownpremises_id ] ) ) {
 				continue;
 			}
 
-			$baukasten_data = Addons::plugin_data( $baukasten_addon );
+			$ownpremises_data = Addons::plugin_data( $ownpremises_addon );
 
-			$addons[ $baukasten_id ] = array(
-				'id'          => $baukasten_id,
+			$addons[ $ownpremises_id ] = array(
+				'id'          => $ownpremises_id,
 				'slug'        => '',
 				'file'        => '',
-				'title'       => (string) $baukasten_addon['title'],
-				'description' => $baukasten_data['description'],
-				'position'    => (int) $baukasten_addon['position'],
+				'title'       => (string) $ownpremises_addon['title'],
+				'description' => $ownpremises_data['description'],
+				'position'    => (int) $ownpremises_addon['position'],
 				'status'      => Catalog::ACTIVE,
-				'version'     => $baukasten_data['version'],
+				'version'     => $ownpremises_data['version'],
 				'has_tab'     => true,
 			);
 		}
@@ -353,6 +353,6 @@ final class Admin {
 	 * @return string Transient key.
 	 */
 	private static function notice_key(): string {
-		return 'baukasten_notice_' . get_current_user_id();
+		return 'ownpremises_notice_' . get_current_user_id();
 	}
 }

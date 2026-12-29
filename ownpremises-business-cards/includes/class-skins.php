@@ -2,10 +2,10 @@
 /**
  * The three designs a card can wear.
  *
- * @package Baukasten\BusinessCards
+ * @package OwnPremises\BusinessCards
  */
 
-namespace Baukasten\BusinessCards;
+namespace OwnPremises\BusinessCards;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -67,7 +67,7 @@ final class Skins {
 		 *
 		 * @param array<string, array<string, mixed>> $skins Skin id to description.
 		 */
-		return (array) apply_filters( 'baukasten/business_cards/skins', $skins );
+		return (array) apply_filters( 'ownpremises/business_cards/skins', $skins );
 	}
 
 	/**
@@ -137,21 +137,21 @@ final class Skins {
 	 */
 	public static function open_section( array $skin, string $modifier, string $title = '' ): void {
 		printf(
-			'<section class="bkbc-section bkbc-%s">',
+			'<section class="opbc-section opbc-%s">',
 			esc_attr( $modifier )
 		);
 
 		if ( self::frames( $skin ) ) {
 			foreach ( array( 'tl', 'tr', 'bl', 'br' ) as $corner ) {
 				printf(
-					'<i class="bkbc-corner bkbc-corner--%s" aria-hidden="true"></i>',
+					'<i class="opbc-corner opbc-corner--%s" aria-hidden="true"></i>',
 					esc_attr( $corner )
 				);
 			}
 		}
 
 		if ( '' !== $title ) {
-			printf( '<h2 class="bkbc-section__title">%s</h2>', esc_html( $title ) );
+			printf( '<h2 class="opbc-section__title">%s</h2>', esc_html( $title ) );
 		}
 	}
 

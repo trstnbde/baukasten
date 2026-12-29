@@ -8,12 +8,10 @@
 		"./ownpremises",
 		"./ownpremises-business-cards",
 		"./ownpremises-form-privacy",
-		"./ownpremises-new-tab",
-		"./baukasten-wishlist",
-		"./baukasten-artifact-editor"
+		"./ownpremises-new-tab"
 	],
 	"mappings": {
-		"wp-content/baukasten-tests": "./tests",
+		"wp-content/ownpremises-tests": "./tests",
 		"wp-content/plugins/ownpremises-2fa": "./ownpremises-2fa",
 		"wp-content/plugins/ownpremises-multi-domain": "./ownpremises-multi-domain"
 	}

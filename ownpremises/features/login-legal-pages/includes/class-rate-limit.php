@@ -2,10 +2,10 @@
 /**
  * Rate limit for sign-ins and password resets.
  *
- * @package Baukasten\LoginLegalPages
+ * @package OwnPremises\LoginLegalPages
  */
 
-namespace Baukasten\LoginLegalPages;
+namespace OwnPremises\LoginLegalPages;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -27,7 +27,7 @@ defined( 'ABSPATH' ) || exit;
  *   anybody lock the administrator out by typing their name.
  * - The message is the same whether the user name exists or not.
  * - The address comes from `REMOTE_ADDR` only. Behind a reverse proxy the
- *   `baukasten/login/client_ip` filter can supply the real one.
+ *   `ownpremises/login/client_ip` filter can supply the real one.
  * - It is stored hashed, as part of a transient's name, and forgotten when
  *   the transient expires. There is no `sleep()`: a sleeping request ties up
  *   a PHP worker, which helps an attacker more than it hurts them.
@@ -46,27 +46,27 @@ final class Rate_Limit {
 	/**
 	 * Option holding the settings.
 	 */
-	const OPTION = 'baukasten_login_rate_limit';
+	const OPTION = 'ownpremises_login_rate_limit';
 
 	/**
 	 * Transient prefix of the failure counter.
 	 */
-	const PREFIX_FAILURES = 'baukasten_login_rl_';
+	const PREFIX_FAILURES = 'ownpremises_login_rl_';
 
 	/**
 	 * Transient prefix of an active lockout.
 	 */
-	const PREFIX_LOCK = 'baukasten_login_lock_';
+	const PREFIX_LOCK = 'ownpremises_login_lock_';
 
 	/**
 	 * Transient prefix of the number of lockouts in the last 24 hours.
 	 */
-	const PREFIX_STRIKES = 'baukasten_login_strikes_';
+	const PREFIX_STRIKES = 'ownpremises_login_strikes_';
 
 	/**
 	 * Transient prefix of the password reset counter.
 	 */
-	const PREFIX_RESET = 'baukasten_login_reset_';
+	const PREFIX_RESET = 'ownpremises_login_reset_';
 
 	/**
 	 * Password reset requests allowed per address and hour.
@@ -76,22 +76,22 @@ final class Rate_Limit {
 	/**
 	 * Option holding the limit for post passwords.
 	 */
-	const OPTION_POSTPASS = 'baukasten_login_postpass_limit';
+	const OPTION_POSTPASS = 'ownpremises_login_postpass_limit';
 
 	/**
 	 * Transient prefix of the post password counter.
 	 */
-	const PREFIX_POSTPASS = 'baukasten_login_pp_';
+	const PREFIX_POSTPASS = 'ownpremises_login_pp_';
 
 	/**
 	 * Transient prefix of an active post password lockout.
 	 */
-	const PREFIX_POSTPASS_LOCK = 'baukasten_login_pplock_';
+	const PREFIX_POSTPASS_LOCK = 'ownpremises_login_pplock_';
 
 	/**
 	 * Error code of a refused attempt.
 	 */
-	const ERROR_CODE = 'baukasten_login_locked';
+	const ERROR_CODE = 'ownpremises_login_locked';
 
 	/**
 	 * Returns the default settings.
@@ -420,7 +420,7 @@ final class Rate_Limit {
 	 * @return bool True if the limits would count all visitors as one.
 	 */
 	public static function shares_proxy_address(): bool {
-		if ( has_filter( 'baukasten/login/client_ip' ) ) {
+		if ( has_filter( 'ownpremises/login/client_ip' ) ) {
 			return false;
 		}
 
@@ -461,7 +461,7 @@ final class Rate_Limit {
 		 * @param string $ip     Address the limit uses.
 		 * @param string $remote `REMOTE_ADDR` as received.
 		 */
-		$ip = (string) apply_filters( 'baukasten/login/client_ip', $remote, $remote );
+		$ip = (string) apply_filters( 'ownpremises/login/client_ip', $remote, $remote );
 
 		return false === filter_var( $ip, FILTER_VALIDATE_IP ) ? '' : $ip;
 	}

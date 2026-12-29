@@ -4,7 +4,7 @@
  *
  * Usage: php -d extension=zip bin/check-release.php [slug ...] [--zips]
  *
- * Without slugs every `ownpremises*` and `baukasten*` directory is checked. With `--zips` the
+ * Without slugs every `ownpremises*` and `ownpremises*` directory is checked. With `--zips` the
  * archive in build/ is checked as well (size, one top folder, no development
  * files). Exits 1 when anything fails, so CI and `bin/build.php` users can rely
  * on it.
@@ -15,7 +15,7 @@
  * code makes outgoing requests), both READMEs (README.md German, README.en.md English), and the
  * translations (a German .po and .mo that cover every string of the .pot).
  *
- * @package Baukasten
+ * @package OwnPremises
  */
 
 $repo  = dirname( __DIR__ );
@@ -25,7 +25,7 @@ $slugs = array_values( array_filter( $args, static fn( $a ) => '--' !== substr( 
 
 if ( array() === $slugs ) {
 	foreach ( scandir( $repo ) as $entry ) {
-		if ( 1 === preg_match( '/^(?:ownpremises|baukasten)(?:-|$)/', $entry ) && is_dir( $repo . '/' . $entry ) ) {
+		if ( 1 === preg_match( '/^(?:ownpremises|ownpremises)(?:-|$)/', $entry ) && is_dir( $repo . '/' . $entry ) ) {
 			$slugs[] = $entry;
 		}
 	}

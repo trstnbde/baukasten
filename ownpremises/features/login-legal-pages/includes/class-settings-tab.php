@@ -2,10 +2,10 @@
 /**
  * The plugin's tab on the OwnPremises settings screen.
  *
- * @package Baukasten\LoginLegalPages
+ * @package OwnPremises\LoginLegalPages
  */
 
-namespace Baukasten\LoginLegalPages;
+namespace OwnPremises\LoginLegalPages;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -28,12 +28,12 @@ final class Settings_Tab {
 	/**
 	 * `admin_post` action that saves the form.
 	 */
-	const ACTION = 'baukasten_login_legal_pages_save';
+	const ACTION = 'ownpremises_login_legal_pages_save';
 
 	/**
 	 * Nonce action for the form.
 	 */
-	const NONCE = 'baukasten_login_legal_pages_settings';
+	const NONCE = 'ownpremises_login_legal_pages_settings';
 
 	/**
 	 * Capability required to change these settings.
@@ -50,7 +50,7 @@ final class Settings_Tab {
 	public static function register(): void {
 		add_action( 'admin_post_' . self::ACTION, array( __CLASS__, 'save' ) );
 
-		add_action( 'baukasten/register_addons', array( __CLASS__, 'register_addon' ) );
+		add_action( 'ownpremises/register_addons', array( __CLASS__, 'register_addon' ) );
 	}
 
 	/**
@@ -59,7 +59,7 @@ final class Settings_Tab {
 	 * @return void
 	 */
 	public static function register_addon(): void {
-		\Baukasten\Addons::register(
+		\OwnPremises\Addons::register(
 			array(
 				'id'         => self::TAB,
 				'title'      => __( 'Login & Legal', 'ownpremises' ),
@@ -169,8 +169,8 @@ final class Settings_Tab {
 	 * @return void
 	 */
 	private static function redirect_back( string $message, string $type = 'success' ): void {
-		if ( class_exists( '\\Baukasten\\Admin' ) ) {
-			\Baukasten\Admin::redirect_to_tab( self::TAB, $type, $message );
+		if ( class_exists( '\\OwnPremises\\Admin' ) ) {
+			\OwnPremises\Admin::redirect_to_tab( self::TAB, $type, $message );
 		}
 
 		wp_safe_redirect( admin_url() );
@@ -207,7 +207,7 @@ final class Settings_Tab {
 			 * @param int  $page_id   Page ID.
 			 */
 			$reachable = (bool) apply_filters(
-				'baukasten/login_legal_pages/page_is_public',
+				'ownpremises/login_legal_pages/page_is_public',
 				! self::is_hidden_by_content_visibility( $page_id ),
 				$page_id
 			);
@@ -227,7 +227,7 @@ final class Settings_Tab {
 	 * @return bool True when that addon is active and marks the page private.
 	 */
 	private static function is_hidden_by_content_visibility( int $page_id ): bool {
-		$helper = 'Baukasten\\ContentVisibility\\is_private';
+		$helper = 'OwnPremises\\ContentVisibility\\is_private';
 
 		if ( ! function_exists( $helper ) ) {
 			return false;

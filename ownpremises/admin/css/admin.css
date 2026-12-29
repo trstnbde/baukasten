@@ -6,11 +6,11 @@
  * air around the tab panel. The overview borrows the Plugins screen's list.
  */
 
-.baukasten-intro {
+.ownpremises-intro {
 	max-width: 60em;
 }
 
-.baukasten-tab-panel {
+.ownpremises-tab-panel {
 	margin-top: 1.5em;
 }
 
@@ -19,17 +19,17 @@
  * rows, the row actions, the bulk menu and the narrow-screen layout. The only
  * state core does not know is an addon that is not installed.
  */
-.baukasten-addons .plugin-title {
+.ownpremises-addons .plugin-title {
 	width: 30%;
 }
 
-.baukasten-addon-missing .plugin-title strong,
-.baukasten-addon-missing .plugin-description p,
-.baukasten-addon-missing .plugin-version-author-uri {
+.ownpremises-addon-missing .plugin-title strong,
+.ownpremises-addon-missing .plugin-description p,
+.ownpremises-addon-missing .plugin-version-author-uri {
 	color: #646970;
 }
 
-.baukasten-addons-hint {
+.ownpremises-addons-hint {
 	margin-top: 1em;
 }
 
@@ -37,17 +37,17 @@
  * Addon tabs render their own forms. These two rules keep a plain
  * `form-table` inside a tab from sitting flush against the tab bar.
  */
-.baukasten-tab-panel > h2:first-child {
+.ownpremises-tab-panel > h2:first-child {
 	margin-top: 0;
 }
 
-.baukasten-tab-panel .form-table {
+.ownpremises-tab-panel .form-table {
 	max-width: 60em;
 }
 
 /* Tabs: on a phone they are one swipeable row instead of four rows that push the page down. */
 @media (max-width: 782px) {
-	.baukasten-wrap .nav-tab-wrapper {
+	.ownpremises-wrap .nav-tab-wrapper {
 		display: flex;
 		flex-wrap: nowrap;
 		gap: 4px;
@@ -57,7 +57,7 @@
 		padding-bottom: 0;
 	}
 
-	.baukasten-wrap .nav-tab-wrapper .nav-tab {
+	.ownpremises-wrap .nav-tab-wrapper .nav-tab {
 		flex: none;
 		margin-left: 0;
 		white-space: nowrap;

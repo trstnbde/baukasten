@@ -2,10 +2,10 @@
 /**
  * Where a card's legal links come from.
  *
- * @package Baukasten\BusinessCards
+ * @package OwnPremises\BusinessCards
  */
 
-namespace Baukasten\BusinessCards;
+namespace OwnPremises\BusinessCards;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -36,7 +36,7 @@ final class Legal_Links {
 	 * @return bool True when the site has one answer for all cards.
 	 */
 	public static function has_site_source(): bool {
-		return class_exists( '\Baukasten\LoginLegalPages\Legal_Pages' );
+		return class_exists( '\OwnPremises\LoginLegalPages\Legal_Pages' );
 	}
 
 	/**
@@ -48,7 +48,7 @@ final class Legal_Links {
 	 *
 	 * The three individual getters are used rather than its `get_links()`.
 	 * `get_links()` returns exactly this shape, but it also applies the filter
-	 * `baukasten/login_legal_pages/links`, whose own docblock says it filters
+	 * `ownpremises/login_legal_pages/links`, whose own docblock says it filters
 	 * "the legal links shown in the login footer" — someone who adds a link
 	 * there for the login screen has not asked for it on every business card.
 	 * The per-page filters those getters apply are about the page itself, which
@@ -89,7 +89,7 @@ final class Legal_Links {
 		 * @param array<int, array<string, string>> $links Usable links.
 		 * @param array<string, mixed>              $card  Loaded card fields.
 		 */
-		return (array) apply_filters( 'baukasten/business_cards/legal_links', $links, $card );
+		return (array) apply_filters( 'ownpremises/business_cards/legal_links', $links, $card );
 	}
 
 	/**
@@ -148,14 +148,14 @@ final class Legal_Links {
 	 */
 	private static function site_url( string $name ): string {
 		if ( 'terms' === $name ) {
-			return (string) \Baukasten\LoginLegalPages\Legal_Pages::get_terms_url();
+			return (string) \OwnPremises\LoginLegalPages\Legal_Pages::get_terms_url();
 		}
 
 		if ( 'imprint' === $name ) {
-			return (string) \Baukasten\LoginLegalPages\Legal_Pages::get_imprint_url();
+			return (string) \OwnPremises\LoginLegalPages\Legal_Pages::get_imprint_url();
 		}
 
-		return (string) \Baukasten\LoginLegalPages\Legal_Pages::get_privacy_url();
+		return (string) \OwnPremises\LoginLegalPages\Legal_Pages::get_privacy_url();
 	}
 
 	/**

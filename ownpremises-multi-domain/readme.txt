@@ -5,7 +5,7 @@ Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
 Requires Plugins: ownpremises
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -82,11 +82,18 @@ Yes. Only the host is swapped; the scheme and any path are kept.
 
 == Changelog ==
 
+= 1.1.0 =
+* Renamed throughout: options, tables, post meta, scheduled tasks and other stored names change from "baukasten" to "ownpremises". The core moves existing data once on update.
+* The bundled German translation loads from the package.
+
 = 1.0.0 =
 * First release.
 * Give a page its own domain: one installation serves a different front page under each domain.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+Stored names change; the core moves them. Update the core first.
 
 = 1.0.0 =
 First release.

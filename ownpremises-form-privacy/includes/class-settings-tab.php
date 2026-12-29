@@ -2,10 +2,10 @@
 /**
  * The plugin's tab on the OwnPremises settings screen (F10).
  *
- * @package Baukasten\FormPrivacy
+ * @package OwnPremises\FormPrivacy
  */
 
-namespace Baukasten\FormPrivacy;
+namespace OwnPremises\FormPrivacy;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -27,22 +27,22 @@ final class Settings_Tab {
 	/**
 	 * `admin_post` action that saves the settings.
 	 */
-	const ACTION_SAVE = 'baukasten_form_privacy_save';
+	const ACTION_SAVE = 'ownpremises_form_privacy_save';
 
 	/**
 	 * `admin_post` action that runs the cleanup.
 	 */
-	const ACTION_CLEAN = 'baukasten_form_privacy_clean';
+	const ACTION_CLEAN = 'ownpremises_form_privacy_clean';
 
 	/**
 	 * Nonce action shared by the tab's forms.
 	 */
-	const NONCE = 'baukasten_form_privacy';
+	const NONCE = 'ownpremises_form_privacy';
 
 	/**
 	 * Transient holding the last cleanup report, per user.
 	 */
-	const REPORT_TRANSIENT = 'baukasten_form_privacy_report_';
+	const REPORT_TRANSIENT = 'ownpremises_form_privacy_report_';
 
 	/**
 	 * Capability the tab requires. Flamingo itself requires `edit_users`.
@@ -59,11 +59,11 @@ final class Settings_Tab {
 		add_action( 'admin_post_' . self::ACTION_CLEAN, array( __CLASS__, 'clean' ) );
 		add_filter( 'plugin_action_links_' . plugin_basename( PLUGIN_FILE ), array( __CLASS__, 'plugin_action_links' ) );
 
-		if ( ! class_exists( '\\Baukasten\\Addons' ) ) {
+		if ( ! class_exists( '\\OwnPremises\\Addons' ) ) {
 			return;
 		}
 
-		add_action( 'baukasten/register_addons', array( __CLASS__, 'register_addon' ) );
+		add_action( 'ownpremises/register_addons', array( __CLASS__, 'register_addon' ) );
 	}
 
 	/**
@@ -72,7 +72,7 @@ final class Settings_Tab {
 	 * @return void
 	 */
 	public static function register_addon(): void {
-		\Baukasten\Addons::register(
+		\OwnPremises\Addons::register(
 			array(
 				'id'          => self::TAB,
 				'title'       => __( 'Form Privacy', 'ownpremises-form-privacy' ),
@@ -93,7 +93,7 @@ final class Settings_Tab {
 	public static function plugin_action_links( $links ): array {
 		$links = (array) $links;
 
-		if ( ! class_exists( '\\Baukasten\\Admin' ) || ! current_user_can( self::CAPABILITY ) ) {
+		if ( ! class_exists( '\\OwnPremises\\Admin' ) || ! current_user_can( self::CAPABILITY ) ) {
 			return $links;
 		}
 
@@ -101,7 +101,7 @@ final class Settings_Tab {
 			$links,
 			sprintf(
 				'<a href="%s">%s</a>',
-				esc_url( \Baukasten\Admin::page_url( self::TAB ) ),
+				esc_url( \OwnPremises\Admin::page_url( self::TAB ) ),
 				esc_html__( 'Settings', 'ownpremises-form-privacy' )
 			)
 		);
@@ -205,8 +205,8 @@ final class Settings_Tab {
 	 * @return void
 	 */
 	private static function go_back( string $type, string $message ): void {
-		if ( class_exists( '\\Baukasten\\Admin' ) ) {
-			\Baukasten\Admin::redirect_to_tab( self::TAB, $type, $message );
+		if ( class_exists( '\\OwnPremises\\Admin' ) ) {
+			\OwnPremises\Admin::redirect_to_tab( self::TAB, $type, $message );
 		}
 
 		wp_safe_redirect( admin_url() );

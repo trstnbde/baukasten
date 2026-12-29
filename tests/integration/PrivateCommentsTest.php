@@ -2,10 +2,10 @@
 /**
  * Comments on private entries are as private as the entries.
  *
- * @package Baukasten\Tests
+ * @package OwnPremises\Tests
  */
 
-use Baukasten\ContentVisibility\Visibility;
+use OwnPremises\ContentVisibility\Visibility;
 
 /**
  * REST API, comment queries and comment feed.

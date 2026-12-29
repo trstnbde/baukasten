@@ -4,7 +4,7 @@
 
 Blockiert Skripte, Stile, Einbettungen, Resource Hints, Gravatar und Emoji von Dritten, bis der Besucher einwilligt, und führt ein prüfbares Protokoll darüber, was er entschieden hat.
 
-Teil von [OwnPremises - Privacy and Business Tools](../../README.md), in `features/consent-blocking-engine/`. Bis zum Zusammenschluss war es das eigene Plugin `baukasten-consent-blocking-engine`; Namensraum, Optionen und Hooks sind unverändert.
+Teil von [OwnPremises - Privacy and Business Tools](../../README.md), in `features/consent-blocking-engine/`. Bis zum Zusammenschluss war es das eigene Plugin `ownpremises-consent-blocking-engine`; Namensraum, Optionen und Hooks sind unverändert.
 
 ## Die Idee
 
@@ -14,7 +14,7 @@ Ein Einwilligungsbanner, das einen Tracker nur *bittet*, nicht zu laufen, ist ei
 
 | Ziel | Hook | Was passiert |
 |---|---|---|
-| Skripte | `script_loader_tag` | `type="text/plain"` plus `data-baukasten-consent` |
+| Skripte | `script_loader_tag` | `type="text/plain"` plus `data-ownpremises-consent` |
 | Inline-Skripte eines blockierten Handles | `wp_inline_script_attributes` | dasselbe, zugeordnet über die ID `{handle}-js-before\|after` |
 | Stylesheets | `style_loader_tag` | `href` und `rel` wandern in Datenattribute |
 | ES-Module | `wp_script_attributes` | wie Skripte, wiederhergestellt als `type="module"` |
@@ -28,7 +28,7 @@ Ein Einwilligungsbanner, das einen Tracker nur *bittet*, nicht zu laufen, ist ei
 1. Eine ausdrückliche Zuordnung im Einstellungs-Tab gewinnt.
 2. Sonst: von einem anderen Host ausgeliefert → die eingestellte externe Kategorie; von dieser Website ausgeliefert → notwendig.
 
-Filterbar mit `baukasten/consent/asset_category`, und `baukasten/consent/first_party_hosts` deckt ein CDN ab, das deine eigenen Dateien ausliefert.
+Filterbar mit `ownpremises/consent/asset_category`, und `ownpremises/consent/first_party_hosts` deckt ein CDN ab, das deine eigenen Dateien ausliefert.
 
 ## Maßnahmen, die nicht an die Einwilligung gebunden sind
 
@@ -75,7 +75,7 @@ wp ownpremises harden
 
 Es schließt Kommentare und Pings an jedem Eintrag, der nicht im Papierkorb liegt, mit einem einzigen `UPDATE`, schreibt die datenschutzrelevanten Kernoptionen (Registrierung aus, Suchmaschinen abgeraten, jede Diskussionsoption aus, Avatare aus), leert die Zugangsdaten unter **Einstellungen → Konnektoren** und schaltet jede Maßnahme oben ein, außer Speculative Loading und Anwendungspasswörtern.
 
-**Die Absicherungsroutine läuft nie von allein – nicht bei der Aktivierung, nicht bei einem Update –, nur über die Schaltfläche im Einstellungs-Tab oder den WP-CLI-Befehl.** Die Schaltfläche verlangt `manage_options`, `manage_baukasten` genügt nicht. `blog_public` gehört dazu; eine Website, die gefunden werden will, darf sie also nicht erneut ausführen, nachdem sie „Suchmaschinen davon abhalten“ abgewählt hat.
+**Die Absicherungsroutine läuft nie von allein – nicht bei der Aktivierung, nicht bei einem Update –, nur über die Schaltfläche im Einstellungs-Tab oder den WP-CLI-Befehl.** Die Schaltfläche verlangt `manage_options`, `manage_ownpremises` genügt nicht. `blog_public` gehört dazu; eine Website, die gefunden werden will, darf sie also nicht erneut ausführen, nachdem sie „Suchmaschinen davon abhalten“ abgewählt hat.
 
 Jeder Schritt vergleicht, bevor er schreibt, und meldet, ob er etwas geändert hat; deshalb ist sie gefahrlos wiederholbar, und der zweite Lauf sagt dir, dass nichts mehr zu tun war. Zugangsdaten, die über eine PHP-Konstante oder eine Umgebungsvariable geliefert werden, liegen außerhalb der Reichweite einer Datenbankroutine und werden im Bericht genannt, statt stillschweigend übersehen zu werden.
 
@@ -90,20 +90,20 @@ Der Server rendert den blockierten Zustand **immer**, für jeden Besucher identi
 ## Die REST-API
 
 ```
-GET  /wp-json/baukasten-consent/v1/consent-state
-POST /wp-json/baukasten-consent/v1/consent      { "categories": ["functional"] }
+GET  /wp-json/ownpremises-consent/v1/consent-state
+POST /wp-json/ownpremises-consent/v1/consent      { "categories": ["functional"] }
 ```
 
 `POST` hat mit Absicht keine Fähigkeitsprüfung – die Personen, auf deren Einwilligung es ankommt, sind nicht angemeldet. Ein `wp_rest`-Nonce würde hier nichts schützen: Der Kern prüft einen nur, wenn er gesendet wird, er ist für jeden abgemeldeten Besucher derselbe, und hinter einem Seiten-Cache veraltet er. Stattdessen bewacht die Route (`REST_Controller::check_origin()`, der `permission_callback` der Route):
 
-- **Origin.** Der `Origin`-Header muss einer der eigenen Ursprünge der Website sein, verglichen nach Schema, Host und Port – `home_url()`, `site_url()` und was `baukasten/consent/allowed_hosts` hinzufügt (das Addon Multi-Domain fügt seine Domains hinzu; ein bloßer Hostname steht für das Schema der Website auf dessen Standardport). Ohne `Origin` wird `Sec-Fetch-Site: same-origin` akzeptiert. Alles andere ist ein 403, ebenso eine Anfrage ohne beide Header.
+- **Origin.** Der `Origin`-Header muss einer der eigenen Ursprünge der Website sein, verglichen nach Schema, Host und Port – `home_url()`, `site_url()` und was `ownpremises/consent/allowed_hosts` hinzufügt (das Addon Multi-Domain fügt seine Domains hinzu; ein bloßer Hostname steht für das Schema der Website auf dessen Standardport). Ohne `Origin` wird `Sec-Fetch-Site: same-origin` akzeptiert. Alles andere ist ein 403, ebenso eine Anfrage ohne beide Header.
 - **Nur JSON.** `Content-Type: application/json`. Ein HTML-Formular auf einer anderen Website kann das nicht senden. Ein Skript kann es: WordPress beantwortet CORS-Preflights für REST-Routen von jedem Ursprung, deshalb hält erst die Origin-Prüfung es auf.
 - **Eine Positivliste** registrierter Kategorien, nie freier Text.
-- **Eine Ratenbegrenzung** von 30 Schreibvorgängen je fünf Minuten, geschlüsselt mit einem Hash der Besucheradresse (hinter einem Proxy: `baukasten/login/client_ip`, siehe Login Legal Pages). Der Hash, nicht die Adresse, ist fünf Minuten lang Teil des Namens eines Transients in `wp_options`; die Adresse selbst wird nicht gespeichert.
+- **Eine Ratenbegrenzung** von 30 Schreibvorgängen je fünf Minuten, geschlüsselt mit einem Hash der Besucheradresse (hinter einem Proxy: `ownpremises/login/client_ip`, siehe Login Legal Pages). Der Hash, nicht die Adresse, ist fünf Minuten lang Teil des Namens eines Transients in `wp_options`; die Adresse selbst wird nicht gespeichert.
 
 ## Das Protokoll
 
-`{$wpdb->prefix}baukasten_consent_log`, nur Einfügen. Eine Entscheidung wird nie aktualisiert: Jede Änderung hängt eine Zeile an, sodass sich der Verlauf rekonstruieren lässt, was Artikel 7 Absatz 1 DSGVO verlangt.
+`{$wpdb->prefix}ownpremises_consent_log`, nur Einfügen. Eine Entscheidung wird nie aktualisiert: Jede Änderung hängt eine Zeile an, sodass sich der Verlauf rekonstruieren lässt, was Artikel 7 Absatz 1 DSGVO verlangt.
 
 | Spalte | Inhalt |
 |---|---|
@@ -114,7 +114,7 @@ POST /wp-json/baukasten-consent/v1/consent      { "categories": ["functional"] }
 
 Keine IP-Adresse, keine Benutzer-ID, kein User Agent. Export als CSV oder JSON aus dem Einstellungs-Tab.
 
-`anonymous_id` ist weiterhin eine pseudonyme Kennung, deshalb leben Zeilen nicht ewig: Das tägliche Cron-Ereignis `baukasten/consent/purge_log` löscht Zeilen, die älter als `log_retention_months` sind (Standard 24, Minimum 13 – das Cookie lebt zwölf Monate, und eine Entscheidung muss nachweisbar bleiben, solange sie gilt), in Stapeln von 1.000.
+`anonymous_id` ist weiterhin eine pseudonyme Kennung, deshalb leben Zeilen nicht ewig: Das tägliche Cron-Ereignis `ownpremises/consent/purge_log` löscht Zeilen, die älter als `log_retention_months` sind (Standard 24, Minimum 13 – das Cookie lebt zwölf Monate, und eine Entscheidung muss nachweisbar bleiben, solange sie gilt), in Stapeln von 1.000.
 
 ## Wann die Frontend-Dateien laden
 
@@ -122,7 +122,7 @@ Keine IP-Adresse, keine Benutzer-ID, kein User Agent. Export als CSV oder JSON a
 
 ## Die Asset-Liste
 
-`Inventory::collect()` zeichnet Handles an `wp_footer` nur für einen Benutzer mit `manage_options` auf oder für alle, solange ein Scan läuft. „Asset-Liste leeren und scannen“ im Tab startet einen 30-Minuten-Scan; seine Endzeit liegt in der automatisch geladenen Option `baukasten_consent_scan_until`, sodass die Prüfung keine Abfrage kostet.
+`Inventory::collect()` zeichnet Handles an `wp_footer` nur für einen Benutzer mit `manage_options` auf oder für alle, solange ein Scan läuft. „Asset-Liste leeren und scannen“ im Tab startet einen 30-Minuten-Scan; seine Endzeit liegt in der automatisch geladenen Option `ownpremises_consent_scan_until`, sodass die Prüfung keine Abfrage kostet.
 
 ## Bekannte Lücken
 
@@ -134,10 +134,10 @@ Keine IP-Adresse, keine Benutzer-ID, kein User Agent. Export als CSV oder JSON a
 
 | Hook | Art | Zweck |
 |---|---|---|
-| `baukasten/consent/categories` | Filter | die Kategoriedefinitionen |
-| `baukasten/consent/asset_category` | Filter | die Kategorie, in die ein Handle fällt |
-| `baukasten/consent/first_party_hosts` | Filter | Hosts, die als eigene gelten |
-| `baukasten/consent/allowed_hosts` | Filter | Hosts, von denen eine Einwilligung gesendet werden darf |
-| `baukasten/consent/embed_notice` | Filter | der Text, der anstelle einer Einbettung gezeigt wird |
-| `baukasten/consent/avatar_fallback` | Filter | der Platzhalter-Avatar |
-| `baukasten/consent/recorded` | Action | nachdem eine Entscheidung geschrieben wurde |
+| `ownpremises/consent/categories` | Filter | die Kategoriedefinitionen |
+| `ownpremises/consent/asset_category` | Filter | die Kategorie, in die ein Handle fällt |
+| `ownpremises/consent/first_party_hosts` | Filter | Hosts, die als eigene gelten |
+| `ownpremises/consent/allowed_hosts` | Filter | Hosts, von denen eine Einwilligung gesendet werden darf |
+| `ownpremises/consent/embed_notice` | Filter | der Text, der anstelle einer Einbettung gezeigt wird |
+| `ownpremises/consent/avatar_fallback` | Filter | der Platzhalter-Avatar |
+| `ownpremises/consent/recorded` | Action | nachdem eine Entscheidung geschrieben wurde |

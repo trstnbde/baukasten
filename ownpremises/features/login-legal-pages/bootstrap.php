@@ -3,32 +3,32 @@
  * Login Legal Pages, built into OwnPremises - Privacy and Business Tools.
  *
  * Loaded by `ownpremises/ownpremises.php`. Up to the merge this was the separate
- * plugin `baukasten-login-legal-pages`; its namespace, options and hooks are
+ * plugin `ownpremises-login-legal-pages`; its namespace, options and hooks are
  * unchanged, so existing settings carry straight over.
  *
- * @package Baukasten\LoginLegalPages
+ * @package OwnPremises\LoginLegalPages
  */
 
-namespace Baukasten\LoginLegalPages;
+namespace OwnPremises\LoginLegalPages;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION = \Baukasten\VERSION;
+const VERSION = \OwnPremises\VERSION;
 
 /**
  * Absolute path to this feature's directory, with trailing slash.
  */
-define( 'Baukasten\LoginLegalPages\PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
+define( 'OwnPremises\LoginLegalPages\PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 
 /**
  * URL of this feature's directory, with trailing slash.
  */
-define( 'Baukasten\LoginLegalPages\PLUGIN_URL', plugin_dir_url( __FILE__ ) );
+define( 'OwnPremises\LoginLegalPages\PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 
 /**
  * Absolute path to the main plugin file, `ownpremises/ownpremises.php`.
  */
-define( 'Baukasten\LoginLegalPages\PLUGIN_FILE', \Baukasten\PLUGIN_FILE );
+define( 'OwnPremises\LoginLegalPages\PLUGIN_FILE', \OwnPremises\PLUGIN_FILE );
 
 require_once __DIR__ . '/includes/class-legal-pages.php';
 require_once __DIR__ . '/includes/class-login-url.php';
@@ -56,7 +56,7 @@ function boot(): void {
 /**
  * Creates this feature's options. Idempotent.
  *
- * Called by `Baukasten\Installer` on activation and whenever the structure
+ * Called by `OwnPremises\Installer` on activation and whenever the structure
  * version is behind.
  *
  * @return void

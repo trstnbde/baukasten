@@ -4,7 +4,7 @@
 
 Datenschutzerklärung, Nutzungsbedingungen und Impressum unter dem Login-Formular; kein WordPress-Kopf auf dem Bildschirm; eine Login-Adresse, die Menschen lesen können.
 
-Teil von [OwnPremises - Privacy and Business Tools](../../README.md), in `features/login-legal-pages/`. Bis zum Zusammenschluss war es das eigene Plugin `baukasten-login-legal-pages`; Namensraum, Optionen und Hooks sind unverändert.
+Teil von [OwnPremises - Privacy and Business Tools](../../README.md), in `features/login-legal-pages/`. Bis zum Zusammenschluss war es das eigene Plugin `ownpremises-login-legal-pages`; Namensraum, Optionen und Hooks sind unverändert.
 
 ## Was es tut
 
@@ -28,17 +28,17 @@ Ein angenehmer Nebeneffekt: `wp_redirect_admin_locations()` von WordPress schick
 
 | Teil | Hook | Verhalten |
 |---|---|---|
-| Zählen | `wp_login_failed`, `application_password_failed_authentication` | Transient `baukasten_login_rl_<hash>`, Fenster ab dem letzten Fehlversuch |
+| Zählen | `wp_login_failed`, `application_password_failed_authentication` | Transient `ownpremises_login_rl_<hash>`, Fenster ab dem letzten Fehlversuch |
 | Sperren | `authenticate` mit Priorität 100 | `WP_Error` mit Status 429, solange gesperrt. 100, weil `wp_authenticate_username_password()` bei 20 einen früheren Fehler ignoriert und den Benutzer zurückgibt, wenn das Passwort stimmt |
 | Anwendungspasswörter sperren | `wp_authenticate_application_password_errors` | sie werden durch direkten Aufruf der Funktion geprüft, an `authenticate` vorbei |
 | Zurücksetzen | `wp_login` | der Fehlerzähler der Adresse entfällt; die Zahl der Verstöße bleibt |
 | Passwort-Zurücksetzungen | `lostpassword_post` | drei je Adresse und Stunde |
 
-Fünf Fehlversuche innerhalb von fünfzehn Minuten sperren die Adresse für fünfzehn Minuten; jede weitere Sperre innerhalb von 24 Stunden verdoppelt das, bis zu einem Tag (`baukasten_login_lock_<hash>`, `baukasten_login_strikes_<hash>`). Schwelle, Fenster und erste Sperre sind Einstellungen, in `baukasten_login_rate_limit`.
+Fünf Fehlversuche innerhalb von fünfzehn Minuten sperren die Adresse für fünfzehn Minuten; jede weitere Sperre innerhalb von 24 Stunden verdoppelt das, bis zu einem Tag (`ownpremises_login_lock_<hash>`, `ownpremises_login_strikes_<hash>`). Schwelle, Fenster und erste Sperre sind Einstellungen, in `ownpremises_login_rate_limit`.
 
 - Nur je Adresse, nie je Benutzername, sonst könnte jeder den Administrator aussperren, indem er dessen Namen eintippt.
 - Die Meldung ist dieselbe, ob der Benutzername existiert oder nicht.
-- Die Adresse ist `REMOTE_ADDR`. Hinter einem Reverse Proxy, den du kontrollierst, darf `baukasten/login/client_ip` die weitergeleitete zurückgeben – vertraue nie `X-Forwarded-For` von irgendwem. Der Tab warnt, wenn eine Anfrage weitergeleitet wurde und weder Webserver noch Filter die Besucheradresse liefern. Die Begrenzungen des Consent-Endpunkts, von Two-Factor Approval, New Tab Page und Wishlist nutzen dieselbe Adresse.
+- Die Adresse ist `REMOTE_ADDR`. Hinter einem Reverse Proxy, den du kontrollierst, darf `ownpremises/login/client_ip` die weitergeleitete zurückgeben – vertraue nie `X-Forwarded-For` von irgendwem. Der Tab warnt, wenn eine Anfrage weitergeleitet wurde und weder Webserver noch Filter die Besucheradresse liefern. Die Begrenzungen des Consent-Endpunkts, von Two-Factor Approval, New Tab Page und Wishlist nutzen dieselbe Adresse.
 - Die Adresse wird mit `wp_hash()` gehasht und ist immer nur Teil eines Transient-Namens; abgelaufene Transients entfernt die tägliche Bereinigung des Kerns.
 - Kein `sleep()`: Es würde einen PHP-FPM-Worker blockieren.
 - **Two Factor 0.16.0** löst `wp_login_failed` bei einem falschen Code des zweiten Faktors aus (`Two_Factor_Core::_login_form_validate_2fa()` und `_login_form_revalidate_2fa()`), sodass falsche Codes zum selben Limit zählen – zusätzlich zur eigenen Verzögerung je Benutzer von Two Factor.
@@ -55,9 +55,9 @@ Der Tab warnt, wenn eine gewählte Seite für abgemeldete Besucher nicht erreich
 
 | Filter | Zweck |
 |---|---|
-| `baukasten/login_legal_pages/login_slug` | Der Pfad, auf dem der Login-Bildschirm antwortet |
-| `baukasten/login_legal_pages/links` | Die zusammengestellte Liste der rechtlichen Links |
-| `baukasten/login_legal_pages/terms_url` | Die URL der Nutzungsbedingungen |
-| `baukasten/login_legal_pages/imprint_url` | Die URL des Impressums |
-| `baukasten/login_legal_pages/page_is_public` | Ob eine gewählte Seite anonym erreichbar ist |
-| `baukasten/login/client_ip` | Die Adresse, gegen die die Ratenbegrenzung zählt |
+| `ownpremises/login_legal_pages/login_slug` | Der Pfad, auf dem der Login-Bildschirm antwortet |
+| `ownpremises/login_legal_pages/links` | Die zusammengestellte Liste der rechtlichen Links |
+| `ownpremises/login_legal_pages/terms_url` | Die URL der Nutzungsbedingungen |
+| `ownpremises/login_legal_pages/imprint_url` | Die URL des Impressums |
+| `ownpremises/login_legal_pages/page_is_public` | Ob eine gewählte Seite anonym erreichbar ist |
+| `ownpremises/login/client_ip` | Die Adresse, gegen die die Ratenbegrenzung zählt |

@@ -2,10 +2,10 @@
 /**
  * Contact Form 7 on a card route.
  *
- * @package Baukasten\BusinessCards
+ * @package OwnPremises\BusinessCards
  */
 
-namespace Baukasten\BusinessCards;
+namespace OwnPremises\BusinessCards;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -49,22 +49,22 @@ final class Forms {
 	/**
 	 * Handle of the script that loads Turnstile once the form is used.
 	 */
-	const LOADER_HANDLE = 'baukasten-business-cards-form';
+	const LOADER_HANDLE = 'ownpremises-business-cards-form';
 
 	/**
 	 * Option holding the id of the form this plugin created.
 	 */
-	const OPTION_FORM_ID = 'baukasten_business_cards_form_id';
+	const OPTION_FORM_ID = 'ownpremises_business_cards_form_id';
 
 	/**
 	 * Mail tag for the address of the card a form was sent from.
 	 */
-	const TAG_CARD_EMAIL = '_bkbc_card_email';
+	const TAG_CARD_EMAIL = '_opbc_card_email';
 
 	/**
 	 * Mail tag for the title of the card a form was sent from.
 	 */
-	const TAG_CARD_TITLE = '_bkbc_card_title';
+	const TAG_CARD_TITLE = '_opbc_card_title';
 
 	/**
 	 * Stand-in address for the privacy policy inside the consent sentence.
@@ -107,7 +107,7 @@ final class Forms {
 		add_filter( 'wpcf7_validate', array( __CLASS__, 'require_consent' ), 20, 2 );
 		add_filter( 'wpcf7_form_elements', array( __CLASS__, 'localise_consent_links' ) );
 		add_filter( 'wpcf7_special_mail_tags', array( __CLASS__, 'card_mail_tags' ), 10, 3 );
-		add_filter( 'baukasten/form_privacy/page_has_form', array( __CLASS__, 'card_has_form' ) );
+		add_filter( 'ownpremises/form_privacy/page_has_form', array( __CLASS__, 'card_has_form' ) );
 	}
 
 	/**
@@ -423,8 +423,8 @@ final class Forms {
 	 * @return bool True when it is active and its asset control is on.
 	 */
 	public static function form_privacy_manages_assets(): bool {
-		return is_callable( array( '\Baukasten\FormPrivacy\Assets', 'manages_cf7_assets' ) )
-			&& \Baukasten\FormPrivacy\Assets::manages_cf7_assets();
+		return is_callable( array( '\OwnPremises\FormPrivacy\Assets', 'manages_cf7_assets' ) )
+			&& \OwnPremises\FormPrivacy\Assets::manages_cf7_assets();
 	}
 
 	/**
@@ -497,12 +497,12 @@ final class Forms {
 
 		wp_localize_script(
 			self::LOADER_HANDLE,
-			'baukastenBusinessCardsForm',
+			'ownpremisesBusinessCardsForm',
 			array(
 				'turnstileSrc' => add_query_arg(
 					array(
 						'render' => 'explicit',
-						'onload' => 'baukastenBusinessCardsTurnstileReady',
+						'onload' => 'ownpremisesBusinessCardsTurnstileReady',
 					),
 					$src
 				),
@@ -655,7 +655,7 @@ final class Forms {
 	 * For a consent that is the whole point of the checkbox, that is the record
 	 * worth keeping.
 	 *
-	 * The mail goes to the card the form was sent from, `[_bkbc_card_email]`,
+	 * The mail goes to the card the form was sent from, `[_opbc_card_email]`,
 	 * and comes from the site's administration address. That address has to
 	 * belong to the site's own domain, or receiving servers will treat the
 	 * mail as forged. Replies go to the visitor.
@@ -668,8 +668,8 @@ final class Forms {
 			'',
 			'[your-message]',
 			'',
-			/* translators: [_bkbc_card_title] is a mail tag, keep it as it is. */
-			__( 'Card: [_bkbc_card_title]', 'ownpremises-business-cards' ),
+			/* translators: [_opbc_card_title] is a mail tag, keep it as it is. */
+			__( 'Card: [_opbc_card_title]', 'ownpremises-business-cards' ),
 			'',
 			'-- ',
 			__( 'Sent from a business card at [_url]', 'ownpremises-business-cards' ),
@@ -694,7 +694,7 @@ final class Forms {
 	}
 
 	/**
-	 * Resolves `[_bkbc_card_email]` and `[_bkbc_card_title]`.
+	 * Resolves `[_opbc_card_email]` and `[_opbc_card_title]`.
 	 *
 	 * The card is the one the form was sent from, `_wpcf7_container_post`,
 	 * which `render()` makes Contact Form 7 fill in. That id comes from the
@@ -760,8 +760,8 @@ final class Forms {
 		// Content Visibility counts a post without a flag as private, and cards
 		// carry none unless it manages them. So ask its guard, which knows
 		// whether the post type is managed at all and who is asking.
-		if ( is_callable( array( '\Baukasten\ContentVisibility\Frontend_Guard', 'is_blocked' ) )
-			&& \Baukasten\ContentVisibility\Frontend_Guard::is_blocked( $card_id )
+		if ( is_callable( array( '\OwnPremises\ContentVisibility\Frontend_Guard', 'is_blocked' ) )
+			&& \OwnPremises\ContentVisibility\Frontend_Guard::is_blocked( $card_id )
 		) {
 			return 0;
 		}

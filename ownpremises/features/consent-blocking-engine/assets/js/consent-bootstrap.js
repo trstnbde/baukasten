@@ -13,8 +13,8 @@
 ( function () {
 	'use strict';
 
-	var settings = window.baukastenConsent || {};
-	var ATTR = 'data-baukasten-consent';
+	var settings = window.ownpremisesConsent || {};
+	var ATTR = 'data-ownpremises-consent';
 
 	/**
 	 * Reads the allowed categories out of the consent cookie.
@@ -22,22 +22,26 @@
 	 * @return {string[]} Allowed category slugs.
 	 */
 	function allowedCategories() {
-		var name = ( settings.cookie || 'baukasten_consent' ) + '=';
+		// The current name first, then the one used until 1.0.x: a page served
+		// from a cache never reaches the server code that carries the cookie over.
+		var names = [ ( settings.cookie || 'ownpremises_consent' ) + '=', 'baukasten_consent=' ];
 		var parts = document.cookie ? document.cookie.split( ';' ) : [];
 
-		for ( var i = 0; i < parts.length; i++ ) {
-			var part = parts[ i ].trim();
+		for ( var n = 0; n < names.length; n++ ) {
+			for ( var i = 0; i < parts.length; i++ ) {
+				var part = parts[ i ].trim();
 
-			if ( part.indexOf( name ) !== 0 ) {
-				continue;
-			}
+				if ( part.indexOf( names[ n ] ) !== 0 ) {
+					continue;
+				}
 
-			try {
-				var payload = JSON.parse( atob( decodeURIComponent( part.slice( name.length ) ) ) );
+				try {
+					var payload = JSON.parse( atob( decodeURIComponent( part.slice( names[ n ].length ) ) ) );
 
-				return Array.isArray( payload.categories ) ? payload.categories : [];
-			} catch ( error ) {
-				return [];
+					return Array.isArray( payload.categories ) ? payload.categories : [];
+				} catch ( error ) {
+					return [];
+				}
 			}
 		}
 
@@ -58,14 +62,14 @@
 		for ( var i = 0; i < element.attributes.length; i++ ) {
 			var attribute = element.attributes[ i ];
 
-			if ( attribute.name === 'type' || attribute.name === ATTR || attribute.name === 'data-baukasten-module' ) {
+			if ( attribute.name === 'type' || attribute.name === ATTR || attribute.name === 'data-ownpremises-module' ) {
 				continue;
 			}
 
 			replacement.setAttribute( attribute.name, attribute.value );
 		}
 
-		replacement.type = element.getAttribute( 'data-baukasten-module' ) ? 'module' : 'text/javascript';
+		replacement.type = element.getAttribute( 'data-ownpremises-module' ) ? 'module' : 'text/javascript';
 
 		if ( ! element.src ) {
 			replacement.text = element.text;
@@ -80,13 +84,13 @@
 	 * @param {Element} element The blocked link element.
 	 */
 	function releaseStyle( element ) {
-		var href = element.getAttribute( 'data-baukasten-href' );
+		var href = element.getAttribute( 'data-ownpremises-href' );
 
 		if ( ! href ) {
 			return;
 		}
 
-		element.removeAttribute( 'data-baukasten-href' );
+		element.removeAttribute( 'data-ownpremises-href' );
 		element.removeAttribute( ATTR );
 		element.setAttribute( 'rel', 'stylesheet' );
 		element.setAttribute( 'href', href );
@@ -98,7 +102,7 @@
 	 * @param {Element} element The placeholder element.
 	 */
 	function releaseEmbed( element ) {
-		var template = element.querySelector( '.baukasten-consent-embed__payload' );
+		var template = element.querySelector( '.ownpremises-consent-embed__payload' );
 
 		if ( ! template || ! template.content ) {
 			return;
@@ -113,13 +117,13 @@
 	 * @param {Element} element The image element.
 	 */
 	function releaseImage( element ) {
-		var src = element.getAttribute( 'data-baukasten-src' );
+		var src = element.getAttribute( 'data-ownpremises-src' );
 
 		if ( ! src ) {
 			return;
 		}
 
-		element.removeAttribute( 'data-baukasten-src' );
+		element.removeAttribute( 'data-ownpremises-src' );
 		element.removeAttribute( ATTR );
 		element.setAttribute( 'src', src );
 		element.removeAttribute( 'srcset' );
@@ -148,14 +152,14 @@
 					releaseStyle( element );
 				} else if ( name === 'img' ) {
 					releaseImage( element );
-				} else if ( element.classList.contains( 'baukasten-consent-embed' ) ) {
+				} else if ( element.classList.contains( 'ownpremises-consent-embed' ) ) {
 					releaseEmbed( element );
 				}
 			} );
 		} );
 
 		document.dispatchEvent(
-			new CustomEvent( 'baukastenConsentApplied', { detail: { allowed: allowed } } )
+			new CustomEvent( 'ownpremisesConsentApplied', { detail: { allowed: allowed } } )
 		);
 	}
 
@@ -205,13 +209,13 @@
 			return;
 		}
 
-		var button = event.target.closest( '[data-baukasten-action]' );
+		var button = event.target.closest( '[data-ownpremises-action]' );
 
 		if ( ! button ) {
 			return;
 		}
 
-		var placeholder = button.closest( '.baukasten-consent-embed' );
+		var placeholder = button.closest( '.ownpremises-consent-embed' );
 
 		if ( ! placeholder ) {
 			return;
@@ -219,7 +223,7 @@
 
 		event.preventDefault();
 
-		if ( button.getAttribute( 'data-baukasten-action' ) === 'load' ) {
+		if ( button.getAttribute( 'data-ownpremises-action' ) === 'load' ) {
 			releaseEmbed( placeholder );
 
 			return;
@@ -252,5 +256,5 @@
 	// this event; the same pass then runs again over whatever is now allowed.
 	document.addEventListener( 'consentUpdated', apply );
 
-	window.baukastenConsentApply = apply;
+	window.ownpremisesConsentApply = apply;
 } )();

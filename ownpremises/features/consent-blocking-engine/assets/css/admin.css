@@ -2,18 +2,18 @@
  * OwnPremises Consent Blocking Engine - the Consent tab.
  */
 
-.baukasten-consent-categories,
-.baukasten-consent-handles {
+.ownpremises-consent-categories,
+.ownpremises-consent-handles {
 	max-width: 60em;
 	margin: 1em 0;
 }
 
-.baukasten-consent-handles th[scope="row"] {
+.ownpremises-consent-handles th[scope="row"] {
 	width: 22em;
 	word-break: break-all;
 }
 
-.baukasten-consent-required {
+.ownpremises-consent-required {
 	display: inline-block;
 	margin-left: 0.5em;
 	padding: 1px 6px;
@@ -27,7 +27,7 @@
 }
 
 @media screen and ( max-width: 782px ) {
-	.baukasten-consent-handles th[scope="row"] {
+	.ownpremises-consent-handles th[scope="row"] {
 		width: auto;
 	}
 }

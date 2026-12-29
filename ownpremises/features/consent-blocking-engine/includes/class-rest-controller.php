@@ -2,10 +2,10 @@
 /**
  * The consent REST endpoints.
  *
- * @package Baukasten\ConsentBlockingEngine
+ * @package OwnPremises\ConsentBlockingEngine
  */
 
-namespace Baukasten\ConsentBlockingEngine;
+namespace OwnPremises\ConsentBlockingEngine;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -32,7 +32,7 @@ final class REST_Controller {
 	/**
 	 * REST namespace.
 	 */
-	const NAMESPACE = 'baukasten-consent/v1';
+	const NAMESPACE = 'ownpremises-consent/v1';
 
 	/**
 	 * Writes allowed per address within the window.
@@ -109,7 +109,7 @@ final class REST_Controller {
 		}
 
 		return new \WP_Error(
-			'baukasten_consent_forbidden',
+			'ownpremises_consent_forbidden',
 			__( 'Consent can only be given on this site.', 'ownpremises' ),
 			array( 'status' => 403 )
 		);
@@ -124,7 +124,7 @@ final class REST_Controller {
 	public static function set_consent( \WP_REST_Request $request ) {
 		if ( ! self::within_rate_limit() ) {
 			return new \WP_Error(
-				'baukasten_consent_rate_limited',
+				'ownpremises_consent_rate_limited',
 				__( 'Too many consent updates. Please try again in a few minutes.', 'ownpremises' ),
 				array( 'status' => 429 )
 			);
@@ -151,7 +151,7 @@ final class REST_Controller {
 		 * @param string[] $categories Categories the visitor allows.
 		 * @param string   $policy     Policy version in force.
 		 */
-		do_action( 'baukasten/consent/recorded', $payload['categories'], $payload['policy'] );
+		do_action( 'ownpremises/consent/recorded', $payload['categories'], $payload['policy'] );
 
 		return new \WP_REST_Response( self::state(), 200 );
 	}
@@ -245,7 +245,7 @@ final class REST_Controller {
 		 *
 		 * @param string[] $hosts Host names or origins.
 		 */
-		$hosts  = (array) apply_filters( 'baukasten/consent/allowed_hosts', array() );
+		$hosts  = (array) apply_filters( 'ownpremises/consent/allowed_hosts', array() );
 		$scheme = (string) wp_parse_url( $home, PHP_URL_SCHEME );
 
 		foreach ( array_filter( array_map( 'strval', $hosts ) ) as $host ) {
@@ -287,7 +287,7 @@ final class REST_Controller {
 			return true;
 		}
 
-		$key   = 'baukasten_consent_rl_' . $client;
+		$key   = 'ownpremises_consent_rl_' . $client;
 		$count = (int) get_transient( $key );
 
 		if ( $count >= self::RATE_LIMIT ) {
@@ -303,14 +303,14 @@ final class REST_Controller {
 	 * The hashed visitor address.
 	 *
 	 * Taken from Login Legal Pages where it is running, so a site behind a
-	 * proxy sets the address once, through `baukasten/login/client_ip`.
+	 * proxy sets the address once, through `ownpremises/login/client_ip`.
 	 * Without that every visitor would share the allowance of the proxy.
 	 *
 	 * @return string Hash, or an empty string without an address.
 	 */
 	private static function address_key(): string {
-		if ( class_exists( '\Baukasten\LoginLegalPages\Rate_Limit' ) ) {
-			return \Baukasten\LoginLegalPages\Rate_Limit::key();
+		if ( class_exists( '\OwnPremises\LoginLegalPages\Rate_Limit' ) ) {
+			return \OwnPremises\LoginLegalPages\Rate_Limit::key();
 		}
 
 		$address = isset( $_SERVER['REMOTE_ADDR'] )

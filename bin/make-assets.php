@@ -11,7 +11,7 @@
  *
  * Requires ext-gd. Usage: php -d extension=gd bin/make-assets.php <slug>
  *
- * @package Baukasten
+ * @package OwnPremises
  */
 
 declare( strict_types = 1 );
@@ -32,8 +32,8 @@ if ( ! is_file( $main ) ) {
 }
 
 $out  = $dir . '/.wordpress-org/assets';
-$bold = getenv( 'BAUKASTEN_FONT_BOLD' ) ?: 'C:/Windows/Fonts/seguisb.ttf';
-$body = getenv( 'BAUKASTEN_FONT' ) ?: 'C:/Windows/Fonts/segoeui.ttf';
+$bold = getenv( 'OWNPREMISES_FONT_BOLD' ) ?: 'C:/Windows/Fonts/seguisb.ttf';
+$body = getenv( 'OWNPREMISES_FONT' ) ?: 'C:/Windows/Fonts/segoeui.ttf';
 
 if ( ! is_dir( $out ) ) {
 	mkdir( $out, 0755, true );

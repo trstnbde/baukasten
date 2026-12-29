@@ -2,10 +2,10 @@
 /**
  * Where the background comes from.
  *
- * @package Baukasten\NewTab
+ * @package OwnPremises\NewTab
  */
 
-namespace Baukasten\NewTab;
+namespace OwnPremises\NewTab;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -28,7 +28,7 @@ final class Backgrounds {
 	/**
 	 * Attachment meta holding the dominant colour.
 	 */
-	const META_COLOR = '_baukasten_new_tab_color';
+	const META_COLOR = '_ownpremises_new_tab_color';
 
 	/**
 	 * Colour used when nothing better is known.

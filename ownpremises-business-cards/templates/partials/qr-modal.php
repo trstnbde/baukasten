@@ -5,21 +5,21 @@
  * The code itself is drawn in the browser from the bundled encoder, so that
  * looking at a card never tells a QR service that somebody did.
  *
- * @package Baukasten\BusinessCards
+ * @package OwnPremises\BusinessCards
  *
- * @var \WP_Post $baukasten_bc_post The card post.
+ * @var \WP_Post $ownpremises_bc_post The card post.
  */
 
-namespace Baukasten\BusinessCards;
+namespace OwnPremises\BusinessCards;
 
 defined( 'ABSPATH' ) || exit;
 
-$baukasten_bc_url = (string) get_permalink( $baukasten_bc_post );
+$ownpremises_bc_url = (string) get_permalink( $ownpremises_bc_post );
 
 ?>
-<dialog id="bkbc-qr" class="bkbc-qr" aria-label="<?php esc_attr_e( 'This card as a QR code', 'ownpremises-business-cards' ); ?>">
-	<div class="bkbc-qr__inner">
-		<button type="button" class="bkbc-qr__close" data-bkbc-qr-close>
+<dialog id="opbc-qr" class="opbc-qr" aria-label="<?php esc_attr_e( 'This card as a QR code', 'ownpremises-business-cards' ); ?>">
+	<div class="opbc-qr__inner">
+		<button type="button" class="opbc-qr__close" data-opbc-qr-close>
 			<?php
 			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- inline SVG built from a fixed table in Icons.
 			echo Icons::get( 'close' );
@@ -27,8 +27,8 @@ $baukasten_bc_url = (string) get_permalink( $baukasten_bc_post );
 			<span class="screen-reader-text"><?php esc_html_e( 'Close', 'ownpremises-business-cards' ); ?></span>
 		</button>
 
-		<div class="bkbc-qr__code" data-bkbc-qr-canvas data-url="<?php echo esc_attr( $baukasten_bc_url ); ?>"></div>
+		<div class="opbc-qr__code" data-opbc-qr-canvas data-url="<?php echo esc_attr( $ownpremises_bc_url ); ?>"></div>
 
-		<p class="bkbc-qr__url"><?php echo esc_html( $baukasten_bc_url ); ?></p>
+		<p class="opbc-qr__url"><?php echo esc_html( $ownpremises_bc_url ); ?></p>
 	</div>
 </dialog>

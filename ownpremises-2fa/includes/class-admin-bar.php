@@ -2,10 +2,10 @@
 /**
  * The confirmation prompt in the admin bar.
  *
- * @package Baukasten\TwoFactor
+ * @package OwnPremises\TwoFactor
  */
 
-namespace Baukasten\TwoFactor;
+namespace OwnPremises\TwoFactor;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -29,17 +29,17 @@ final class Admin_Bar {
 	/**
 	 * Script handle.
 	 */
-	const SCRIPT = 'baukasten-2fa-admin-bar';
+	const SCRIPT = 'ownpremises-2fa-admin-bar';
 
 	/**
 	 * Style handle.
 	 */
-	const STYLE = 'baukasten-2fa-admin-bar';
+	const STYLE = 'ownpremises-2fa-admin-bar';
 
 	/**
 	 * Admin bar node id.
 	 */
-	const NODE = 'baukasten-2fa';
+	const NODE = 'ownpremises-2fa';
 
 	/**
 	 * Registers the admin bar, its assets and the Heartbeat handler.
@@ -107,7 +107,7 @@ final class Admin_Bar {
 				'meta'  => array(
 					// Shown straight away when a challenge is already waiting,
 					// so the prompt does not have to wait for a heartbeat.
-					'class'      => $waiting ? 'baukasten-2fa-node baukasten-2fa-visible' : 'baukasten-2fa-node',
+					'class'      => $waiting ? 'ownpremises-2fa-node ownpremises-2fa-visible' : 'ownpremises-2fa-node',
 					'tabindex'   => 0,
 					'aria-label' => esc_attr__( 'A sign-in is waiting for your confirmation', 'ownpremises-2fa' ),
 				),
@@ -119,7 +119,7 @@ final class Admin_Bar {
 				'id'     => self::NODE . '-panel',
 				'parent' => self::NODE,
 				'title'  => self::panel(),
-				'meta'   => array( 'class' => 'baukasten-2fa-panel-item' ),
+				'meta'   => array( 'class' => 'ownpremises-2fa-panel-item' ),
 			)
 		);
 	}
@@ -134,14 +134,14 @@ final class Admin_Bar {
 	 */
 	private static function panel(): string {
 		return sprintf(
-			'<div class="baukasten-2fa-panel">
-				<p class="baukasten-2fa-question">%1$s</p>
-				<p class="baukasten-2fa-context" data-baukasten-2fa="context"></p>
-				<p class="baukasten-2fa-buttons">
-					<button type="button" class="button button-primary" data-baukasten-2fa="approve">%2$s</button>
-					<button type="button" class="button" data-baukasten-2fa="deny">%3$s</button>
+			'<div class="ownpremises-2fa-panel">
+				<p class="ownpremises-2fa-question">%1$s</p>
+				<p class="ownpremises-2fa-context" data-ownpremises-2fa="context"></p>
+				<p class="ownpremises-2fa-buttons">
+					<button type="button" class="button button-primary" data-ownpremises-2fa="approve">%2$s</button>
+					<button type="button" class="button" data-ownpremises-2fa="deny">%3$s</button>
 				</p>
-				<p class="baukasten-2fa-result" data-baukasten-2fa="result" role="status" aria-live="polite"></p>
+				<p class="ownpremises-2fa-result" data-ownpremises-2fa="result" role="status" aria-live="polite"></p>
 			</div>',
 			esc_html__( 'Someone is signing in to your account. Was that you?', 'ownpremises-2fa' ),
 			esc_html__( 'Yes, it was me', 'ownpremises-2fa' ),
@@ -168,7 +168,7 @@ final class Admin_Bar {
 
 		wp_localize_script(
 			self::SCRIPT,
-			'baukasten2faBar',
+			'ownpremises2faBar',
 			array(
 				'pending'  => esc_url_raw( rest_url( REST_Controller::NAMESPACE . '/pending' ) ),
 				'decide'   => esc_url_raw( rest_url( REST_Controller::NAMESPACE . '/decide' ) ),
@@ -207,13 +207,13 @@ final class Admin_Bar {
 	public static function heartbeat( $response, $data ): array {
 		$response = is_array( $response ) ? $response : array();
 
-		if ( ! isset( $data['baukasten_2fa'] ) || ! is_user_logged_in() ) {
+		if ( ! isset( $data['ownpremises_2fa'] ) || ! is_user_logged_in() ) {
 			return $response;
 		}
 
 		$challenge = Challenges::pending_for_user( get_current_user_id(), Login_Screen::origin_token() );
 
-		$response['baukasten_2fa'] = array(
+		$response['ownpremises_2fa'] = array(
 			'pending' => null !== $challenge,
 			// The `wp_rest` nonce is good for a day and WordPress does not
 			// refresh it on the front end. The tab holding this prompt is by

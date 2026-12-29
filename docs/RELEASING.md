@@ -7,8 +7,7 @@ directory asks for.
 **Two channels.** Every plugin and the theme are released on GitHub (a ZIP per tag,
 installed by upload). The plugins are also submitted to WordPress.org, one after
 the other: the directory reviews one plugin per author at a time, so the core goes
-first and each addon follows once the previous one is approved. Wishlist and
-Artifact Editor stay on GitHub until they move to a repository of their own. See `WORDPRESS-ORG-COMPLIANCE.md`.
+first and each addon follows once the previous one is approved. See `WORDPRESS-ORG-COMPLIANCE.md`.
 
 No header names another place to update from: **`Update URI` is not used**
 (WordPress.org does not accept it), `bin/build.php` refuses to build with it and
@@ -27,9 +26,7 @@ One tag, one plugin or theme, one ZIP:
 | `ownpremises-2fa-<version>` | `ownpremises-2fa` |
 | `ownpremises-form-privacy-<version>` | `ownpremises-form-privacy` |
 | `ownpremises-new-tab-<version>` | `ownpremises-new-tab` |
-| `baukasten-wishlist-<version>` | `baukasten-wishlist` — to be split off |
-| `baukasten-artifact-editor-<version>` | `baukasten-artifact-editor` — to be split off |
-| `baukasten-tt5-fork-<version>` | `baukasten-tt5-fork` — the theme, Baukasten Theme: TT5 Fork |
+| `ownpremises-tt5-fork-<version>` | `ownpremises-tt5-fork` — the theme, OwnPremises Theme: TT5 Fork |
 
 Tags are always `<slug>-<version>`. The core used to ship together with three
 separate addons under one tag; since those were merged into it, it is a single
@@ -38,7 +35,7 @@ ZIP like the others.
 ## Steps
 
 1. **Bump the version in two places** — the `Version:` header in
-   `<slug>/<slug>.php` (the theme: `baukasten-tt5-fork/style.css`) and
+   `<slug>/<slug>.php` (the theme: `ownpremises-tt5-fork/style.css`) and
    `Stable tag:` in `<slug>/readme.txt`. `bin/build.php` refuses to build when
    they disagree. In the core, `const VERSION` follows the header; the features
    use it too. Everything starts at 1.0.0.
@@ -52,7 +49,7 @@ ZIP like the others.
    wp i18n make-mo <slug>/languages <slug>/languages
    ```
 
-   The theme's German file is `baukasten-tt5-fork/languages/de_DE.po` (a
+   The theme's German file is `ownpremises-tt5-fork/languages/de_DE.po` (a
    theme's own translations are named after the locale only).
 
 4. **Build.**
@@ -61,7 +58,7 @@ ZIP like the others.
    php -d extension=zip bin/build.php --all
    ```
 
-   `--all` only picks up directories whose name starts with `ownpremises` or `baukasten`, so a
+   `--all` only picks up directories whose name starts with `ownpremises` or `ownpremises`, so a
    third-party plugin checked out beside them (`two-factor/`) is never packaged.
 
    For the WordPress.org upload add `--wporg`: the archive goes to

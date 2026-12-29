@@ -2,14 +2,14 @@
 /**
  * Where a card's contact form mail goes (Recommendation 5).
  *
- * @package Baukasten\Tests
+ * @package OwnPremises\Tests
  */
 
-use Baukasten\BusinessCards\Forms;
-use Baukasten\BusinessCards\Post_Type;
+use OwnPremises\BusinessCards\Forms;
+use OwnPremises\BusinessCards\Post_Type;
 
 /**
- * `[_bkbc_card_email]`: valid, foreign, private and formless cards.
+ * `[_opbc_card_email]`: valid, foreign, private and formless cards.
  */
 class CardRecipientTest extends WP_UnitTestCase {
 
@@ -30,7 +30,7 @@ class CardRecipientTest extends WP_UnitTestCase {
 		);
 
 		foreach ( $meta as $key => $value ) {
-			update_post_meta( $id, '_baukasten_card_' . $key, $value );
+			update_post_meta( $id, '_ownpremises_card_' . $key, $value );
 		}
 
 		return $id;
@@ -127,7 +127,7 @@ class CardRecipientTest extends WP_UnitTestCase {
 			)
 		);
 
-		delete_post_meta( $card, '_baukasten_visibility' );
+		delete_post_meta( $card, '_ownpremises_visibility' );
 		wp_set_current_user( 0 );
 
 		$this->assertSame( $card, Forms::verified_card( $card, 42 ) );
@@ -137,7 +137,7 @@ class CardRecipientTest extends WP_UnitTestCase {
 	 * A private card only counts for a logged-in sender, when cards are managed.
 	 */
 	public function test_private_card_needs_a_logged_in_sender(): void {
-		add_filter( 'baukasten/business_cards/respect_content_visibility', '__return_true' );
+		add_filter( 'ownpremises/business_cards/respect_content_visibility', '__return_true' );
 		$this->reset_managed_types();
 
 		$card = $this->card(
@@ -147,7 +147,7 @@ class CardRecipientTest extends WP_UnitTestCase {
 			)
 		);
 
-		update_post_meta( $card, '_baukasten_visibility', 'private' );
+		update_post_meta( $card, '_ownpremises_visibility', 'private' );
 		wp_set_current_user( 0 );
 
 		$this->assertSame( 0, Forms::verified_card( $card, 42 ) );
@@ -156,7 +156,7 @@ class CardRecipientTest extends WP_UnitTestCase {
 
 		$this->assertSame( $card, Forms::verified_card( $card, 42 ) );
 
-		remove_filter( 'baukasten/business_cards/respect_content_visibility', '__return_true' );
+		remove_filter( 'ownpremises/business_cards/respect_content_visibility', '__return_true' );
 		$this->reset_managed_types();
 	}
 
@@ -164,7 +164,7 @@ class CardRecipientTest extends WP_UnitTestCase {
 	 * Forgets Content Visibility's cached list of managed post types.
 	 */
 	private function reset_managed_types(): void {
-		$property = new ReflectionProperty( Baukasten\ContentVisibility\Visibility::class, 'post_types' );
+		$property = new ReflectionProperty( OwnPremises\ContentVisibility\Visibility::class, 'post_types' );
 		$property->setAccessible( true );
 		$property->setValue( null, null );
 	}

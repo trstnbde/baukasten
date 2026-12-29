@@ -5,7 +5,7 @@ Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
 Requires Plugins: ownpremises
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -109,6 +109,11 @@ When you save the favourites, and once a week, your server requests each favouri
 
 == Changelog ==
 
+= 1.1.0 =
+* Renamed throughout: options, tables, post meta, scheduled tasks and other stored names change from "baukasten" to "ownpremises". The core moves existing data once on update.
+* CSS classes start with op-; choices stored in the browser and the icon folder in uploads are carried over.
+* The bundled German translation loads from the package.
+
 = 1.0.0 =
 * First release.
 * Turn one page into a browser start page: search with a choice of engines and suggestions, a greeting and holidays, backgrounds from the media library or Unsplash.
@@ -116,6 +121,9 @@ When you save the favourites, and once a week, your server requests each favouri
 * Installable as an app (manifest and service worker) for a public page; a password protected page is never cached.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+Stored names change; the core moves them. Update the core first.
 
 = 1.0.0 =
 First release.

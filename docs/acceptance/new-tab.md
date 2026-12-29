@@ -1,6 +1,6 @@
-# Abnahme: Baukasten Addon: New Tab Page 1.0.0 (Core 1.0.0)
+# Abnahme: OwnPremises Addon: New Tab Page 1.0.0 (Core 1.0.0)
 
-Geprüft am 24. Oktober 2026 auf https://bundeshub.de/ (WordPress 7.1.3, PHP 8.4), eingeloggt in Chrome (Claude in Chrome, neuer Tab), ausgeloggt per `curl`. Backup vor dem Deploy: `~/baukasten-backups/2026-10-24/` (`db.sql`, `plugins.tgz`). CI (`integration.yml`, 72 Tests) auf `work/new-tab` grün.
+Geprüft am 24. Oktober 2026 auf https://bundeshub.de/ (WordPress 7.1.3, PHP 8.4), eingeloggt in Chrome (Claude in Chrome, neuer Tab), ausgeloggt per `curl`. Backup vor dem Deploy: `~/ownpremises-backups/2026-10-24/` (`db.sql`, `plugins.tgz`). CI (`integration.yml`, 72 Tests) auf `work/new-tab` grün.
 
 ## Stand der Seite auf der Live-Site
 
@@ -23,9 +23,9 @@ Geprüft am 24. Oktober 2026 auf https://bundeshub.de/ (WordPress 7.1.3, PHP 8.4
 | Footer-Links | ✅ Datenschutzerklärung, Haftungsausschluss, Impressum |
 | Suche ohne JS, alle fünf Maschinen | ✅ 303 auf Startpage, Brave, Google KI-Modus, Perplexity, Yandex; unbekannte Maschine → Standard |
 | Offener Redirect | ✅ `?q=evil.example.com` → 200, Zwischenseite mit Link, keine Weiterleitung |
-| `@`-Kürzel, Vorschläge | ✅ `@b linu` schaltet auf Brave um, `/wp-json/baukasten-new-tab/v1/suggest` antwortet 200 mit `Cache-Control: private, max-age=300` |
+| `@`-Kürzel, Vorschläge | ✅ `@b linu` schaltet auf Brave um, `/wp-json/ownpremises-new-tab/v1/suggest` antwortet 200 mit `Cache-Control: private, max-age=300` |
 | Favoriten, Überlauf | ✅ bei erzwungener Leistenbreite 390 px: 3 sichtbar, 9 im »-Menü, Pfeiltasten und Escape (Fokus zurück auf ») |
-| Favicons, Monogramm | ✅ 11 Symbole aus `uploads/baukasten-new-tab/icons/`, die unerreichbare Adresse zeigt das Monogramm |
+| Favicons, Monogramm | ✅ 11 Symbole aus `uploads/ownpremises-new-tab/icons/`, die unerreichbare Adresse zeigt das Monogramm |
 | Grüße, zehn Anker 2027 plus 2027-10-02/03 | ✅ alle zehn Feiertagsgrüße, 2.10. Rosch ha-Schana, 3.10. Deutsche Einheit, 27.9. Rosch ha-Schana, 4.10. wieder Zufall, 2.1.2028 Silvester („Jahr = 2028“) |
 | Tab: Speichern, Fehlertexte | ✅ ungültige Vorlage, doppeltes Kürzel, zu kurzer Key, `javascript:`-Favorit: je eine Meldung, alles andere gespeichert |
 | Tab: Medien-Dialog | ✅ Mehrfachauswahl, drei Bilder übernommen |
@@ -61,7 +61,7 @@ Geprüft am 24. Oktober 2026 auf https://bundeshub.de/ (WordPress 7.1.3, PHP 8.4
 
 ## Nachtrag 24. Oktober 2026: Änderungen nach der Abnahme
 
-Auf Wunsch von Torsten geändert und erneut deployt (Backup `~/baukasten-backups/2026-10-24-2/`, CI grün):
+Auf Wunsch von Torsten geändert und erneut deployt (Backup `~/ownpremises-backups/2026-10-24-2/`, CI grün):
 
 - Schrift Noto Sans (400, 600; Latin 27 KB statt 73 KB), im Suchfeld normales Gewicht.
 - Einstellung für die Grüße (an/aus, Feiertage an/aus, eigene Liste); 52 neue nerdige Business-Grüße.
@@ -75,21 +75,21 @@ Geprüft: Unsplash-Verbindungstest („Mit Unsplash verbunden. 8 von 50 Anfragen
 
 ## Nachtrag 24. Oktober 2026: Schlusslauf und Release
 
-- Core wieder auf 1.0.0 (Katalogeintrag für das Addon bleibt, im Changelog von 1.0.0), Addons 1.0.0, Theme 1.5. Das Release `baukasten-1.0.0` wurde neu angelegt, `baukasten-new-tab-1.0.0` ist neu; die übrigen Releases haben unveränderten Inhalt und bleiben.
-- Test-Favoriten und Testbilder (IDs 181–183) sind von der Live-Site gelöscht; Sicherung vorher: `~/baukasten-backups/2026-10-24-3/db.sql`.
+- Core wieder auf 1.0.0 (Katalogeintrag für das Addon bleibt, im Changelog von 1.0.0), Addons 1.0.0, Theme 1.5. Das Release `ownpremises-1.0.0` wurde neu angelegt, `ownpremises-new-tab-1.0.0` ist neu; die übrigen Releases haben unveränderten Inhalt und bleiben.
+- Test-Favoriten und Testbilder (IDs 181–183) sind von der Live-Site gelöscht; Sicherung vorher: `~/ownpremises-backups/2026-10-24-3/db.sql`.
 - Mit Claude in Chrome nach dem Aufräumen geprüft: Seite lädt ohne Konsolenfehler, Unsplash-Foto mit Fotograf, 30 Fotos im Pool, Schrift Noto Sans 87,5 % mit Gewicht 400 im Suchfeld, Footer-Links, Site-Icon `/favicon.ico`, Vorschläge von Startpage (8 für „linu“, Pfeiltaste übernimmt den Vorschlag), Suchmaschinenmenü mit fünf Einträgen, `@b `/`@s ` schalten die Maschine um, Einstellungen → Lesen ohne das Feld, Tab ohne Rechtslinks und ohne Anbieterwahl, mit Datenschutzhinweis und zehn Feiertagsfeldern.
 - Behoben auf dem Weg: Vorschläge funktionierten nach dem Entfernen der Anbieterwahl nicht mehr (das Skript prüfte noch ein entferntes Flag).
 
 ## Nachtrag 20. Dezember 2026: Gruppen, PWA, Umzug auf den VPS
 
-Die Site läuft seit Dezember auf einem eigenen VPS (Container `wordpress`); ausgerollt wurde dorthin, nach Schnappschuss von Datenbank und Plugins (`/var/backups/baukasten-deploy/`).
+Die Site läuft seit Dezember auf einem eigenen VPS (Container `wordpress`); ausgerollt wurde dorthin, nach Schnappschuss von Datenbank und Plugins (`/var/backups/ownpremises-deploy/`).
 
 | Kriterium | Ergebnis |
 |---|---|
 | CI auf `work/new-tab` grün (155 Tests, davon 10 neu für Gruppen und PWA); drei Fehler, die schon auf `main` bestanden, behoben | bestanden, 20.12.2026 |
 | PHPCS ohne Befunde | bestanden |
 | Plugin installiert und aktiv auf dem VPS, Seite antwortet 200 mit `worker-src 'self'` und `manifest-src 'self'` in der CSP; Caddy überschreibt die Policy nicht | bestanden (curl, abgemeldet) |
-| Seite mit Passwort: keine PWA (Manifest und Worker antworten 404, kein `X-Baukasten-New-Tab-Cacheable`, kein Nonce) | bestanden (curl) |
+| Seite mit Passwort: keine PWA (Manifest und Worker antworten 404, kein `X-OwnPremises-New-Tab-Cacheable`, kein Nonce) | bestanden (curl) |
 | Manifest und Worker bei freigeschalteter PWA (per Filter in `wp eval`): Manifest mit Scope `/start/`, Site-Icon 192/512, Worker mit gefüllten Namen und drei Dateien im Cache | bestanden |
 
 ### Browser-Test auf der Live-Site (20.12.2026, Chrome, eingeloggtes Profil)
@@ -98,9 +98,9 @@ Vorbereitet: Schnappschuss der Datenbank, Passwort der Seite entfernt (Torstens 
 
 | Kriterium | Ergebnis |
 |---|---|
-| Worker registriert, Scope `/start/`, Skript `/?baukasten-new-tab=sw`, Manifest verlinkt | bestanden |
+| Worker registriert, Scope `/start/`, Skript `/?ownpremises-new-tab=sw`, Manifest verlinkt | bestanden |
 | Nach dem ersten Aufruf liegen Stylesheet, Skript und Schrift im Cache | bestanden |
-| Zweiter Aufruf legt die Seite in den Cache (Header `X-Baukasten-New-Tab-Cacheable: 1`) | bestanden |
+| Zweiter Aufruf legt die Seite in den Cache (Header `X-OwnPremises-New-Tab-Cacheable: 1`) | bestanden |
 | Dritter Aufruf kommt aus dem Cache: `responseStart` 5 ms (zweiter Aufruf aus dem Netz: 850 ms), DOMContentLoaded nach 37 ms | bestanden |
 | Leiste: „Alpha, Arbeit ▾, Beta, Freizeit ▾“, Gruppe öffnet ihre Links in einem Menü | bestanden |
 | Tastatur: Pfeil runter geht durch das Menü, Escape schließt und setzt den Fokus auf den Gruppenbutton, `aria-expanded` wechselt | bestanden |
@@ -114,7 +114,7 @@ Nicht geprüft: das Fenster ließ sich nicht auf 390 px verkleinern (Chrome setz
 
 Torsten hat die Seite auf dem Smartphone geprüft: läuft. Neu: jede Gruppe hat ein Icon (Standard-Ordnersymbol, ersetzbar durch ein Bild aus der Mediathek), die Leiste ist eine Liste aus Links und Gruppen (`bar`), der Tab bearbeitet sie als Zeilen und Gruppenkarten, Links ohne Titel bekommen den Titel ihrer Seite.
 
-Ausgerollt auf dem VPS nach Schnappschuss (`/var/backups/baukasten-deploy/2026-12-20-1129/`); Einstellungen vorher zusätzlich gesichert (`settings-before-editor-test.json`).
+Ausgerollt auf dem VPS nach Schnappschuss (`/var/backups/ownpremises-deploy/2026-12-20-1129/`); Einstellungen vorher zusätzlich gesichert (`settings-before-editor-test.json`).
 
 | Kriterium | Ergebnis |
 |---|---|
@@ -137,7 +137,7 @@ Zwischenfall beim Test: Ein Fehlklick (Koordinaten des Skripts passten nicht zum
 
 Die Favoriten-Einstellungen sind neu gebaut, nach dem Vorbild des Favoriten-Managers von Edge: Baum mit „Leiste“ und ihren Gruppen links, die Einträge der gewählten Ebene rechts, Werkzeugleiste, Auswahlkreise, Dialoge zum Bearbeiten. Neu: Trennlinien in der Leiste und in Gruppen; Favoriten haben kein eigenes Icon mehr (immer das Symbol der Seite oder der Anfangsbuchstabe; es gab keine gespeicherten eigenen Icons).
 
-Ausgerollt auf dem VPS nach Schnappschuss (`/var/backups/baukasten-deploy/`); die Einstellungen davor zusätzlich gesichert und danach vollständig zurückgespielt.
+Ausgerollt auf dem VPS nach Schnappschuss (`/var/backups/ownpremises-deploy/`); die Einstellungen davor zusätzlich gesichert und danach vollständig zurückgespielt.
 
 | Kriterium | Ergebnis |
 |---|---|

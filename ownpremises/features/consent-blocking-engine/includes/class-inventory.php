@@ -2,10 +2,10 @@
 /**
  * The list of assets this site actually loads.
  *
- * @package Baukasten\ConsentBlockingEngine
+ * @package OwnPremises\ConsentBlockingEngine
  */
 
-namespace Baukasten\ConsentBlockingEngine;
+namespace OwnPremises\ConsentBlockingEngine;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -32,7 +32,7 @@ final class Inventory {
 	/**
 	 * Option holding the seen handles.
 	 */
-	const OPTION = 'baukasten_consent_handles';
+	const OPTION = 'ownpremises_consent_handles';
 
 	/**
 	 * Upper bound on stored handles, so a site generating dynamic handles
@@ -46,7 +46,7 @@ final class Inventory {
 	 * Autoloaded and always present, so asking whether a scan is running
 	 * costs no query.
 	 */
-	const OPTION_SCAN_UNTIL = 'baukasten_consent_scan_until';
+	const OPTION_SCAN_UNTIL = 'ownpremises_consent_scan_until';
 
 	/**
 	 * How long a scan records every visitor's page views.

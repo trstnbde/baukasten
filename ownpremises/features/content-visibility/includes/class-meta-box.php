@@ -2,10 +2,10 @@
 /**
  * Visibility control in the post editor.
  *
- * @package Baukasten\ContentVisibility
+ * @package OwnPremises\ContentVisibility
  */
 
-namespace Baukasten\ContentVisibility;
+namespace OwnPremises\ContentVisibility;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -23,17 +23,17 @@ final class Meta_Box {
 	/**
 	 * Meta box identifier.
 	 */
-	const BOX_ID = 'baukasten-content-visibility';
+	const BOX_ID = 'ownpremises-content-visibility';
 
 	/**
 	 * Nonce action.
 	 */
-	const NONCE_ACTION = 'baukasten_content_visibility_save';
+	const NONCE_ACTION = 'ownpremises_content_visibility_save';
 
 	/**
 	 * Nonce field name.
 	 */
-	const NONCE_FIELD = 'baukasten_content_visibility_nonce';
+	const NONCE_FIELD = 'ownpremises_content_visibility_nonce';
 
 	/**
 	 * Registers the meta box hooks.
@@ -90,7 +90,7 @@ final class Meta_Box {
 			),
 		);
 
-		echo '<div class="baukasten-visibility-box">';
+		echo '<div class="ownpremises-visibility-box">';
 
 		foreach ( $choices as $value => $labels ) {
 			printf(

@@ -10,7 +10,7 @@
  *
  * Placeholders in holiday greetings: {hebrew_year}, {unity_years}, {next_year}.
  *
- * @package Baukasten\NewTab
+ * @package OwnPremises\NewTab
  */
 
 defined( 'ABSPATH' ) || exit;

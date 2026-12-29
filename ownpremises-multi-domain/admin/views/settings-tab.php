@@ -2,17 +2,17 @@
 /**
  * Multi-Domain tab.
  *
- * @package Baukasten\MultiDomain
+ * @package OwnPremises\MultiDomain
  *
  * @var array<string, int> $map Host name to page ID.
  */
 
-namespace Baukasten\MultiDomain;
+namespace OwnPremises\MultiDomain;
 
 defined( 'ABSPATH' ) || exit;
 
 ?>
-<p class="baukasten-intro">
+<p class="ownpremises-intro">
 	<?php
 	esc_html_e(
 		'A page can be the front page of a domain of its own. Assign the domain in the page list — as a column, in the quick edit, or in the page editor — and every visitor arriving on that domain sees that page instead of the usual front page.',
@@ -33,7 +33,7 @@ defined( 'ABSPATH' ) || exit;
 		</p>
 	</div>
 <?php else : ?>
-	<table class="widefat striped baukasten-domain-map">
+	<table class="widefat striped ownpremises-domain-map">
 		<caption class="screen-reader-text"><?php esc_html_e( 'Domains and the pages they serve', 'ownpremises-multi-domain' ); ?></caption>
 		<thead>
 			<tr>
@@ -43,28 +43,28 @@ defined( 'ABSPATH' ) || exit;
 			</tr>
 		</thead>
 		<tbody>
-			<?php foreach ( $map as $baukasten_md_host => $baukasten_md_page_id ) : ?>
+			<?php foreach ( $map as $ownpremises_md_host => $ownpremises_md_page_id ) : ?>
 				<?php
-				$baukasten_md_page  = get_post( (int) $baukasten_md_page_id );
-				$baukasten_md_title = $baukasten_md_page instanceof \WP_Post
-					? get_the_title( $baukasten_md_page )
+				$ownpremises_md_page  = get_post( (int) $ownpremises_md_page_id );
+				$ownpremises_md_title = $ownpremises_md_page instanceof \WP_Post
+					? get_the_title( $ownpremises_md_page )
 					: '';
 				?>
 				<tr>
-					<th scope="row"><code><?php echo esc_html( (string) $baukasten_md_host ); ?></code></th>
+					<th scope="row"><code><?php echo esc_html( (string) $ownpremises_md_host ); ?></code></th>
 					<td>
-						<?php if ( '' === $baukasten_md_title ) : ?>
+						<?php if ( '' === $ownpremises_md_title ) : ?>
 							<em><?php esc_html_e( 'This page no longer exists.', 'ownpremises-multi-domain' ); ?></em>
 						<?php else : ?>
-							<a href="<?php echo esc_url( (string) get_edit_post_link( (int) $baukasten_md_page_id ) ); ?>">
-								<?php echo esc_html( $baukasten_md_title ); ?>
+							<a href="<?php echo esc_url( (string) get_edit_post_link( (int) $ownpremises_md_page_id ) ); ?>">
+								<?php echo esc_html( $ownpremises_md_title ); ?>
 							</a>
 						<?php endif; ?>
 					</td>
 					<td>
 						<?php
 						echo esc_html(
-							$baukasten_md_page instanceof \WP_Post && 'publish' === $baukasten_md_page->post_status
+							$ownpremises_md_page instanceof \WP_Post && 'publish' === $ownpremises_md_page->post_status
 								? __( 'Published', 'ownpremises-multi-domain' )
 								: __( 'Not published — visitors are redirected to the main address', 'ownpremises-multi-domain' )
 						);

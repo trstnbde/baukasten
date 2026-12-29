@@ -2,10 +2,10 @@
 /**
  * Domain names.
  *
- * @package Baukasten\MultiDomain
+ * @package OwnPremises\MultiDomain
  */
 
-namespace Baukasten\MultiDomain;
+namespace OwnPremises\MultiDomain;
 
 defined( 'ABSPATH' ) || exit;
 

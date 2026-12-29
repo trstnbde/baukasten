@@ -8,7 +8,7 @@
 ( function () {
 	'use strict';
 
-	var STORAGE_KEY = 'baukasten-card-theme';
+	var STORAGE_KEY = 'ownpremises-card-theme';
 
 	/**
 	 * Stores the visitor's preference.
@@ -18,6 +18,8 @@
 	function remember( theme ) {
 		try {
 			window.localStorage.setItem( STORAGE_KEY, theme );
+			// The key used until 1.0.x, read as a fallback by the inline script.
+			window.localStorage.removeItem( 'baukasten-card-theme' );
 		} catch ( error ) {
 			// A card that cannot remember the choice still honours it for
 			// this page view, which is the part that matters.
@@ -32,7 +34,7 @@
 	function apply( theme ) {
 		document.documentElement.setAttribute( 'data-theme', theme );
 
-		var buttons = document.querySelectorAll( '[data-bkbc-theme-toggle]' );
+		var buttons = document.querySelectorAll( '[data-opbc-theme-toggle]' );
 		var index;
 
 		for ( index = 0; index < buttons.length; index++ ) {
@@ -88,7 +90,7 @@
 	 * @param {HTMLElement} dialog The dialog element.
 	 */
 	function open( dialog ) {
-		var container = dialog.querySelector( '[data-bkbc-qr-canvas]' );
+		var container = dialog.querySelector( '[data-opbc-qr-canvas]' );
 
 		if ( container ) {
 			draw( container );
@@ -130,7 +132,7 @@
 			return;
 		}
 
-		var toggle = target.closest( '[data-bkbc-theme-toggle]' );
+		var toggle = target.closest( '[data-opbc-theme-toggle]' );
 
 		if ( toggle ) {
 			event.preventDefault();
@@ -143,12 +145,12 @@
 			return;
 		}
 
-		var opener = target.closest( '[data-bkbc-qr-open]' );
+		var opener = target.closest( '[data-opbc-qr-open]' );
 
 		if ( opener ) {
 			event.preventDefault();
 
-			var dialog = document.getElementById( opener.getAttribute( 'data-bkbc-qr-open' ) );
+			var dialog = document.getElementById( opener.getAttribute( 'data-opbc-qr-open' ) );
 
 			if ( dialog ) {
 				open( dialog );
@@ -157,7 +159,7 @@
 			return;
 		}
 
-		var closer = target.closest( '[data-bkbc-qr-close]' );
+		var closer = target.closest( '[data-opbc-qr-close]' );
 
 		if ( closer ) {
 			event.preventDefault();

@@ -8,14 +8,14 @@
 ( function () {
 	'use strict';
 
-	var strings = window.baukastenBusinessCards && window.baukastenBusinessCards.i18n
-		? window.baukastenBusinessCards.i18n
+	var strings = window.ownpremisesBusinessCards && window.ownpremisesBusinessCards.i18n
+		? window.ownpremisesBusinessCards.i18n
 		: {};
 
 	/**
 	 * Opens the media library for one field.
 	 *
-	 * @param {HTMLElement} wrapper The .baukasten-bc-media element.
+	 * @param {HTMLElement} wrapper The .ownpremises-bc-media element.
 	 */
 	function choose( wrapper ) {
 		if ( ! window.wp || ! window.wp.media ) {
@@ -55,13 +55,13 @@
 	/**
 	 * Writes a chosen attachment into the field.
 	 *
-	 * @param {HTMLElement} wrapper    The .baukasten-bc-media element.
+	 * @param {HTMLElement} wrapper    The .ownpremises-bc-media element.
 	 * @param {Object}      attachment The selected attachment.
 	 */
 	function set( wrapper, attachment ) {
-		var input = wrapper.querySelector( '.baukasten-bc-media__value' );
-		var view = wrapper.querySelector( '.baukasten-bc-media__preview' );
-		var clear = wrapper.querySelector( '.baukasten-bc-media__clear' );
+		var input = wrapper.querySelector( '.ownpremises-bc-media__value' );
+		var view = wrapper.querySelector( '.ownpremises-bc-media__preview' );
+		var clear = wrapper.querySelector( '.ownpremises-bc-media__clear' );
 
 		if ( ! input || ! view ) {
 			return;
@@ -93,12 +93,12 @@
 	/**
 	 * Empties a field.
 	 *
-	 * @param {HTMLElement} wrapper The .baukasten-bc-media element.
+	 * @param {HTMLElement} wrapper The .ownpremises-bc-media element.
 	 */
 	function reset( wrapper ) {
-		var input = wrapper.querySelector( '.baukasten-bc-media__value' );
-		var view = wrapper.querySelector( '.baukasten-bc-media__preview' );
-		var clear = wrapper.querySelector( '.baukasten-bc-media__clear' );
+		var input = wrapper.querySelector( '.ownpremises-bc-media__value' );
+		var view = wrapper.querySelector( '.ownpremises-bc-media__preview' );
+		var clear = wrapper.querySelector( '.ownpremises-bc-media__clear' );
 
 		if ( input ) {
 			input.value = '0';
@@ -120,20 +120,20 @@
 			return;
 		}
 
-		var wrapper = target.closest( '.baukasten-bc-media' );
+		var wrapper = target.closest( '.ownpremises-bc-media' );
 
 		if ( ! wrapper ) {
 			return;
 		}
 
-		if ( target.classList.contains( 'baukasten-bc-media__select' ) ) {
+		if ( target.classList.contains( 'ownpremises-bc-media__select' ) ) {
 			event.preventDefault();
 			choose( wrapper );
 
 			return;
 		}
 
-		if ( target.classList.contains( 'baukasten-bc-media__clear' ) ) {
+		if ( target.classList.contains( 'ownpremises-bc-media__clear' ) ) {
 			event.preventDefault();
 			reset( wrapper );
 		}

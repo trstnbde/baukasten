@@ -2,10 +2,10 @@
 /**
  * Ajax endpoint for the visibility toggle.
  *
- * @package Baukasten\ContentVisibility
+ * @package OwnPremises\ContentVisibility
  */
 
-namespace Baukasten\ContentVisibility;
+namespace OwnPremises\ContentVisibility;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -17,12 +17,12 @@ final class Ajax {
 	/**
 	 * Ajax action name.
 	 */
-	const ACTION = 'baukasten_content_visibility_toggle';
+	const ACTION = 'ownpremises_content_visibility_toggle';
 
 	/**
 	 * Nonce action.
 	 */
-	const NONCE = 'baukasten_content_visibility';
+	const NONCE = 'ownpremises_content_visibility';
 
 	/**
 	 * Registers the endpoint.

@@ -4,7 +4,7 @@
 
 Ein Schalter öffentlich/privat an jedem Beitrag, jeder Seite und jedem öffentlichen eigenen Beitragstyp. Privater Inhalt ist nur für angemeldete Benutzer lesbar, gleich welcher Rolle.
 
-Teil von [OwnPremises - Privacy and Business Tools](../../README.md), in `features/content-visibility/`. Bis zum Zusammenschluss war es das eigene Plugin `baukasten-content-visibility`; Namensraum, Optionen und Hooks sind unverändert.
+Teil von [OwnPremises - Privacy and Business Tools](../../README.md), in `features/content-visibility/`. Bis zum Zusammenschluss war es das eigene Plugin `ownpremises-content-visibility`; Namensraum, Optionen und Hooks sind unverändert.
 
 ## Warum nicht der Status „Privat“ des Kerns
 
@@ -35,7 +35,7 @@ Den Link zu verbergen ist keine Zugriffskontrolle; das Kennzeichen wird deshalb 
 
 ## Seiten-Caches
 
-Die Spalte im Admin und die Mehrfachaktionen schreiben Post-Meta über `Visibility::set()`; `save_post` läuft nie, sodass nichts sonst eine zwischengespeicherte Kopie ungültig machen würde. `set()` ruft `clean_post_cache()` auf und leert, wenn ein Eintrag privat wird, den ganzen Seiten-Cache von WP Super Cache (`wp_cache_clear_cache()`), W3 Total Cache (`w3tc_flush_all()`), WP Rocket (`rocket_clean_domain()`) und LiteSpeed Cache (`litespeed_purge_all`). Den ganzen Cache, nicht die eine URL: Archive, Feeds und die Startseite können den Eintrag ebenfalls aufführen. Jeder andere Cache kann sich an `baukasten/content_visibility/changed` hängen.
+Die Spalte im Admin und die Mehrfachaktionen schreiben Post-Meta über `Visibility::set()`; `save_post` läuft nie, sodass nichts sonst eine zwischengespeicherte Kopie ungültig machen würde. `set()` ruft `clean_post_cache()` auf und leert, wenn ein Eintrag privat wird, den ganzen Seiten-Cache von WP Super Cache (`wp_cache_clear_cache()`), W3 Total Cache (`w3tc_flush_all()`), WP Rocket (`rocket_clean_domain()`) und LiteSpeed Cache (`litespeed_purge_all`). Den ganzen Cache, nicht die eine URL: Archive, Feeds und die Startseite können den Eintrag ebenfalls aufführen. Jeder andere Cache kann sich an `ownpremises/content_visibility/changed` hängen.
 
 ## Bekannte Lücken
 
@@ -49,9 +49,9 @@ Ein Eintrag ohne gespeichertes Kennzeichen gilt als privat, was bei der Aktivier
 ## Für Entwickler
 
 ```php
-use function Baukasten\ContentVisibility\is_private;
-use function Baukasten\ContentVisibility\get_visibility;
-use function Baukasten\ContentVisibility\viewer_may_see_private;
+use function OwnPremises\ContentVisibility\is_private;
+use function OwnPremises\ContentVisibility\get_visibility;
+use function OwnPremises\ContentVisibility\viewer_may_see_private;
 
 if ( is_private( $post ) ) {
 	// …
@@ -60,9 +60,9 @@ if ( is_private( $post ) ) {
 
 | Filter | Zweck |
 |---|---|
-| `baukasten/content_visibility/post_types` | Die Beitragstypen, für die der Schalter gilt |
-| `baukasten/content_visibility/viewer_may_see_private` | Wer als berechtigt gilt; Standard ist „angemeldet“ |
-| `baukasten/content_visibility/login_redirect` | Wohin ein gesperrter Besucher geht; `''` zurückgeben für ein 403 |
-| `baukasten/content_visibility/changed` | Action, nach einer Änderung des Kennzeichens ausgelöst: `( $post_id, $value, $before )`. Der Ort, um einen Cache zu leeren, den dieses Plugin nicht kennt |
+| `ownpremises/content_visibility/post_types` | Die Beitragstypen, für die der Schalter gilt |
+| `ownpremises/content_visibility/viewer_may_see_private` | Wer als berechtigt gilt; Standard ist „angemeldet“ |
+| `ownpremises/content_visibility/login_redirect` | Wohin ein gesperrter Besucher geht; `''` zurückgeben für ein 403 |
+| `ownpremises/content_visibility/changed` | Action, nach einer Änderung des Kennzeichens ausgelöst: `( $post_id, $value, $before )`. Der Ort, um einen Cache zu leeren, den dieses Plugin nicht kennt |
 
 Die Einstellungen werden *durch* den ersten und den dritten davon mit der Standardpriorität angewendet, sodass ein Filter der Website das letzte Wort behält.

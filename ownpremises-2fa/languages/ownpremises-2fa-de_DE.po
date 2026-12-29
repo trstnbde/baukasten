@@ -206,19 +206,6 @@ msgstr "Das hat nicht geklappt. Bitte versuche es noch einmal."
 msgid "From %s"
 msgstr "Von %s"
 
-#: includes/class-baukasten-two-factor-approve.php:64
-msgctxt "Provider Label"
-msgid "Confirmation in another session"
-msgstr "Bestätigung in einer anderen Sitzung"
-
-#: includes/class-baukasten-two-factor-approve.php:73
-msgid "Confirm in another signed-in session"
-msgstr "In einer anderen angemeldeten Sitzung bestätigen"
-
-#: includes/class-baukasten-two-factor-approve.php:146
-msgid "When you sign in, any other browser where you are already signed in shows a confirmation in the admin bar. Approving it there completes the sign-in."
-msgstr "Wenn du dich anmeldest, zeigt jeder andere Browser, in dem du bereits angemeldet bist, eine Bestätigung in der Adminleiste. Bestätigst du sie dort, ist die Anmeldung abgeschlossen."
-
 #: includes/class-login-screen.php:86
 msgid "Open one of your other signed-in browsers. A confirmation is waiting in its admin bar."
 msgstr "Öffne einen deiner anderen angemeldeten Browser. Dort wartet eine Bestätigung in der Adminleiste."
@@ -279,6 +266,19 @@ msgstr "Ausblenden"
 #: includes/class-notices.php:119
 msgid "You are not allowed to do this."
 msgstr "Das darfst du nicht."
+
+#: includes/class-ownpremises-two-factor-approve.php:64
+msgctxt "Provider Label"
+msgid "Confirmation in another session"
+msgstr "Bestätigung in einer anderen Sitzung"
+
+#: includes/class-ownpremises-two-factor-approve.php:73
+msgid "Confirm in another signed-in session"
+msgstr "In einer anderen angemeldeten Sitzung bestätigen"
+
+#: includes/class-ownpremises-two-factor-approve.php:146
+msgid "When you sign in, any other browser where you are already signed in shows a confirmation in the admin bar. Approving it there completes the sign-in."
+msgstr "Wenn du dich anmeldest, zeigt jeder andere Browser, in dem du bereits angemeldet bist, eine Bestätigung in der Adminleiste. Bestätigst du sie dort, ist die Anmeldung abgeschlossen."
 
 #: includes/class-rest-controller.php:127
 msgid "Too many requests."

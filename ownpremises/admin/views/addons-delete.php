@@ -2,12 +2,12 @@
 /**
  * Asks before addons are deleted together with their data.
  *
- * @package Baukasten
+ * @package OwnPremises
  *
  * @var array<string, array<string, mixed>> $addons Addons about to be deleted.
  */
 
-namespace Baukasten;
+namespace OwnPremises;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -17,8 +17,8 @@ defined( 'ABSPATH' ) || exit;
 <p><?php esc_html_e( 'You are about to delete these addons and everything they stored: settings, tables, uploads and, where an addon has its own content type, its entries.', 'ownpremises' ); ?></p>
 
 <ul class="ul-disc">
-	<?php foreach ( $addons as $baukasten_addon ) : ?>
-		<li><strong><?php echo esc_html( (string) $baukasten_addon['title'] ); ?></strong></li>
+	<?php foreach ( $addons as $ownpremises_addon ) : ?>
+		<li><strong><?php echo esc_html( (string) $ownpremises_addon['title'] ); ?></strong></li>
 	<?php endforeach; ?>
 </ul>
 
@@ -33,8 +33,8 @@ defined( 'ABSPATH' ) || exit;
 <form method="post" action="<?php echo esc_url( Admin::page_url() ); ?>">
 	<input type="hidden" name="action" value="<?php echo esc_attr( Addon_Actions::DELETE ); ?>" />
 	<input type="hidden" name="confirm" value="1" />
-	<?php foreach ( array_keys( $addons ) as $baukasten_id ) : ?>
-		<input type="hidden" name="checked[]" value="<?php echo esc_attr( (string) $baukasten_id ); ?>" />
+	<?php foreach ( array_keys( $addons ) as $ownpremises_id ) : ?>
+		<input type="hidden" name="checked[]" value="<?php echo esc_attr( (string) $ownpremises_id ); ?>" />
 	<?php endforeach; ?>
 	<?php wp_nonce_field( Addon_Actions::BULK_NONCE ); ?>
 	<p class="submit">

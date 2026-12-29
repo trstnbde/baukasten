@@ -2,10 +2,10 @@
 /**
  * Stored settings.
  *
- * @package Baukasten\ContentVisibility
+ * @package OwnPremises\ContentVisibility
  */
 
-namespace Baukasten\ContentVisibility;
+namespace OwnPremises\ContentVisibility;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
  * The behaviour was filter-only before there was a settings screen. Rather
  * than replacing those filters with option lookups, the settings are applied
  * *through* them at the default priority, so a site that already filters
- * `baukasten/content_visibility/post_types` or `…/login_redirect` keeps the
+ * `ownpremises/content_visibility/post_types` or `…/login_redirect` keeps the
  * last word.
  */
 final class Settings {
@@ -23,7 +23,7 @@ final class Settings {
 	/**
 	 * Option holding the settings.
 	 */
-	const OPTION = 'baukasten_content_visibility_settings';
+	const OPTION = 'ownpremises_content_visibility_settings';
 
 	/**
 	 * Value of `blocked_response` that redirects to the login form.
@@ -41,8 +41,8 @@ final class Settings {
 	 * @return void
 	 */
 	public static function register(): void {
-		add_filter( 'baukasten/content_visibility/post_types', array( __CLASS__, 'filter_post_types' ) );
-		add_filter( 'baukasten/content_visibility/login_redirect', array( __CLASS__, 'filter_login_redirect' ) );
+		add_filter( 'ownpremises/content_visibility/post_types', array( __CLASS__, 'filter_post_types' ) );
+		add_filter( 'ownpremises/content_visibility/login_redirect', array( __CLASS__, 'filter_login_redirect' ) );
 	}
 
 	/**

@@ -23,7 +23,7 @@ Der Datenschutz-Kern von OwnPremises: einwilligungsbasiertes Blockieren von Drit
 
 Die drei Funktionen sind immer aktiv, aber jede Maßnahme, die die Website als Ganzes verändern würde (die Login-Adresse, XML-RPC, die REST-Benutzerliste, Autorenarchive und mehr), ist aus, bis ein Administrator sie einschaltet. Sie waren getrennte Plugins, bis sie in dieses zusammengeführt wurden: Wer das Toolkit will, will alles davon, und drei Plugins, die ohne ein viertes nicht laufen konnten, waren vier Dinge zu installieren und aktuell zu halten für eine Entscheidung. Jede liegt weiterhin in einem eigenen Verzeichnis unter `features/` mit eigenem Namensraum, eigenen Optionen und Hooks, sodass sich an den Daten einer Website nichts geändert hat.
 
-`includes/class-features.php` lädt sie und behandelt eine Website, die noch eines der alten Plugins hat: WordPress lädt `baukasten-consent-blocking-engine/…` vor `ownpremises/ownpremises.php`, sodass die Funktion bei einem noch aktiven alten Plugin für diese Anfrage übersprungen wird, statt jede Klasse doppelt zu deklarieren. Die nächste Admin-Anfrage deaktiviert das alte Plugin still und bittet darum, seinen Ordner von Hand zu entfernen – **nie über den Bildschirm Plugins**, weil die eigene `uninstall.php` des alten Plugins die Daten löschen würde, die die Funktion jetzt nutzt. Die Option `baukasten_structure` hält fest, dass die Funktionen installiert wurden; sie ersetzt eine Versionserhöhung, die der Zusammenschluss nicht bekam.
+`includes/class-features.php` lädt sie und behandelt eine Website, die noch eines der alten Plugins hat: WordPress lädt `baukasten-consent-blocking-engine/…` vor `ownpremises/ownpremises.php`, sodass die Funktion bei einem noch aktiven alten Plugin für diese Anfrage übersprungen wird, statt jede Klasse doppelt zu deklarieren. Die nächste Admin-Anfrage deaktiviert das alte Plugin still und bittet darum, seinen Ordner von Hand zu entfernen – **nie über den Bildschirm Plugins**, weil die eigene `uninstall.php` des alten Plugins die Daten löschen würde, die die Funktion jetzt nutzt. Die Option `ownpremises_structure` hält fest, dass die Funktionen installiert wurden; sie ersetzt eine Versionserhöhung, die der Zusammenschluss nicht bekam.
 
 ## Die Addons
 
@@ -36,15 +36,13 @@ Getrennte Plugins, die `Requires Plugins: ownpremises` angeben und einen Tab hin
 | [`ownpremises-multi-domain`](../ownpremises-multi-domain) | 60 | Eine Domain je Seite. |
 | [`ownpremises-business-cards`](../ownpremises-business-cards) | 70 | Eine digitale Visitenkarte unter einem eigenen kurzen Link. |
 | [`ownpremises-new-tab`](../ownpremises-new-tab) | 80 | Eine Seite, die als Startseite des Browsers arbeitet. |
-| [`baukasten-wishlist`](../baukasten-wishlist) | 90 | Wunschlisten, bei denen Gäste anonym markieren, was sie gekauft haben. |
-| [`baukasten-artifact-editor`](../baukasten-artifact-editor) | 100 | KI-Artefakte als HTML oder Markdown veröffentlicht (nur auf GitHub, nicht auf WordPress.org). |
 
 ## Was der Kern bereitstellt
 
 - **Einen Einstellungsbildschirm mit Tabs** unter *Einstellungen → OwnPremises*. Ein Tab je Funktion und je aktivem Addon, dazu eine Übersicht, die die eingebauten Funktionen und jedes Addon auflistet, das es gibt – aktiv, installiert, aber ausgeschaltet oder gar nicht installiert. Sie ist aufgebaut wie der Plugin-Bildschirm: Addons werden dort einzeln oder gemeinsam aktiviert, deaktiviert und gelöscht, und die fehlenden sind ausgegraut und verlinken auf GitHub. Installieren von dort aus folgt, sobald alle im Plugin-Verzeichnis stehen. Deaktiviere ein Addon, und sein Tab verschwindet mit ihm.
 - **Einen fest eingetragenen Katalog** in `includes/class-catalog.php`. Er ist es, der der Übersicht erlaubt, ein Addon zu nennen, das die Website nicht hat. Ein Addon in die Familie aufzunehmen heißt, dort eine Zeile zu ergänzen; zur Laufzeit wird nichts aus dem Plugin-Verzeichnis geholt.
-- **Die Fähigkeit `manage_baukasten`**, bei der Aktivierung an Administratoren vergeben. Nicht an `manage_options` gebunden, sodass sie delegiert werden kann. Addons können zusätzlich eine Fähigkeit verlangen, die zu ihren Daten passt.
-- **`Baukasten\Admin`-Helfer**, die Addons für ihre eigenen Formulare nutzen: `page_url()`, `add_notice()` und `redirect_to_tab()`.
+- **Die Fähigkeit `manage_ownpremises`**, bei der Aktivierung an Administratoren vergeben. Nicht an `manage_options` gebunden, sodass sie delegiert werden kann. Addons können zusätzlich eine Fähigkeit verlangen, die zu ihren Daten passt.
+- **`OwnPremises\Admin`-Helfer**, die Addons für ihre eigenen Formulare nutzen: `page_url()`, `add_notice()` und `redirect_to_tab()`.
 
 ## Installation
 
@@ -62,11 +60,11 @@ Ein Addon ist ein gewöhnliches WordPress-Plugin. Zwei Dinge machen es zu einem 
 Requires Plugins: ownpremises
 ```
 
-**2. Einen Tab registrieren**, an `baukasten/register_addons`:
+**2. Einen Tab registrieren**, an `ownpremises/register_addons`:
 
 ```php
-add_action( 'baukasten/register_addons', static function (): void {
-	Baukasten\Addons::register( array(
+add_action( 'ownpremises/register_addons', static function (): void {
+	OwnPremises\Addons::register( array(
 		'id'          => 'my-addon',                       // Tab-Slug
 		'title'       => __( 'My Addon', 'my-addon' ),     // Tab-Beschriftung
 		'plugin_file' => MY_ADDON_FILE,                    // für Version und Beschreibung
@@ -77,7 +75,7 @@ add_action( 'baukasten/register_addons', static function (): void {
 } );
 ```
 
-Nichts wird vererbt, und nichts ist zu implementieren. Sichere den Aufruf mit `class_exists( 'Baukasten\Addons' )` ab, und das Addon läuft auch bei fehlendem Kern-Plugin – es hat dann nur keinen Ort für seine Einstellungen.
+Nichts wird vererbt, und nichts ist zu implementieren. Sichere den Aufruf mit `class_exists( 'OwnPremises\Addons' )` ab, und das Addon läuft auch bei fehlendem Kern-Plugin – es hat dann nur keinen Ort für seine Einstellungen.
 
 ### Das Formular eines Tabs speichern
 
@@ -93,7 +91,7 @@ add_action( 'admin_post_my_addon_save', static function (): void {
 
 	// … bereinigen und speichern …
 
-	Baukasten\Admin::redirect_to_tab( 'my-addon', 'success', __( 'Settings saved.', 'my-addon' ) );
+	OwnPremises\Admin::redirect_to_tab( 'my-addon', 'success', __( 'Settings saved.', 'my-addon' ) );
 } );
 ```
 
@@ -101,7 +99,7 @@ add_action( 'admin_post_my_addon_save', static function (): void {
 
 | Hook | Art | Wird ausgelöst |
 |---|---|---|
-| `baukasten/register_addons` | Action | einmal je Anfrage, an `init` mit Priorität 20, wenn der Kern die Addons einsammelt, die einen Tab wollen |
+| `ownpremises/register_addons` | Action | einmal je Anfrage, an `init` mit Priorität 20, wenn der Kern die Addons einsammelt, die einen Tab wollen |
 
 Die Funktionen haben viele weitere; siehe ihre READMEs.
 
@@ -115,7 +113,7 @@ composer lint:fix   # PHPCBF
 
 Vom Repository-Wurzelverzeichnis aus verpackt `php -d extension=zip bin/build.php --all` jedes Plugin nach `build/`.
 
-Klassendateien folgen der Dateibenennung von WordPress (`includes/class-addons.php` für `Baukasten\Addons`) und werden vom mitgelieferten Autoloader in `includes/class-autoloader.php` aufgelöst. Composer bildet sie mit einer Classmap ab statt mit PSR-4, weil PSR-4 andere Dateinamen verlangen würde.
+Klassendateien folgen der Dateibenennung von WordPress (`includes/class-addons.php` für `OwnPremises\Addons`) und werden vom mitgelieferten Autoloader in `includes/class-autoloader.php` aufgelöst. Composer bildet sie mit einer Classmap ab statt mit PSR-4, weil PSR-4 andere Dateinamen verlangen würde.
 
 ## Mitmachen
 

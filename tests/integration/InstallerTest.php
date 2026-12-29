@@ -2,10 +2,10 @@
 /**
  * Activation and update leave WordPress settings alone (Recommendation 11).
  *
- * @package Baukasten\Tests
+ * @package OwnPremises\Tests
  */
 
-use Baukasten\Installer;
+use OwnPremises\Installer;
 
 /**
  * The hardening routine only runs from its button.
@@ -80,13 +80,13 @@ class InstallerTest extends WP_UnitTestCase {
 	 * would publish what has gone without a flag since.
 	 */
 	public function test_structure_migration_keeps_unflagged_content(): void {
-		update_option( 'baukasten_content_visibility_migration', array( 'time' => 1, 'count' => 0 ) );
+		update_option( 'ownpremises_content_visibility_migration', array( 'time' => 1, 'count' => 0 ) );
 		$post = self::factory()->post->create();
-		delete_post_meta( $post, '_baukasten_visibility' );
+		delete_post_meta( $post, '_ownpremises_visibility' );
 
 		delete_option( Installer::OPTION_STRUCTURE );
 		Installer::maybe_install_features();
 
-		$this->assertFalse( metadata_exists( 'post', $post, '_baukasten_visibility' ) );
+		$this->assertFalse( metadata_exists( 'post', $post, '_ownpremises_visibility' ) );
 	}
 }

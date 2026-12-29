@@ -9,7 +9,7 @@
  * Fetched 2026-10-24 by bin/fetch-holidays.php.
  * Generated file: run that script again rather than editing it.
  *
- * @package Baukasten\NewTab
+ * @package OwnPremises\NewTab
  */
 
 defined( 'ABSPATH' ) || exit;

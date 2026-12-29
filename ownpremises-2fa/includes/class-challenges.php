@@ -2,10 +2,10 @@
 /**
  * The challenge store.
  *
- * @package Baukasten\TwoFactor
+ * @package OwnPremises\TwoFactor
  */
 
-namespace Baukasten\TwoFactor;
+namespace OwnPremises\TwoFactor;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -34,7 +34,7 @@ final class Challenges {
 	/**
 	 * Option holding the installed schema version.
 	 */
-	const OPTION_DB_VERSION = 'baukasten_2fa_db_version';
+	const OPTION_DB_VERSION = 'ownpremises_2fa_db_version';
 
 	/**
 	 * Current schema version.
@@ -78,7 +78,7 @@ final class Challenges {
 	public static function table(): string {
 		global $wpdb;
 
-		return $wpdb->base_prefix . 'baukasten_2fa_challenges';
+		return $wpdb->base_prefix . 'ownpremises_2fa_challenges';
 	}
 
 	/**

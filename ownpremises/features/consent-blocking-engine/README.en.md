@@ -4,7 +4,7 @@
 
 Blocks third-party scripts, styles, embeds, resource hints, Gravatar and emoji until the visitor consents, and keeps an auditable log of what they decided.
 
-Part of [OwnPremises - Privacy and Business Tools](../../README.en.md), in `features/consent-blocking-engine/`. Until the merge it was the separate plugin `baukasten-consent-blocking-engine`; namespace, options and hooks are unchanged.
+Part of [OwnPremises - Privacy and Business Tools](../../README.en.md), in `features/consent-blocking-engine/`. Until the merge it was the separate plugin `ownpremises-consent-blocking-engine`; namespace, options and hooks are unchanged.
 
 ## The idea
 
@@ -14,7 +14,7 @@ A consent banner that only *asks* a tracker not to run is a promise, not a contr
 
 | Target | Hook | What happens |
 |---|---|---|
-| Scripts | `script_loader_tag` | `type="text/plain"` plus `data-baukasten-consent` |
+| Scripts | `script_loader_tag` | `type="text/plain"` plus `data-ownpremises-consent` |
 | Inline scripts of a blocked handle | `wp_inline_script_attributes` | same, matched through the `{handle}-js-before\|after` id |
 | Stylesheets | `style_loader_tag` | `href` and `rel` move into data attributes |
 | ES modules | `wp_script_attributes` | same as scripts, restored as `type="module"` |
@@ -28,7 +28,7 @@ A consent banner that only *asks* a tracker not to run is a promise, not a contr
 1. An explicit assignment on the settings tab wins.
 2. Otherwise: served from another host → the configured external category; served from this site → necessary.
 
-Filterable with `baukasten/consent/asset_category`, and `baukasten/consent/first_party_hosts` covers a CDN serving your own files.
+Filterable with `ownpremises/consent/asset_category`, and `ownpremises/consent/first_party_hosts` covers a CDN serving your own files.
 
 ## Measures that are not consent gated
 
@@ -75,7 +75,7 @@ wp ownpremises harden
 
 It closes comments and pings on every entry that is not in the trash with a single `UPDATE`, writes the privacy related core options (registration off, search engines discouraged, every discussion option off, avatars off), empties the credentials on **Settings → Connectors**, and switches on every measure above except speculative loading and application passwords.
 
-**The hardening routine never runs on its own — not on activation, not on update — only from the button on the settings tab or the WP-CLI command.** The button needs `manage_options`, not only `manage_baukasten`. `blog_public` is part of it, so a site that wants to be found must not run it again after unticking "Discourage search engines".
+**The hardening routine never runs on its own — not on activation, not on update — only from the button on the settings tab or the WP-CLI command.** The button needs `manage_options`, not only `manage_ownpremises`. `blog_public` is part of it, so a site that wants to be found must not run it again after unticking "Discourage search engines".
 
 Every step compares before it writes and reports whether it changed anything, so it is safe to run repeatedly and the second run tells you there was nothing left to do. Credentials supplied through a PHP constant or an environment variable are out of reach of a database routine and are named in the report rather than silently missed.
 
@@ -90,20 +90,20 @@ The server renders the blocked state **always**, identically for every visitor, 
 ## The REST API
 
 ```
-GET  /wp-json/baukasten-consent/v1/consent-state
-POST /wp-json/baukasten-consent/v1/consent      { "categories": ["functional"] }
+GET  /wp-json/ownpremises-consent/v1/consent-state
+POST /wp-json/ownpremises-consent/v1/consent      { "categories": ["functional"] }
 ```
 
 `POST` has no capability check on purpose — the people whose consent matters are not logged in. A `wp_rest` nonce would protect nothing here: core only checks one when it is sent, it is the same for every logged-out visitor, and behind a page cache it goes stale. What guards the route instead (`REST_Controller::check_origin()`, the route's `permission_callback`):
 
-- **Origin.** The `Origin` header must be one of the site's own origins, compared by scheme, host and port — `home_url()`, `site_url()`, and whatever `baukasten/consent/allowed_hosts` adds (the Multi-Domain addon adds its domains; a bare host stands for the site's scheme on its default port). Without `Origin`, `Sec-Fetch-Site: same-origin` is accepted. Anything else is a 403, and so is a request with neither header.
+- **Origin.** The `Origin` header must be one of the site's own origins, compared by scheme, host and port — `home_url()`, `site_url()`, and whatever `ownpremises/consent/allowed_hosts` adds (the Multi-Domain addon adds its domains; a bare host stands for the site's scheme on its default port). Without `Origin`, `Sec-Fetch-Site: same-origin` is accepted. Anything else is a 403, and so is a request with neither header.
 - **JSON only.** `Content-Type: application/json`. An HTML form on another site cannot send that. A script can: WordPress answers CORS preflights for REST routes from any origin, so the origin check is what stops it.
 - **A whitelist** of registered categories, never free text.
-- **A rate limit** of 30 writes per five minutes, keyed by a hash of the visitor's address (behind a proxy: `baukasten/login/client_ip`, see Login Legal Pages). The hash, not the address, is part of a transient's name in `wp_options` for five minutes; the address itself is not stored.
+- **A rate limit** of 30 writes per five minutes, keyed by a hash of the visitor's address (behind a proxy: `ownpremises/login/client_ip`, see Login Legal Pages). The hash, not the address, is part of a transient's name in `wp_options` for five minutes; the address itself is not stored.
 
 ## The log
 
-`{$wpdb->prefix}baukasten_consent_log`, insert only. A decision is never updated: every change appends a row, so the history is reconstructable, which is what Article 7(1) GDPR asks for.
+`{$wpdb->prefix}ownpremises_consent_log`, insert only. A decision is never updated: every change appends a row, so the history is reconstructable, which is what Article 7(1) GDPR asks for.
 
 | Column | Contents |
 |---|---|
@@ -114,7 +114,7 @@ POST /wp-json/baukasten-consent/v1/consent      { "categories": ["functional"] }
 
 No IP address, no user id, no user agent. Export as CSV or JSON from the settings tab.
 
-`anonymous_id` is still a pseudonymous identifier, so rows do not live forever: the daily cron event `baukasten/consent/purge_log` deletes rows older than `log_retention_months` (default 24, minimum 13 — the cookie lives twelve months, and a decision has to stay provable while it is in force), in batches of 1,000.
+`anonymous_id` is still a pseudonymous identifier, so rows do not live forever: the daily cron event `ownpremises/consent/purge_log` deletes rows older than `log_retention_months` (default 24, minimum 13 — the cookie lives twelve months, and a decision has to stay provable while it is in force), in batches of 1,000.
 
 ## When the front end assets load
 
@@ -122,7 +122,7 @@ No IP address, no user id, no user agent. Export as CSV or JSON from the setting
 
 ## The asset list
 
-`Inventory::collect()` records handles on `wp_footer` only for a user with `manage_options`, or for everyone while a scan runs. "Clear the asset list and scan" on the tab starts a 30 minute scan; its end time lives in the autoloaded option `baukasten_consent_scan_until`, so checking it costs no query.
+`Inventory::collect()` records handles on `wp_footer` only for a user with `manage_options`, or for everyone while a scan runs. "Clear the asset list and scan" on the tab starts a 30 minute scan; its end time lives in the autoloaded option `ownpremises_consent_scan_until`, so checking it costs no query.
 
 ## Known gaps
 
@@ -134,10 +134,10 @@ No IP address, no user id, no user agent. Export as CSV or JSON from the setting
 
 | Hook | Type | Purpose |
 |---|---|---|
-| `baukasten/consent/categories` | filter | the category definitions |
-| `baukasten/consent/asset_category` | filter | the category one handle falls into |
-| `baukasten/consent/first_party_hosts` | filter | hosts that count as your own |
-| `baukasten/consent/allowed_hosts` | filter | hosts a consent decision may be sent from |
-| `baukasten/consent/embed_notice` | filter | the text shown in place of an embed |
-| `baukasten/consent/avatar_fallback` | filter | the placeholder avatar |
-| `baukasten/consent/recorded` | action | after a decision was written |
+| `ownpremises/consent/categories` | filter | the category definitions |
+| `ownpremises/consent/asset_category` | filter | the category one handle falls into |
+| `ownpremises/consent/first_party_hosts` | filter | hosts that count as your own |
+| `ownpremises/consent/allowed_hosts` | filter | hosts a consent decision may be sent from |
+| `ownpremises/consent/embed_notice` | filter | the text shown in place of an embed |
+| `ownpremises/consent/avatar_fallback` | filter | the placeholder avatar |
+| `ownpremises/consent/recorded` | action | after a decision was written |

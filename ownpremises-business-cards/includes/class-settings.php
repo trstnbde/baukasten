@@ -2,10 +2,10 @@
 /**
  * The one setting this plugin has.
  *
- * @package Baukasten\BusinessCards
+ * @package OwnPremises\BusinessCards
  */
 
-namespace Baukasten\BusinessCards;
+namespace OwnPremises\BusinessCards;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -24,7 +24,7 @@ final class Settings {
 	/**
 	 * Option holding the base segment.
 	 */
-	const OPTION_BASE = 'baukasten_business_cards_base';
+	const OPTION_BASE = 'ownpremises_business_cards_base';
 
 	/**
 	 * Base used until someone changes it.
@@ -51,7 +51,7 @@ final class Settings {
 		 *
 		 * @param string $base One path segment, without slashes.
 		 */
-		$base = (string) apply_filters( 'baukasten/business_cards/base', $base );
+		$base = (string) apply_filters( 'ownpremises/business_cards/base', $base );
 
 		return '' === $base ? self::DEFAULT_BASE : $base;
 	}

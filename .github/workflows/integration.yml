@@ -35,7 +35,7 @@ jobs:
         run: npx --yes @wordpress/env@10 run tests-cli wp core version
 
       - name: Install the test dependencies
-        run: npx --yes @wordpress/env@10 run tests-cli --env-cwd=wp-content/baukasten-tests composer install --no-interaction --no-progress
+        run: npx --yes @wordpress/env@10 run tests-cli --env-cwd=wp-content/ownpremises-tests composer install --no-interaction --no-progress
 
       - name: Run the tests
-        run: npx --yes @wordpress/env@10 run tests-cli --env-cwd=wp-content/baukasten-tests vendor/bin/phpunit
+        run: npx --yes @wordpress/env@10 run tests-cli --env-cwd=wp-content/ownpremises-tests vendor/bin/phpunit

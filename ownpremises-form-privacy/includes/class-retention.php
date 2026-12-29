@@ -2,10 +2,10 @@
 /**
  * Retention period for stored submissions (F5).
  *
- * @package Baukasten\FormPrivacy
+ * @package OwnPremises\FormPrivacy
  */
 
-namespace Baukasten\FormPrivacy;
+namespace OwnPremises\FormPrivacy;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -30,7 +30,7 @@ final class Retention {
 	/**
 	 * Daily cron hook.
 	 */
-	const CRON_HOOK = 'baukasten/form_privacy/purge';
+	const CRON_HOOK = 'ownpremises/form_privacy/purge';
 
 	/**
 	 * Messages deleted per query.

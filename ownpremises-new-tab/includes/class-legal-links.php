@@ -2,10 +2,10 @@
 /**
  * The footer's legal links.
  *
- * @package Baukasten\NewTab
+ * @package OwnPremises\NewTab
  */
 
-namespace Baukasten\NewTab;
+namespace OwnPremises\NewTab;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
  * whatever the site's standard is.
  *
  * Its three getters are used, not `get_links()`: that one applies the filter
- * `baukasten/login_legal_pages/links`, which its docblock reserves for the
+ * `ownpremises/login_legal_pages/links`, which its docblock reserves for the
  * login screen, and a link added there for the login screen was not asked for
  * on the start page. The same reasoning as in Business Cards' `Legal_Links`.
  *
@@ -35,7 +35,7 @@ final class Legal_Links {
 	 * @return bool True when its class is loaded.
 	 */
 	public static function has_source(): bool {
-		return class_exists( '\Baukasten\LoginLegalPages\Legal_Pages' );
+		return class_exists( '\OwnPremises\LoginLegalPages\Legal_Pages' );
 	}
 
 	/**
@@ -50,7 +50,7 @@ final class Legal_Links {
 			return array( self::candidate( (string) get_privacy_policy_url(), $privacy, __( 'Privacy Policy', 'ownpremises-new-tab' ) ) );
 		}
 
-		$pages = '\Baukasten\LoginLegalPages\Legal_Pages';
+		$pages = '\OwnPremises\LoginLegalPages\Legal_Pages';
 
 		return array(
 			self::candidate(
@@ -95,7 +95,7 @@ final class Legal_Links {
 		 *
 		 * @param array<int, array{url: string, label: string}> $links Links.
 		 */
-		return (array) apply_filters( 'baukasten/new_tab/legal_links', $links );
+		return (array) apply_filters( 'ownpremises/new_tab/legal_links', $links );
 	}
 
 	/**
@@ -110,7 +110,7 @@ final class Legal_Links {
 		$label = $fallback;
 
 		if ( self::has_source() ) {
-			$label = (string) \Baukasten\LoginLegalPages\Legal_Pages::get_label( $page_id, $fallback );
+			$label = (string) \OwnPremises\LoginLegalPages\Legal_Pages::get_label( $page_id, $fallback );
 		} elseif ( 0 < $page_id ) {
 			$title = trim( wp_strip_all_tags( get_the_title( $page_id ) ) );
 			$label = '' !== $title ? $title : $fallback;
@@ -145,7 +145,7 @@ final class Legal_Links {
 	 * @return bool True when it does.
 	 */
 	public static function is_private( int $page_id ): bool {
-		$helper = 'Baukasten\\ContentVisibility\\is_private';
+		$helper = 'OwnPremises\\ContentVisibility\\is_private';
 
 		return function_exists( $helper ) && (bool) call_user_func( $helper, $page_id );
 	}

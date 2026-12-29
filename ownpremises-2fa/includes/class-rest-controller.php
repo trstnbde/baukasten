@@ -2,10 +2,10 @@
 /**
  * The challenge REST endpoints.
  *
- * @package Baukasten\TwoFactor
+ * @package OwnPremises\TwoFactor
  */
 
-namespace Baukasten\TwoFactor;
+namespace OwnPremises\TwoFactor;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -36,7 +36,7 @@ final class REST_Controller {
 	/**
 	 * REST namespace.
 	 */
-	const NAMESPACE = 'baukasten-2fa/v1';
+	const NAMESPACE = 'ownpremises-2fa/v1';
 
 	/**
 	 * Status reads allowed per address within the window.
@@ -123,7 +123,7 @@ final class REST_Controller {
 	public static function get_status( \WP_REST_Request $request ) {
 		if ( ! self::within_rate_limit() ) {
 			return new \WP_Error(
-				'baukasten_2fa_rate_limited',
+				'ownpremises_2fa_rate_limited',
 				__( 'Too many requests.', 'ownpremises-2fa' ),
 				array( 'status' => 429 )
 			);
@@ -133,7 +133,7 @@ final class REST_Controller {
 
 		if ( null === $challenge ) {
 			return new \WP_Error(
-				'baukasten_2fa_not_found',
+				'ownpremises_2fa_not_found',
 				__( 'Unknown request.', 'ownpremises-2fa' ),
 				array( 'status' => 404 )
 			);
@@ -205,7 +205,7 @@ final class REST_Controller {
 
 		if ( null === $challenge ) {
 			return new \WP_Error(
-				'baukasten_2fa_not_found',
+				'ownpremises_2fa_not_found',
 				__( 'This request is no longer waiting for an answer.', 'ownpremises-2fa' ),
 				array( 'status' => 404 )
 			);
@@ -213,7 +213,7 @@ final class REST_Controller {
 
 		if ( ! hash_equals( self::handle_for( $user_id, (int) $challenge['id'] ), $handle ) ) {
 			return new \WP_Error(
-				'baukasten_2fa_mismatch',
+				'ownpremises_2fa_mismatch',
 				__( 'This request is no longer waiting for an answer.', 'ownpremises-2fa' ),
 				array( 'status' => 404 )
 			);
@@ -225,7 +225,7 @@ final class REST_Controller {
 		// be spent, so say so here where somebody is actually looking.
 		if ( Login_Screen::nonce_hash( $user_id ) !== (string) $challenge['nonce_hash'] ) {
 			return new \WP_Error(
-				'baukasten_2fa_stale',
+				'ownpremises_2fa_stale',
 				__( 'This sign-in request is no longer valid. Start the sign-in again.', 'ownpremises-2fa' ),
 				array( 'status' => 409 )
 			);
@@ -248,7 +248,7 @@ final class REST_Controller {
 			 *
 			 * @param int $user_id User who approved.
 			 */
-			do_action( 'baukasten/2fa/approved', $user_id );
+			do_action( 'ownpremises/2fa/approved', $user_id );
 		} else {
 			/**
 			 * Fires when a user declines a sign-in from another session.
@@ -257,7 +257,7 @@ final class REST_Controller {
 			 *
 			 * @param int $user_id User who declined.
 			 */
-			do_action( 'baukasten/2fa/denied', $user_id );
+			do_action( 'ownpremises/2fa/denied', $user_id );
 		}
 
 		return new \WP_REST_Response(
@@ -279,7 +279,7 @@ final class REST_Controller {
 	 * @return string Handle.
 	 */
 	private static function handle_for( int $user_id, int $row_id ): string {
-		return wp_hash( 'baukasten-2fa|' . $user_id . '|' . $row_id );
+		return wp_hash( 'ownpremises-2fa|' . $user_id . '|' . $row_id );
 	}
 
 	/**
@@ -298,7 +298,7 @@ final class REST_Controller {
 			return true;
 		}
 
-		$key   = 'baukasten_2fa_rl_' . $client;
+		$key   = 'ownpremises_2fa_rl_' . $client; // gitleaks:allow -- a fixed transient prefix, not a key.
 		$count = (int) get_transient( $key );
 
 		if ( $count >= self::RATE_LIMIT ) {
@@ -314,14 +314,14 @@ final class REST_Controller {
 	 * The hashed visitor address.
 	 *
 	 * Taken from Login Legal Pages where it is running, so a site behind a
-	 * proxy sets the address once, through `baukasten/login/client_ip`.
+	 * proxy sets the address once, through `ownpremises/login/client_ip`.
 	 * Without that every visitor would share the allowance of the proxy.
 	 *
 	 * @return string Hash, or an empty string without an address.
 	 */
 	private static function address_key(): string {
-		if ( class_exists( '\Baukasten\LoginLegalPages\Rate_Limit' ) ) {
-			return \Baukasten\LoginLegalPages\Rate_Limit::key();
+		if ( class_exists( '\OwnPremises\LoginLegalPages\Rate_Limit' ) ) {
+			return \OwnPremises\LoginLegalPages\Rate_Limit::key();
 		}
 
 		$address = isset( $_SERVER['REMOTE_ADDR'] )

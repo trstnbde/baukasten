@@ -26,9 +26,9 @@ Writing it takes `manage_options`, like the front page under *Settings → Readi
 
 ## How the data is kept
 
-Post meta `_baukasten_domain` is the source of truth — it is what the field edits. The front end must not read it: answering "which page belongs to this host" with a `meta_query` would put a database round trip in front of every request.
+Post meta `_ownpremises_domain` is the source of truth — it is what the field edits. The front end must not read it: answering "which page belongs to this host" with a `meta_query` would put a database round trip in front of every request.
 
-So the same information is mirrored into `baukasten_domain_map`, one autoloaded option shaped `[ 'domain.tld' => id, 'www.domain.tld' => id ]`. `Domain_Map` hooks `added_post_meta`, `updated_post_meta` and `deleted_post_meta`, so **every** write path keeps it in step — quick edit, meta box, REST — and nothing writes the map directly.
+So the same information is mirrored into `ownpremises_domain_map`, one autoloaded option shaped `[ 'domain.tld' => id, 'www.domain.tld' => id ]`. `Domain_Map` hooks `added_post_meta`, `updated_post_meta` and `deleted_post_meta`, so **every** write path keeps it in step — quick edit, meta box, REST — and nothing writes the map directly.
 
 Uniqueness is enforced in the same place: taking a domain gives it up elsewhere, meta included, so the map and the pages can never disagree about who owns an address. Trashing a page drops its routes; restoring it puts them back. `Domain_Map::rebuild()` reads every page again when an import or another plugin has made the two drift apart.
 
@@ -59,9 +59,9 @@ Make a domain reach you. DNS has to point at the server and the web server has t
 
 | Filter | Purpose |
 |---|---|
-| `baukasten/multi_domain/page_id` | the page a host is routed to; return `0` to route nothing |
+| `ownpremises/multi_domain/page_id` | the page a host is routed to; return `0` to route nothing |
 
-It also hooks the core's `baukasten/consent/allowed_hosts`, so a consent decision sent from any mapped domain is accepted by the consent endpoint.
+It also hooks the core's `ownpremises/consent/allowed_hosts`, so a consent decision sent from any mapped domain is accepted by the consent endpoint.
 
 ## Development
 

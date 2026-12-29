@@ -7,7 +7,7 @@
  * missing; otherwise the dates are computed with jewishtojd().
  * Generated file: run that script again rather than editing it.
  *
- * @package Baukasten\NewTab
+ * @package OwnPremises\NewTab
  */
 
 defined( 'ABSPATH' ) || exit;

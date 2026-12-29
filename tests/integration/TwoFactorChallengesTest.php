@@ -2,11 +2,11 @@
 /**
  * Two-Factor Approval: the life of a challenge.
  *
- * @package Baukasten\Tests
+ * @package OwnPremises\Tests
  */
 
-use Baukasten\TwoFactor\Challenges;
-use Baukasten\TwoFactor\Settings;
+use OwnPremises\TwoFactor\Challenges;
+use OwnPremises\TwoFactor\Settings;
 
 /**
  * Only the right request, in time and once.
@@ -71,8 +71,8 @@ class TwoFactorChallengesTest extends WP_UnitTestCase {
 	 * Behind a proxy the prompt names the visitor's network.
 	 */
 	public function test_context_uses_the_forwarded_address(): void {
-		add_filter( 'baukasten/login/client_ip', static fn () => '203.0.113.77' );
+		add_filter( 'ownpremises/login/client_ip', static fn () => '203.0.113.77' );
 
-		$this->assertSame( '203.0.113.0', Baukasten\TwoFactor\Context::ip_label() );
+		$this->assertSame( '203.0.113.0', OwnPremises\TwoFactor\Context::ip_label() );
 	}
 }

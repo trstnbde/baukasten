@@ -24,8 +24,6 @@ jobs:
           - ownpremises-2fa
           - ownpremises-form-privacy
           - ownpremises-new-tab
-          - baukasten-wishlist
-          - baukasten-artifact-editor
 
     steps:
       - name: Check out the repository

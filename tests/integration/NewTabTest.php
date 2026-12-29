@@ -3,22 +3,22 @@
  * The New Tab Page addon: the choice of page, the takeover, the greetings and
  * what must never leak.
  *
- * @package Baukasten\Tests
+ * @package OwnPremises\Tests
  */
 
-use Baukasten\ContentVisibility\Frontend_Guard;
-use Baukasten\ContentVisibility\Visibility;
-use Baukasten\NewTab\Admin_Bar;
-use Baukasten\NewTab\Backgrounds;
-use Baukasten\NewTab\Greetings;
-use Baukasten\NewTab\Holidays;
-use Baukasten\NewTab\Page_Setting;
-use Baukasten\NewTab\PWA;
-use Baukasten\NewTab\Renderer;
-use Baukasten\NewTab\REST_Controller;
-use Baukasten\NewTab\Search;
-use Baukasten\NewTab\Settings;
-use Baukasten\NewTab\Suggest;
+use OwnPremises\ContentVisibility\Frontend_Guard;
+use OwnPremises\ContentVisibility\Visibility;
+use OwnPremises\NewTab\Admin_Bar;
+use OwnPremises\NewTab\Backgrounds;
+use OwnPremises\NewTab\Greetings;
+use OwnPremises\NewTab\Holidays;
+use OwnPremises\NewTab\Page_Setting;
+use OwnPremises\NewTab\PWA;
+use OwnPremises\NewTab\Renderer;
+use OwnPremises\NewTab\REST_Controller;
+use OwnPremises\NewTab\Search;
+use OwnPremises\NewTab\Settings;
+use OwnPremises\NewTab\Suggest;
 
 /**
  * OwnPremises Addon: New Tab Page.
@@ -174,7 +174,7 @@ class NewTabTest extends WP_UnitTestCase {
 		$states = Page_Setting::post_state( array(), get_post( $this->page_id ) );
 		$other  = Page_Setting::post_state( array(), get_post( self::factory()->post->create( array( 'post_type' => 'page' ) ) ) );
 
-		$this->assertArrayHasKey( 'baukasten_new_tab', $states );
+		$this->assertArrayHasKey( 'ownpremises_new_tab', $states );
 		$this->assertSame( array(), $other );
 	}
 
@@ -410,7 +410,7 @@ class NewTabTest extends WP_UnitTestCase {
 			$with[ $anchor['key'] ][] = $anchor['date']->format( 'Y-m-d' );
 		}
 
-		add_filter( 'baukasten/new_tab/compute_jewish_dates', '__return_false' );
+		add_filter( 'ownpremises/new_tab/compute_jewish_dates', '__return_false' );
 
 		$without = array();
 
@@ -453,14 +453,14 @@ class NewTabTest extends WP_UnitTestCase {
 	 * The override date only works for administrators.
 	 */
 	public function test_date_override_needs_manage_options(): void {
-		$_GET['bk_date'] = '2027-10-02';
+		$_GET['op_date'] = '2027-10-02';
 
-		$this->assertSame( '', \Baukasten\NewTab\Clock::override() );
+		$this->assertSame( '', \OwnPremises\NewTab\Clock::override() );
 
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
 
-		$this->assertSame( '2027-10-02', \Baukasten\NewTab\Clock::override() );
-		$this->assertSame( '2027-10-02', \Baukasten\NewTab\Clock::now()->format( 'Y-m-d' ) );
+		$this->assertSame( '2027-10-02', \OwnPremises\NewTab\Clock::override() );
+		$this->assertSame( '2027-10-02', \OwnPremises\NewTab\Clock::now()->format( 'Y-m-d' ) );
 	}
 
 	/**
@@ -480,10 +480,10 @@ class NewTabTest extends WP_UnitTestCase {
 		Renderer::take_over();
 
 		ob_start();
-		require \Baukasten\NewTab\PLUGIN_DIR . 'templates/new-tab.php';
+		require \OwnPremises\NewTab\PLUGIN_DIR . 'templates/new-tab.php';
 		$html = (string) ob_get_clean();
 
-		$this->assertStringContainsString( 'id="bk-config"', $html );
+		$this->assertStringContainsString( 'id="op-config"', $html );
 		$this->assertStringContainsString( 'images.unsplash.com', $html );
 		$this->assertStringNotContainsString( self::KEY, $html );
 		$this->assertStringNotContainsString( self::KEY, (string) wp_json_encode( Renderer::view() ) );
@@ -499,7 +499,7 @@ class NewTabTest extends WP_UnitTestCase {
 			)
 		);
 
-		foreach ( array( '/baukasten-new-tab/v1/backgrounds', '/baukasten-new-tab/v1/suggest' ) as $route ) {
+		foreach ( array( '/ownpremises-new-tab/v1/backgrounds', '/ownpremises-new-tab/v1/suggest' ) as $route ) {
 			$request = new WP_REST_Request( 'GET', $route );
 			$request->set_query_params( array( 'q' => 'abc' ) );
 
@@ -515,7 +515,7 @@ class NewTabTest extends WP_UnitTestCase {
 	 */
 	private function seed_pool(): void {
 		update_option(
-			\Baukasten\NewTab\Unsplash::OPTION_POOL,
+			\OwnPremises\NewTab\Unsplash::OPTION_POOL,
 			array(
 				'fetched' => time(),
 				'query'   => 'wallpapers,nature|landscape',
@@ -898,11 +898,11 @@ class NewTabTest extends WP_UnitTestCase {
 		$this->assertStringContainsString( 'canola', $bar[1]['icon'] );
 
 		ob_start();
-		require \Baukasten\NewTab\PLUGIN_DIR . 'templates/new-tab.php';
+		require \OwnPremises\NewTab\PLUGIN_DIR . 'templates/new-tab.php';
 		$html = ob_get_clean();
 
-		$this->assertSame( 1, substr_count( $html, '<img class="bk-bar__group-icon"' ) );
-		$this->assertSame( 1, substr_count( $html, '<span class="bk-bar__group-icon"' ) );
+		$this->assertSame( 1, substr_count( $html, '<img class="op-bar__group-icon"' ) );
+		$this->assertSame( 1, substr_count( $html, '<span class="op-bar__group-icon"' ) );
 	}
 
 	/**
@@ -987,7 +987,7 @@ class NewTabTest extends WP_UnitTestCase {
 			'url'   => 'https://example.com/',
 		);
 
-		$this->assertSame( \Baukasten\NewTab\Favicons::src( $plain ), \Baukasten\NewTab\Favicons::src( $plain + array( 'icon' => 'https://cdn.example.net/own.png' ) ) );
+		$this->assertSame( \OwnPremises\NewTab\Favicons::src( $plain ), \OwnPremises\NewTab\Favicons::src( $plain + array( 'icon' => 'https://cdn.example.net/own.png' ) ) );
 	}
 
 	/**
@@ -1026,18 +1026,18 @@ class NewTabTest extends WP_UnitTestCase {
 		$this->assertSame( array( 'link', 'separator', 'group', 'link' ), array_column( $bar, 'type' ) );
 
 		ob_start();
-		require \Baukasten\NewTab\PLUGIN_DIR . 'templates/new-tab.php';
+		require \OwnPremises\NewTab\PLUGIN_DIR . 'templates/new-tab.php';
 		$html = ob_get_clean();
 
-		$this->assertSame( 1, substr_count( $html, 'class="bk-bar__item bk-bar__sep"' ), 'One line in the bar: the ones at the edges are gone.' );
-		$this->assertSame( 1, substr_count( $html, '<li class="bk-bar__sep" role="separator">' ), 'One line in the group.' );
+		$this->assertSame( 1, substr_count( $html, 'class="op-bar__item op-bar__sep"' ), 'One line in the bar: the ones at the edges are gone.' );
+		$this->assertSame( 1, substr_count( $html, '<li class="op-bar__sep" role="separator">' ), 'One line in the group.' );
 	}
 
 	/**
 	 * The manager starts from the bar, with the icons the page shows and the limits.
 	 */
 	public function test_manager_data(): void {
-		$data = \Baukasten\NewTab\Settings_Tab::manager_data(
+		$data = \OwnPremises\NewTab\Settings_Tab::manager_data(
 			array(
 				array(
 					'type'  => 'link',
@@ -1086,15 +1086,15 @@ class NewTabTest extends WP_UnitTestCase {
 			}
 		);
 
-		$this->assertSame( 'Hello & welcome', \Baukasten\NewTab\Favicons::page_title( 'https://example.com/' ) );
+		$this->assertSame( 'Hello & welcome', \OwnPremises\NewTab\Favicons::page_title( 'https://example.com/' ) );
 
 		$answer = array( 'body' => '<title>Not a page</title>', 'type' => 'application/json' );
-		$this->assertSame( '', \Baukasten\NewTab\Favicons::page_title( 'https://example.com/' ) );
+		$this->assertSame( '', \OwnPremises\NewTab\Favicons::page_title( 'https://example.com/' ) );
 
 		$answer = array( 'body' => '<title>' . str_repeat( 'x', 200 ) . '</title>', 'type' => 'text/html' );
-		$this->assertSame( 60, mb_strlen( \Baukasten\NewTab\Favicons::page_title( 'https://example.com/' ) ) );
+		$this->assertSame( 60, mb_strlen( \OwnPremises\NewTab\Favicons::page_title( 'https://example.com/' ) ) );
 
-		$this->assertSame( '', \Baukasten\NewTab\Favicons::page_title( 'ftp://example.com/' ) );
+		$this->assertSame( '', \OwnPremises\NewTab\Favicons::page_title( 'ftp://example.com/' ) );
 	}
 
 	/**
@@ -1230,7 +1230,7 @@ class NewTabTest extends WP_UnitTestCase {
 		$last = null;
 
 		for ( $i = 0; $i <= Suggest::RATE_LIMIT; $i++ ) {
-			$request = new WP_REST_Request( 'GET', '/baukasten-new-tab/v1/suggest' );
+			$request = new WP_REST_Request( 'GET', '/ownpremises-new-tab/v1/suggest' );
 			$request->set_query_params( array( 'q' => 'query' . $i ) );
 
 			$last = rest_get_server()->dispatch( $request );
@@ -1277,7 +1277,7 @@ class NewTabTest extends WP_UnitTestCase {
 			)
 		);
 
-		$request = new WP_REST_Request( 'GET', '/baukasten-new-tab/v1/suggest' );
+		$request = new WP_REST_Request( 'GET', '/ownpremises-new-tab/v1/suggest' );
 		$request->set_query_params( array( 'q' => str_repeat( 'a', 500 ) ) );
 
 		$response = rest_get_server()->dispatch( $request );
@@ -1294,10 +1294,10 @@ class NewTabTest extends WP_UnitTestCase {
 	 * Icons accept raster formats only.
 	 */
 	public function test_icons_refuse_svg(): void {
-		$this->assertSame( 'png', \Baukasten\NewTab\Favicons::sniff( "\x89PNG\r\n\x1a\n...." ) );
-		$this->assertSame( 'ico', \Baukasten\NewTab\Favicons::sniff( "\x00\x00\x01\x00...." ) );
-		$this->assertSame( '', \Baukasten\NewTab\Favicons::sniff( '<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>' ) );
-		$this->assertSame( '', \Baukasten\NewTab\Favicons::sniff( '<?xml version="1.0"?><svg/>' ) );
+		$this->assertSame( 'png', \OwnPremises\NewTab\Favicons::sniff( "\x89PNG\r\n\x1a\n...." ) );
+		$this->assertSame( 'ico', \OwnPremises\NewTab\Favicons::sniff( "\x00\x00\x01\x00...." ) );
+		$this->assertSame( '', \OwnPremises\NewTab\Favicons::sniff( '<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>' ) );
+		$this->assertSame( '', \OwnPremises\NewTab\Favicons::sniff( '<?xml version="1.0"?><svg/>' ) );
 	}
 
 	/**
@@ -1330,7 +1330,7 @@ class NewTabTest extends WP_UnitTestCase {
 		$bar = new WP_Admin_Bar();
 		Admin_Bar::add_node( $bar );
 
-		$node = $bar->get_node( 'baukasten-new-tab' );
+		$node = $bar->get_node( 'ownpremises-new-tab' );
 		$this->assertNotNull( $node );
 		$this->assertStringContainsString( 'Mein Start', $node->title );
 	}

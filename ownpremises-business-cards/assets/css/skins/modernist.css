@@ -36,53 +36,53 @@
 	src: url("../../fonts/archivo-latin-800.woff2") format("woff2");
 }
 
-:root[data-bkbc-skin="modernist"] {
+:root[data-opbc-skin="modernist"] {
 
 	/* The two grounds. Nothing reads these directly; card.css picks one. */
-	--bkbc-light-bg: #f3f2f2;
-	--bkbc-light-surface: #eae9e9;
-	--bkbc-light-text: #201e1d;
-	--bkbc-light-divider: rgba(32, 30, 29, 0.4);
+	--opbc-light-bg: #f3f2f2;
+	--opbc-light-surface: #eae9e9;
+	--opbc-light-text: #201e1d;
+	--opbc-light-divider: rgba(32, 30, 29, 0.4);
 
-	--bkbc-dark-bg: #2d2b2b;
-	--bkbc-dark-surface: #444141;
-	--bkbc-dark-text: #f8f4f4;
-	--bkbc-dark-divider: rgba(248, 244, 244, 0.4);
+	--opbc-dark-bg: #2d2b2b;
+	--opbc-dark-surface: #444141;
+	--opbc-dark-text: #f8f4f4;
+	--opbc-dark-divider: rgba(248, 244, 244, 0.4);
 
 	/* Ground-independent. */
-	--bkbc-accent: #ec3013;
-	--bkbc-accent-strong: #ae1800;
-	--bkbc-accent-soft: rgba(236, 48, 19, 0.1);
-	--bkbc-on-accent: #f3f2f2;
+	--opbc-accent: #ec3013;
+	--opbc-accent-strong: #ae1800;
+	--opbc-accent-soft: rgba(236, 48, 19, 0.1);
+	--opbc-on-accent: #f3f2f2;
 
-	--bkbc-font-body: "Archivo", system-ui, -apple-system, sans-serif;
-	--bkbc-font-heading: "Archivo", system-ui, -apple-system, sans-serif;
-	--bkbc-font-heading-weight: 800;
+	--opbc-font-body: "Archivo", system-ui, -apple-system, sans-serif;
+	--opbc-font-heading: "Archivo", system-ui, -apple-system, sans-serif;
+	--opbc-font-heading-weight: 800;
 
-	--bkbc-space-1: 4px;
-	--bkbc-space-2: 8px;
-	--bkbc-space-3: 12px;
-	--bkbc-space-4: 16px;
-	--bkbc-space-6: 24px;
-	--bkbc-space-8: 32px;
+	--opbc-space-1: 4px;
+	--opbc-space-2: 8px;
+	--opbc-space-3: 12px;
+	--opbc-space-4: 16px;
+	--opbc-space-6: 24px;
+	--opbc-space-8: 32px;
 
-	--bkbc-radius-sm: 0px;
-	--bkbc-radius-md: 0px;
-	--bkbc-radius-lg: 0px;
-	--bkbc-avatar-radius: 0px;
+	--opbc-radius-sm: 0px;
+	--opbc-radius-md: 0px;
+	--opbc-radius-lg: 0px;
+	--opbc-avatar-radius: 0px;
 
-	--bkbc-shadow: 0 1px 2px rgba(45, 43, 43, 0.14), 0 12px 32px rgba(45, 43, 43, 0.22);
+	--opbc-shadow: 0 1px 2px rgba(45, 43, 43, 0.14), 0 12px 32px rgba(45, 43, 43, 0.22);
 }
 
 /* A hairline between sections rather than a drawn plate, inset with the text. */
-.bkbc--modernist .bkbc-section,
-.bkbc--modernist .bkbc-quick,
-.bkbc--modernist .bkbc-footer {
-	margin-top: var(--bkbc-space-6);
-	padding-top: var(--bkbc-space-6);
-	border-top: 2px solid var(--bkbc-divider);
+.opbc--modernist .opbc-section,
+.opbc--modernist .opbc-quick,
+.opbc--modernist .opbc-footer {
+	margin-top: var(--opbc-space-6);
+	padding-top: var(--opbc-space-6);
+	border-top: 2px solid var(--opbc-divider);
 }
 
-.bkbc--modernist .bkbc-footer {
+.opbc--modernist .opbc-footer {
 	border-top-width: 2px;
 }

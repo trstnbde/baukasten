@@ -2,10 +2,10 @@
 /**
  * Honeypot and minimum fill time (F9).
  *
- * @package Baukasten\FormPrivacy
+ * @package OwnPremises\FormPrivacy
  */
 
-namespace Baukasten\FormPrivacy;
+namespace OwnPremises\FormPrivacy;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -14,12 +14,12 @@ defined( 'ABSPATH' ) || exit;
  *
  * Two checks, both answered by what the browser posts:
  *
- * - A text field, `_bk_hp`, that people never see and bots fill in. It is a
+ * - A text field, `_op_hp`, that people never see and bots fill in. It is a
  *   real text field — bots skip `type="hidden"` — moved off screen with CSS
  *   rather than `display: none`, taken out of the tab order, hidden from
  *   assistive technology on its wrapper, and labelled "Leave this field
  *   empty" in case a screen reader reaches it anyway.
- * - A signed timestamp, `_bk_ts`, written when the form is rendered. A form
+ * - A signed timestamp, `_op_ts`, written when the form is rendered. A form
  *   sent back sooner than `min_fill_seconds` was not filled in by a person.
  *   There is no maximum age, so the form keeps working behind a page cache
  *   and in a tab left open overnight.
@@ -37,17 +37,17 @@ final class Honeypot {
 	/**
 	 * Name of the honeypot field.
 	 */
-	const FIELD = '_bk_hp';
+	const FIELD = '_op_hp';
 
 	/**
 	 * Name of the timestamp field.
 	 */
-	const TIMESTAMP = '_bk_ts';
+	const TIMESTAMP = '_op_ts';
 
 	/**
 	 * Agent name in Contact Form 7's spam log.
 	 */
-	const AGENT = 'baukasten-form-privacy';
+	const AGENT = 'ownpremises-form-privacy';
 
 	/**
 	 * Registers the hooks.

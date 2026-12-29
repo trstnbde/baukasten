@@ -2,10 +2,10 @@
 /**
  * The plugin's tab on the OwnPremises settings screen.
  *
- * @package Baukasten\TwoFactor
+ * @package OwnPremises\TwoFactor
  */
 
-namespace Baukasten\TwoFactor;
+namespace OwnPremises\TwoFactor;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -22,22 +22,22 @@ final class Settings_Tab {
 	/**
 	 * `admin_post` action that saves the form.
 	 */
-	const ACTION = 'baukasten_2fa_save';
+	const ACTION = 'ownpremises_2fa_save';
 
 	/**
 	 * `admin_post` action that adds this provider to Two Factor's allowlist.
 	 */
-	const ACTION_ALLOW = 'baukasten_2fa_allow_provider';
+	const ACTION_ALLOW = 'ownpremises_2fa_allow_provider';
 
 	/**
 	 * Nonce action for the forms.
 	 */
-	const NONCE = 'baukasten_2fa_settings';
+	const NONCE = 'ownpremises_2fa_settings';
 
 	/**
 	 * Capability required to change these settings.
 	 */
-	const CAPABILITY = 'manage_baukasten';
+	const CAPABILITY = 'manage_ownpremises';
 
 	/**
 	 * Registers the tab and its form handlers.
@@ -52,13 +52,13 @@ final class Settings_Tab {
 			array( __CLASS__, 'plugin_action_links' )
 		);
 
-		if ( ! class_exists( '\\Baukasten\\Addons' ) ) {
+		if ( ! class_exists( '\\OwnPremises\\Addons' ) ) {
 			add_action( 'admin_notices', array( __CLASS__, 'render_missing_core_notice' ) );
 
 			return;
 		}
 
-		add_action( 'baukasten/register_addons', array( __CLASS__, 'register_addon' ) );
+		add_action( 'ownpremises/register_addons', array( __CLASS__, 'register_addon' ) );
 	}
 
 	/**
@@ -67,7 +67,7 @@ final class Settings_Tab {
 	 * @return void
 	 */
 	public static function register_addon(): void {
-		\Baukasten\Addons::register(
+		\OwnPremises\Addons::register(
 			array(
 				'id'          => self::TAB,
 				'title'       => __( 'Two-Factor', 'ownpremises-2fa' ),
@@ -86,7 +86,7 @@ final class Settings_Tab {
 	 * @return string[] Filtered action links.
 	 */
 	public static function plugin_action_links( array $links ): array {
-		if ( ! class_exists( '\\Baukasten\\Admin' ) || ! current_user_can( self::CAPABILITY ) ) {
+		if ( ! class_exists( '\\OwnPremises\\Admin' ) || ! current_user_can( self::CAPABILITY ) ) {
 			return $links;
 		}
 
@@ -94,7 +94,7 @@ final class Settings_Tab {
 			$links,
 			sprintf(
 				'<a href="%s">%s</a>',
-				esc_url( \Baukasten\Admin::page_url( self::TAB ) ),
+				esc_url( \OwnPremises\Admin::page_url( self::TAB ) ),
 				esc_html__( 'Settings', 'ownpremises-2fa' )
 			)
 		);
@@ -206,8 +206,8 @@ final class Settings_Tab {
 	 * @return void
 	 */
 	private static function redirect_back( string $type, string $message ): void {
-		if ( class_exists( '\\Baukasten\\Admin' ) ) {
-			\Baukasten\Admin::redirect_to_tab( self::TAB, $type, $message );
+		if ( class_exists( '\\OwnPremises\\Admin' ) ) {
+			\OwnPremises\Admin::redirect_to_tab( self::TAB, $type, $message );
 		}
 
 		wp_safe_redirect( admin_url() );

@@ -2,7 +2,7 @@
 /**
  * Consent tab.
  *
- * @package Baukasten\ConsentBlockingEngine
+ * @package OwnPremises\ConsentBlockingEngine
  *
  * @var array<string, mixed>                                                    $settings   Current settings.
  * @var array<string, array{label: string, description: string, required: bool}> $categories Category definitions.
@@ -13,11 +13,11 @@
  * @var int                                                                     $scan_until End of a running asset scan, 0 if none.
  */
 
-namespace Baukasten\ConsentBlockingEngine;
+namespace OwnPremises\ConsentBlockingEngine;
 
 defined( 'ABSPATH' ) || exit;
 
-$baukasten_cbe_optional = Categories::optional_slugs();
+$ownpremises_cbe_optional = Categories::optional_slugs();
 
 // Third-party assets first: they are the ones that need a decision, and a
 // site can easily print forty first-party block stylesheets around them.
@@ -40,7 +40,7 @@ uksort(
 );
 
 ?>
-<p class="baukasten-intro">
+<p class="ownpremises-intro">
 	<?php
 	esc_html_e(
 		'Everything below is blocked for every visitor, in every response, whether the page came from a cache or not. A small script in the browser reads the consent cookie afterwards and puts back what that visitor allowed.',
@@ -76,7 +76,7 @@ uksort(
 						<legend class="screen-reader-text"><?php esc_html_e( 'Blocking measures', 'ownpremises' ); ?></legend>
 
 						<?php
-						$baukasten_cbe_measures = array(
+						$ownpremises_cbe_measures = array(
 							'block_scripts'        => __( 'Scripts that need consent', 'ownpremises' ),
 							'block_styles'         => __( 'Stylesheets that need consent', 'ownpremises' ),
 							'block_script_modules' => __( 'ES modules, including Interactivity API blocks', 'ownpremises' ),
@@ -86,14 +86,14 @@ uksort(
 							'block_emoji'          => __( 'The emoji script WordPress loads from a WordPress.org server', 'ownpremises' ),
 						);
 
-						$baukasten_cbe_audit = array(
+						$ownpremises_cbe_audit = array(
 							'block_comment_ip'          => __( 'Storing the IP address of a commenter in the database', 'ownpremises' ),
 							'block_speculative_loading' => __( 'Speculative loading (prefetch and prerender rules)', 'ownpremises' ),
 							'block_dashboard_requests'  => __( 'Dashboard requests to api.wordpress.org (news widget, browser check)', 'ownpremises' ),
 							'warn_insecure_urls'        => __( 'Warn on this screen when the site is not served over HTTPS', 'ownpremises' ),
 						);
 
-						$baukasten_cbe_hardening = array(
+						$ownpremises_cbe_hardening = array(
 							'hide_rest_users'         => __( 'Hide the user list of the REST API from visitors who are not logged in', 'ownpremises' ),
 							'disable_author_archives' => __( 'Answer author archives and ?author= with "not found"', 'ownpremises' ),
 							'strip_oembed_author'     => __( 'Leave the author name and URL out of oEmbed responses', 'ownpremises' ),
@@ -102,17 +102,17 @@ uksort(
 							'disable_application_passwords' => __( 'Switch off application passwords', 'ownpremises' ),
 						);
 
-						foreach ( $baukasten_cbe_measures as $baukasten_cbe_key => $baukasten_cbe_label ) :
+						foreach ( $ownpremises_cbe_measures as $ownpremises_cbe_key => $ownpremises_cbe_label ) :
 							?>
-							<label for="baukasten-cbe-<?php echo esc_attr( $baukasten_cbe_key ); ?>">
+							<label for="ownpremises-cbe-<?php echo esc_attr( $ownpremises_cbe_key ); ?>">
 								<input
 									type="checkbox"
-									id="baukasten-cbe-<?php echo esc_attr( $baukasten_cbe_key ); ?>"
-									name="settings[<?php echo esc_attr( $baukasten_cbe_key ); ?>]"
+									id="ownpremises-cbe-<?php echo esc_attr( $ownpremises_cbe_key ); ?>"
+									name="settings[<?php echo esc_attr( $ownpremises_cbe_key ); ?>]"
 									value="1"
-									<?php checked( ! empty( $settings[ $baukasten_cbe_key ] ) ); ?>
+									<?php checked( ! empty( $settings[ $ownpremises_cbe_key ] ) ); ?>
 								/>
-								<?php echo esc_html( $baukasten_cbe_label ); ?>
+								<?php echo esc_html( $ownpremises_cbe_label ); ?>
 							</label><br />
 						<?php endforeach; ?>
 					</fieldset>
@@ -124,16 +124,16 @@ uksort(
 					<fieldset>
 						<legend class="screen-reader-text"><?php esc_html_e( 'Measures that are not consent gated', 'ownpremises' ); ?></legend>
 
-						<?php foreach ( $baukasten_cbe_audit as $baukasten_cbe_key => $baukasten_cbe_label ) : ?>
-							<label for="baukasten-cbe-<?php echo esc_attr( $baukasten_cbe_key ); ?>">
+						<?php foreach ( $ownpremises_cbe_audit as $ownpremises_cbe_key => $ownpremises_cbe_label ) : ?>
+							<label for="ownpremises-cbe-<?php echo esc_attr( $ownpremises_cbe_key ); ?>">
 								<input
 									type="checkbox"
-									id="baukasten-cbe-<?php echo esc_attr( $baukasten_cbe_key ); ?>"
-									name="settings[<?php echo esc_attr( $baukasten_cbe_key ); ?>]"
+									id="ownpremises-cbe-<?php echo esc_attr( $ownpremises_cbe_key ); ?>"
+									name="settings[<?php echo esc_attr( $ownpremises_cbe_key ); ?>]"
 									value="1"
-									<?php checked( ! empty( $settings[ $baukasten_cbe_key ] ) ); ?>
+									<?php checked( ! empty( $settings[ $ownpremises_cbe_key ] ) ); ?>
 								/>
-								<?php echo esc_html( $baukasten_cbe_label ); ?>
+								<?php echo esc_html( $ownpremises_cbe_label ); ?>
 							</label><br />
 						<?php endforeach; ?>
 
@@ -154,16 +154,16 @@ uksort(
 					<fieldset>
 						<legend class="screen-reader-text"><?php esc_html_e( 'Site hardening', 'ownpremises' ); ?></legend>
 
-						<?php foreach ( $baukasten_cbe_hardening as $baukasten_cbe_key => $baukasten_cbe_label ) : ?>
-							<label for="baukasten-cbe-<?php echo esc_attr( $baukasten_cbe_key ); ?>">
+						<?php foreach ( $ownpremises_cbe_hardening as $ownpremises_cbe_key => $ownpremises_cbe_label ) : ?>
+							<label for="ownpremises-cbe-<?php echo esc_attr( $ownpremises_cbe_key ); ?>">
 								<input
 									type="checkbox"
-									id="baukasten-cbe-<?php echo esc_attr( $baukasten_cbe_key ); ?>"
-									name="settings[<?php echo esc_attr( $baukasten_cbe_key ); ?>]"
+									id="ownpremises-cbe-<?php echo esc_attr( $ownpremises_cbe_key ); ?>"
+									name="settings[<?php echo esc_attr( $ownpremises_cbe_key ); ?>]"
 									value="1"
-									<?php checked( ! empty( $settings[ $baukasten_cbe_key ] ) ); ?>
+									<?php checked( ! empty( $settings[ $ownpremises_cbe_key ] ) ); ?>
 								/>
-								<?php echo esc_html( $baukasten_cbe_label ); ?>
+								<?php echo esc_html( $ownpremises_cbe_label ); ?>
 							</label><br />
 						<?php endforeach; ?>
 
@@ -181,10 +181,10 @@ uksort(
 			<tr>
 				<th scope="row"><?php esc_html_e( 'Front end script', 'ownpremises' ); ?></th>
 				<td>
-					<label for="baukasten-cbe-always_load_frontend">
+					<label for="ownpremises-cbe-always_load_frontend">
 						<input
 							type="checkbox"
-							id="baukasten-cbe-always_load_frontend"
+							id="ownpremises-cbe-always_load_frontend"
 							name="settings[always_load_frontend]"
 							value="1"
 							<?php checked( ! empty( $settings['always_load_frontend'] ) ); ?>
@@ -203,13 +203,13 @@ uksort(
 			</tr>
 			<tr>
 				<th scope="row">
-					<label for="baukasten-cbe-log-retention"><?php esc_html_e( 'Keep consent log entries', 'ownpremises' ); ?></label>
+					<label for="ownpremises-cbe-log-retention"><?php esc_html_e( 'Keep consent log entries', 'ownpremises' ); ?></label>
 				</th>
 				<td>
 					<input
 						type="number"
 						class="small-text"
-						id="baukasten-cbe-log-retention"
+						id="ownpremises-cbe-log-retention"
 						name="settings[log_retention_months]"
 						min="<?php echo esc_attr( (string) Consent_Log::MIN_RETENTION_MONTHS ); ?>"
 						step="1"
@@ -229,21 +229,21 @@ uksort(
 			</tr>
 			<tr>
 				<th scope="row">
-					<label for="baukasten-cbe-external-default">
+					<label for="ownpremises-cbe-external-default">
 						<?php esc_html_e( 'Assets from other hosts', 'ownpremises' ); ?>
 					</label>
 				</th>
 				<td>
 					<select
-						id="baukasten-cbe-external-default"
+						id="ownpremises-cbe-external-default"
 						name="settings[external_default]"
 					>
-						<?php foreach ( $baukasten_cbe_optional as $baukasten_cbe_slug ) : ?>
+						<?php foreach ( $ownpremises_cbe_optional as $ownpremises_cbe_slug ) : ?>
 							<option
-								value="<?php echo esc_attr( $baukasten_cbe_slug ); ?>"
-								<?php selected( Categories::external_default(), $baukasten_cbe_slug ); ?>
+								value="<?php echo esc_attr( $ownpremises_cbe_slug ); ?>"
+								<?php selected( Categories::external_default(), $ownpremises_cbe_slug ); ?>
 							>
-								<?php echo esc_html( $categories[ $baukasten_cbe_slug ]['label'] ); ?>
+								<?php echo esc_html( $categories[ $ownpremises_cbe_slug ]['label'] ); ?>
 							</option>
 						<?php endforeach; ?>
 					</select>
@@ -259,13 +259,13 @@ uksort(
 			</tr>
 			<tr>
 				<th scope="row">
-					<label for="baukasten-cbe-oembed-category"><?php esc_html_e( 'Embeds', 'ownpremises' ); ?></label>
+					<label for="ownpremises-cbe-oembed-category"><?php esc_html_e( 'Embeds', 'ownpremises' ); ?></label>
 				</th>
 				<td>
-					<select id="baukasten-cbe-oembed-category" name="settings[oembed_category]">
-						<?php foreach ( $baukasten_cbe_optional as $baukasten_cbe_slug ) : ?>
-							<option value="<?php echo esc_attr( $baukasten_cbe_slug ); ?>" <?php selected( $settings['oembed_category'], $baukasten_cbe_slug ); ?>>
-								<?php echo esc_html( $categories[ $baukasten_cbe_slug ]['label'] ); ?>
+					<select id="ownpremises-cbe-oembed-category" name="settings[oembed_category]">
+						<?php foreach ( $ownpremises_cbe_optional as $ownpremises_cbe_slug ) : ?>
+							<option value="<?php echo esc_attr( $ownpremises_cbe_slug ); ?>" <?php selected( $settings['oembed_category'], $ownpremises_cbe_slug ); ?>>
+								<?php echo esc_html( $categories[ $ownpremises_cbe_slug ]['label'] ); ?>
 							</option>
 						<?php endforeach; ?>
 					</select>
@@ -273,13 +273,13 @@ uksort(
 			</tr>
 			<tr>
 				<th scope="row">
-					<label for="baukasten-cbe-gravatar-category"><?php esc_html_e( 'Avatars', 'ownpremises' ); ?></label>
+					<label for="ownpremises-cbe-gravatar-category"><?php esc_html_e( 'Avatars', 'ownpremises' ); ?></label>
 				</th>
 				<td>
-					<select id="baukasten-cbe-gravatar-category" name="settings[gravatar_category]">
-						<?php foreach ( $baukasten_cbe_optional as $baukasten_cbe_slug ) : ?>
-							<option value="<?php echo esc_attr( $baukasten_cbe_slug ); ?>" <?php selected( $settings['gravatar_category'], $baukasten_cbe_slug ); ?>>
-								<?php echo esc_html( $categories[ $baukasten_cbe_slug ]['label'] ); ?>
+					<select id="ownpremises-cbe-gravatar-category" name="settings[gravatar_category]">
+						<?php foreach ( $ownpremises_cbe_optional as $ownpremises_cbe_slug ) : ?>
+							<option value="<?php echo esc_attr( $ownpremises_cbe_slug ); ?>" <?php selected( $settings['gravatar_category'], $ownpremises_cbe_slug ); ?>>
+								<?php echo esc_html( $categories[ $ownpremises_cbe_slug ]['label'] ); ?>
 							</option>
 						<?php endforeach; ?>
 					</select>
@@ -287,13 +287,13 @@ uksort(
 			</tr>
 			<tr>
 				<th scope="row">
-					<label for="baukasten-cbe-policy-version"><?php esc_html_e( 'Policy version', 'ownpremises' ); ?></label>
+					<label for="ownpremises-cbe-policy-version"><?php esc_html_e( 'Policy version', 'ownpremises' ); ?></label>
 				</th>
 				<td>
 					<input
 						type="text"
 						class="regular-text"
-						id="baukasten-cbe-policy-version"
+						id="ownpremises-cbe-policy-version"
 						name="settings[policy_version]"
 						value="<?php echo esc_attr( (string) $settings['policy_version'] ); ?>"
 					/>
@@ -312,7 +312,7 @@ uksort(
 
 	<h2><?php esc_html_e( 'Categories', 'ownpremises' ); ?></h2>
 
-	<table class="widefat striped baukasten-consent-categories">
+	<table class="widefat striped ownpremises-consent-categories">
 		<thead>
 			<tr>
 				<th scope="col"><?php esc_html_e( 'Category', 'ownpremises' ); ?></th>
@@ -321,18 +321,18 @@ uksort(
 			</tr>
 		</thead>
 		<tbody>
-			<?php foreach ( $categories as $baukasten_cbe_slug => $baukasten_cbe_category ) : ?>
+			<?php foreach ( $categories as $ownpremises_cbe_slug => $ownpremises_cbe_category ) : ?>
 				<tr>
 					<th scope="row">
-						<?php echo esc_html( $baukasten_cbe_category['label'] ); ?>
-						<?php if ( ! empty( $baukasten_cbe_category['required'] ) ) : ?>
-							<span class="baukasten-consent-required">
+						<?php echo esc_html( $ownpremises_cbe_category['label'] ); ?>
+						<?php if ( ! empty( $ownpremises_cbe_category['required'] ) ) : ?>
+							<span class="ownpremises-consent-required">
 								<?php esc_html_e( 'always allowed', 'ownpremises' ); ?>
 							</span>
 						<?php endif; ?>
 					</th>
-					<td><code><?php echo esc_html( $baukasten_cbe_slug ); ?></code></td>
-					<td><?php echo esc_html( $baukasten_cbe_category['description'] ); ?></td>
+					<td><code><?php echo esc_html( $ownpremises_cbe_slug ); ?></code></td>
+					<td><?php echo esc_html( $ownpremises_cbe_category['description'] ); ?></td>
 				</tr>
 			<?php endforeach; ?>
 		</tbody>
@@ -341,7 +341,7 @@ uksort(
 	<p class="description">
 		<?php
 		echo wp_kses(
-			__( 'Add or rename categories with the <code>baukasten/consent/categories</code> filter.', 'ownpremises' ),
+			__( 'Add or rename categories with the <code>ownpremises/consent/categories</code> filter.', 'ownpremises' ),
 			array( 'code' => array() )
 		);
 		?>
@@ -363,7 +363,7 @@ uksort(
 			<p><?php esc_html_e( 'Nothing recorded yet. Open the front end once and come back.', 'ownpremises' ); ?></p>
 		</div>
 	<?php else : ?>
-		<table class="widefat striped baukasten-consent-handles">
+		<table class="widefat striped ownpremises-consent-handles">
 			<thead>
 				<tr>
 					<th scope="col"><?php esc_html_e( 'Handle', 'ownpremises' ); ?></th>
@@ -373,50 +373,50 @@ uksort(
 				</tr>
 			</thead>
 			<tbody>
-				<?php foreach ( $handles as $baukasten_cbe_handle => $baukasten_cbe_asset ) : ?>
+				<?php foreach ( $handles as $ownpremises_cbe_handle => $ownpremises_cbe_asset ) : ?>
 					<?php
-					$baukasten_cbe_host    = (string) ( $baukasten_cbe_asset['host'] ?? '' );
-					$baukasten_cbe_current = $map[ $baukasten_cbe_handle ] ?? '';
+					$ownpremises_cbe_host    = (string) ( $ownpremises_cbe_asset['host'] ?? '' );
+					$ownpremises_cbe_current = $map[ $ownpremises_cbe_handle ] ?? '';
 					?>
 					<tr>
 						<th scope="row">
-							<label for="baukasten-cbe-handle-<?php echo esc_attr( $baukasten_cbe_handle ); ?>">
-								<code><?php echo esc_html( $baukasten_cbe_handle ); ?></code>
+							<label for="ownpremises-cbe-handle-<?php echo esc_attr( $ownpremises_cbe_handle ); ?>">
+								<code><?php echo esc_html( $ownpremises_cbe_handle ); ?></code>
 							</label>
 						</th>
 						<td>
 							<?php
 							echo esc_html(
-								'style' === ( $baukasten_cbe_asset['type'] ?? '' )
+								'style' === ( $ownpremises_cbe_asset['type'] ?? '' )
 									? __( 'Stylesheet', 'ownpremises' )
 									: __( 'Script', 'ownpremises' )
 							);
 							?>
 						</td>
 						<td>
-							<?php if ( '' === $baukasten_cbe_host ) : ?>
+							<?php if ( '' === $ownpremises_cbe_host ) : ?>
 								<?php esc_html_e( 'this site', 'ownpremises' ); ?>
 							<?php else : ?>
-								<strong><?php echo esc_html( $baukasten_cbe_host ); ?></strong>
+								<strong><?php echo esc_html( $ownpremises_cbe_host ); ?></strong>
 							<?php endif; ?>
 						</td>
 						<td>
 							<select
-								id="baukasten-cbe-handle-<?php echo esc_attr( $baukasten_cbe_handle ); ?>"
-								name="categories[<?php echo esc_attr( $baukasten_cbe_handle ); ?>]"
+								id="ownpremises-cbe-handle-<?php echo esc_attr( $ownpremises_cbe_handle ); ?>"
+								name="categories[<?php echo esc_attr( $ownpremises_cbe_handle ); ?>]"
 							>
 								<option value="">
 									<?php
 									printf(
 										/* translators: %s: category label. */
 										esc_html__( 'Default (%s)', 'ownpremises' ),
-										esc_html( $categories[ '' === $baukasten_cbe_host ? Categories::NECESSARY : Categories::external_default() ]['label'] )
+										esc_html( $categories[ '' === $ownpremises_cbe_host ? Categories::NECESSARY : Categories::external_default() ]['label'] )
 									);
 									?>
 								</option>
-								<?php foreach ( $categories as $baukasten_cbe_slug => $baukasten_cbe_category ) : ?>
-									<option value="<?php echo esc_attr( $baukasten_cbe_slug ); ?>" <?php selected( $baukasten_cbe_current, $baukasten_cbe_slug ); ?>>
-										<?php echo esc_html( $baukasten_cbe_category['label'] ); ?>
+								<?php foreach ( $categories as $ownpremises_cbe_slug => $ownpremises_cbe_category ) : ?>
+									<option value="<?php echo esc_attr( $ownpremises_cbe_slug ); ?>" <?php selected( $ownpremises_cbe_current, $ownpremises_cbe_slug ); ?>>
+										<?php echo esc_html( $ownpremises_cbe_category['label'] ); ?>
 									</option>
 								<?php endforeach; ?>
 							</select>
@@ -483,7 +483,7 @@ uksort(
 </div>
 
 	<?php if ( array() !== $report ) : ?>
-	<table class="widefat striped baukasten-consent-report">
+	<table class="widefat striped ownpremises-consent-report">
 		<caption class="screen-reader-text"><?php esc_html_e( 'Result of the last hardening run', 'ownpremises' ); ?></caption>
 		<thead>
 			<tr>
@@ -493,19 +493,19 @@ uksort(
 			</tr>
 		</thead>
 		<tbody>
-			<?php foreach ( $report as $baukasten_cbe_row ) : ?>
+			<?php foreach ( $report as $ownpremises_cbe_row ) : ?>
 				<tr>
-					<th scope="row"><?php echo esc_html( (string) $baukasten_cbe_row['label'] ); ?></th>
+					<th scope="row"><?php echo esc_html( (string) $ownpremises_cbe_row['label'] ); ?></th>
 					<td>
 						<?php
 						echo esc_html(
-							! empty( $baukasten_cbe_row['changed'] )
+							! empty( $ownpremises_cbe_row['changed'] )
 								? __( 'changed', 'ownpremises' )
 								: __( 'no change', 'ownpremises' )
 						);
 						?>
 					</td>
-					<td><?php echo esc_html( (string) $baukasten_cbe_row['detail'] ); ?></td>
+					<td><?php echo esc_html( (string) $ownpremises_cbe_row['detail'] ); ?></td>
 				</tr>
 			<?php endforeach; ?>
 		</tbody>
@@ -515,7 +515,7 @@ uksort(
 <form
 	method="post"
 	action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>"
-	data-baukasten-confirm="<?php echo esc_attr( __( 'This closes comments on every entry, asks search engines not to index the site and empties all connector credentials. Continue?', 'ownpremises' ) ); ?>"
+	data-ownpremises-confirm="<?php echo esc_attr( __( 'This closes comments on every entry, asks search engines not to index the site and empties all connector credentials. Continue?', 'ownpremises' ) ); ?>"
 >
 	<input type="hidden" name="action" value="<?php echo esc_attr( Settings_Tab::ACTION_HARDEN ); ?>" />
 	<?php wp_nonce_field( Settings_Tab::NONCE ); ?>

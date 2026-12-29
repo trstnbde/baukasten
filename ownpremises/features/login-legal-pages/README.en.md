@@ -4,7 +4,7 @@
 
 Privacy policy, terms and imprint under the login form; no WordPress header on the screen; a login address people can read.
 
-Part of [OwnPremises - Privacy and Business Tools](../../README.en.md), in `features/login-legal-pages/`. Until the merge it was the separate plugin `baukasten-login-legal-pages`; namespace, options and hooks are unchanged.
+Part of [OwnPremises - Privacy and Business Tools](../../README.en.md), in `features/login-legal-pages/`. Until the merge it was the separate plugin `ownpremises-login-legal-pages`; namespace, options and hooks are unchanged.
 
 ## What it does
 
@@ -28,17 +28,17 @@ A pleasant side effect: WordPress's own `wp_redirect_admin_locations()` sends `/
 
 | Part | Hook | Behaviour |
 |---|---|---|
-| Count | `wp_login_failed`, `application_password_failed_authentication` | transient `baukasten_login_rl_<hash>`, window from the latest failure |
+| Count | `wp_login_failed`, `application_password_failed_authentication` | transient `ownpremises_login_rl_<hash>`, window from the latest failure |
 | Lock | `authenticate` at priority 100 | `WP_Error` with status 429 while locked. 100 because `wp_authenticate_username_password()` on 20 ignores an earlier error and returns the user when the password matches |
 | Lock application passwords | `wp_authenticate_application_password_errors` | they are checked by calling the function directly, past `authenticate` |
 | Reset | `wp_login` | the failure counter of the address goes; the strike count stays |
 | Password resets | `lostpassword_post` | three per address and hour |
 
-Five failures within fifteen minutes lock the address for fifteen minutes; every further lockout within 24 hours doubles that, up to a day (`baukasten_login_lock_<hash>`, `baukasten_login_strikes_<hash>`). Threshold, window and first lockout are settings, in `baukasten_login_rate_limit`.
+Five failures within fifteen minutes lock the address for fifteen minutes; every further lockout within 24 hours doubles that, up to a day (`ownpremises_login_lock_<hash>`, `ownpremises_login_strikes_<hash>`). Threshold, window and first lockout are settings, in `ownpremises_login_rate_limit`.
 
 - Per address only, never per user name, or anybody could lock the administrator out by typing their name.
 - The message is the same whether the user name exists or not.
-- The address is `REMOTE_ADDR`. Behind a reverse proxy you control, `baukasten/login/client_ip` may return the forwarded one — never trust `X-Forwarded-For` from anybody. The tab warns when a request was forwarded and neither the web server nor the filter supplies the visitor's address. The limits of the consent endpoint, Two-Factor Approval, New Tab Page and Wishlist use the same address.
+- The address is `REMOTE_ADDR`. Behind a reverse proxy you control, `ownpremises/login/client_ip` may return the forwarded one — never trust `X-Forwarded-For` from anybody. The tab warns when a request was forwarded and neither the web server nor the filter supplies the visitor's address. The limits of the consent endpoint, Two-Factor Approval, New Tab Page and Wishlist use the same address.
 - The address is hashed with `wp_hash()` and only ever part of a transient name; expired transients are removed by core's daily cleanup.
 - No `sleep()`: it would tie up a PHP-FPM worker.
 - **Two Factor 0.16.0** fires `wp_login_failed` for a wrong second-factor code (`Two_Factor_Core::_login_form_validate_2fa()` and `_login_form_revalidate_2fa()`), so failed codes count towards the same limit — on top of Two Factor's own per-user delay.
@@ -55,9 +55,9 @@ The tab warns when a selected page is not reachable for logged-out visitors — 
 
 | Filter | Purpose |
 |---|---|
-| `baukasten/login_legal_pages/login_slug` | The path the login screen answers on |
-| `baukasten/login_legal_pages/links` | The assembled list of legal links |
-| `baukasten/login_legal_pages/terms_url` | The terms URL |
-| `baukasten/login_legal_pages/imprint_url` | The imprint URL |
-| `baukasten/login_legal_pages/page_is_public` | Whether a selected page is reachable anonymously |
-| `baukasten/login/client_ip` | The address the rate limit counts against |
+| `ownpremises/login_legal_pages/login_slug` | The path the login screen answers on |
+| `ownpremises/login_legal_pages/links` | The assembled list of legal links |
+| `ownpremises/login_legal_pages/terms_url` | The terms URL |
+| `ownpremises/login_legal_pages/imprint_url` | The imprint URL |
+| `ownpremises/login_legal_pages/page_is_public` | Whether a selected page is reachable anonymously |
+| `ownpremises/login/client_ip` | The address the rate limit counts against |

@@ -2,10 +2,10 @@
 /**
  * The host to page lookup.
  *
- * @package Baukasten\MultiDomain
+ * @package OwnPremises\MultiDomain
  */
 
-namespace Baukasten\MultiDomain;
+namespace OwnPremises\MultiDomain;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -27,12 +27,12 @@ final class Domain_Map {
 	/**
 	 * Option holding the map.
 	 */
-	const OPTION = 'baukasten_domain_map';
+	const OPTION = 'ownpremises_domain_map';
 
 	/**
 	 * Post meta holding a page's domain.
 	 */
-	const META_KEY = '_baukasten_domain';
+	const META_KEY = '_ownpremises_domain';
 
 	/**
 	 * Right to assign a domain.
@@ -67,7 +67,7 @@ final class Domain_Map {
 
 		// The consent endpoint of the core only accepts decisions sent from
 		// the site's own hosts; every mapped domain is one of them.
-		add_filter( 'baukasten/consent/allowed_hosts', array( __CLASS__, 'add_hosts' ) );
+		add_filter( 'ownpremises/consent/allowed_hosts', array( __CLASS__, 'add_hosts' ) );
 	}
 
 	/**

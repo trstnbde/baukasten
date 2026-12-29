@@ -2,10 +2,10 @@
 /**
  * The login screen's address.
  *
- * @package Baukasten\LoginLegalPages
+ * @package OwnPremises\LoginLegalPages
  */
 
-namespace Baukasten\LoginLegalPages;
+namespace OwnPremises\LoginLegalPages;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -32,7 +32,7 @@ final class Login_URL {
 	/**
 	 * Option holding the login slug. Empty: `wp-login.php` stays the address.
 	 */
-	const OPTION_SLUG = 'baukasten_login_slug';
+	const OPTION_SLUG = 'ownpremises_login_slug';
 
 	/**
 	 * Whether this request is the custom login URL.
@@ -72,7 +72,7 @@ final class Login_URL {
 		 *
 		 * @param string $slug Slug without slashes, empty when switched off.
 		 */
-		return sanitize_title( (string) apply_filters( 'baukasten/login_legal_pages/login_slug', $slug ) );
+		return sanitize_title( (string) apply_filters( 'ownpremises/login_legal_pages/login_slug', $slug ) );
 	}
 
 	/**

@@ -2,10 +2,10 @@
 /**
  * The consent log.
  *
- * @package Baukasten\ConsentBlockingEngine
+ * @package OwnPremises\ConsentBlockingEngine
  */
 
-namespace Baukasten\ConsentBlockingEngine;
+namespace OwnPremises\ConsentBlockingEngine;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -29,7 +29,7 @@ final class Consent_Log {
 	/**
 	 * Option holding the installed schema version.
 	 */
-	const OPTION_DB_VERSION = 'baukasten_consent_blocking_engine_db_version';
+	const OPTION_DB_VERSION = 'ownpremises_consent_blocking_engine_db_version';
 
 	/**
 	 * Current schema version.
@@ -39,7 +39,7 @@ final class Consent_Log {
 	/**
 	 * Daily cron hook that deletes rows past the retention period.
 	 */
-	const CRON_HOOK = 'baukasten/consent/purge_log';
+	const CRON_HOOK = 'ownpremises/consent/purge_log';
 
 	/**
 	 * Shortest retention period in months.
@@ -122,7 +122,7 @@ final class Consent_Log {
 	public static function table(): string {
 		global $wpdb;
 
-		return $wpdb->prefix . 'baukasten_consent_log';
+		return $wpdb->prefix . 'ownpremises_consent_log';
 	}
 
 	/**

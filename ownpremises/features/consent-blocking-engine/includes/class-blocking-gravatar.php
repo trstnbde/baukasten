@@ -2,10 +2,10 @@
 /**
  * Blocking for Gravatar.
  *
- * @package Baukasten\ConsentBlockingEngine
+ * @package OwnPremises\ConsentBlockingEngine
  */
 
-namespace Baukasten\ConsentBlockingEngine;
+namespace OwnPremises\ConsentBlockingEngine;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -76,7 +76,7 @@ final class Blocking_Gravatar {
 		return (string) preg_replace(
 			'/^<img\s/',
 			sprintf(
-				'<img %1$s="%2$s" data-baukasten-src="%3$s" ',
+				'<img %1$s="%2$s" data-ownpremises-src="%3$s" ',
 				esc_attr( Blocking_Scripts::ATTRIBUTE ),
 				esc_attr( (string) Settings::get( 'gravatar_category' ) ),
 				esc_url( $real )
@@ -131,7 +131,7 @@ final class Blocking_Gravatar {
 		 * @param string $url Absolute image URL.
 		 */
 		return (string) apply_filters(
-			'baukasten/consent/avatar_fallback',
+			'ownpremises/consent/avatar_fallback',
 			PLUGIN_URL . 'assets/img/avatar.svg'
 		);
 	}

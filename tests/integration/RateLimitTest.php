@@ -2,10 +2,10 @@
 /**
  * The sign-in rate limit (Recommendation 14).
  *
- * @package Baukasten\Tests
+ * @package OwnPremises\Tests
  */
 
-use Baukasten\LoginLegalPages\Rate_Limit;
+use OwnPremises\LoginLegalPages\Rate_Limit;
 
 /**
  * Failures lock the address out, even for the correct password.
@@ -124,17 +124,17 @@ class RateLimitTest extends WP_UnitTestCase {
 
 		$_SERVER['REMOTE_ADDR'] = '10.0.0.1';
 		unset( $_SERVER['HTTP_X_FORWARDED_FOR'] );
-		$this->assertFalse( \Baukasten\LoginLegalPages\Rate_Limit::shares_proxy_address() );
+		$this->assertFalse( \OwnPremises\LoginLegalPages\Rate_Limit::shares_proxy_address() );
 
 		$_SERVER['HTTP_X_FORWARDED_FOR'] = '203.0.113.7';
-		$this->assertTrue( \Baukasten\LoginLegalPages\Rate_Limit::shares_proxy_address() );
+		$this->assertTrue( \OwnPremises\LoginLegalPages\Rate_Limit::shares_proxy_address() );
 
 		$_SERVER['REMOTE_ADDR'] = '203.0.113.7';
-		$this->assertFalse( \Baukasten\LoginLegalPages\Rate_Limit::shares_proxy_address(), 'The web server has replaced it.' );
+		$this->assertFalse( \OwnPremises\LoginLegalPages\Rate_Limit::shares_proxy_address(), 'The web server has replaced it.' );
 
 		$_SERVER['REMOTE_ADDR'] = '10.0.0.1';
-		add_filter( 'baukasten/login/client_ip', static fn () => '203.0.113.7' );
-		$this->assertFalse( \Baukasten\LoginLegalPages\Rate_Limit::shares_proxy_address() );
+		add_filter( 'ownpremises/login/client_ip', static fn () => '203.0.113.7' );
+		$this->assertFalse( \OwnPremises\LoginLegalPages\Rate_Limit::shares_proxy_address() );
 
 		$_SERVER = $server;
 	}

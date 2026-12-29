@@ -2,11 +2,11 @@
 /**
  * Private content stays private through embed, oEmbed and REST (Recommendation 1).
  *
- * @package Baukasten\Tests
+ * @package OwnPremises\Tests
  */
 
-use Baukasten\ContentVisibility\Frontend_Guard;
-use Baukasten\ContentVisibility\Visibility;
+use OwnPremises\ContentVisibility\Frontend_Guard;
+use OwnPremises\ContentVisibility\Visibility;
 
 /**
  * Anonymous requests for a private post.
@@ -66,7 +66,7 @@ class ContentVisibilityTest extends WP_UnitTestCase {
 		Visibility::set( (int) get_option( 'page_for_posts' ), Visibility::VISIBILITY_PRIVATE );
 
 		// A 403 instead of the login redirect, which would end the test run.
-		add_filter( 'baukasten/content_visibility/login_redirect', '__return_empty_string' );
+		add_filter( 'ownpremises/content_visibility/login_redirect', '__return_empty_string' );
 
 		$this->go_to( get_permalink( (int) get_option( 'page_for_posts' ) ) );
 
@@ -116,9 +116,9 @@ class ContentVisibilityTest extends WP_UnitTestCase {
 		$hidden = self::factory()->post->create( array( 'post_date' => '2026-01-02 10:00:00', 'post_title' => 'Hidden title' ) );
 		$last   = self::factory()->post->create( array( 'post_date' => '2026-01-03 10:00:00' ) );
 
-		\Baukasten\ContentVisibility\Visibility::set( $first, 'public' );
-		\Baukasten\ContentVisibility\Visibility::set( $hidden, 'private' );
-		\Baukasten\ContentVisibility\Visibility::set( $last, 'public' );
+		\OwnPremises\ContentVisibility\Visibility::set( $first, 'public' );
+		\OwnPremises\ContentVisibility\Visibility::set( $hidden, 'private' );
+		\OwnPremises\ContentVisibility\Visibility::set( $last, 'public' );
 
 		$GLOBALS['post'] = get_post( $first );
 		$archive         = array( 'type' => 'postbypost', 'echo' => 0 );

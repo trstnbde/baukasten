@@ -18,29 +18,19 @@ Eight WordPress plugins and one block theme in one repository, each with its own
 | `ownpremises-2fa` | A second factor answered from the admin bar of another signed-in session. Also requires the Two Factor plugin. |
 | `ownpremises-form-privacy` | Contact Form 7 and Flamingo without the leaks. Also requires Contact Form 7. |
 | `ownpremises-new-tab` | A browser start page: one page, chosen on its own tab, served without the theme, with search, a favourites bar, a greeting that knows ten holidays and a background from the media library or, after consent, Unsplash. |
-| `baukasten-wishlist` | *To be split off.* Wishlists for an occasion: two post types (lists and wishes), a block and a shortcode that put a list in any page or post, sorting and filtering in the browser, and anonymous purchase reports through its own REST routes, undoable only from the reporting browser. |
-| `baukasten-artifact-editor` | *To be split off.* AI artifacts on random six-word addresses: two post types (artifacts and folders), a front-end editor with a file tree on a password-protected page and its own REST routes; HTML served as stored in a sandbox, Markdown rendered as a reading page in Noto Serif. |
-| `baukasten-tt5-fork` | The theme, "Baukasten Theme: TT5 Fork": a standalone fork of Twenty Twenty-Five 1.5 with the design systems Organic (default), Modernist and Nocturne as styles. Version 1.5, following the parent it was forked from. See [`theme/TT5-FORK.md`](theme/TT5-FORK.md). |
+| `ownpremises-tt5-fork` | The theme, "OwnPremises Theme: TT5 Fork": a standalone fork of Twenty Twenty-Five 1.5 with the design systems Organic (default), Modernist and Nocturne as styles. Version 1.5, following the parent it was forked from. See [`theme/TT5-FORK.md`](theme/TT5-FORK.md). |
 
 The addons are separate plugins because they are wanted in different combinations and update on different schedules. They live in one repository because they share conventions, tooling and a settings screen.
 
-**The core used to be four plugins.** Content Visibility, Login Legal Pages and the Consent Blocking Engine were addons until September 2026, when they were merged into the core — none of them could run without it, so they were one decision spread over four installs. Their code moved unchanged into `ownpremises/features/<slug>/` and kept its namespace (`Baukasten\ContentVisibility` and so on), options, tables, REST route, tab ids and hooks. Each has a `bootstrap.php` where its main file used to be, with `install()` instead of an activation hook; `Baukasten\Features` loads them and `Baukasten\Installer` installs them. All three are always on. Their developer notes are in `features/<slug>/README.md` (German) and `README.en.md` (English).
+**The core used to be four plugins.** Content Visibility, Login Legal Pages and the Consent Blocking Engine were addons until September 2026, when they were merged into the core — none of them could run without it, so they were one decision spread over four installs. Their code moved unchanged into `ownpremises/features/<slug>/` and kept its namespace (`OwnPremises\ContentVisibility` and so on), options, tables, REST route, tab ids and hooks. Each has a `bootstrap.php` where its main file used to be, with `install()` instead of an activation hook; `OwnPremises\Features` loads them and `OwnPremises\Installer` installs them. All three are always on. Their developer notes are in `features/<slug>/README.md` (German) and `README.en.md` (English).
 
-**The project used to be called Baukasten.** In December 2026 the WordPress.org review objected to the name, and the core and five addons became `ownpremises` and `ownpremises-<addon>`. What changed: display names, folders, main files, text domains, `Requires Plugins`, the settings page (`options-general.php?page=ownpremises`) and the WP-CLI command (`wp ownpremises …`; the old `wp baukasten …` still works). What stayed, because it is stored data or an interface other code relies on: the namespace `Baukasten\…`, options, tables, post meta, hooks (`baukasten/…`), the capability `manage_baukasten`, REST namespaces, CSS classes and element ids, asset handles and the uploads folder. New code keeps using those prefixes. The theme `baukasten-tt5-fork` was not renamed: WordPress ties templates and styles saved in the Site Editor to the theme's folder name.
+**The project used to be called Baukasten.** In December 2026 the WordPress.org review objected to the name, and the core and five addons became `ownpremises` and `ownpremises-<addon>`, keeping "baukasten" in their stored data and interfaces at first. Since 1.1.0 nothing carries the former name: namespace `OwnPremises\…`, options, tables, post types, post meta, hooks (`ownpremises/…`), the capability `manage_ownpremises`, REST namespaces, the consent cookie, CSS classes (`op-`, `opbc-`), asset handles, the uploads folder and the theme folder `ownpremises-tt5-fork`. `OwnPremises\Rename` (`includes/class-rename.php`) moves a site's data once, on `wp_loaded`, before anything installs under the new names; its lists are the only place where the former names still appear, together with the handover of old plugin folders in `Features::RENAMED`. New code uses `ownpremises` only.
 
 **There was an earlier architecture.** Before v1.0.0, Baukasten, as it was called then, was a container plugin: "modules" were ZIP archives uploaded through the dashboard into `wp-content/uploads/baukasten-modules/`, managed by a scanner, a registry, an uploader and a fatal error guard the plugin implemented itself. All of that is gone — WordPress already does it for real plugins, and does it better. If you meet the word "module" in an old note anywhere, it means "plugin", and the mechanism it describes no longer exists.
 
-### Marked for a repository of their own
+### Moved out
 
-`baukasten-wishlist` and `baukasten-artifact-editor` are neither privacy nor business tools and will move to a separate repository. Nothing has been split yet. They keep their slugs until the move, so that no site goes through two renames. In code they are marked with `'moving' => true` in `includes/class-catalog.php`: the overview shows them where they are installed and no longer suggests them elsewhere.
-
-What the split takes:
-
-- a decision whether they stay addons of the core or run alone. They use `Baukasten\Addons` and the helpers of `Baukasten\Admin` for their settings tab, and already work without the core except for that tab;
-- new names and slugs, and if the slugs change, the same handover as above. Post types, meta keys, options and REST namespaces should stay;
-- `git filter-repo --path baukasten-wishlist --path baukasten-artifact-editor` plus `tests/integration/WishlistTest.php`, `tests/integration/ArtifactEditorTest.php` and `bin/make-wordlist.php`, to take the history along;
-- their own copy of `bin/`, the workflows and the test bootstrap;
-- removing them here: the catalog rows, `Features::RENAMED`'s comment, `.wp-env.json`, `tests/bootstrap.php`, the workflows, the tables in the READMEs and in `docs/`.
+Wishlist and Artifact Editor were neither privacy nor business tools. Since 1.1.0 they are plugins of their own with their own repositories, split off with their history: [Wunschliste](https://github.com/trstnbde/wunschliste) and [wp-Artifact-Editor](https://github.com/trstnbde/wp-artifact-editor) (GitHub only). They move their own data from the former names; `OwnPremises\Rename` leaves those names alone (`Rename::SKIP`). The only link left is the filter `ownpremises/content_visibility/post_types`, which both use to keep their post types out of Content Visibility.
 
 ---
 
@@ -54,11 +44,11 @@ Two things make a plugin an OwnPremises addon.
 Requires Plugins: ownpremises
 ```
 
-**Register a tab** on `baukasten/register_addons`:
+**Register a tab** on `ownpremises/register_addons`:
 
 ```php
-add_action( 'baukasten/register_addons', static function (): void {
-	Baukasten\Addons::register( array(
+add_action( 'ownpremises/register_addons', static function (): void {
+	OwnPremises\Addons::register( array(
 		'id'          => 'my-addon',                    // tab slug
 		'title'       => __( 'My Addon', 'my-addon' ),  // tab label
 		'plugin_file' => MY_ADDON_FILE,                 // version and description on the overview
@@ -69,11 +59,11 @@ add_action( 'baukasten/register_addons', static function (): void {
 } );
 ```
 
-Tab positions in use, ordered by topic (privacy first, then access, then pages and tools): 10 Consent Blocking Engine, 20 Form Privacy, 30 Login Legal Pages, 40 Content Visibility (the first, third and fourth are built into the core), 50 Two-Factor Approval, 60 Multi-Domain, 70 Business Cards, 80 New Tab Page, 90 Wishlist, 100 Artifact Editor. A new addon starts at 110 unless it belongs to one of the groups. The positions are also written down in `ownpremises/includes/class-catalog.php`; `tests/integration/AdminTabsTest.php` fails when the two disagree.
+Tab positions in use, ordered by topic (privacy first, then access, then pages and tools): 10 Consent Blocking Engine, 20 Form Privacy, 30 Login Legal Pages, 40 Content Visibility (the first, third and fourth are built into the core), 50 Two-Factor Approval, 60 Multi-Domain, 70 Business Cards, 80 New Tab Page. A new addon starts at 90 unless it belongs to one of the groups. The positions are also written down in `ownpremises/includes/class-catalog.php`; `tests/integration/AdminTabsTest.php` fails when the two disagree.
 
 No header carries an `Update URI`: WordPress.org does not accept it, and `bin/build.php` refuses to build a plugin that has one.
 
-Nothing is inherited and nothing is implemented. Guard the call with `class_exists( 'Baukasten\Addons' )` and the addon still runs without the core — it just has nowhere to put its settings, which is what the "core plugin missing" notices in each addon are for.
+Nothing is inherited and nothing is implemented. Guard the call with `class_exists( 'OwnPremises\Addons' )` and the addon still runs without the core — it just has nowhere to put its settings, which is what the "core plugin missing" notices in each addon are for.
 
 The action fires **on `init` at priority 20**, not on `plugins_loaded`. That is deliberate: a tab title is a translated string, and translating before `init` trips the "translation loading was triggered too early" notice WordPress 6.7 added.
 
@@ -91,11 +81,11 @@ add_action( 'admin_post_my_addon_save', static function (): void {
 
 	// … sanitise and save …
 
-	Baukasten\Admin::redirect_to_tab( 'my-addon', 'success', __( 'Settings saved.', 'my-addon' ) );
+	OwnPremises\Admin::redirect_to_tab( 'my-addon', 'success', __( 'Settings saved.', 'my-addon' ) );
 } );
 ```
 
-`Baukasten\Admin` also gives you `page_url( $tab )` and `add_notice( $type, $message )`.
+`OwnPremises\Admin` also gives you `page_url( $tab )` and `add_notice( $type, $message )`.
 
 **Call `check_admin_referer()` in the handler itself**, not in a shared helper. PHPCS cannot see into a helper and will flag every `$_POST` read as unverified — and it is right to, because a reader cannot see it either.
 
@@ -109,11 +99,11 @@ add_action( 'admin_post_my_addon_save', static function (): void {
 | Main file | `<slug>/<slug>.php` — `bin/build.php` relies on this |
 | Class files | `includes/class-thing-name.php` for `Thing_Name`, WordPress style, not PSR-4 |
 | Views | `admin/views/*.php`, `require`d from a class, variables documented in the file docblock |
-| Namespace | `Baukasten\FeatureName` |
+| Namespace | `OwnPremises\FeatureName` |
 | Text domain | equal to the slug — translate.wordpress.org requires it. The built-in features use `ownpremises` |
-| Hook prefix | `baukasten/` with slashes (PHPCS is configured to allow it) |
-| Options | `baukasten_<feature>_<thing>` |
-| View variables | `$baukasten_<abbrev>_*`, because PHPCS's PrefixAllGlobals sniff treats a view's locals as globals |
+| Hook prefix | `ownpremises/` with slashes (PHPCS is configured to allow it) |
+| Options | `ownpremises_<feature>_<thing>` |
+| View variables | `$ownpremises_<abbrev>_*`, because PHPCS's PrefixAllGlobals sniff treats a view's locals as globals |
 | Autoloading | plain `require_once` at the top of the main file; Composer maps `includes/` as a classmap, and no `vendor/` ships |
 | Constants | `PLUGIN_DIR`, `PLUGIN_URL`, `PLUGIN_FILE`, `VERSION`, `TEXTDOMAIN` in the plugin's namespace |
 
@@ -165,7 +155,7 @@ python bin/po-merge.py <slug>/languages/<slug>.pot out.po <slug>/languages/<slug
 
 On the development machine the PHP CLI used for tooling (PHP 8.4 from winget, `php` on the path) loads **no extensions by default**, hence the `-d extension=…` above; WP-CLI additionally needs `-d extension_dir=<php>/ext -d extension=mbstring`, and `wp i18n make-pot` on the theme fetches `theme-i18n.json` from develop.svn.wordpress.org, so it needs `curl` and `openssl` and network access. It is only a CLI there, not a test server.
 
-The theme follows the theme convention, not the plugin one: its translations are `baukasten-tt5-fork/languages/de_DE.po` and `de_DE.mo` (`load_theme_textdomain()` looks for `<locale>.mo`), next to `baukasten-tt5-fork.pot`.
+The theme follows the theme convention, not the plugin one: its translations are `ownpremises-tt5-fork/languages/de_DE.po` and `de_DE.mo` (`load_theme_textdomain()` looks for `<locale>.mo`), next to `ownpremises-tt5-fork.pot`.
 
 ### Testing
 
@@ -208,11 +198,11 @@ Every one of these cost time. They are listed so they cost it once.
 
 **Translating before `init` trips a 6.7 notice.** Anything that produces a translated string — including a tab title — has to run on `init` or later.
 
-**An old addon and its merged feature cannot both load.** WordPress includes active plugins in the sorted order of their paths, and `-` sorts before `/`, so `baukasten-consent-blocking-engine/…` is included before `ownpremises/ownpremises.php`. If the old plugin is still active when the new core arrives, every class of the feature already exists. `Baukasten\Features::load()` skips a feature whose old `PLUGIN_FILE` constant is defined, deactivates the old plugin on the next admin request, and only then records the structure version.
+**An old addon and its merged feature cannot both load.** WordPress includes active plugins in the sorted order of their paths, and `-` sorts before `/`, so `baukasten-consent-blocking-engine/…` is included before `ownpremises/ownpremises.php`. If the old plugin is still active when the new core arrives, every class of the feature already exists. `OwnPremises\Features::load()` skips a feature whose old `PLUGIN_FILE` constant is defined, deactivates the old plugin on the next admin request, and only then records the structure version.
 
-**A renamed plugin and its predecessor cannot both load.** They share the namespace, so the second one would declare every function twice. The new main files return early when the old plugin's constant exists (`baukasten…` sorts before `ownpremises…`, so the old one always comes first), and they declare no functions themselves: PHP declares a file's top-level functions before running its first line, `return` or not. That is why each addon has an `includes/bootstrap.php`. `includes/handover.php` in the core, and then `Features::retire_legacy_plugins()`, deactivate the old plugins silently; `Features::refuse_uninstall()` stops an old `uninstall.php` from deleting data its successor uses. On multisite this does not cover the new plugin being network-active while a single site still has the old one: network plugins load first. Deactivate the old one on every site before.
+**A renamed plugin and its predecessor can both load for one request.** Since 1.1.0 the predecessors (`baukasten`, `baukasten-<addon>`, namespace `Baukasten\…`) and the current plugins no longer share a namespace, so nothing is declared twice. `Features::retire_legacy_plugins()` switches a predecessor off on the next admin request, and the main files still return early when their own constant exists, for a second copy in another folder.
 
-**A version number that does not change cannot trigger an upgrade.** The merge shipped as 1.0.0, like everything before it, so `Installer::maybe_upgrade()` never noticed it. `baukasten_structure` is a second version, for the shape of the plugin, checked on every `wp_loaded` — not `plugins_loaded`: Content Visibility's migration asks which post types exist, and before `init` there are none, so it would migrate nothing and cache an empty list of managed types.
+**A version number that does not change cannot trigger an upgrade.** The merge shipped as 1.0.0, like everything before it, so `Installer::maybe_upgrade()` never noticed it. `ownpremises_structure` is a second version, for the shape of the plugin, checked on every `wp_loaded` — not `plugins_loaded`: Content Visibility's migration asks which post types exist, and before `init` there are none, so it would migrate nothing and cache an empty list of managed types.
 
 **Contact Form 7 registers its handles on `wp_enqueue_scripts`.** A block theme renders the whole template — shortcodes included — before `wp_head`, so `wpcf7_shortcode_callback` fires before the handles exist and `wpcf7_enqueue_scripts()` from there is silently ignored. Take note in the callback and enqueue on `wp_enqueue_scripts` (Form Privacy's `Assets`).
 
@@ -268,14 +258,11 @@ Every one of these cost time. They are listed so they cost it once.
 
 ```
 ownpremises*/               the core and five addons
-baukasten-wishlist/         to be split off
-baukasten-artifact-editor/  to be split off
 ownpremises/features/       Content Visibility, Login Legal Pages, Consent Blocking Engine
-baukasten-tt5-fork/         the theme; styles/ holds Organic, Modernist, Nocturne and the Noto presets
+ownpremises-tt5-fork/       the theme; styles/ holds Organic, Modernist, Nocturne and the Noto presets
 bin/build.php               packaging, one plugin or theme, or --all
 bin/make-assets.php         directory icon and banner
 bin/po-merge.py             carries translations into a fresh .pot
-bin/make-wordlist.php       Artifact Editor's six-word slugs, from the EFF large wordlist
 tests/                      PHPUnit integration tests, run in wp-env
 docs/DEVELOPER-GUIDE.md     this file
 docs/RELEASING.md           tags and releases, and the one-shot slug step at a later first submission
@@ -292,7 +279,7 @@ Each plugin also carries its own `README.md` (German) and `README.en.md` (Englis
 
 ## 7. Releasing
 
-The addons are at 1.0.0, except Business Cards and New Tab Page at 1.0.1 (passwords) and Wishlist at 1.1.0; Artifact Editor is new at 1.0.0 and the core goes to 1.0.3 with it (it lists the addon), the theme is at 1.5. Released on GitHub; publishing to WordPress.org is on hold.
+All plugins and the theme are at 1.1.0, the version that removed the former name from stored data. Released on GitHub; the core is under review at WordPress.org.
 
 The procedure lives in [`RELEASING.md`](RELEASING.md). For the day the directory submission is
 taken up again it also holds the one irreversible step: **WordPress.org derives the directory slug

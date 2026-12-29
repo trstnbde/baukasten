@@ -2,10 +2,10 @@
 /**
  * The card route and its detached template.
  *
- * @package Baukasten\BusinessCards
+ * @package OwnPremises\BusinessCards
  */
 
-namespace Baukasten\BusinessCards;
+namespace OwnPremises\BusinessCards;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -29,17 +29,17 @@ final class Renderer {
 	/**
 	 * Handle prefix for this plugin's own front end assets.
 	 */
-	const HANDLE = 'baukasten-business-cards';
+	const HANDLE = 'ownpremises-business-cards';
 
 	/**
 	 * Handle of the skin stylesheet.
 	 */
-	const SKIN_HANDLE = 'baukasten-business-cards-skin';
+	const SKIN_HANDLE = 'ownpremises-business-cards-skin';
 
 	/**
 	 * Handle of the bundled QR encoder.
 	 */
-	const QR_HANDLE = 'baukasten-business-cards-qr';
+	const QR_HANDLE = 'ownpremises-business-cards-qr';
 
 	/**
 	 * Version of the bundled QR encoder.
@@ -246,7 +246,7 @@ final class Renderer {
 		 *
 		 * @param string $card_template Absolute path to the template.
 		 */
-		$card_template = (string) apply_filters( 'baukasten/business_cards/template', $card_template );
+		$card_template = (string) apply_filters( 'ownpremises/business_cards/template', $card_template );
 
 		if ( ! is_readable( $card_template ) ) {
 			return (string) $template;
@@ -357,10 +357,10 @@ final class Renderer {
 		}
 
 		$script = '(function(d){var r=d.documentElement,'
-			. 'p=r.getAttribute("data-bkbc-scheme")||"system",'
-			. 'f=r.getAttribute("data-bkbc-default")||"light",t="";'
+			. 'p=r.getAttribute("data-opbc-scheme")||"system",'
+			. 'f=r.getAttribute("data-opbc-default")||"light",t="";'
 			. 'if("light"===p||"dark"===p){t=p;}'
-			. 'else{try{t=window.localStorage.getItem("baukasten-card-theme")||"";}catch(e){}'
+			. 'else{try{t=window.localStorage.getItem("ownpremises-card-theme")||window.localStorage.getItem("baukasten-card-theme")||"";}catch(e){}'
 			. 'if("light"!==t&&"dark"!==t){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":f;}}'
 			. 'r.setAttribute("data-theme",t);}(document));';
 
@@ -522,6 +522,6 @@ final class Renderer {
 		 *
 		 * @param bool $discourage True to send `noindex` and skip the sitemap.
 		 */
-		return (bool) apply_filters( 'baukasten/business_cards/discourage_indexing', true );
+		return (bool) apply_filters( 'ownpremises/business_cards/discourage_indexing', true );
 	}
 }

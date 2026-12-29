@@ -2,10 +2,10 @@
 /**
  * Front end assets.
  *
- * @package Baukasten\ConsentBlockingEngine
+ * @package OwnPremises\ConsentBlockingEngine
  */
 
-namespace Baukasten\ConsentBlockingEngine;
+namespace OwnPremises\ConsentBlockingEngine;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -21,12 +21,12 @@ final class Frontend {
 	/**
 	 * Handle of the bootstrap script. Never blocked.
 	 */
-	const HANDLE = 'baukasten-consent-bootstrap';
+	const HANDLE = 'ownpremises-consent-bootstrap';
 
 	/**
 	 * Handle of the placeholder stylesheet.
 	 */
-	const STYLE_HANDLE = 'baukasten-consent-blocked';
+	const STYLE_HANDLE = 'ownpremises-consent-blocked';
 
 	/**
 	 * Whether the assets were enqueued on this request.
@@ -102,7 +102,7 @@ final class Frontend {
 
 		wp_localize_script(
 			self::HANDLE,
-			'baukastenConsent',
+			'ownpremisesConsent',
 			array(
 				'cookie'   => Consent_State::COOKIE,
 				'restUrl'  => esc_url_raw( rest_url( REST_Controller::NAMESPACE ) ),

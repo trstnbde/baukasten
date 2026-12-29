@@ -7,14 +7,14 @@
  * the server answers — so every part here only improves on what is there.
  *
  * No inline script is allowed by the page's policy; the configuration comes
- * from the JSON block `#bk-config`.
+ * from the JSON block `#op-config`.
  */
 ( function () {
 	'use strict';
 
 	var doc = document;
 	var root = doc.documentElement;
-	var configElement = doc.getElementById( 'bk-config' );
+	var configElement = doc.getElementById( 'op-config' );
 	var config = {};
 
 	try {
@@ -23,7 +23,7 @@
 		config = {};
 	}
 
-	root.classList.add( 'bk-js' );
+	root.classList.add( 'op-js' );
 
 	var i18n = config.i18n || {};
 	var reducedMotion = window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
@@ -34,7 +34,21 @@
 	var store = {
 		get: function ( key ) {
 			try {
-				return window.localStorage.getItem( key );
+				var value = window.localStorage.getItem( key );
+
+				// Until 1.0.x the keys started with "bk-" instead of "ownpremises-": take a value over once.
+				if ( null === value && 0 === key.indexOf( 'ownpremises-' ) ) {
+					var former = 'bk-' + key.slice( 'ownpremises-'.length );
+
+					value = window.localStorage.getItem( former );
+
+					if ( null !== value ) {
+						window.localStorage.setItem( key, value );
+						window.localStorage.removeItem( former );
+					}
+				}
+
+				return value;
 			} catch ( error ) {
 				return null;
 			}
@@ -87,13 +101,13 @@
 
 	( function greeting() {
 		var data = config.greeting || {};
-		var text = doc.querySelector( '.bk-greeting__text' );
+		var text = doc.querySelector( '.op-greeting__text' );
 
 		if ( ! text || data.holiday || ! data.pool || data.pool.length < 5 ) {
 			return;
 		}
 
-		var key = 'bk-new-tab-greetings';
+		var key = 'ownpremises-new-tab-greetings';
 		var recent = [];
 
 		try {
@@ -247,19 +261,19 @@
 	 * ------------------------------------------------------------------ */
 
 	( function search() {
-		var form = doc.querySelector( '.bk-search' );
-		var input = doc.getElementById( 'bk-q' );
+		var form = doc.querySelector( '.op-search' );
+		var input = doc.getElementById( 'op-q' );
 		var hiddenEngine = form ? form.querySelector( 'input[name="e"]' ) : null;
-		var button = doc.querySelector( '.bk-engine' );
-		var badge = button ? button.querySelector( '.bk-badge' ) : null;
-		var menu = doc.getElementById( 'bk-engines' );
-		var list = doc.getElementById( 'bk-suggestions' );
+		var button = doc.querySelector( '.op-engine' );
+		var badge = button ? button.querySelector( '.op-badge' ) : null;
+		var menu = doc.getElementById( 'op-engines' );
+		var list = doc.getElementById( 'op-suggestions' );
 
 		if ( ! form || ! input || ! engines.length ) {
 			return;
 		}
 
-		var engineKey = 'bk-new-tab-engine';
+		var engineKey = 'ownpremises-new-tab-engine';
 		var current = engineById( store.get( engineKey ) ) ? store.get( engineKey ) : ( config.defaultEngine || engines[ 0 ].id );
 		var temp = null; // engine chosen for this one search with an @ shortcut
 		var options = menu ? Array.prototype.slice.call( menu.querySelectorAll( '[role="option"]' ) ) : [];
@@ -280,7 +294,7 @@
 
 			if ( badge ) {
 				badge.textContent = engine.badge;
-				badge.className = 'bk-badge bk-badge--' + engine.id;
+				badge.className = 'op-badge op-badge--' + engine.id;
 			}
 
 			if ( button ) {
@@ -454,7 +468,7 @@
 			items.forEach( function ( item, index ) {
 				var li = doc.createElement( 'li' );
 
-				li.id = 'bk-suggestion-' + index;
+				li.id = 'op-suggestion-' + index;
 				li.setAttribute( 'role', 'option' );
 				li.setAttribute( 'aria-selected', 'false' );
 
@@ -644,7 +658,7 @@
 		} );
 
 		doc.addEventListener( 'pointerdown', function ( event ) {
-			if ( menu && ! menu.hidden && ! event.target.closest( '.bk-engine, #bk-engines' ) ) {
+			if ( menu && ! menu.hidden && ! event.target.closest( '.op-engine, #op-engines' ) ) {
 				closeMenu( false );
 			}
 		} );
@@ -667,31 +681,31 @@
 	 * ------------------------------------------------------------------ */
 
 	( function favourites() {
-		var bar = doc.querySelector( '.bk-bar' );
+		var bar = doc.querySelector( '.op-bar' );
 
 		if ( ! bar ) {
 			return;
 		}
 
-		var listElement = bar.querySelector( '.bk-bar__list' );
+		var listElement = bar.querySelector( '.op-bar__list' );
 		var items = Array.prototype.slice.call( listElement.children );
-		var more = bar.querySelector( '.bk-bar__more' );
-		var moreButton = bar.querySelector( '.bk-bar__more-button' );
-		var menu = bar.querySelector( '.bk-bar__menu' );
+		var more = bar.querySelector( '.op-bar__more' );
+		var moreButton = bar.querySelector( '.op-bar__more-button' );
+		var menu = bar.querySelector( '.op-bar__menu' );
 
 		// A group becomes one button; its links open in a popup of their own.
 		// The popup sits beside the list, not in it, because the list clips.
 		var groupMenu = doc.createElement( 'ul' );
 		var openButton = null;
 
-		groupMenu.className = 'bk-bar__menu bk-bar__group-menu';
+		groupMenu.className = 'op-bar__menu op-bar__group-menu';
 		groupMenu.setAttribute( 'role', 'menu' );
 		groupMenu.hidden = true;
 		bar.appendChild( groupMenu );
 
 		items.forEach( function ( item, index ) {
-			var name = item.querySelector( '.bk-bar__group-name' );
-			var links = item.querySelector( '.bk-bar__group-links' );
+			var name = item.querySelector( '.op-bar__group-name' );
+			var links = item.querySelector( '.op-bar__group-links' );
 
 			if ( ! name || ! links ) {
 				return;
@@ -701,7 +715,7 @@
 
 			item.setAttribute( 'data-group', name.textContent );
 			button.type = 'button';
-			button.className = 'bk-bar__link bk-bar__group-button';
+			button.className = 'op-bar__link op-bar__group-button';
 			button.setAttribute( 'aria-haspopup', 'true' );
 			button.setAttribute( 'aria-expanded', 'false' );
 			button.setAttribute( 'aria-label', format( i18n.group || '%s', [ name.textContent ] ) );
@@ -710,7 +724,7 @@
 			button.firstChild.textContent = name.textContent;
 
 			// The icon the server printed in front of the name moves into the button.
-			var icon = item.querySelector( '.bk-bar__group-icon' );
+			var icon = item.querySelector( '.op-bar__group-icon' );
 
 			if ( icon ) {
 				button.insertBefore( icon, button.firstChild );
@@ -727,8 +741,8 @@
 			closeMenu( false );
 			groupMenu.textContent = '';
 
-			Array.prototype.forEach.call( item.querySelectorAll( '.bk-bar__group-links > li' ), function ( original ) {
-				groupMenu.appendChild( original.classList.contains( 'bk-bar__sep' ) ? menuSeparator() : menuEntry( original.querySelector( 'a' ) ) );
+			Array.prototype.forEach.call( item.querySelectorAll( '.op-bar__group-links > li' ), function ( original ) {
+				groupMenu.appendChild( original.classList.contains( 'op-bar__sep' ) ? menuSeparator() : menuEntry( original.querySelector( 'a' ) ) );
 			} );
 
 			groupMenu.hidden = false;
@@ -812,26 +826,26 @@
 			menu.textContent = '';
 
 			// A line at the end of what is visible has nothing after it any more.
-			for ( var last = overflow.length ? items.indexOf( overflow[ 0 ] ) - 1 : -1; last >= 0 && items[ last ].classList.contains( 'bk-bar__sep' ); last-- ) {
+			for ( var last = overflow.length ? items.indexOf( overflow[ 0 ] ) - 1 : -1; last >= 0 && items[ last ].classList.contains( 'op-bar__sep' ); last-- ) {
 				items[ last ].hidden = true;
 			}
 
 			overflow.forEach( function ( item ) {
-				if ( item.classList.contains( 'bk-bar__sep' ) ) {
-					if ( menu.lastChild && ! menu.lastChild.classList.contains( 'bk-bar__menu-sep' ) ) {
+				if ( item.classList.contains( 'op-bar__sep' ) ) {
+					if ( menu.lastChild && ! menu.lastChild.classList.contains( 'op-bar__menu-sep' ) ) {
 						menu.appendChild( menuSeparator() );
 					}
 
 					return;
 				}
 
-				if ( item.classList.contains( 'bk-bar__group' ) ) {
+				if ( item.classList.contains( 'op-bar__group' ) ) {
 					var heading = doc.createElement( 'li' );
 
 					heading.setAttribute( 'role', 'presentation' );
-					var headingIcon = item.querySelector( '.bk-bar__group-icon' );
+					var headingIcon = item.querySelector( '.op-bar__group-icon' );
 
-					heading.className = 'bk-bar__menu-head';
+					heading.className = 'op-bar__menu-head';
 
 					if ( headingIcon ) {
 						heading.appendChild( headingIcon.cloneNode( true ) );
@@ -841,8 +855,8 @@
 					menu.appendChild( heading );
 				}
 
-				Array.prototype.forEach.call( item.querySelectorAll( '.bk-bar__group-links > li, :scope > a' ), function ( original ) {
-					if ( original.classList.contains( 'bk-bar__sep' ) ) {
+				Array.prototype.forEach.call( item.querySelectorAll( '.op-bar__group-links > li, :scope > a' ), function ( original ) {
+					if ( original.classList.contains( 'op-bar__sep' ) ) {
 						menu.appendChild( menuSeparator() );
 
 						return;
@@ -852,7 +866,7 @@
 				} );
 			} );
 
-			while ( menu.lastChild && menu.lastChild.classList.contains( 'bk-bar__menu-sep' ) ) {
+			while ( menu.lastChild && menu.lastChild.classList.contains( 'op-bar__menu-sep' ) ) {
 				menu.removeChild( menu.lastChild );
 			}
 		}
@@ -860,7 +874,7 @@
 		function menuSeparator() {
 			var line = doc.createElement( 'li' );
 
-			line.className = 'bk-bar__menu-sep';
+			line.className = 'op-bar__menu-sep';
 			line.setAttribute( 'role', 'separator' );
 
 			return line;
@@ -929,7 +943,7 @@
 		menuKeys( groupMenu, closeGroup );
 
 		listElement.addEventListener( 'click', function ( event ) {
-			var button = event.target.closest( '.bk-bar__group-button' );
+			var button = event.target.closest( '.op-bar__group-button' );
 
 			if ( ! button ) {
 				return;
@@ -944,7 +958,7 @@
 		} );
 
 		listElement.addEventListener( 'keydown', function ( event ) {
-			var button = event.target.closest( '.bk-bar__group-button' );
+			var button = event.target.closest( '.op-bar__group-button' );
 
 			if ( button && event.key === 'ArrowDown' ) {
 				event.preventDefault();
@@ -954,11 +968,11 @@
 		} );
 
 		doc.addEventListener( 'click', function ( event ) {
-			if ( ! event.target.closest( '.bk-bar__more' ) ) {
+			if ( ! event.target.closest( '.op-bar__more' ) ) {
 				closeMenu( false );
 			}
 
-			if ( ! event.target.closest( '.bk-bar__group-button, .bk-bar__group-menu' ) ) {
+			if ( ! event.target.closest( '.op-bar__group-button, .op-bar__group-menu' ) ) {
 				closeGroup( false );
 			}
 		} );
@@ -972,7 +986,7 @@
 			var links = items.filter( function ( item ) {
 				return ! item.hidden;
 			} ).map( function ( item ) {
-				return item.querySelector( '.bk-bar__group-button' ) || item.querySelector( 'a' );
+				return item.querySelector( '.op-bar__group-button' ) || item.querySelector( 'a' );
 			} ).filter( Boolean );
 
 			if ( ! more.hidden ) {
@@ -1011,9 +1025,9 @@
 
 	( function background() {
 		var settings = config.background || {};
-		var container = doc.querySelector( '.bk-bg' );
-		var image = container ? container.querySelector( '.bk-bg__img' ) : null;
-		var credit = doc.querySelector( '.bk-footer__credit' );
+		var container = doc.querySelector( '.op-bg' );
+		var image = container ? container.querySelector( '.op-bg__img' ) : null;
+		var credit = doc.querySelector( '.op-footer__credit' );
 				var items = null;
 		var current = settings.photo || null;
 		var position = -1;
@@ -1077,7 +1091,7 @@
 
 			var span = doc.createElement( 'span' );
 
-			span.className = 'bk-credit';
+			span.className = 'op-credit';
 
 			if ( settings.mode === 'unsplash' && item && item.name ) {
 				var person = doc.createElement( 'a' );
@@ -1109,7 +1123,7 @@
 		function show( item ) {
 			var next = doc.createElement( 'img' );
 
-			next.className = 'bk-bg__img';
+			next.className = 'op-bg__img';
 			next.alt = '';
 			next.decoding = 'async';
 
@@ -1131,7 +1145,7 @@
 			var previous = image;
 			var done = function () {
 				if ( item.color ) {
-					root.style.setProperty( '--bk-dominant', item.color );
+					root.style.setProperty( '--ownpremises-dominant', item.color );
 				}
 
 				next.classList.add( 'is-in' );

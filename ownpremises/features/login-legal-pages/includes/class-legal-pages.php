@@ -2,10 +2,10 @@
 /**
  * Option names and URL resolution for the three legal pages.
  *
- * @package Baukasten\LoginLegalPages
+ * @package OwnPremises\LoginLegalPages
  */
 
-namespace Baukasten\LoginLegalPages;
+namespace OwnPremises\LoginLegalPages;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -21,12 +21,12 @@ final class Legal_Pages {
 	/**
 	 * Option holding the terms page ID.
 	 */
-	const OPTION_TERMS = 'baukasten_page_for_terms';
+	const OPTION_TERMS = 'ownpremises_page_for_terms';
 
 	/**
 	 * Option holding the imprint page ID.
 	 */
-	const OPTION_IMPRINT = 'baukasten_page_for_imprint';
+	const OPTION_IMPRINT = 'ownpremises_page_for_imprint';
 
 	/**
 	 * Returns the configured page ID for a stored option.
@@ -79,7 +79,7 @@ final class Legal_Pages {
 		 * @param string $url Permalink, or an empty string.
 		 */
 		return (string) apply_filters(
-			'baukasten/login_legal_pages/terms_url',
+			'ownpremises/login_legal_pages/terms_url',
 			self::get_url( self::OPTION_TERMS )
 		);
 	}
@@ -98,7 +98,7 @@ final class Legal_Pages {
 		 * @param string $url Permalink, or an empty string.
 		 */
 		return (string) apply_filters(
-			'baukasten/login_legal_pages/imprint_url',
+			'ownpremises/login_legal_pages/imprint_url',
 			self::get_url( self::OPTION_IMPRINT )
 		);
 	}
@@ -173,6 +173,6 @@ final class Legal_Pages {
 		 *
 		 * @param array<int, array{url: string, label: string}> $links Usable links.
 		 */
-		return (array) apply_filters( 'baukasten/login_legal_pages/links', $links );
+		return (array) apply_filters( 'ownpremises/login_legal_pages/links', $links );
 	}
 }

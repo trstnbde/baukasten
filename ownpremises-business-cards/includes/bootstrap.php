@@ -6,10 +6,10 @@
  * it runs the first line: the main file could not stand back for the old
  * plugin if it declared them itself.
  *
- * @package Baukasten\BusinessCards
+ * @package OwnPremises\BusinessCards
  */
 
-namespace Baukasten\BusinessCards;
+namespace OwnPremises\BusinessCards;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -36,6 +36,7 @@ require_once __DIR__ . '/class-settings-tab.php';
  */
 function boot(): void {
 	add_action( 'init', __NAMESPACE__ . '\load_textdomain', 1 );
+	add_action( 'change_locale', __NAMESPACE__ . '\load_textdomain' );
 
 	Post_Type::register();
 	Slug::register();
@@ -52,15 +53,23 @@ function boot(): void {
 }
 
 /**
- * Loads the plugin translations.
+ * Loads a translation the package carries itself.
  *
- * On `init` rather than on `plugins_loaded`: since WordPress 6.7 loading a
- * text domain before `init` is flagged as doing it wrong.
+ * WordPress loads translations from translate.wordpress.org on its own, and
+ * the archive for the directory carries no .mo file, so this does nothing
+ * there. The archive from GitHub ships `languages/<text-domain>-<locale>.mo`,
+ * which WordPress would not find by itself.
  *
  * @return void
  */
 function load_textdomain(): void {
-	load_plugin_textdomain( TEXTDOMAIN, false, dirname( plugin_basename( PLUGIN_FILE ) ) . '/languages' );
+	$file = PLUGIN_DIR . 'languages/' . TEXTDOMAIN . '-' . determine_locale() . '.mo';
+
+	\unload_textdomain( TEXTDOMAIN, true );
+
+	if ( is_readable( $file ) ) {
+		\load_textdomain( TEXTDOMAIN, $file );
+	}
 }
 
 /**

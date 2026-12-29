@@ -2,10 +2,10 @@
 /**
  * Admin notices about the plugin's dependencies.
  *
- * @package Baukasten\TwoFactor
+ * @package OwnPremises\TwoFactor
  */
 
-namespace Baukasten\TwoFactor;
+namespace OwnPremises\TwoFactor;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -21,17 +21,17 @@ final class Notices {
 	/**
 	 * User meta recording that the allowlist notice was dismissed.
 	 */
-	const DISMISSED_META = 'baukasten_2fa_notice_dismissed';
+	const DISMISSED_META = 'ownpremises_2fa_notice_dismissed';
 
 	/**
 	 * `admin_post` action that dismisses the notice.
 	 */
-	const ACTION_DISMISS = 'baukasten_2fa_dismiss_notice';
+	const ACTION_DISMISS = 'ownpremises_2fa_dismiss_notice';
 
 	/**
 	 * Nonce action for the dismissal.
 	 */
-	const NONCE_DISMISS = 'baukasten_2fa_dismiss';
+	const NONCE_DISMISS = 'ownpremises_2fa_dismiss';
 
 	/**
 	 * Registers the notices.

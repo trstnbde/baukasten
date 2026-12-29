@@ -7,13 +7,13 @@
 ( function ( wp ) {
 	'use strict';
 
-	if ( ! wp || ! wp.data || ! wp.domReady || ! window.baukastenNewTabNotice ) {
+	if ( ! wp || ! wp.data || ! wp.domReady || ! window.ownpremisesNewTabNotice ) {
 		return;
 	}
 
 	wp.domReady( function () {
-		wp.data.dispatch( 'core/notices' ).createWarningNotice( window.baukastenNewTabNotice, {
-			id: 'baukasten-new-tab-page',
+		wp.data.dispatch( 'core/notices' ).createWarningNotice( window.ownpremisesNewTabNotice, {
+			id: 'ownpremises-new-tab-page',
 			isDismissible: false,
 		} );
 	} );

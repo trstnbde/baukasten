@@ -2,10 +2,10 @@
 /**
  * The page that is the new tab page.
  *
- * @package Baukasten\NewTab
+ * @package OwnPremises\NewTab
  */
 
-namespace Baukasten\NewTab;
+namespace OwnPremises\NewTab;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -21,7 +21,7 @@ final class Page_Setting {
 	/**
 	 * Handle of the block editor notice.
 	 */
-	const EDITOR_HANDLE = 'baukasten-new-tab-editor';
+	const EDITOR_HANDLE = 'ownpremises-new-tab-editor';
 
 	/**
 	 * Registers the hooks.
@@ -81,7 +81,7 @@ final class Page_Setting {
 		$states = (array) $states;
 
 		if ( $post instanceof \WP_Post && 'page' === $post->post_type && 0 < $post->ID && Settings::page_id() === (int) $post->ID ) {
-			$states['baukasten_new_tab'] = __( 'New tab page', 'ownpremises-new-tab' );
+			$states['ownpremises_new_tab'] = __( 'New tab page', 'ownpremises-new-tab' );
 		}
 
 		return $states;
@@ -142,7 +142,7 @@ final class Page_Setting {
 
 		wp_add_inline_script(
 			self::EDITOR_HANDLE,
-			'window.baukastenNewTabNotice = ' . wp_json_encode( self::notice_text( $post ), JSON_HEX_TAG | JSON_HEX_AMP ) . ';',
+			'window.ownpremisesNewTabNotice = ' . wp_json_encode( self::notice_text( $post ), JSON_HEX_TAG | JSON_HEX_AMP ) . ';',
 			'before'
 		);
 	}

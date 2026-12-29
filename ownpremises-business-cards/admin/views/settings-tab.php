@@ -2,7 +2,7 @@
 /**
  * Business Cards tab.
  *
- * @package Baukasten\BusinessCards
+ * @package OwnPremises\BusinessCards
  *
  * @var string                $base       The base segment cards are served from.
  * @var bool                  $pretty     Whether the site serves pretty permalinks.
@@ -14,12 +14,12 @@
  * @var array<string, string> $skins      Skin id to label.
  */
 
-namespace Baukasten\BusinessCards;
+namespace OwnPremises\BusinessCards;
 
 defined( 'ABSPATH' ) || exit;
 
 ?>
-<p class="baukasten-intro">
+<p class="ownpremises-intro">
 	<?php esc_html_e( 'A business card is a post. It has no content, only fields, and it is served on its own short URL with none of the theme attached.', 'ownpremises-business-cards' ); ?>
 </p>
 
@@ -41,7 +41,7 @@ defined( 'ABSPATH' ) || exit;
 					);
 					?>
 				<?php else : ?>
-					<code><?php echo esc_html( home_url( '/?baukasten_card=' ) ); ?></code>
+					<code><?php echo esc_html( home_url( '/?ownpremises_card=' ) ); ?></code>
 					<p class="description">
 						<?php
 						printf(
@@ -92,11 +92,11 @@ defined( 'ABSPATH' ) || exit;
 			<td>
 				<?php if ( $site_legal ) : ?>
 					<?php esc_html_e( 'Taken from Login Legal Pages in OwnPremises, so every card shows the same imprint, privacy policy and terms.', 'ownpremises-business-cards' ); ?>
-					<?php if ( class_exists( '\Baukasten\Admin' ) ) : ?>
+					<?php if ( class_exists( '\OwnPremises\Admin' ) ) : ?>
 						<?php
 						printf(
 							' <a href="%s">%s</a>',
-							esc_url( \Baukasten\Admin::page_url( 'login-legal-pages' ) ),
+							esc_url( \OwnPremises\Admin::page_url( 'login-legal-pages' ) ),
 							esc_html__( 'Change them', 'ownpremises-business-cards' )
 						);
 						?>
@@ -124,7 +124,7 @@ defined( 'ABSPATH' ) || exit;
 	<form
 		method="post"
 		action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>"
-		data-baukasten-confirm="<?php echo esc_attr( __( 'This replaces the form, its mail settings and its additional settings with the current template. Changes you made to the form by hand are lost. Continue?', 'ownpremises-business-cards' ) ); ?>"
+		data-ownpremises-confirm="<?php echo esc_attr( __( 'This replaces the form, its mail settings and its additional settings with the current template. Changes you made to the form by hand are lost. Continue?', 'ownpremises-business-cards' ) ); ?>"
 	>
 		<input type="hidden" name="action" value="<?php echo esc_attr( Settings_Tab::ACTION_REAPPLY_FORM ); ?>" />
 		<?php wp_nonce_field( Settings_Tab::NONCE ); ?>

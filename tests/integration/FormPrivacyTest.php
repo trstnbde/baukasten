@@ -2,13 +2,13 @@
 /**
  * Form Privacy: address book, metadata, retention, honeypot.
  *
- * @package Baukasten\Tests
+ * @package OwnPremises\Tests
  */
 
-use Baukasten\FormPrivacy\Honeypot;
-use Baukasten\FormPrivacy\Retention;
-use Baukasten\FormPrivacy\Settings;
-use Baukasten\FormPrivacy\Submissions;
+use OwnPremises\FormPrivacy\Honeypot;
+use OwnPremises\FormPrivacy\Retention;
+use OwnPremises\FormPrivacy\Settings;
+use OwnPremises\FormPrivacy\Submissions;
 
 /**
  * F3, F4, F5, F9.

@@ -2,10 +2,10 @@
 /**
  * Blocking for script modules.
  *
- * @package Baukasten\ConsentBlockingEngine
+ * @package OwnPremises\ConsentBlockingEngine
  */
 
-namespace Baukasten\ConsentBlockingEngine;
+namespace OwnPremises\ConsentBlockingEngine;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -65,7 +65,7 @@ final class Blocking_Script_Modules {
 
 		$attributes['type']                        = 'text/plain';
 		$attributes[ Blocking_Scripts::ATTRIBUTE ] = $category;
-		$attributes['data-baukasten-module']       = 'module';
+		$attributes['data-ownpremises-module']     = 'module';
 
 		return $attributes;
 	}

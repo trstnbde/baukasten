@@ -2,10 +2,10 @@
 /**
  * The OwnPremises tab.
  *
- * @package Baukasten\BusinessCards
+ * @package OwnPremises\BusinessCards
  */
 
-namespace Baukasten\BusinessCards;
+namespace OwnPremises\BusinessCards;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -32,17 +32,17 @@ final class Settings_Tab {
 	/**
 	 * `admin-post` action that creates the card contact form.
 	 */
-	const ACTION_CREATE_FORM = 'baukasten_business_cards_create_form';
+	const ACTION_CREATE_FORM = 'ownpremises_business_cards_create_form';
 
 	/**
 	 * `admin-post` action that writes the template over the existing form.
 	 */
-	const ACTION_REAPPLY_FORM = 'baukasten_business_cards_reapply_form';
+	const ACTION_REAPPLY_FORM = 'ownpremises_business_cards_reapply_form';
 
 	/**
 	 * Nonce action for the tab's own forms.
 	 */
-	const NONCE = 'baukasten_business_cards_tab';
+	const NONCE = 'ownpremises_business_cards_tab';
 
 	/**
 	 * Registers the hooks the tab needs.
@@ -58,13 +58,13 @@ final class Settings_Tab {
 			array( __CLASS__, 'plugin_action_links' )
 		);
 
-		if ( ! class_exists( '\Baukasten\Addons' ) ) {
+		if ( ! class_exists( '\OwnPremises\Addons' ) ) {
 			add_action( 'admin_notices', array( __CLASS__, 'render_missing_core_notice' ) );
 
 			return;
 		}
 
-		add_action( 'baukasten/register_addons', array( __CLASS__, 'register_addon' ) );
+		add_action( 'ownpremises/register_addons', array( __CLASS__, 'register_addon' ) );
 	}
 
 	/**
@@ -73,7 +73,7 @@ final class Settings_Tab {
 	 * @return void
 	 */
 	public static function register_addon(): void {
-		\Baukasten\Addons::register(
+		\OwnPremises\Addons::register(
 			array(
 				'id'          => self::TAB,
 				'title'       => __( 'Business Cards', 'ownpremises-business-cards' ),
@@ -213,8 +213,8 @@ final class Settings_Tab {
 	 * @return void
 	 */
 	private static function go_back( string $type, string $message ): void {
-		if ( class_exists( '\Baukasten\Admin' ) ) {
-			\Baukasten\Admin::redirect_to_tab( self::TAB, $type, $message );
+		if ( class_exists( '\OwnPremises\Admin' ) ) {
+			\OwnPremises\Admin::redirect_to_tab( self::TAB, $type, $message );
 		}
 
 		wp_safe_redirect( admin_url( 'edit.php?post_type=' . Post_Type::POST_TYPE ) );

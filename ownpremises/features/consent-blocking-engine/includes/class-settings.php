@@ -2,10 +2,10 @@
 /**
  * Stored settings.
  *
- * @package Baukasten\ConsentBlockingEngine
+ * @package OwnPremises\ConsentBlockingEngine
  */
 
-namespace Baukasten\ConsentBlockingEngine;
+namespace OwnPremises\ConsentBlockingEngine;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -17,7 +17,7 @@ final class Settings {
 	/**
 	 * Option holding the settings.
 	 */
-	const OPTION = 'baukasten_consent_settings';
+	const OPTION = 'ownpremises_consent_settings';
 
 	/**
 	 * Returns the default settings.

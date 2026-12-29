@@ -4,9 +4,9 @@
 
 Privacy and business tools for WordPress that run on your own server. The plugin **OwnPremises - Privacy and Business Tools** takes care of privacy; addons bring tools for working with the site, such as digital business cards or a domain of its own for a page. A block theme goes with them.
 
-Until December 2026 the project was called *Baukasten*. Namespaces, options, tables, hooks and REST routes are still called `baukasten`, so that existing sites keep their data; see [Moving from Baukasten](#moving-from-baukasten).
+Until December 2026 the project was called *Baukasten*. Since version 1.1.0 everything is called `ownpremises`, stored data included; an update moves it once, see [Moving from older versions](#moving-from-older-versions).
 
-Eight plugins and one theme live in this repository, each with its own release. They are developed together because they share conventions, tooling and a settings screen.
+Six plugins and one theme live in this repository, each with its own release. They are developed together because they share conventions, tooling and a settings screen.
 
 | Directory | Plugin | Tab | What it does |
 |---|---|---|---|
@@ -17,34 +17,31 @@ Eight plugins and one theme live in this repository, each with its own release. 
 | [`ownpremises-form-privacy`](ownpremises-form-privacy) | OwnPremises Addon: Form Privacy | 20 | Contact Form 7 and Flamingo without the leaks: assets only where a form is, no IP address, no address book, a retention period, an exporter, and spam protection without a third party. |
 | [`ownpremises-new-tab`](ownpremises-new-tab) | OwnPremises Addon: New Tab Page | 80 | Turns one page into a browser start page: search with a choice of engines, favourites in groups, a greeting that knows the holidays, and a background from the media library or Unsplash. Chosen on its own tab in *Settings → OwnPremises*. |
 
-### Marked for a repository of their own
+### Moved out
 
-Wishlist and Artifact Editor are neither privacy nor business tools and will move to a repository of their own. Until then they stay here, need the core `ownpremises`, and keep their `baukasten-*` slugs so that they are not renamed twice. [`DEVELOPER-GUIDE.md`](docs/DEVELOPER-GUIDE.md#marked-for-a-repository-of-their-own) lists what the split takes.
+Two former addons are plugins of their own since 1.1.0, each in its own repository, because they are neither privacy nor business tools:
 
-| Directory | Plugin | Tab | What it does |
-|---|---|---|---|
-| [`baukasten-wishlist`](baukasten-wishlist) | Baukasten Addon: Wishlist | 90 | Wishlists for birthdays and other occasions: wishes with image, quantity, price, priority and shop link, shown by a block or shortcode in any page or post, where guests sort, filter and mark anonymously what they bought. |
-| [`baukasten-artifact-editor`](baukasten-artifact-editor) | Baukasten Addon: Artifact Editor | 100 | Publishes AI artifacts as HTML or Markdown, each on an address of six random words: HTML as it is, without the theme and in a sandbox, Markdown as a reading page in Noto Serif. Written in a front-end editor with a file tree, on a page that a password protects. |
-
+- [Wunschliste – Wishlists for Occasions](https://github.com/trstnbde/wunschliste), formerly "Wishlist"
+- [wp-Artifact-Editor](https://github.com/trstnbde/wp-artifact-editor), formerly "Artifact Editor", GitHub only
 ### Theme
 
 | Directory | Theme | Version | What it does |
 |---|---|---|---|
-| [`baukasten-tt5-fork`](baukasten-tt5-fork) | Baukasten Theme: TT5 Fork | 1.0.0 | A standalone fork of Twenty Twenty-Five 1.5 with three design systems as styles: **Organic** (the default), **Modernist** and **Nocturne**, plus **Noto Sans** and **Noto Serif** as font presets. All fonts are bundled, so the theme sends no requests to third parties. Details in [`docs/theme/TT5-FORK.md`](docs/theme/TT5-FORK.md). |
+| [`ownpremises-tt5-fork`](ownpremises-tt5-fork) | OwnPremises Theme: TT5 Fork | 1.1.0 | A standalone fork of Twenty Twenty-Five 1.5 with three design systems as styles: **Organic** (the default), **Modernist** and **Nocturne**, plus **Noto Sans** and **Noto Serif** as font presets. All fonts are bundled, so the theme sends no requests to third parties. Details in [`docs/theme/TT5-FORK.md`](docs/theme/TT5-FORK.md). |
 
 Everything is written in English and ships with a complete German translation (`de_DE`).
 
 ## Why it is split the way it is
 
-The core was four plugins until the three that could not run on their own were merged into it: whoever wants one wants all of it. They keep their own directories under `ownpremises/features/`, their namespaces, options and hooks.
+The core was four plugins until the three that could not run on their own were merged into it: whoever wants one wants all of it. They keep their own directories under `ownpremises/features/`.
 
 The addons stay separate because they are wanted in different combinations, depend on other plugins (Contact Form 7, Two Factor), and update on their own schedule. What that normally costs is a scattering of settings pages, so the core collects them: an addon registers a tab and the core renders it.
 
 The theme is independent of the plugins: it works without them, and they work with any theme. It was a child theme of Twenty Twenty-Five first; as a fork it needs no parent and carries the three design systems side by side, chosen under *Appearance → Editor → Styles*.
 
-The core was submitted to WordPress.org on 20 December 2026 and is being revised after the first review of 25 December; the addons follow one after another, because the directory reviews one plugin per author at a time (Wishlist and Artifact Editor are not part of that). Until then install everything from the [releases](https://github.com/trstnbde/ownpremises/releases); the plugins carry no `Update URI` and fetch no updates from anywhere: a new zip is simply installed over the old one.
+The core was submitted to WordPress.org on 20 December 2026 and is being revised after the first review of 25 December; the addons follow one after another, because the directory reviews one plugin per author at a time. Until then install everything from the [releases](https://github.com/trstnbde/ownpremises/releases); the plugins carry no `Update URI` and fetch no updates from anywhere: a new zip is simply installed over the old one.
 
-An addon is an ordinary plugin. It declares `Requires Plugins: ownpremises` and calls `Baukasten\Addons::register()` on the `baukasten/register_addons` action. Nothing is inherited, nothing is implemented, and an addon that guards the call with `class_exists()` keeps working without the core.
+An addon is an ordinary plugin. It declares `Requires Plugins: ownpremises` and calls `OwnPremises\Addons::register()` on the `ownpremises/register_addons` action. Nothing is inherited, nothing is implemented, and an addon that guards the call with `class_exists()` keeps working without the core.
 
 An addon may name other plugins in that header too, and hook into them independently: Business Cards requires Contact Form 7, Two-Factor Approval requires the Two Factor plugin. The OwnPremises tab and the foreign integration stay separate.
 
@@ -56,25 +53,26 @@ One tag, one ZIP, one GitHub release per plugin or theme:
 
 | Tag | ZIP |
 |---|---|
-| `ownpremises-1.0.0` | `ownpremises-1.0.0.zip` |
-| `ownpremises-multi-domain-1.0.0` | `ownpremises-multi-domain-1.0.0.zip` |
-| `ownpremises-business-cards-1.0.0` | `ownpremises-business-cards-1.0.0.zip` |
-| `ownpremises-2fa-1.0.0` | `ownpremises-2fa-1.0.0.zip` |
-| `ownpremises-form-privacy-1.0.0` | `ownpremises-form-privacy-1.0.0.zip` |
-| `ownpremises-new-tab-1.0.0` | `ownpremises-new-tab-1.0.0.zip` |
-| `baukasten-wishlist-1.0.1` | `baukasten-wishlist-1.0.1.zip` |
-| `baukasten-artifact-editor-1.0.1` | `baukasten-artifact-editor-1.0.1.zip` |
-| `baukasten-tt5-fork-1.0.0` | `baukasten-tt5-fork-1.0.0.zip` |
+| `ownpremises-1.1.0` | `ownpremises-1.1.0.zip` |
+| `ownpremises-multi-domain-1.1.0` | `ownpremises-multi-domain-1.1.0.zip` |
+| `ownpremises-business-cards-1.1.0` | `ownpremises-business-cards-1.1.0.zip` |
+| `ownpremises-2fa-1.1.0` | `ownpremises-2fa-1.1.0.zip` |
+| `ownpremises-form-privacy-1.1.0` | `ownpremises-form-privacy-1.1.0.zip` |
+| `ownpremises-new-tab-1.1.0` | `ownpremises-new-tab-1.1.0.zip` |
+| `ownpremises-tt5-fork-1.1.0` | `ownpremises-tt5-fork-1.1.0.zip` |
+
+Older releases (up to 1.0.x) still carry the former names `baukasten-*`.
 
 Plugins: *Plugins → Add New → Upload Plugin*. Theme: *Appearance → Themes → Add New → Upload Theme*.
 
-### Moving from Baukasten
+### Moving from older versions
 
 1. Back up the database and `wp-content`.
-2. Upload and activate `ownpremises-<version>.zip` while the old plugin is still active. The next admin page switches "Baukasten - Privacy Toolkit" off; settings, visibility and the consent log stay.
-3. Do the same with each addon. Then install Wishlist and Artifact Editor 1.0.1 or later over the old version.
-4. Remove the old `baukasten*` folders of the replaced plugins by FTP or SSH. **Do not delete them on the Plugins screen** while OwnPremises is not active: the old plugin's uninstall routine deletes the same data. When OwnPremises is active, it prevents that.
-
+2. Install the core `ownpremises-1.1.0.zip` over the existing version. On the next request it moves all data the family stored to the new names, once: settings, tables, visibility, business cards, scheduled tasks, the capability, the cookie and the theme's data. A plugin still active under a former name (`baukasten`, `baukasten-<addon>`) is switched off.
+3. Install the addons over their versions in the same way.
+4. Install the theme `ownpremises-tt5-fork-1.1.0.zip`. With the core active and the former theme `baukasten-tt5-fork` active, the site switches over on its own; customizations and Site Editor changes come along.
+5. Install Wunschliste and wp-Artifact-Editor from their own repositories; they move their data themselves.
+6. Remove old folders (`baukasten*`) by FTP or SSH, **not through the Plugins screen**: an old plugin's uninstall routine would delete data. The core prevents that while it is active.
 ## Development
 
 Each plugin has its own `composer.json` and `phpcs.xml.dist`:
@@ -89,7 +87,7 @@ From the repository root:
 
 ```bash
 php -d extension=zip bin/build.php --all                 # build/<slug>-<version>.zip for each plugin and the theme
-php -d extension=zip bin/build.php baukasten-tt5-fork    # just one
+php -d extension=zip bin/build.php ownpremises-tt5-fork    # just one
 php -d extension=gd  bin/make-assets.php ownpremises     # directory icon and banner
 ```
 

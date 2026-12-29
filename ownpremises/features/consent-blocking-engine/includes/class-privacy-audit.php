@@ -2,10 +2,10 @@
 /**
  * Privacy measures that are not consent gated.
  *
- * @package Baukasten\ConsentBlockingEngine
+ * @package OwnPremises\ConsentBlockingEngine
  */
 
-namespace Baukasten\ConsentBlockingEngine;
+namespace OwnPremises\ConsentBlockingEngine;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -227,7 +227,7 @@ final class Privacy_Audit {
 	 * @return void
 	 */
 	public static function render_insecure_url_notice(): void {
-		if ( ! current_user_can( 'manage_options' ) || ! \Baukasten\Admin::is_plugin_screen() ) {
+		if ( ! current_user_can( 'manage_options' ) || ! \OwnPremises\Admin::is_plugin_screen() ) {
 			return;
 		}
 

@@ -2,10 +2,10 @@
 /**
  * WP-CLI commands.
  *
- * @package Baukasten\ConsentBlockingEngine
+ * @package OwnPremises\ConsentBlockingEngine
  */
 
-namespace Baukasten\ConsentBlockingEngine;
+namespace OwnPremises\ConsentBlockingEngine;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -28,9 +28,6 @@ final class CLI {
 		}
 
 		\WP_CLI::add_command( 'ownpremises harden', array( __CLASS__, 'harden' ) );
-
-		// The name before the plugin was renamed, for existing scripts.
-		\WP_CLI::add_command( 'baukasten harden', array( __CLASS__, 'harden' ) );
 	}
 
 	/**

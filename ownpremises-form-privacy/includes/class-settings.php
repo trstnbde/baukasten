@@ -2,10 +2,10 @@
 /**
  * Stored settings.
  *
- * @package Baukasten\FormPrivacy
+ * @package OwnPremises\FormPrivacy
  */
 
-namespace Baukasten\FormPrivacy;
+namespace OwnPremises\FormPrivacy;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -17,7 +17,7 @@ final class Settings {
 	/**
 	 * Option holding the settings.
 	 */
-	const OPTION = 'baukasten_form_privacy_settings';
+	const OPTION = 'ownpremises_form_privacy_settings';
 
 	/**
 	 * Meta keys Contact Form 7 hands Flamingo with every submission.

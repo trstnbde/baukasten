@@ -7,13 +7,13 @@
  * stops again the moment the challenge is answered or runs out — so the
  * few-seconds polling exists only while somebody is actually waiting on it.
  *
- * @package Baukasten\TwoFactor
+ * @package OwnPremises\TwoFactor
  */
 
 ( function () {
 	'use strict';
 
-	var config = window.baukasten2faBar;
+	var config = window.ownpremises2faBar;
 
 	if ( ! config || ! config.pending || ! window.jQuery || ! window.wp || ! window.wp.heartbeat ) {
 		return;
@@ -21,29 +21,29 @@
 
 	var $ = window.jQuery;
 
-	var node = document.getElementById( 'wp-admin-bar-baukasten-2fa' );
+	var node = document.getElementById( 'wp-admin-bar-ownpremises-2fa' );
 
 	if ( ! node ) {
 		return;
 	}
 
-	var contextEl = node.querySelector( '[data-baukasten-2fa="context"]' );
-	var resultEl = node.querySelector( '[data-baukasten-2fa="result"]' );
-	var buttons = node.querySelector( '.baukasten-2fa-buttons' );
-	var approveEl = node.querySelector( '[data-baukasten-2fa="approve"]' );
-	var denyEl = node.querySelector( '[data-baukasten-2fa="deny"]' );
+	var contextEl = node.querySelector( '[data-ownpremises-2fa="context"]' );
+	var resultEl = node.querySelector( '[data-ownpremises-2fa="result"]' );
+	var buttons = node.querySelector( '.ownpremises-2fa-buttons' );
+	var approveEl = node.querySelector( '[data-ownpremises-2fa="approve"]' );
+	var denyEl = node.querySelector( '[data-ownpremises-2fa="deny"]' );
 
 	var timer = null;
 	var handle = '';
 	var busy = false;
 
 	function show() {
-		node.classList.add( 'baukasten-2fa-visible' );
+		node.classList.add( 'ownpremises-2fa-visible' );
 		node.setAttribute( 'aria-hidden', 'false' );
 	}
 
 	function hide() {
-		node.classList.remove( 'baukasten-2fa-visible' );
+		node.classList.remove( 'ownpremises-2fa-visible' );
 		node.setAttribute( 'aria-hidden', 'true' );
 		handle = '';
 	}
@@ -166,7 +166,7 @@
 			busy = false;
 
 			if ( ! result.ok ) {
-				if ( 'baukasten_2fa_stale' === result.body.code ) {
+				if ( 'ownpremises_2fa_stale' === result.body.code ) {
 					settle( config.i18n.stale );
 					return;
 				}
@@ -208,7 +208,7 @@
 	// Ask to be told about challenges. Without this field the server does not
 	// run the query at all.
 	$( document ).on( 'heartbeat-send', function ( event, data ) {
-		data.baukasten_2fa = 1;
+		data.ownpremises_2fa = 1;
 	} );
 
 	// Heartbeat alone is not enough to notice a request in time. It ticks once
@@ -234,15 +234,15 @@
 	} );
 
 	$( document ).on( 'heartbeat-tick', function ( event, data ) {
-		if ( ! data.baukasten_2fa ) {
+		if ( ! data.ownpremises_2fa ) {
 			return;
 		}
 
-		if ( data.baukasten_2fa.nonce ) {
-			config.nonce = data.baukasten_2fa.nonce;
+		if ( data.ownpremises_2fa.nonce ) {
+			config.nonce = data.ownpremises_2fa.nonce;
 		}
 
-		if ( data.baukasten_2fa.pending ) {
+		if ( data.ownpremises_2fa.pending ) {
 			if ( null === timer && ! busy ) {
 				poll();
 			}

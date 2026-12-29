@@ -27,12 +27,12 @@ Flamingo wird behalten und eingehegt, nicht ersetzt. Contact Form 7 schreibt sel
 | F2 Keine IP-Adresse | `Remote_Ip` | `wpcf7_remote_ip_addr` → `''` |
 | F3 Kein Adressbuch | `Address_Book` | `flamingo_add_contact` leert die Adresse; `flamingo_map_meta_cap` bildet `flamingo_edit_contact(s)` auf `do_not_allow` ab |
 | F4 Weniger Metadaten | `Submissions` | `wpcf7_flamingo_inbound_message_parameters` bei 20; `wpcf7_flamingo_submit_if` |
-| F5 Aufbewahrungsfrist | `Retention` | täglich `baukasten/form_privacy/purge` |
+| F5 Aufbewahrungsfrist | `Retention` | täglich `ownpremises/form_privacy/purge` |
 | F6 Aufräumen | `Cleanup`, `CLI` | Schaltfläche im Tab, `wp ownpremises form-privacy clean` |
 | F7 Exporter | `Exporter` | `wp_privacy_personal_data_exporters` |
 | F8 Text für die Datenschutzerklärung | `Policy_Text` | `wp_add_privacy_policy_content()` an `admin_init` |
 | F9 Honeypot und Ausfüllzeit | `Honeypot` | `wpcf7_form_elements`, `wpcf7_form_hidden_fields`, `wpcf7_spam` bei 8 |
-| F10 Einstellungen | `Settings_Tab` | `baukasten/register_addons` |
+| F10 Einstellungen | `Settings_Tab` | `ownpremises/register_addons` |
 
 Filter werden bedingungslos registriert; nur Aufrufe in Flamingo sind mit `class_exists()` abgesichert.
 
@@ -42,7 +42,7 @@ Contact Form 7 registriert seine Handles an `wp_enqueue_scripts` (Priorität 10)
 
 Auf einer Seite ohne Formular werden `cloudflare-turnstile`, `google-recaptcha` und `wpcf7-recaptcha` ausgereiht. `wpcf7_load_js` deckt diese nicht ab.
 
-`Assets::manages_cf7_assets()` ist die Schnittstelle für Business Cards, das das Ausreihen dann diesem Plugin überlässt, und `baukasten/form_privacy/page_has_form` lässt ein Plugin, das ein Formular aus einem eigenen Template druckt – wieder Business Cards –, das mitteilen.
+`Assets::manages_cf7_assets()` ist die Schnittstelle für Business Cards, das das Ausreihen dann diesem Plugin überlässt, und `ownpremises/form_privacy/page_has_form` lässt ein Plugin, das ein Formular aus einem eigenen Template druckt – wieder Business Cards –, das mitteilen.
 
 ### F3: das Menü
 
@@ -58,11 +58,11 @@ Die speziellen Mail-Tags von Contact Form 7, ohne Unterstrich: `serial_number`, 
 
 ### F9: die Prüfungen
 
-`_bk_hp` ist ein echtes Textfeld, per CSS außerhalb des Bildschirms, `tabindex="-1"`, `autocomplete="off"`, `aria-hidden` am Umschlag, beschriftet mit „Leave this field empty“. `_bk_ts` ist `{time}.{wp_hash( time . '|' . form_id )}`, ohne Höchstalter, damit zwischengespeicherte Seiten und offen gelassene Tabs weiter funktionieren. `wpcf7_spam` bei 8 – vor den eigenen Prüfungen von Contact Form 7 bei 9 und 10 – protokolliert `honeypot`, `timestamp missing`, `timestamp invalid` oder `too fast` über `add_spam_log()`. Contact Form 7 lässt Felder, die mit einem Unterstrich beginnen, aus den gesendeten Daten heraus, sodass keines der beiden Felder in einer Mail oder in Flamingo erscheint.
+`_op_hp` ist ein echtes Textfeld, per CSS außerhalb des Bildschirms, `tabindex="-1"`, `autocomplete="off"`, `aria-hidden` am Umschlag, beschriftet mit „Leave this field empty“. `_op_ts` ist `{time}.{wp_hash( time . '|' . form_id )}`, ohne Höchstalter, damit zwischengespeicherte Seiten und offen gelassene Tabs weiter funktionieren. `wpcf7_spam` bei 8 – vor den eigenen Prüfungen von Contact Form 7 bei 9 und 10 – protokolliert `honeypot`, `timestamp missing`, `timestamp invalid` oder `too fast` über `add_spam_log()`. Contact Form 7 lässt Felder, die mit einem Unterstrich beginnen, aus den gesendeten Daten heraus, sodass keines der beiden Felder in einer Mail oder in Flamingo erscheint.
 
 ## Einstellungen
 
-Option `baukasten_form_privacy_settings`:
+Option `ownpremises_form_privacy_settings`:
 
 | Schlüssel | Typ | Standard |
 |---|---|---|

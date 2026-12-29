@@ -2,10 +2,10 @@
 /**
  * The base field on Settings, Permalinks.
  *
- * @package Baukasten\BusinessCards
+ * @package OwnPremises\BusinessCards
  */
 
-namespace Baukasten\BusinessCards;
+namespace OwnPremises\BusinessCards;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -34,7 +34,7 @@ final class Permalink_Field {
 	/**
 	 * Name of the input, and the id of the settings field.
 	 */
-	const FIELD = 'baukasten_business_cards_base';
+	const FIELD = 'ownpremises_business_cards_base';
 
 	/**
 	 * Registers the hooks the field needs.
@@ -85,7 +85,7 @@ final class Permalink_Field {
 		if ( ! $pretty ) {
 			printf(
 				'<p class="description">%s</p>',
-				esc_html__( 'With plain permalinks a card has no base. Cards stay reachable at ?baukasten_card=… until a permalink structure is chosen above.', 'ownpremises-business-cards' )
+				esc_html__( 'With plain permalinks a card has no base. Cards stay reachable at ?ownpremises_card=… until a permalink structure is chosen above.', 'ownpremises-business-cards' )
 			);
 
 			return;
@@ -126,7 +126,7 @@ final class Permalink_Field {
 		if ( '' === $base ) {
 			add_settings_error(
 				'general',
-				'baukasten_business_cards_base',
+				'ownpremises_business_cards_base',
 				__( 'That business card base is reserved or already in use. The previous one was kept.', 'ownpremises-business-cards' ),
 				'error'
 			);

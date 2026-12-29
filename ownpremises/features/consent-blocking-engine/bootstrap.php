@@ -3,32 +3,32 @@
  * Consent Blocking Engine, built into OwnPremises - Privacy and Business Tools.
  *
  * Loaded by `ownpremises/ownpremises.php`. Up to the merge this was the separate
- * plugin `baukasten-consent-blocking-engine`; its namespace, options, table,
+ * plugin `ownpremises-consent-blocking-engine`; its namespace, options, table,
  * REST route and hooks are unchanged, so existing data carries straight over.
  *
- * @package Baukasten\ConsentBlockingEngine
+ * @package OwnPremises\ConsentBlockingEngine
  */
 
-namespace Baukasten\ConsentBlockingEngine;
+namespace OwnPremises\ConsentBlockingEngine;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION = \Baukasten\VERSION;
+const VERSION = \OwnPremises\VERSION;
 
 /**
  * Absolute path to this feature's directory, with trailing slash.
  */
-define( 'Baukasten\ConsentBlockingEngine\PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
+define( 'OwnPremises\ConsentBlockingEngine\PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 
 /**
  * URL of this feature's directory, with trailing slash.
  */
-define( 'Baukasten\ConsentBlockingEngine\PLUGIN_URL', plugin_dir_url( __FILE__ ) );
+define( 'OwnPremises\ConsentBlockingEngine\PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 
 /**
  * Absolute path to the main plugin file, `ownpremises/ownpremises.php`.
  */
-define( 'Baukasten\ConsentBlockingEngine\PLUGIN_FILE', \Baukasten\PLUGIN_FILE );
+define( 'OwnPremises\ConsentBlockingEngine\PLUGIN_FILE', \OwnPremises\PLUGIN_FILE );
 
 require_once __DIR__ . '/includes/class-settings.php';
 require_once __DIR__ . '/includes/class-categories.php';
@@ -70,6 +70,7 @@ function boot(): void {
 
 	// Everything below only makes sense while a page is being rendered for a
 	// visitor. The REST endpoints above are registered either way.
+	add_action( 'init', array( Consent_State::class, 'carry_over' ), 1 );
 	Frontend::register();
 	Inventory::register();
 
@@ -99,7 +100,7 @@ function boot(): void {
 /**
  * Creates this feature's options and table. Idempotent.
  *
- * Called by `Baukasten\Installer` on activation and whenever the structure
+ * Called by `OwnPremises\Installer` on activation and whenever the structure
  * version is behind.
  *
  * @return void

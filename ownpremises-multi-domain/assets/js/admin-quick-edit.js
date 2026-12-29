@@ -30,14 +30,14 @@
 			return result;
 		}
 
-		var source = document.getElementById( 'baukasten-domain-' + postId );
+		var source = document.getElementById( 'ownpremises-domain-' + postId );
 		var row = document.getElementById( 'edit-' + postId );
 
 		if ( ! source || ! row ) {
 			return result;
 		}
 
-		var field = row.querySelector( '.baukasten-domain-input' );
+		var field = row.querySelector( '.ownpremises-domain-input' );
 
 		if ( field ) {
 			field.value = source.textContent.trim();

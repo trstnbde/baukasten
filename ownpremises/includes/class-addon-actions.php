@@ -2,10 +2,10 @@
 /**
  * Activates, deactivates and deletes addons from the overview.
  *
- * @package Baukasten
+ * @package OwnPremises
  */
 
-namespace Baukasten;
+namespace OwnPremises;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -30,9 +30,9 @@ final class Addon_Actions {
 	 *
 	 * Prefixed because core fires `admin_action_{$action}` for every value.
 	 */
-	const ACTIVATE   = 'baukasten-activate';
-	const DEACTIVATE = 'baukasten-deactivate';
-	const DELETE     = 'baukasten-delete';
+	const ACTIVATE   = 'ownpremises-activate';
+	const DEACTIVATE = 'ownpremises-deactivate';
+	const DELETE     = 'ownpremises-delete';
 
 	/**
 	 * Nonce action of the bulk form. `WP_List_Table` builds it from the plural.
@@ -42,7 +42,7 @@ final class Addon_Actions {
 	/**
 	 * Query argument naming the addon whose activation ended in a fatal error.
 	 */
-	const ERROR_ARG = 'baukasten_addon_error';
+	const ERROR_ARG = 'ownpremises_addon_error';
 
 	/**
 	 * Addons waiting for the deletion to be confirmed, keyed by id.

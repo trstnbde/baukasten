@@ -3,7 +3,7 @@
  * Plugin Name:       OwnPremises Addon: Two-Factor Approval
  * Plugin URI:        https://github.com/trstnbde/ownpremises/tree/main/ownpremises-2fa
  * Description:       Adds a two-factor method that asks a second, already signed-in browser session to approve the login from the WordPress admin bar.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Requires Plugins:  ownpremises, two-factor
@@ -14,24 +14,23 @@
  * Text Domain:       ownpremises-2fa
  * Domain Path:       /languages
  *
- * @package Baukasten\TwoFactor
+ * @package OwnPremises\TwoFactor
  */
 
-namespace Baukasten\TwoFactor;
+namespace OwnPremises\TwoFactor;
 
 defined( 'ABSPATH' ) || exit;
 
 /*
- * This addon used to be the plugin `baukasten-2fa` and keeps its namespace.
- * While the old one is still active its code is already loaded, so this one
- * stands back for the request; the core deactivates the old one on the next
- * admin request (`Baukasten\Features::retire_legacy_plugins()`).
+ * A second copy of this addon in another folder stands back for the request.
+ * The plugin it used to be (`baukasten-…` until 1.0.x) has its own namespace;
+ * the core retires it (`OwnPremises\Features::retire_legacy_plugins()`).
  */
-if ( defined( 'Baukasten\TwoFactor\PLUGIN_FILE' ) ) {
+if ( defined( 'OwnPremises\TwoFactor\PLUGIN_FILE' ) ) {
 	return;
 }
 
-const VERSION    = '1.0.0';
+const VERSION    = '1.1.0';
 const TEXTDOMAIN = 'ownpremises-2fa';
 
 /**
@@ -41,26 +40,26 @@ const TEXTDOMAIN = 'ownpremises-2fa';
  * site-wide allowlist option, so it is effectively a data format: renaming the
  * class later is a migration, not a rename.
  */
-const PROVIDER_KEY = 'Baukasten_Two_Factor_Approve';
+const PROVIDER_KEY = 'OwnPremises_Two_Factor_Approve';
 
 /**
  * Cron hook that deletes decided and expired challenges.
  */
-const PURGE_HOOK = 'baukasten/2fa/purge';
+const PURGE_HOOK = 'ownpremises/2fa/purge';
 
 /**
  * Absolute path to the plugin directory, with trailing slash.
  */
-define( 'Baukasten\TwoFactor\PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
+define( 'OwnPremises\TwoFactor\PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 
 /**
  * URL of the plugin directory, with trailing slash.
  */
-define( 'Baukasten\TwoFactor\PLUGIN_URL', plugin_dir_url( __FILE__ ) );
+define( 'OwnPremises\TwoFactor\PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 
 /**
  * Absolute path to the main plugin file.
  */
-define( 'Baukasten\TwoFactor\PLUGIN_FILE', __FILE__ );
+define( 'OwnPremises\TwoFactor\PLUGIN_FILE', __FILE__ );
 
 require_once __DIR__ . '/includes/bootstrap.php';

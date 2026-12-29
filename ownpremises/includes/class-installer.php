@@ -2,10 +2,10 @@
 /**
  * Activation, deactivation and upgrade routines.
  *
- * @package Baukasten
+ * @package OwnPremises
  */
 
-namespace Baukasten;
+namespace OwnPremises;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -17,12 +17,12 @@ final class Installer {
 	/**
 	 * Option holding plugin settings.
 	 */
-	const OPTION_SETTINGS = 'baukasten_settings';
+	const OPTION_SETTINGS = 'ownpremises_settings';
 
 	/**
 	 * Option holding the installed schema version.
 	 */
-	const OPTION_VERSION = 'baukasten_version';
+	const OPTION_VERSION = 'ownpremises_version';
 
 	/**
 	 * Option holding the structure version.
@@ -32,7 +32,7 @@ final class Installer {
 	 * every request (on `wp_loaded`), not only in the admin, because the
 	 * features need their options and table before the first visitor arrives.
 	 */
-	const OPTION_STRUCTURE = 'baukasten_structure';
+	const OPTION_STRUCTURE = 'ownpremises_structure';
 
 	/**
 	 * Current structure version. 2: features merged into the core.

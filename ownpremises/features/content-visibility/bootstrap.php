@@ -3,32 +3,32 @@
  * Content Visibility, built into OwnPremises - Privacy and Business Tools.
  *
  * Loaded by `ownpremises/ownpremises.php`. Up to the merge this was the separate
- * plugin `baukasten-content-visibility`; its namespace, post meta, options and
+ * plugin `ownpremises-content-visibility`; its namespace, post meta, options and
  * hooks are unchanged, so existing data carries straight over.
  *
- * @package Baukasten\ContentVisibility
+ * @package OwnPremises\ContentVisibility
  */
 
-namespace Baukasten\ContentVisibility;
+namespace OwnPremises\ContentVisibility;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION = \Baukasten\VERSION;
+const VERSION = \OwnPremises\VERSION;
 
 /**
  * Absolute path to this feature's directory, with trailing slash.
  */
-define( 'Baukasten\ContentVisibility\PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
+define( 'OwnPremises\ContentVisibility\PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 
 /**
  * URL of this feature's directory, with trailing slash.
  */
-define( 'Baukasten\ContentVisibility\PLUGIN_URL', plugin_dir_url( __FILE__ ) );
+define( 'OwnPremises\ContentVisibility\PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 
 /**
  * Absolute path to the main plugin file, `ownpremises/ownpremises.php`.
  */
-define( 'Baukasten\ContentVisibility\PLUGIN_FILE', \Baukasten\PLUGIN_FILE );
+define( 'OwnPremises\ContentVisibility\PLUGIN_FILE', \OwnPremises\PLUGIN_FILE );
 
 require_once __DIR__ . '/includes/class-settings.php';
 require_once __DIR__ . '/includes/class-visibility.php';
@@ -63,7 +63,7 @@ function boot(): void {
  * Creates this feature's options and, on a site that never ran it, marks
  * existing content public. Idempotent.
  *
- * Called by `Baukasten\Installer` whenever the structure version is behind.
+ * Called by `OwnPremises\Installer` whenever the structure version is behind.
  * A site that used the separate Content Visibility plugin already ran the
  * migration, and running it again there would publish anything that has
  * gone without a flag since — so it only runs where it never has.

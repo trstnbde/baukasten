@@ -4,11 +4,11 @@ Tags: privacy, gdpr, consent, login, hardening
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Blocks third parties until consent, hardens the site, makes content public or private, and puts legal links on a tidy login screen.
+Blocks third parties until consent, makes content public or private, puts legal links on a tidy login screen, and offers opt-in site hardening.
 
 == Description ==
 
@@ -70,8 +70,8 @@ The rate limit is. Five failed sign-ins within fifteen minutes lock the IP addre
 An addon is an ordinary plugin. It declares `Requires Plugins: ownpremises` in its header and registers a tab:
 
 `
-add_action( 'baukasten/register_addons', function () {
-    Baukasten\Addons::register( array(
+add_action( 'ownpremises/register_addons', function () {
+    OwnPremises\Addons::register( array(
         'id'          => 'my-addon',
         'title'       => __( 'My Addon', 'my-addon' ),
         'plugin_file' => MY_ADDON_FILE,
@@ -103,7 +103,7 @@ Assets served from your own domain are never blocked; only third-party ones are,
 
 = Where is the banner? =
 
-The plugin does not include one. A banner from your theme or another plugin sends the decision as JSON to `POST /wp-json/baukasten-consent/v1/consent`, for example `{ "categories": ["functional"] }`; the full address is shown on the Consent tab. Blocked embeds carry their own two buttons and work without a banner.
+The plugin does not include one. A banner from your theme or another plugin sends the decision as JSON to `POST /wp-json/ownpremises-consent/v1/consent`, for example `{ "categories": ["functional"] }`; the full address is shown on the Consent tab. Blocked embeds carry their own two buttons and work without a banner.
 
 = Does the hardening button undo itself when I deactivate the plugin? =
 
@@ -117,11 +117,11 @@ Everything else is **off until you switch it on**: the login address, switching 
 
 = Can this lock me out? =
 
-The login address cannot: `wp-login.php` keeps working. The rate limit locks out an IP address, never an account, and only after repeated failures. If it ever locks you out, wait, or delete the transients starting with `baukasten_login_lock_`.
+The login address cannot: `wp-login.php` keeps working. The rate limit locks out an IP address, never an account, and only after repeated failures. If it ever locks you out, wait, or delete the transients starting with `ownpremises_login_lock_`.
 
 = Can I let an editor manage these settings? =
 
-Yes. Grant the `manage_baukasten` capability to any role. The hardening button and Content Visibility additionally check `manage_options`, Login & Legal `manage_privacy_options`.
+Yes. Grant the `manage_ownpremises` capability to any role. The hardening button and Content Visibility additionally check `manage_options`, Login & Legal `manage_privacy_options`.
 
 = Does the plugin phone home? =
 
@@ -133,7 +133,7 @@ Its options, the visibility flags and the consent log table are removed. Export 
 
 == External services ==
 
-The plugin makes no request to any third party. The consent endpoint (`/wp-json/baukasten-consent/v1/`) is on your own site, and the consent log stays in your own database.
+The plugin makes no request to any third party. The consent endpoint (`/wp-json/ownpremises-consent/v1/`) is on your own site, and the consent log stays in your own database.
 
 == Screenshots ==
 
@@ -141,6 +141,12 @@ The plugin makes no request to any third party. The consent endpoint (`/wp-json/
 2. The overview tab, where the addons are activated, deactivated and deleted.
 
 == Changelog ==
+
+= 1.1.0 =
+* Renamed throughout: options, tables, post meta, scheduled tasks and other stored names change from "baukasten" to "ownpremises". The core moves existing data once on update. Formerly Baukasten - Privacy Toolkit.
+* The capability is now manage_ownpremises, the consent cookie ownpremises_consent (a decision stored under the former cookie is carried over), and the REST namespaces start with ownpremises-.
+* The bundled German translation loads again from the package.
+* Wishlist and Artifact Editor are separate plugins now: Wunschliste and wp-Artifact-Editor.
 
 = 1.0.0 =
 * First release.
@@ -151,6 +157,9 @@ The plugin makes no request to any third party. The consent endpoint (`/wp-json/
 * One settings screen under Settings → OwnPremises with a tab for every addon.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+Moves the data stored under the former name once. Back up the database before updating.
 
 = 1.0.0 =
 First release.

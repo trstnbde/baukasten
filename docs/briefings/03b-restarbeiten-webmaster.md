@@ -19,7 +19,7 @@ Das ist Dokument 3b von 3, für dich als Webmaster. Es enthält alles, was Zugan
 - [ ] Im eigenen Chrome-Profil bei https://bundeshub.de/login/ angemeldet bleiben, während der Developer arbeitet.
 - [ ] Eine Testkarte in Business Cards anlegen, mit einer eigenen Adresse in `email_work`.
 - [ ] Einen Testbeitrag anlegen, mit Beitragsbild und manuellem Auszug, und über Content Visibility auf privat stellen. Den Link dem Developer geben (Dokument 2, Empfehlung 1).
-- [ ] Den Quellcode von „Baukasten Addon: Two-Factor Approval“ ins Repository legen oder dem Developer übergeben (Dokument 2, Empfehlung 16).
+- [ ] Den Quellcode von „OwnPremises Addon: Two-Factor Approval“ ins Repository legen oder dem Developer übergeben (Dokument 2, Empfehlung 16).
 
 ### A2. Reste von WP Super Cache entfernen
 
@@ -118,7 +118,7 @@ Grundlage ist die Bestandsaufnahme des Developers aus Dokument 3a, A2. Die Ergeb
 - [ ] **Einsendungen speichern.** Ja oder nein. Falls ja: Löschfrist in Tagen, Standard 90.
 - [ ] **Consent Blocking Engine.** Behalten oder nach der Aufteilung deaktivieren (Dokument 2, Empfehlung 7). Maßgeblich ist, ob die Inventarliste externe Hosts zeigt.
 - [ ] **Turnstile.** Keine Schlüssel unter Kontakt → Integration eintragen. Der Tag `[turnstile]` im Formular bleibt dann wirkungslos.
-- [ ] **WP-CLI-Befehl `wp baukasten harden`.** Behalten oder entfernen (Dokument 2, Empfehlung 11).
+- [ ] **WP-CLI-Befehl `wp ownpremises harden`.** Behalten oder entfernen (Dokument 2, Empfehlung 11).
 - [ ] **Karten mit Formular.** Welche Karten bekommen das Kontaktformular? Karten ohne E-Mail-Adresse leiten Einsendungen an die Admin-Adresse.
 - [ ] **Einwilligungstext.** Der vorgegebene Satz nennt keinen Zweck („… in die Verarbeitung meiner personenbezogenen Daten ein“). Optional um „zur Beantwortung meiner Nachricht“ ergänzen. Die Änderung betrifft die deutsche Übersetzung in Business Cards.
 - [ ] **Inaktive Themes.** Löschen unter Design → Themes (Bestätigungsdialog). Das Theme-Verzeichnis belegt 20 MB, aktiv ist nur Twenty Twenty-Five.
@@ -129,14 +129,14 @@ Grundlage ist die Bestandsaufnahme des Developers aus Dokument 3a, A2. Die Ergeb
 
 ### B1. Deployment
 
-- [ ] Vom Developer die Datei `baukasten-form-privacy-1.0.0.zip` übernehmen.
+- [ ] Vom Developer die Datei `ownpremises-form-privacy-1.0.0.zip` übernehmen.
 - [ ] Unter Plugins → Installieren → Plugin hochladen installieren und aktivieren.
 - [ ] Dem Developer Bescheid geben, damit er die Abnahme aus Dokument 3a, Phase B startet.
 
 ### B2. Bereinigung auslösen
 
 - [ ] Die Zahlen des Developers prüfen: Wie viele Kontakte und Nachrichten sind betroffen?
-- [ ] Unter Baukasten → Form Privacy die Bereinigung starten und den Dialog bestätigen. Danach auf Bitte des Developers ein zweites Mal, als Wiederholungstest.
+- [ ] Unter OwnPremises → Form Privacy die Bereinigung starten und den Dialog bestätigen. Danach auf Bitte des Developers ein zweites Mal, als Wiederholungstest.
 
 ---
 
@@ -151,7 +151,7 @@ Grundlage ist die Bestandsaufnahme des Developers aus Dokument 3a, A2. Die Ergeb
 
 ### C2. Bestätigungen im Backend
 
-- [ ] Unter Baukasten → Business Cards „Vorlage erneut anwenden“ klicken und bestätigen, sofern das Formular schon existiert.
+- [ ] Unter OwnPremises → Business Cards „Vorlage erneut anwenden“ klicken und bestätigen, sofern das Formular schon existiert.
 - [ ] Den Testversand an die eigene Testkarte freigeben und den Eingang prüfen:
   - Absender ist die Admin-Adresse.
   - Antworten gehen an die im Formular eingegebene Adresse.

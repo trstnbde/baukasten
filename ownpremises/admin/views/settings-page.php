@@ -2,19 +2,19 @@
 /**
  * Settings screen frame.
  *
- * @package Baukasten
+ * @package OwnPremises
  *
  * @var array<string, array{title: string, render: callable}> $tabs    All tabs.
  * @var string                                                $current Id of the active tab.
  * @var array{0: string, 1: string}|null                      $notice  Notice from the last action, or a warning for a tab that does not exist.
  */
 
-namespace Baukasten;
+namespace OwnPremises;
 
 defined( 'ABSPATH' ) || exit;
 
 ?>
-<div class="wrap baukasten-wrap">
+<div class="wrap ownpremises-wrap">
 	<h1 class="wp-heading-inline"><?php esc_html_e( 'OwnPremises - Privacy and Business Tools', 'ownpremises' ); ?></h1>
 	<hr class="wp-header-end">
 
@@ -26,19 +26,19 @@ defined( 'ABSPATH' ) || exit;
 
 	<?php if ( count( $tabs ) > 1 ) : ?>
 		<nav class="nav-tab-wrapper wp-clearfix" aria-label="<?php esc_attr_e( 'OwnPremises settings tabs', 'ownpremises' ); ?>">
-			<?php foreach ( $tabs as $baukasten_tab_id => $baukasten_tab ) : ?>
+			<?php foreach ( $tabs as $ownpremises_tab_id => $ownpremises_tab ) : ?>
 				<a
-					href="<?php echo esc_url( Admin::page_url( (string) $baukasten_tab_id ) ); ?>"
-					class="nav-tab<?php echo $baukasten_tab_id === $current ? ' nav-tab-active' : ''; ?>"
-					<?php echo $baukasten_tab_id === $current ? ' aria-current="page"' : ''; ?>
+					href="<?php echo esc_url( Admin::page_url( (string) $ownpremises_tab_id ) ); ?>"
+					class="nav-tab<?php echo $ownpremises_tab_id === $current ? ' nav-tab-active' : ''; ?>"
+					<?php echo $ownpremises_tab_id === $current ? ' aria-current="page"' : ''; ?>
 				>
-					<?php echo esc_html( (string) $baukasten_tab['title'] ); ?>
+					<?php echo esc_html( (string) $ownpremises_tab['title'] ); ?>
 				</a>
 			<?php endforeach; ?>
 		</nav>
 	<?php endif; ?>
 
-	<div class="baukasten-tab-panel">
+	<div class="ownpremises-tab-panel">
 		<?php call_user_func( $tabs[ $current ]['render'] ); ?>
 	</div>
 </div>

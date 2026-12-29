@@ -2,12 +2,12 @@
 /**
  * The settings screen: tab order, and that nothing changes the site until it is switched on.
  *
- * @package Baukasten\Tests
+ * @package OwnPremises\Tests
  */
 
-use Baukasten\Addons;
-use Baukasten\Catalog;
-use Baukasten\ConsentBlockingEngine\Settings;
+use OwnPremises\Addons;
+use OwnPremises\Catalog;
+use OwnPremises\ConsentBlockingEngine\Settings;
 
 /**
  * Tab order and defaults.
@@ -28,8 +28,6 @@ class AdminTabsTest extends WP_UnitTestCase {
 		'multi-domain',
 		'business-cards',
 		'new-tab',
-		'wishlist',
-		'artifact-editor',
 	);
 
 	/**

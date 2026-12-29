@@ -2,7 +2,7 @@
 /**
  * Form Privacy tab.
  *
- * @package Baukasten\FormPrivacy
+ * @package OwnPremises\FormPrivacy
  *
  * @var array<string, mixed>                                            $settings     Current settings.
  * @var bool                                                            $has_flamingo Whether Flamingo is active.
@@ -12,11 +12,11 @@
  * @var array<int, array{label: string, changed: bool, detail: string}> $report       Last cleanup report, possibly empty.
  */
 
-namespace Baukasten\FormPrivacy;
+namespace OwnPremises\FormPrivacy;
 
 defined( 'ABSPATH' ) || exit;
 
-$baukasten_fp_switches = array(
+$ownpremises_fp_switches = array(
 	'assets_on_demand' => array(
 		__( 'Load Contact Form 7 only where a form is', 'ownpremises-form-privacy' ),
 		__( 'Its script and stylesheet load only on pages that show a form. Cloudflare Turnstile and Google reCAPTCHA, if set up, are kept off every page without one.', 'ownpremises-form-privacy' ),
@@ -31,7 +31,7 @@ $baukasten_fp_switches = array(
 	),
 );
 
-$baukasten_fp_storage = array(
+$ownpremises_fp_storage = array(
 	'store_submissions' => array(
 		__( 'Store submissions in Flamingo', 'ownpremises-form-privacy' ),
 		__( 'Off: messages are only mailed, and the site keeps no copy.', 'ownpremises-form-privacy' ),
@@ -42,7 +42,7 @@ $baukasten_fp_storage = array(
 	),
 );
 
-$baukasten_fp_meta_labels = array(
+$ownpremises_fp_meta_labels = array(
 	'serial_number'     => __( 'Serial number', 'ownpremises-form-privacy' ),
 	'remote_ip'         => __( 'IP address', 'ownpremises-form-privacy' ),
 	'user_agent'        => __( 'Browser (user agent)', 'ownpremises-form-privacy' ),
@@ -64,10 +64,10 @@ $baukasten_fp_meta_labels = array(
 	'user_display_name' => __( 'Logged-in user’s name', 'ownpremises-form-privacy' ),
 );
 
-$baukasten_fp_whitelist = Settings::meta_whitelist();
+$ownpremises_fp_whitelist = Settings::meta_whitelist();
 
 ?>
-<p class="baukasten-intro">
+<p class="ownpremises-intro">
 	<?php
 	esc_html_e(
 		'Contact Form 7 and Flamingo without the leaks: form assets only where a form is, no IP address, no address book, a retention period, an entry in the personal data export, and spam protection that asks nobody.',
@@ -97,34 +97,34 @@ $baukasten_fp_whitelist = Settings::meta_whitelist();
 
 	<table class="form-table" role="presentation">
 		<tbody>
-			<?php foreach ( $baukasten_fp_switches as $baukasten_fp_key => $baukasten_fp_text ) : ?>
+			<?php foreach ( $ownpremises_fp_switches as $ownpremises_fp_key => $ownpremises_fp_text ) : ?>
 				<tr>
-					<th scope="row"><?php echo esc_html( $baukasten_fp_text[0] ); ?></th>
+					<th scope="row"><?php echo esc_html( $ownpremises_fp_text[0] ); ?></th>
 					<td>
-						<input type="hidden" name="settings[<?php echo esc_attr( $baukasten_fp_key ); ?>]" value="0" />
-						<label for="baukasten-fp-<?php echo esc_attr( $baukasten_fp_key ); ?>">
+						<input type="hidden" name="settings[<?php echo esc_attr( $ownpremises_fp_key ); ?>]" value="0" />
+						<label for="ownpremises-fp-<?php echo esc_attr( $ownpremises_fp_key ); ?>">
 							<input
 								type="checkbox"
-								id="baukasten-fp-<?php echo esc_attr( $baukasten_fp_key ); ?>"
-								name="settings[<?php echo esc_attr( $baukasten_fp_key ); ?>]"
+								id="ownpremises-fp-<?php echo esc_attr( $ownpremises_fp_key ); ?>"
+								name="settings[<?php echo esc_attr( $ownpremises_fp_key ); ?>]"
 								value="1"
-								<?php checked( ! empty( $settings[ $baukasten_fp_key ] ) ); ?>
+								<?php checked( ! empty( $settings[ $ownpremises_fp_key ] ) ); ?>
 							/>
 							<?php esc_html_e( 'On', 'ownpremises-form-privacy' ); ?>
 						</label>
-						<p class="description"><?php echo esc_html( $baukasten_fp_text[1] ); ?></p>
+						<p class="description"><?php echo esc_html( $ownpremises_fp_text[1] ); ?></p>
 					</td>
 				</tr>
 			<?php endforeach; ?>
 			<tr>
 				<th scope="row">
-					<label for="baukasten-fp-min-fill"><?php esc_html_e( 'Minimum fill time', 'ownpremises-form-privacy' ); ?></label>
+					<label for="ownpremises-fp-min-fill"><?php esc_html_e( 'Minimum fill time', 'ownpremises-form-privacy' ); ?></label>
 				</th>
 				<td>
 					<input
 						type="number"
 						class="small-text"
-						id="baukasten-fp-min-fill"
+						id="ownpremises-fp-min-fill"
 						name="settings[min_fill_seconds]"
 						min="0"
 						max="600"
@@ -135,34 +135,34 @@ $baukasten_fp_whitelist = Settings::meta_whitelist();
 			</tr>
 
 			<?php if ( $has_flamingo ) : ?>
-				<?php foreach ( $baukasten_fp_storage as $baukasten_fp_key => $baukasten_fp_text ) : ?>
+				<?php foreach ( $ownpremises_fp_storage as $ownpremises_fp_key => $ownpremises_fp_text ) : ?>
 					<tr>
-						<th scope="row"><?php echo esc_html( $baukasten_fp_text[0] ); ?></th>
+						<th scope="row"><?php echo esc_html( $ownpremises_fp_text[0] ); ?></th>
 						<td>
-							<input type="hidden" name="settings[<?php echo esc_attr( $baukasten_fp_key ); ?>]" value="0" />
-							<label for="baukasten-fp-<?php echo esc_attr( $baukasten_fp_key ); ?>">
+							<input type="hidden" name="settings[<?php echo esc_attr( $ownpremises_fp_key ); ?>]" value="0" />
+							<label for="ownpremises-fp-<?php echo esc_attr( $ownpremises_fp_key ); ?>">
 								<input
 									type="checkbox"
-									id="baukasten-fp-<?php echo esc_attr( $baukasten_fp_key ); ?>"
-									name="settings[<?php echo esc_attr( $baukasten_fp_key ); ?>]"
+									id="ownpremises-fp-<?php echo esc_attr( $ownpremises_fp_key ); ?>"
+									name="settings[<?php echo esc_attr( $ownpremises_fp_key ); ?>]"
 									value="1"
-									<?php checked( ! empty( $settings[ $baukasten_fp_key ] ) ); ?>
+									<?php checked( ! empty( $settings[ $ownpremises_fp_key ] ) ); ?>
 								/>
 								<?php esc_html_e( 'On', 'ownpremises-form-privacy' ); ?>
 							</label>
-							<p class="description"><?php echo esc_html( $baukasten_fp_text[1] ); ?></p>
+							<p class="description"><?php echo esc_html( $ownpremises_fp_text[1] ); ?></p>
 						</td>
 					</tr>
 				<?php endforeach; ?>
 				<tr>
 					<th scope="row">
-						<label for="baukasten-fp-retention"><?php esc_html_e( 'Retention period', 'ownpremises-form-privacy' ); ?></label>
+						<label for="ownpremises-fp-retention"><?php esc_html_e( 'Retention period', 'ownpremises-form-privacy' ); ?></label>
 					</th>
 					<td>
 						<input
 							type="number"
 							class="small-text"
-							id="baukasten-fp-retention"
+							id="ownpremises-fp-retention"
 							name="settings[retention_days]"
 							min="1"
 							max="3650"
@@ -179,17 +179,17 @@ $baukasten_fp_whitelist = Settings::meta_whitelist();
 					<td>
 						<fieldset>
 							<legend class="screen-reader-text"><?php esc_html_e( 'Metadata kept with a message', 'ownpremises-form-privacy' ); ?></legend>
-							<?php foreach ( $baukasten_fp_meta_labels as $baukasten_fp_key => $baukasten_fp_label ) : ?>
-								<label for="baukasten-fp-meta-<?php echo esc_attr( $baukasten_fp_key ); ?>">
+							<?php foreach ( $ownpremises_fp_meta_labels as $ownpremises_fp_key => $ownpremises_fp_label ) : ?>
+								<label for="ownpremises-fp-meta-<?php echo esc_attr( $ownpremises_fp_key ); ?>">
 									<input
 										type="checkbox"
-										id="baukasten-fp-meta-<?php echo esc_attr( $baukasten_fp_key ); ?>"
+										id="ownpremises-fp-meta-<?php echo esc_attr( $ownpremises_fp_key ); ?>"
 										name="settings[meta_whitelist][]"
-										value="<?php echo esc_attr( $baukasten_fp_key ); ?>"
-										<?php checked( in_array( $baukasten_fp_key, $baukasten_fp_whitelist, true ) ); ?>
+										value="<?php echo esc_attr( $ownpremises_fp_key ); ?>"
+										<?php checked( in_array( $ownpremises_fp_key, $ownpremises_fp_whitelist, true ) ); ?>
 									/>
-									<?php echo esc_html( $baukasten_fp_label ); ?>
-									<code><?php echo esc_html( '_' . $baukasten_fp_key ); ?></code>
+									<?php echo esc_html( $ownpremises_fp_label ); ?>
+									<code><?php echo esc_html( '_' . $ownpremises_fp_key ); ?></code>
 								</label><br />
 							<?php endforeach; ?>
 							<p class="description">
@@ -216,7 +216,7 @@ $baukasten_fp_whitelist = Settings::meta_whitelist();
 <?php if ( $has_flamingo ) : ?>
 	<h2><?php esc_html_e( 'What is stored', 'ownpremises-form-privacy' ); ?></h2>
 
-	<table class="widefat striped baukasten-fp-stats">
+	<table class="widefat striped ownpremises-fp-stats">
 		<tbody>
 			<tr>
 				<th scope="row"><?php esc_html_e( 'Stored messages', 'ownpremises-form-privacy' ); ?></th>
@@ -260,7 +260,7 @@ $baukasten_fp_whitelist = Settings::meta_whitelist();
 	</p>
 
 	<?php if ( array() !== $report ) : ?>
-		<table class="widefat striped baukasten-fp-report">
+		<table class="widefat striped ownpremises-fp-report">
 			<caption class="screen-reader-text"><?php esc_html_e( 'Result of the last cleanup', 'ownpremises-form-privacy' ); ?></caption>
 			<thead>
 				<tr>
@@ -270,19 +270,19 @@ $baukasten_fp_whitelist = Settings::meta_whitelist();
 				</tr>
 			</thead>
 			<tbody>
-				<?php foreach ( $report as $baukasten_fp_row ) : ?>
+				<?php foreach ( $report as $ownpremises_fp_row ) : ?>
 					<tr>
-						<th scope="row"><?php echo esc_html( (string) $baukasten_fp_row['label'] ); ?></th>
+						<th scope="row"><?php echo esc_html( (string) $ownpremises_fp_row['label'] ); ?></th>
 						<td>
 							<?php
 							echo esc_html(
-								! empty( $baukasten_fp_row['changed'] )
+								! empty( $ownpremises_fp_row['changed'] )
 									? __( 'changed', 'ownpremises-form-privacy' )
 									: __( 'no change', 'ownpremises-form-privacy' )
 							);
 							?>
 						</td>
-						<td><?php echo esc_html( (string) $baukasten_fp_row['detail'] ); ?></td>
+						<td><?php echo esc_html( (string) $ownpremises_fp_row['detail'] ); ?></td>
 					</tr>
 				<?php endforeach; ?>
 			</tbody>
@@ -292,7 +292,7 @@ $baukasten_fp_whitelist = Settings::meta_whitelist();
 	<form
 		method="post"
 		action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>"
-		data-baukasten-confirm="<?php echo esc_attr( __( 'This deletes every Flamingo contact and every message older than the retention period for good, and strips metadata from the rest. Deleted data cannot be brought back. Continue?', 'ownpremises-form-privacy' ) ); ?>"
+		data-ownpremises-confirm="<?php echo esc_attr( __( 'This deletes every Flamingo contact and every message older than the retention period for good, and strips metadata from the rest. Deleted data cannot be brought back. Continue?', 'ownpremises-form-privacy' ) ); ?>"
 	>
 		<input type="hidden" name="action" value="<?php echo esc_attr( Settings_Tab::ACTION_CLEAN ); ?>" />
 		<?php wp_nonce_field( Settings_Tab::NONCE ); ?>

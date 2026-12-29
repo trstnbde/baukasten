@@ -2,10 +2,10 @@
 /**
  * The page itself.
  *
- * @package Baukasten\NewTab
+ * @package OwnPremises\NewTab
  */
 
-namespace Baukasten\NewTab;
+namespace OwnPremises\NewTab;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -35,7 +35,7 @@ final class Renderer {
 	 * fade in instead of building up line by line. Without the script that
 	 * would be never; this rule, inside `<noscript>`, shows it right away.
 	 */
-	const NOJS_STYLE = '.bk-bg__img{opacity:1}.bk-bar__more,.bk-engine{display:none}';
+	const NOJS_STYLE = '.op-bg__img{opacity:1}.op-bar__more,.op-engine{display:none}';
 
 	/**
 	 * Values the template prints, built once per request.
@@ -234,7 +234,7 @@ final class Renderer {
 		 * @param string $file    Absolute path to the template.
 		 * @param string $address The address an entry pointed at, or an empty string.
 		 */
-		$file = (string) apply_filters( 'baukasten/new_tab/template', $file, self::$address );
+		$file = (string) apply_filters( 'ownpremises/new_tab/template', $file, self::$address );
 
 		return is_readable( $file ) ? $file : (string) $template;
 	}
@@ -361,7 +361,7 @@ final class Renderer {
 			),
 		);
 
-		$style = ':root{--bk-dominant:' . $color . '}';
+		$style = ':root{--ownpremises-dominant:' . $color . '}';
 
 		return array(
 			'page_id'    => $page_id,

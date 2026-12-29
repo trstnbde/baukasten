@@ -2,10 +2,10 @@
 /**
  * The ten holidays the greeting knows.
  *
- * @package Baukasten\NewTab
+ * @package OwnPremises\NewTab
  */
 
-namespace Baukasten\NewTab;
+namespace OwnPremises\NewTab;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -207,7 +207,7 @@ final class Holidays {
 		 * @param bool $computed True when ext-calendar is loaded.
 		 */
 		return (bool) apply_filters(
-			'baukasten/new_tab/compute_jewish_dates',
+			'ownpremises/new_tab/compute_jewish_dates',
 			function_exists( 'jewishtojd' ) && function_exists( 'jdtogregorian' )
 		);
 	}

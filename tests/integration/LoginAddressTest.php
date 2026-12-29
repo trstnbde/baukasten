@@ -2,11 +2,11 @@
 /**
  * The login address is off until it is configured, and never takes over an existing one.
  *
- * @package Baukasten\Tests
+ * @package OwnPremises\Tests
  */
 
-use Baukasten\LoginLegalPages\Login_URL;
-use Baukasten\LoginLegalPages\Settings_Tab;
+use OwnPremises\LoginLegalPages\Login_URL;
+use OwnPremises\LoginLegalPages\Settings_Tab;
 
 /**
  * Login_URL and the check in the settings tab.
@@ -26,7 +26,7 @@ class LoginAddressTest extends WP_UnitTestCase {
 	 */
 	public function test_activation_claims_no_address(): void {
 		delete_option( Login_URL::OPTION_SLUG );
-		Baukasten\Installer::activate();
+		OwnPremises\Installer::activate();
 
 		$this->assertSame( '', get_option( Login_URL::OPTION_SLUG ) );
 		$this->assertFalse( Login_URL::is_enabled() );
@@ -38,7 +38,7 @@ class LoginAddressTest extends WP_UnitTestCase {
 	 */
 	public function test_activation_keeps_a_configured_address(): void {
 		update_option( Login_URL::OPTION_SLUG, 'login' );
-		Baukasten\Installer::activate();
+		OwnPremises\Installer::activate();
 
 		$this->assertSame( home_url( '/login/' ), wp_login_url() );
 	}

@@ -9,7 +9,7 @@
 	failOnRisky="true"
 >
 	<testsuites>
-		<testsuite name="baukasten">
+		<testsuite name="ownpremises">
 			<directory suffix=".php">./integration/</directory>
 		</testsuite>
 	</testsuites>

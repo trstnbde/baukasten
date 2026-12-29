@@ -2,10 +2,10 @@
 /**
  * Today, as far as the greeting is concerned.
  *
- * @package Baukasten\NewTab
+ * @package OwnPremises\NewTab
  */
 
-namespace Baukasten\NewTab;
+namespace OwnPremises\NewTab;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
  * The current date in the site's time zone, with a way to fake it.
  *
  * Ten holidays a year are not something anyone waits for to test a change.
- * `?bk_date=YYYY-MM-DD` moves the page to another day, for administrators
+ * `?op_date=YYYY-MM-DD` moves the page to another day, for administrators
  * only: for anybody else it would be a way to make the page say things on
  * the wrong day, which is harmless, but there is no reason to offer it.
  */
@@ -22,7 +22,7 @@ final class Clock {
 	/**
 	 * Query argument that overrides the date.
 	 */
-	const QUERY_ARG = 'bk_date';
+	const QUERY_ARG = 'op_date';
 
 	/**
 	 * The moment the page is rendered for.
@@ -51,7 +51,7 @@ final class Clock {
 		 *
 		 * @param \DateTimeImmutable $now Now, in the site's time zone.
 		 */
-		$filtered = apply_filters( 'baukasten/new_tab/now', $now );
+		$filtered = apply_filters( 'ownpremises/new_tab/now', $now );
 
 		return $filtered instanceof \DateTimeImmutable ? $filtered->setTimezone( $timezone ) : $now;
 	}

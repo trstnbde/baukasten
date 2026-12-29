@@ -2,18 +2,18 @@
 /**
  * Two-Factor tab.
  *
- * @package Baukasten\TwoFactor
+ * @package OwnPremises\TwoFactor
  *
  * @var array<string, mixed> $settings Current settings.
  * @var bool                 $blocked  Whether Two Factor's allowlist filters this provider out.
  */
 
-namespace Baukasten\TwoFactor;
+namespace OwnPremises\TwoFactor;
 
 defined( 'ABSPATH' ) || exit;
 
 ?>
-<p class="baukasten-intro">
+<p class="ownpremises-intro">
 	<?php esc_html_e( 'Adds a second factor that asks another browser instead of asking for a code: when someone signs in, every other session that is already signed in shows a confirmation in its admin bar.', 'ownpremises-2fa' ); ?>
 </p>
 
@@ -42,13 +42,13 @@ defined( 'ABSPATH' ) || exit;
 		<tbody>
 			<tr>
 				<th scope="row">
-					<label for="baukasten-2fa-expiry"><?php esc_html_e( 'How long a request waits', 'ownpremises-2fa' ); ?></label>
+					<label for="ownpremises-2fa-expiry"><?php esc_html_e( 'How long a request waits', 'ownpremises-2fa' ); ?></label>
 				</th>
 				<td>
 					<input
 						type="number"
 						class="small-text"
-						id="baukasten-2fa-expiry"
+						id="ownpremises-2fa-expiry"
 						name="settings[expiry]"
 						min="<?php echo esc_attr( (string) Settings::MIN_EXPIRY ); ?>"
 						max="<?php echo esc_attr( (string) Settings::MAX_EXPIRY ); ?>"
@@ -68,13 +68,13 @@ defined( 'ABSPATH' ) || exit;
 			</tr>
 			<tr>
 				<th scope="row">
-					<label for="baukasten-2fa-poll"><?php esc_html_e( 'Check every', 'ownpremises-2fa' ); ?></label>
+					<label for="ownpremises-2fa-poll"><?php esc_html_e( 'Check every', 'ownpremises-2fa' ); ?></label>
 				</th>
 				<td>
 					<input
 						type="number"
 						class="small-text"
-						id="baukasten-2fa-poll"
+						id="ownpremises-2fa-poll"
 						name="settings[poll_interval]"
 						min="2"
 						max="30"
@@ -171,13 +171,13 @@ defined( 'ABSPATH' ) || exit;
 			</tr>
 			<tr>
 				<th scope="row">
-					<label for="baukasten-2fa-retention"><?php esc_html_e( 'Keep records for', 'ownpremises-2fa' ); ?></label>
+					<label for="ownpremises-2fa-retention"><?php esc_html_e( 'Keep records for', 'ownpremises-2fa' ); ?></label>
 				</th>
 				<td>
 					<input
 						type="number"
 						class="small-text"
-						id="baukasten-2fa-retention"
+						id="ownpremises-2fa-retention"
 						name="settings[retention_hours]"
 						min="1"
 						max="720"

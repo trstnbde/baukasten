@@ -2,10 +2,10 @@
 /**
  * The card's icons.
  *
- * @package Baukasten\BusinessCards
+ * @package OwnPremises\BusinessCards
  */
 
-namespace Baukasten\BusinessCards;
+namespace OwnPremises\BusinessCards;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -45,7 +45,7 @@ final class Icons {
 			return '';
 		}
 
-		return '<svg class="bkbc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
+		return '<svg class="opbc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
 			. $paths[ $name ]
 			. '</svg>';
 	}
@@ -76,7 +76,7 @@ final class Icons {
 		 */
 		$view_box = in_array( $network, array( 'mastodon', 'xing', 'signal' ), true ) ? '-2 -2 28 28' : '0 0 24 24';
 
-		return '<svg class="bkbc-icon bkbc-icon--brand" viewBox="' . $view_box . '" fill="currentColor" aria-hidden="true" focusable="false"><path d="'
+		return '<svg class="opbc-icon opbc-icon--brand" viewBox="' . $view_box . '" fill="currentColor" aria-hidden="true" focusable="false"><path d="'
 			. $paths[ $network ]
 			. '"/></svg>';
 	}

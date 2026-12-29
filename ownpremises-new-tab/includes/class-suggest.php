@@ -2,10 +2,10 @@
 /**
  * Search suggestions, fetched by the server.
  *
- * @package Baukasten\NewTab
+ * @package OwnPremises\NewTab
  */
 
-namespace Baukasten\NewTab;
+namespace OwnPremises\NewTab;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -45,12 +45,12 @@ final class Suggest {
 	/**
 	 * Prefix of the transients this class writes.
 	 */
-	const TRANSIENT_PREFIX = 'baukasten_new_tab_sg_';
+	const TRANSIENT_PREFIX = 'ownpremises_new_tab_sg_';
 
 	/**
 	 * Prefix of the rate limit transients.
 	 */
-	const RATE_PREFIX = 'baukasten_new_tab_rl_';
+	const RATE_PREFIX = 'ownpremises_new_tab_rl_';
 
 	/**
 	 * The Startpage URL for a query.
@@ -193,14 +193,14 @@ final class Suggest {
 	 * The hashed visitor address.
 	 *
 	 * Taken from Login Legal Pages where it is running, so a site behind a
-	 * proxy sets the address once, through `baukasten/login/client_ip`.
+	 * proxy sets the address once, through `ownpremises/login/client_ip`.
 	 * Without that every visitor would share the allowance of the proxy.
 	 *
 	 * @return string Hash, or an empty string without an address.
 	 */
 	private static function address_key(): string {
-		if ( class_exists( '\Baukasten\LoginLegalPages\Rate_Limit' ) ) {
-			return \Baukasten\LoginLegalPages\Rate_Limit::key();
+		if ( class_exists( '\OwnPremises\LoginLegalPages\Rate_Limit' ) ) {
+			return \OwnPremises\LoginLegalPages\Rate_Limit::key();
 		}
 
 		$address = isset( $_SERVER['REMOTE_ADDR'] )

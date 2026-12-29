@@ -40,7 +40,7 @@
 		wrapper.classList.toggle( 'is-private', ! isPublic );
 		wrapper.classList.remove( 'has-error' );
 
-		var state = wrapper.querySelector( '.baukasten-visibility__state' );
+		var state = wrapper.querySelector( '.ownpremises-visibility__state' );
 
 		if ( state ) {
 			state.textContent = label || ( isPublic ? i18n.public : i18n.private );
@@ -54,7 +54,7 @@
 	 * @param {boolean} busy    Whether a request is in flight.
 	 */
 	function setBusy( wrapper, busy ) {
-		var input = wrapper.querySelector( '.baukasten-visibility__input' );
+		var input = wrapper.querySelector( '.ownpremises-visibility__input' );
 		var spinner = wrapper.querySelector( '.spinner' );
 
 		wrapper.classList.toggle( 'is-busy', busy );
@@ -68,7 +68,7 @@
 		}
 
 		if ( busy ) {
-			var state = wrapper.querySelector( '.baukasten-visibility__state' );
+			var state = wrapper.querySelector( '.ownpremises-visibility__state' );
 
 			if ( state && i18n.saving ) {
 				state.textContent = i18n.saving;
@@ -125,7 +125,7 @@
 
 			wrapper.classList.add( 'has-error' );
 
-			var state = wrapper.querySelector( '.baukasten-visibility__state' );
+			var state = wrapper.querySelector( '.ownpremises-visibility__state' );
 
 			if ( state ) {
 				state.textContent = error.message || i18n.error;
@@ -140,14 +140,14 @@
 	document.addEventListener( 'change', function ( event ) {
 		var input = event.target;
 
-		if ( ! input || ! input.classList || ! input.classList.contains( 'baukasten-visibility__input' ) ) {
+		if ( ! input || ! input.classList || ! input.classList.contains( 'ownpremises-visibility__input' ) ) {
 			return;
 		}
 
-		var wrapper = input.closest( '.baukasten-visibility' );
+		var wrapper = input.closest( '.ownpremises-visibility' );
 
 		if ( wrapper ) {
 			save( wrapper, input );
 		}
 	} );
-}( window.baukastenContentVisibility ) );
+}( window.ownpremisesContentVisibility ) );

@@ -26,7 +26,7 @@
  * Defaults to 2026–2040. Writes ownpremises-new-tab/data/holidays-islamic.php
  * and ownpremises-new-tab/data/holidays-jewish.php.
  *
- * @package Baukasten
+ * @package OwnPremises
  */
 
 declare( strict_types = 1 );
@@ -98,7 +98,7 @@ function render_table( string $comment, array $table, array $notes = array() ): 
 	}
 
 	$lines[] = ' *';
-	$lines[] = ' * @package Baukasten\NewTab';
+	$lines[] = ' * @package OwnPremises\NewTab';
 	$lines[] = ' */';
 	$lines[] = '';
 	$lines[] = "defined( 'ABSPATH' ) || exit;";

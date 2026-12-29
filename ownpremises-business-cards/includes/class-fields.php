@@ -2,10 +2,10 @@
 /**
  * The card's field schema.
  *
- * @package Baukasten\BusinessCards
+ * @package OwnPremises\BusinessCards
  */
 
-namespace Baukasten\BusinessCards;
+namespace OwnPremises\BusinessCards;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -29,7 +29,7 @@ final class Fields {
 	 * Leading underscore: these are not free-form custom fields and have no
 	 * business in the Custom Fields box.
 	 */
-	const PREFIX = '_baukasten_card_';
+	const PREFIX = '_ownpremises_card_';
 
 	/**
 	 * How a card decides between its light and its dark palette.
@@ -216,7 +216,7 @@ final class Fields {
 		 * @param array<string, mixed> $card    Present, normalised fields.
 		 * @param int                  $post_id Card post ID.
 		 */
-		return (array) apply_filters( 'baukasten/business_cards/card', $card, $post_id );
+		return (array) apply_filters( 'ownpremises/business_cards/card', $card, $post_id );
 	}
 
 	/**

@@ -47,18 +47,18 @@ Das ist Dokument 3a von 3, für Claude Code. Es umfasst alles außer Plugin-Code
 
 Alles nur lesen, nichts ändern.
 
-- [ ] Baukasten → Consent Blocking Engine: Inventarliste. Welche Handles haben einen externen Host? Das Ergebnis ist die Grundlage für die Entscheidung über Empfehlung 7 in Dokument 2.
+- [ ] OwnPremises → Consent Blocking Engine: Inventarliste. Welche Handles haben einen externen Host? Das Ergebnis ist die Grundlage für die Entscheidung über Empfehlung 7 in Dokument 2.
 - [ ] Kontakt → Integration: Sind Turnstile, reCAPTCHA, Akismet oder Brevo eingerichtet?
 - [ ] Kontakt → Kontaktformulare: In jedem Formular die Mail-Vorlagen (Mail und Mail 2) auf `[_remote_ip]`, `[_user_agent]` und `[_user_*]` durchsehen. Unter „Zusätzliche Einstellungen“ `do_not_store` notieren.
 - [ ] Flamingo: Anzahl der Kontakte im Adressbuch, Anzahl der Nachrichten und Datum der ältesten Nachricht.
-- [ ] Baukasten → Business Cards: Existiert das Formular „Baukasten Addon: Business Cards“? Welche Karten verwenden es, und welche davon haben kein `email_work` und kein `email_priv`?
+- [ ] OwnPremises → Business Cards: Existiert das Formular „OwnPremises Addon: Business Cards“? Welche Karten verwenden es, und welche davon haben kein `email_work` und kein `email_priv`?
 - [ ] Design → Themes: Liste der inaktiven Themes.
 - [ ] Einstellungen → Allgemein: aktueller Titel und aktuelle Administrator-E-Mail-Adresse. Die Adresse nur im Protokoll festhalten, nicht weitergeben.
 - [ ] Die Ergebnisse in einer Übergabe an den Webmaster zusammenfassen. Er braucht sie für die Entscheidungen in Dokument 3b, Phase A.
 
 ### A3. Einstellungen ändern
 
-- [ ] Baukasten → Consent Blocking Engine: den Schalter „Speculative Loading (Prefetch- und Prerender-Regeln)“ ausschalten und speichern. Der neue Default aus Empfehlung 10 ändert gespeicherte Werte nicht, deshalb ist dieser Schritt nötig.
+- [ ] OwnPremises → Consent Blocking Engine: den Schalter „Speculative Loading (Prefetch- und Prerender-Regeln)“ ausschalten und speichern. Der neue Default aus Empfehlung 10 ändert gespeicherte Werte nicht, deshalb ist dieser Schritt nötig.
 - [ ] Kontakt → Kontaktformulare: `[_remote_ip]` und `[_user_agent]` aus allen Mail-Vorlagen entfernen und speichern. Danach zeigt der Konfigurationsvalidator keine neuen Fehler.
 
 ---
@@ -74,7 +74,7 @@ Vorausgesetzt ist, dass der Webmaster Form Privacy installiert und aktiviert hat
   - Der Tab zeigt 0 Kontakte.
   - Keine Nachricht ist älter als die Frist.
   - Ein zweiter Lauf, vom Webmaster ausgelöst, meldet überall „keine Änderung“.
-- [ ] Kontrollieren, dass `baukasten/form_privacy/purge` geplant ist. Lokal mit `wp cron event list`, auf Produktion über die Anzeige des nächsten Laufs auf dem Tab. Core hat dafür keine eigene Ansicht.
+- [ ] Kontrollieren, dass `ownpremises/form_privacy/purge` geplant ist. Lokal mit `wp cron event list`, auf Produktion über die Anzeige des nächsten Laufs auf dem Tab. Core hat dafür keine eigene Ansicht.
 
 ---
 

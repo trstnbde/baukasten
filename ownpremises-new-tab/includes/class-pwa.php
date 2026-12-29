@@ -2,10 +2,10 @@
 /**
  * Manifest and service worker.
  *
- * @package Baukasten\NewTab
+ * @package OwnPremises\NewTab
  */
 
-namespace Baukasten\NewTab;
+namespace OwnPremises\NewTab;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -34,12 +34,12 @@ final class PWA {
 	/**
 	 * Query argument that selects the file.
 	 */
-	const QUERY = 'baukasten-new-tab';
+	const QUERY = 'ownpremises-new-tab';
 
 	/**
 	 * Response header that marks a page the worker may keep.
 	 */
-	const HEADER = 'X-Baukasten-New-Tab-Cacheable';
+	const HEADER = 'X-OwnPremises-New-Tab-Cacheable';
 
 	/**
 	 * Registers the hooks.
@@ -73,7 +73,7 @@ final class PWA {
 		 *
 		 * @param bool $enabled True for a public page at a pretty address.
 		 */
-		return (bool) apply_filters( 'baukasten/new_tab/pwa', $enabled );
+		return (bool) apply_filters( 'ownpremises/new_tab/pwa', $enabled );
 	}
 
 	/**
@@ -211,7 +211,7 @@ final class PWA {
 			$files
 		);
 		$values = array(
-			'__CACHE__'  => 'baukasten-new-tab-' . substr( md5( implode( '|', $files ) ), 0, 12 ),
+			'__CACHE__'  => 'ownpremises-new-tab-' . substr( md5( implode( '|', $files ) ), 0, 12 ),
 			'__PAGE__'   => self::scope(),
 			'__FILES__'  => $files,
 			'__PATHS__'  => $paths,

@@ -2,19 +2,19 @@
 /**
  * Overview tab.
  *
- * @package Baukasten
+ * @package OwnPremises
  *
  * @var Addons_Table $table Every known addon, with its state on this site.
  */
 
-namespace Baukasten;
+namespace OwnPremises;
 
 defined( 'ABSPATH' ) || exit;
 
-$baukasten_status = Addons_Table::current_status();
+$ownpremises_status = Addons_Table::current_status();
 
 ?>
-<p class="baukasten-intro">
+<p class="ownpremises-intro">
 	<?php
 	esc_html_e(
 		'Consent Blocking Engine, Content Visibility and Login Legal Pages are part of this plugin and always on; nothing that changes the whole site is on until you switch it on. The rows called Addon are separate plugins that you activate, deactivate and delete here. Those you do not have are greyed out and link to their page on GitHub.',
@@ -27,10 +27,10 @@ $baukasten_status = Addons_Table::current_status();
 
 <form method="get" action="<?php echo esc_url( admin_url( 'options-general.php' ) ); ?>" class="search-form">
 	<input type="hidden" name="page" value="<?php echo esc_attr( Admin::PAGE_SLUG ); ?>" />
-	<?php if ( 'all' !== $baukasten_status ) : ?>
-		<input type="hidden" name="<?php echo esc_attr( Addons_Table::STATUS_ARG ); ?>" value="<?php echo esc_attr( $baukasten_status ); ?>" />
+	<?php if ( 'all' !== $ownpremises_status ) : ?>
+		<input type="hidden" name="<?php echo esc_attr( Addons_Table::STATUS_ARG ); ?>" value="<?php echo esc_attr( $ownpremises_status ); ?>" />
 	<?php endif; ?>
-	<?php $table->search_box( __( 'Search addons', 'ownpremises' ), 'baukasten-addon' ); ?>
+	<?php $table->search_box( __( 'Search addons', 'ownpremises' ), 'ownpremises-addon' ); ?>
 </form>
 
 <form method="post" action="<?php echo esc_url( Admin::page_url() ); ?>">
@@ -38,7 +38,7 @@ $baukasten_status = Addons_Table::current_status();
 </form>
 
 <?php if ( current_user_can( 'activate_plugins' ) ) : ?>
-	<p class="description baukasten-addons-hint">
+	<p class="description ownpremises-addons-hint">
 		<?php
 		echo wp_kses(
 			sprintf(

@@ -7,17 +7,17 @@
  * The test suite starts every run from a fresh database, so the plugins are
  * loaded here rather than activated, and installed once by hand.
  *
- * @package Baukasten\Tests
+ * @package OwnPremises\Tests
  */
 
-$baukasten_tests_dir = getenv( 'WP_TESTS_DIR' );
+$ownpremises_tests_dir = getenv( 'WP_TESTS_DIR' );
 
-if ( ! $baukasten_tests_dir ) {
-	$baukasten_tests_dir = '/wordpress-phpunit';
+if ( ! $ownpremises_tests_dir ) {
+	$ownpremises_tests_dir = '/wordpress-phpunit';
 }
 
 require_once __DIR__ . '/vendor/yoast/phpunit-polyfills/phpunitpolyfills-autoload.php';
-require_once $baukasten_tests_dir . '/includes/functions.php';
+require_once $ownpremises_tests_dir . '/includes/functions.php';
 
 tests_add_filter(
 	'muplugins_loaded',
@@ -32,8 +32,6 @@ tests_add_filter(
 		require_once $plugins . 'ownpremises-form-privacy/ownpremises-form-privacy.php';
 		require_once $plugins . 'ownpremises-multi-domain/ownpremises-multi-domain.php';
 		require_once $plugins . 'ownpremises-new-tab/ownpremises-new-tab.php';
-		require_once $plugins . 'baukasten-wishlist/baukasten-wishlist.php';
-		require_once $plugins . 'baukasten-artifact-editor/baukasten-artifact-editor.php';
 	}
 );
 
@@ -42,9 +40,9 @@ tests_add_filter(
 tests_add_filter(
 	'init',
 	static function (): void {
-		Baukasten\Installer::activate();
+		OwnPremises\Installer::activate();
 	},
 	99
 );
 
-require $baukasten_tests_dir . '/includes/bootstrap.php';
+require $ownpremises_tests_dir . '/includes/bootstrap.php';

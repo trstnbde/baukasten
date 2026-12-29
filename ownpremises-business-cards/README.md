@@ -15,7 +15,7 @@ Ein Addon für [OwnPremises - Privacy and Business Tools](../ownpremises).
 
 ## Was eine Karte ist
 
-Ein Beitrag vom Typ `baukasten_card` mit etwa fünfzig optionalen Meta-Feldern, ohne Inhalt, ohne Editor und mit einem eigenen Template. Sie wird unter `/{base}/{slug}` ausgeliefert; die Basis ist standardmäßig `card`, der Slug besteht aus acht zufälligen Zeichen.
+Ein Beitrag vom Typ `ownpremises_card` mit etwa fünfzig optionalen Meta-Feldern, ohne Inhalt, ohne Editor und mit einem eigenen Template. Sie wird unter `/{base}/{slug}` ausgeliefert; die Basis ist standardmäßig `card`, der Slug besteht aus acht zufälligen Zeichen.
 
 ## Die drei Designs
 
@@ -29,7 +29,7 @@ Eine Oberfläche ist `assets/css/skins/<id>.css`: `@font-face`-Blöcke, ihre zwe
 
 Zwei unabhängige Achsen – welches Design und welcher seiner zwei Gründe – plus eine dritte Eingabe, nämlich der Ausgangspunkt des Designs selbst. CSS kann nicht nach dem Wert einer benutzerdefinierten Eigenschaft verzweigen; der Ausgangspunkt ist deshalb ein Attribut, das der Server schreibt.
 
-Jede Oberfläche deklariert einen hellen und einen dunklen Grund als **benannte Paare** (`--bkbc-light-*`, `--bkbc-dark-*`) und weist sie nie zu. `card.css` besitzt die einzige Zuweisungsebene, fünf Regeln, deren Reihenfolge das ganze Design ist:
+Jede Oberfläche deklariert einen hellen und einen dunklen Grund als **benannte Paare** (`--opbc-light-*`, `--opbc-dark-*`) und weist sie nie zu. `card.css` besitzt die einzige Zuweisungsebene, fünf Regeln, deren Reihenfolge das ganze Design ist:
 
 1. hell, für alle
 2. der Ausgangspunkt des Designs, wenn er dunkel ist
@@ -64,13 +64,13 @@ Das Alphabet ist kleingeschriebenes Base36, **nicht** Base62, und das ist keine 
 
 ## Routing
 
-Die Route ist die Permastruct des Beitragstyps selbst – `'rewrite' => array( 'slug' => $base, 'with_front' => false )` – statt eines eigenen `add_rewrite_rule()`. `get_permalink()` liest `WP_Rewrite::get_extra_permastruct()`, und nur `WP_Post_Type::add_rewrite_rules()` füllt sie; eine handgeschriebene Regel würde die schöne URL ausliefern, und `redirect_canonical()` würde sie dann auf `?baukasten_card=…` zurückleiten, weil `get_permalink()` das weiter zurückgäbe.
+Die Route ist die Permastruct des Beitragstyps selbst – `'rewrite' => array( 'slug' => $base, 'with_front' => false )` – statt eines eigenen `add_rewrite_rule()`. `get_permalink()` liest `WP_Rewrite::get_extra_permastruct()`, und nur `WP_Post_Type::add_rewrite_rules()` füllt sie; eine handgeschriebene Regel würde die schöne URL ausliefern, und `redirect_canonical()` würde sie dann auf `?ownpremises_card=…` zurückleiten, weil `get_permalink()` das weiter zurückgäbe.
 
 Die Regeln werden bei der Aktivierung, bei der Deaktivierung und einmal bei der ersten Anfrage nach einer Änderung von Basis oder Plugin-Version neu geschrieben – ein Stempel in einer Option, bei `init` verglichen, sodass auch eine Basis erkannt wird, die per WP-CLI oder Migration geändert wurde.
 
 Kartenadressen tragen nur dann einen abschließenden Schrägstrich, wenn ihn die Permalink-Struktur der Website hat. **Jede Karten-URL mit `get_permalink()` bauen**, nie durch Verkettung.
 
-Mit einfachen Permalinks gibt es gar keine Permastruct, und Karten sind unter `?baukasten_card=…` erreichbar; das Basisfeld auf dem Bildschirm Permalinks ist deaktiviert und sagt das.
+Mit einfachen Permalinks gibt es gar keine Permastruct, und Karten sind unter `?ownpremises_card=…` erreichbar; das Basisfeld auf dem Bildschirm Permalinks ist deaktiviert und sagt das.
 
 ## Das Theme lösen
 
@@ -118,13 +118,13 @@ Die Anrede bleibt mit Absicht aus `N` und `FN` heraus: Kontakt-Apps zeigen sie a
 
 ## Zusammenleben mit den anderen Addons
 
-**Login Legal Pages**, seit dem Zusammenschluss im Kern eingebaut, ist die einzige Quelle für Impressum, Datenschutzerklärung und Nutzungsbedingungen – die Felder je Karte werden gar nicht angeboten, weil ein Feld, das einen Wert speichert, den nichts liest, eine Falle ist. `Legal_Links` liest seine drei einzelnen Getter statt seines `get_links()`: Dieses wendet `baukasten/login_legal_pages/links` an, dessen eigener Docblock sagt, dass es die Links *im Login-Fuß* filtert, und wer dort einen ergänzt, hat ihn nicht für jede Visitenkarte bestellt.
+**Login Legal Pages**, seit dem Zusammenschluss im Kern eingebaut, ist die einzige Quelle für Impressum, Datenschutzerklärung und Nutzungsbedingungen – die Felder je Karte werden gar nicht angeboten, weil ein Feld, das einen Wert speichert, den nichts liest, eine Falle ist. `Legal_Links` liest seine drei einzelnen Getter statt seines `get_links()`: Dieses wendet `ownpremises/login_legal_pages/links` an, dessen eigener Docblock sagt, dass es die Links *im Login-Fuß* filtert, und wer dort einen ergänzt, hat ihn nicht für jede Visitenkarte bestellt.
 
 `Meta_Boxes::save()` überspringt die drei Seitenfelder, solange diese Box verborgen ist. Ohne das würde das Speichern irgendeines anderen Feldes „nichts gesendet“ als „geleert“ lesen und die rechtlichen Seiten der Website wegwerfen.
 
-**Content Visibility** setzt jeden neuen Beitrag eines unterstützten Typs standardmäßig auf privat, was für eine Visitenkarte genau verkehrt ist: Der ganze Sinn ist ein Link, den man jemandem gibt, der nicht angemeldet ist. Karten werden über den dokumentierten Filter `baukasten/content_visibility/post_types` aus der Liste genommen. Mit `baukasten/business_cards/respect_content_visibility` bringst du sie zurück.
+**Content Visibility** setzt jeden neuen Beitrag eines unterstützten Typs standardmäßig auf privat, was für eine Visitenkarte genau verkehrt ist: Der ganze Sinn ist ein Link, den man jemandem gibt, der nicht angemeldet ist. Karten werden über den dokumentierten Filter `ownpremises/content_visibility/post_types` aus der Liste genommen. Mit `ownpremises/business_cards/respect_content_visibility` bringst du sie zurück.
 
-**Form Privacy** ist die Stelle, an der der Spam-Schutz herkommen soll: ein Honeypot und eine Mindest-Ausfüllzeit, ohne Dritte. Wenn es aktiv ist und die Dateien von Contact Form 7 steuert (`\Baukasten\FormPrivacy\Assets::manages_cf7_assets()`), überlässt `match_assets_to_card()` ihm das Ausreihen auf Karten ohne Formular, und `card_has_form()` beantwortet seinen Filter `baukasten/form_privacy/page_has_form`, sodass eine Karte mit Formular als Seite mit Formular zählt. Ohne Form Privacy bleibt das alte Ausreihen als Rückfall, Turnstile eingeschlossen.
+**Form Privacy** ist die Stelle, an der der Spam-Schutz herkommen soll: ein Honeypot und eine Mindest-Ausfüllzeit, ohne Dritte. Wenn es aktiv ist und die Dateien von Contact Form 7 steuert (`\OwnPremises\FormPrivacy\Assets::manages_cf7_assets()`), überlässt `match_assets_to_card()` ihm das Ausreihen auf Karten ohne Formular, und `card_has_form()` beantwortet seinen Filter `ownpremises/form_privacy/page_has_form`, sodass eine Karte mit Formular als Seite mit Formular zählt. Ohne Form Privacy bleibt das alte Ausreihen als Rückfall, Turnstile eingeschlossen.
 
 **Consent Blocking Engine** behandelt jeden Host außer dem eigenen als Dritten, Cloudflare eingeschlossen, und schreibt ein Turnstile-Skript-Tag zu `type="text/plain"` um. Eine Karte bietet keine Möglichkeit zur Einwilligung, sodass ein durch Turnstile geschütztes Formular auf einer Karte nie ein Token erzeugen könnte und jede Übermittlung als Spam abgelegt würde, ohne dass etwas auf dem Bildschirm sagt, warum.
 
@@ -139,7 +139,7 @@ Eine Karte ohne Kontaktformular wirft die Dateien von Contact Form 7 und Turnsti
 
 **Contact Form 7** füllt `_wpcf7_container_post` nur dann aus `get_the_ID()`, solange `in_the_loop()` wahr ist, und der Filter für versteckte Felder kann es nicht überschreiben (`+=`). Das Karten-Template ist keine Schleife, weshalb `Forms::render()` `in_the_loop` für die Dauer von `do_shortcode()` setzt. Das lässt `require_consent()` nur für Kartenübermittlungen gelten; vorher hing es an `wpcf7_validate` für jedes Formular der Website und ließ jedes Formular ohne Einwilligungsfeld scheitern. Es bedeutet auch, dass sich `[_post_title]` und `[_post_url]` in einer Mail auf die Karte beziehen.
 
-Dieselbe ID entscheidet, wohin die Mail geht. `[_bkbc_card_email]` löst zur `email` der Karte auf, sonst zur `email_2` – die Reihenfolge der E-Mail-Schaltfläche der Karte – und `[_bkbc_card_title]` zu ihrem Titel. Die ID kommt vom Browser, sodass `Forms::verified_card()` nur eine veröffentlichte Karte akzeptiert, deren `cf7_form_id` das gesendete Formular ist und die Content Visibilitys `Frontend_Guard::is_blocked()` vor dem Absender nicht verbirgt – das heißt, Karten werden nicht von ihm verwaltet (Standard), oder die Karte ist öffentlich, oder der Absender ist angemeldet. Alles andere, oder eine Karte ohne Adresse, schickt die Mail an `get_bloginfo( 'admin_email' )`: Nichts bleibt unzugestellt, und eine gefälschte ID erreicht nur den Admin. Der Tag-Name endet auf `_email`, sodass die Konfigurationsprüfung von Contact Form 7 ihn im Empfängerfeld akzeptiert.
+Dieselbe ID entscheidet, wohin die Mail geht. `[_opbc_card_email]` löst zur `email` der Karte auf, sonst zur `email_2` – die Reihenfolge der E-Mail-Schaltfläche der Karte – und `[_opbc_card_title]` zu ihrem Titel. Die ID kommt vom Browser, sodass `Forms::verified_card()` nur eine veröffentlichte Karte akzeptiert, deren `cf7_form_id` das gesendete Formular ist und die Content Visibilitys `Frontend_Guard::is_blocked()` vor dem Absender nicht verbirgt – das heißt, Karten werden nicht von ihm verwaltet (Standard), oder die Karte ist öffentlich, oder der Absender ist angemeldet. Alles andere, oder eine Karte ohne Adresse, schickt die Mail an `get_bloginfo( 'admin_email' )`: Nichts bleibt unzugestellt, und eine gefälschte ID erreicht nur den Admin. Der Tag-Name endet auf `_email`, sodass die Konfigurationsprüfung von Contact Form 7 ihn im Empfängerfeld akzeptiert.
 
 Die Mail wird von `[_site_title] <[_site_admin_email]>` gesendet. Contact Form 7 warnt, wenn diese Adresse nicht auf der Domain der Website liegt, und empfangende Server können die Mail dann ablehnen; unter Einstellungen, Allgemein eine Adresse der Domain zu setzen, ist Sache des Website-Betreibers.
 
@@ -149,13 +149,13 @@ Der Einwilligungssatz trägt die Platzhalter `/privacy` und `/terms`. Auf einer 
 
 | Filter | Zweck |
 |---|---|
-| `baukasten/business_cards/base` | Das URL-Segment, unter dem Karten ausgeliefert werden. |
-| `baukasten/business_cards/card` | Die Felder einer Karte, nach dem Laden und vor dem Rendern. |
-| `baukasten/business_cards/template` | Das Template, mit dem eine Karte gerendert wird. |
-| `baukasten/business_cards/discourage_indexing` | `false`, um Karten in Sitemap und Suchergebnisse zu lassen. |
-| `baukasten/business_cards/respect_content_visibility` | `true`, damit Content Visibility Karten verwaltet. |
-| `baukasten/business_cards/skins` | Die Designs, in denen eine Karte gerendert werden kann. |
-| `baukasten/business_cards/legal_links` | Die drei Links am Fuß einer Karte. |
+| `ownpremises/business_cards/base` | Das URL-Segment, unter dem Karten ausgeliefert werden. |
+| `ownpremises/business_cards/card` | Die Felder einer Karte, nach dem Laden und vor dem Rendern. |
+| `ownpremises/business_cards/template` | Das Template, mit dem eine Karte gerendert wird. |
+| `ownpremises/business_cards/discourage_indexing` | `false`, um Karten in Sitemap und Suchergebnisse zu lassen. |
+| `ownpremises/business_cards/respect_content_visibility` | `true`, damit Content Visibility Karten verwaltet. |
+| `ownpremises/business_cards/skins` | Die Designs, in denen eine Karte gerendert werden kann. |
+| `ownpremises/business_cards/legal_links` | Die drei Links am Fuß einer Karte. |
 
 ## Die Schnellaktionen sind keine Felder
 

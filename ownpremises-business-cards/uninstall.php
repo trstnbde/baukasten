@@ -2,7 +2,7 @@
 /**
  * Removes everything this plugin stored.
  *
- * @package Baukasten\BusinessCards
+ * @package OwnPremises\BusinessCards
  */
 
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
@@ -16,14 +16,14 @@ defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
  *
  * @return void
  */
-function baukasten_business_cards_uninstall_site() {
-	delete_option( 'baukasten_business_cards_base' );
-	delete_option( 'baukasten_business_cards_rewrite_stamp' );
-	delete_option( 'baukasten_business_cards_form_id' );
+function ownpremises_business_cards_uninstall_site() {
+	delete_option( 'ownpremises_business_cards_base' );
+	delete_option( 'ownpremises_business_cards_rewrite_stamp' );
+	delete_option( 'ownpremises_business_cards_form_id' );
 
-	$baukasten_bc_cards = get_posts(
+	$ownpremises_bc_cards = get_posts(
 		array(
-			'post_type'              => 'baukasten_card',
+			'post_type'              => 'ownpremises_card',
 			// 'any' alone leaves the trash behind.
 			'post_status'            => array( 'any', 'trash' ),
 			'numberposts'            => -1,
@@ -33,24 +33,24 @@ function baukasten_business_cards_uninstall_site() {
 		)
 	);
 
-	foreach ( $baukasten_bc_cards as $baukasten_bc_card_id ) {
-		wp_delete_post( (int) $baukasten_bc_card_id, true );
+	foreach ( $ownpremises_bc_cards as $ownpremises_bc_card_id ) {
+		wp_delete_post( (int) $ownpremises_bc_card_id, true );
 	}
 }
 
 if ( is_multisite() ) {
-	$baukasten_bc_sites = get_sites(
+	$ownpremises_bc_sites = get_sites(
 		array(
 			'fields' => 'ids',
 			'number' => 0,
 		)
 	);
 
-	foreach ( $baukasten_bc_sites as $baukasten_bc_site_id ) {
-		switch_to_blog( (int) $baukasten_bc_site_id );
-		baukasten_business_cards_uninstall_site();
+	foreach ( $ownpremises_bc_sites as $ownpremises_bc_site_id ) {
+		switch_to_blog( (int) $ownpremises_bc_site_id );
+		ownpremises_business_cards_uninstall_site();
 		restore_current_blog();
 	}
 } else {
-	baukasten_business_cards_uninstall_site();
+	ownpremises_business_cards_uninstall_site();
 }

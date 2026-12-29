@@ -2,10 +2,10 @@
 /**
  * The visitor's consent, as a first-party cookie.
  *
- * @package Baukasten\ConsentBlockingEngine
+ * @package OwnPremises\ConsentBlockingEngine
  */
 
-namespace Baukasten\ConsentBlockingEngine;
+namespace OwnPremises\ConsentBlockingEngine;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -27,7 +27,12 @@ final class Consent_State {
 	/**
 	 * Cookie name.
 	 */
-	const COOKIE = 'baukasten_consent';
+	const COOKIE = 'ownpremises_consent';
+
+	/**
+	 * Cookie name until 1.0.x, read as a fallback and carried over once.
+	 */
+	const FORMER_COOKIE = 'baukasten_consent';
 
 	/**
 	 * Cookie lifetime in seconds.
@@ -47,13 +52,11 @@ final class Consent_State {
 	public static function read(): ?array {
 		// The cookie is the visitor's own decision, not authentication, and is
 		// validated field by field below.
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		if ( empty( $_COOKIE[ self::COOKIE ] ) ) {
+		$raw = self::raw();
+
+		if ( '' === $raw ) {
 			return null;
 		}
-
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$raw = sanitize_text_field( wp_unslash( (string) $_COOKIE[ self::COOKIE ] ) );
 
 		$data = json_decode( base64_decode( $raw ), true ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode
 
@@ -72,6 +75,54 @@ final class Consent_State {
 			'policy'     => isset( $data['policy'] ) ? sanitize_text_field( (string) $data['policy'] ) : '',
 			'time'       => isset( $data['time'] ) ? (int) $data['time'] : 0,
 		);
+	}
+
+	/**
+	 * The cookie's raw value, from the current name or the former one.
+	 *
+	 * @return string Value, or an empty string without a cookie.
+	 */
+	private static function raw(): string {
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- the visitor's own decision, validated in read().
+		foreach ( array( self::COOKIE, self::FORMER_COOKIE ) as $name ) {
+			if ( ! empty( $_COOKIE[ $name ] ) ) {
+				return sanitize_text_field( wp_unslash( (string) $_COOKIE[ $name ] ) );
+			}
+		}
+		// phpcs:enable
+
+		return '';
+	}
+
+	/**
+	 * Moves a decision stored under the former cookie name to the current one.
+	 *
+	 * Runs early on every request until the visitor's browser has the new
+	 * cookie; the former one is expired in the same response.
+	 *
+	 * @return void
+	 */
+	public static function carry_over(): void {
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- only the cookie's name changes.
+		if ( empty( $_COOKIE[ self::FORMER_COOKIE ] ) || ! empty( $_COOKIE[ self::COOKIE ] ) || headers_sent() ) {
+			return;
+		}
+
+		$value = sanitize_text_field( wp_unslash( (string) $_COOKIE[ self::FORMER_COOKIE ] ) );
+		// phpcs:enable
+		$args = array(
+			'path'     => defined( 'COOKIEPATH' ) && COOKIEPATH ? COOKIEPATH : '/',
+			'domain'   => defined( 'COOKIE_DOMAIN' ) && COOKIE_DOMAIN ? COOKIE_DOMAIN : '',
+			'secure'   => is_ssl(),
+			'httponly' => false,
+			'samesite' => 'Lax',
+		);
+
+		setcookie( self::COOKIE, $value, array( 'expires' => time() + self::LIFETIME ) + $args );
+		setcookie( self::FORMER_COOKIE, '', array( 'expires' => time() - YEAR_IN_SECONDS ) + $args );
+
+		$_COOKIE[ self::COOKIE ] = $value;
+		unset( $_COOKIE[ self::FORMER_COOKIE ] );
 	}
 
 	/**

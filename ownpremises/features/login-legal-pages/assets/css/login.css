@@ -175,12 +175,12 @@
 	text-decoration: underline;
 }
 
-.baukasten-login-legal {
+.ownpremises-login-legal {
 	margin: 0;
 	padding: 0;
 }
 
-.baukasten-login-legal__list {
+.ownpremises-login-legal__list {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -190,7 +190,7 @@
 	list-style: none;
 }
 
-.baukasten-login-legal__item {
+.ownpremises-login-legal__item {
 	margin: 0;
 	padding: 0;
 }
@@ -205,7 +205,7 @@
  * a pipe reads as a mistake, while one that ends with a pipe reads as a
  * continuation.
  */
-.baukasten-login-legal__item:not(:last-child)::after,
+.ownpremises-login-legal__item:not(:last-child)::after,
 .login #login .backup-methods-wrap li:not(:last-child)::after {
 	content: "|";
 	margin: 0 8px;
@@ -219,7 +219,7 @@
  */
 .login #login #nav a,
 .login #login .backup-methods-wrap a,
-.baukasten-login-legal__link {
+.ownpremises-login-legal__link {
 	color: #50575e;
 }
 
@@ -227,7 +227,7 @@
 .login #login #nav a:focus,
 .login #login .backup-methods-wrap a:hover,
 .login #login .backup-methods-wrap a:focus,
-.baukasten-login-legal__link:hover,
-.baukasten-login-legal__link:focus {
+.ownpremises-login-legal__link:hover,
+.ownpremises-login-legal__link:focus {
 	color: var( --wp-admin-theme-color-darker-20, #135e96 );
 }

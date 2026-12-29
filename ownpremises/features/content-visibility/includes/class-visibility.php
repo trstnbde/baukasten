@@ -2,10 +2,10 @@
 /**
  * Data model: meta key, defaults, supported post types and migration.
  *
- * @package Baukasten\ContentVisibility
+ * @package OwnPremises\ContentVisibility
  */
 
-namespace Baukasten\ContentVisibility;
+namespace OwnPremises\ContentVisibility;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -18,7 +18,7 @@ final class Visibility {
 	 * Post meta key. The leading underscore keeps it out of the custom
 	 * fields UI.
 	 */
-	const META_KEY = '_baukasten_visibility';
+	const META_KEY = '_ownpremises_visibility';
 
 	/**
 	 * Visible to everyone.
@@ -33,7 +33,7 @@ final class Visibility {
 	/**
 	 * Option recording the last activation migration.
 	 */
-	const OPTION_MIGRATION = 'baukasten_content_visibility_migration';
+	const OPTION_MIGRATION = 'ownpremises_content_visibility_migration';
 
 	/**
 	 * Cached list of supported post types.
@@ -142,7 +142,7 @@ final class Visibility {
 		 *
 		 * @param string[] $post_types Post type names.
 		 */
-		$post_types = (array) apply_filters( 'baukasten/content_visibility/post_types', $post_types );
+		$post_types = (array) apply_filters( 'ownpremises/content_visibility/post_types', $post_types );
 
 		self::$post_types = array_values( array_unique( array_filter( array_map( 'strval', $post_types ) ) ) );
 
@@ -236,7 +236,7 @@ final class Visibility {
 			 * @param string $value   New visibility.
 			 * @param string $before  Previous visibility.
 			 */
-			do_action( 'baukasten/content_visibility/changed', $post_id, $value, $before );
+			do_action( 'ownpremises/content_visibility/changed', $post_id, $value, $before );
 		}
 
 		return $value;
@@ -251,7 +251,7 @@ final class Visibility {
 	 * front page may list it too. Every call is guarded, so a site without
 	 * any of these plugins pays nothing.
 	 *
-	 * Other caches can hook `baukasten/content_visibility/changed`.
+	 * Other caches can hook `ownpremises/content_visibility/changed`.
 	 *
 	 * @return void
 	 */
@@ -364,7 +364,7 @@ final class Visibility {
 		 *
 		 * @param int $migrated Number of posts marked public.
 		 */
-		do_action( 'baukasten/content_visibility/migrated', $migrated );
+		do_action( 'ownpremises/content_visibility/migrated', $migrated );
 
 		return $migrated;
 	}

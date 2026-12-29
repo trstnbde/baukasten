@@ -2,10 +2,10 @@
 /**
  * Legal links in the login footer.
  *
- * @package Baukasten\LoginLegalPages
+ * @package OwnPremises\LoginLegalPages
  */
 
-namespace Baukasten\LoginLegalPages;
+namespace OwnPremises\LoginLegalPages;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -72,14 +72,14 @@ final class Login_Footer {
 
 		foreach ( $links as $item ) {
 			$items .= sprintf(
-				'<li class="baukasten-login-legal__item"><a class="baukasten-login-legal__link" href="%1$s">%2$s</a></li>',
+				'<li class="ownpremises-login-legal__item"><a class="ownpremises-login-legal__link" href="%1$s">%2$s</a></li>',
 				esc_url( (string) $item['url'] ),
 				esc_html( (string) $item['label'] )
 			);
 		}
 
 		return sprintf(
-			'<nav class="baukasten-login-legal" aria-label="%1$s"><ul class="baukasten-login-legal__list">%2$s</ul></nav>',
+			'<nav class="ownpremises-login-legal" aria-label="%1$s"><ul class="ownpremises-login-legal__list">%2$s</ul></nav>',
 			esc_attr__( 'Legal', 'ownpremises' ),
 			$items
 		);

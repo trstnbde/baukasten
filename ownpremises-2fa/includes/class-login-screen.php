@@ -2,10 +2,10 @@
 /**
  * The waiting screen on wp-login.php.
  *
- * @package Baukasten\TwoFactor
+ * @package OwnPremises\TwoFactor
  */
 
-namespace Baukasten\TwoFactor;
+namespace OwnPremises\TwoFactor;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -20,12 +20,12 @@ final class Login_Screen {
 	/**
 	 * Script handle for the poller.
 	 */
-	const SCRIPT = 'baukasten-2fa-login';
+	const SCRIPT = 'ownpremises-2fa-login';
 
 	/**
 	 * Style handle for the waiting screen.
 	 */
-	const STYLE = 'baukasten-2fa-login';
+	const STYLE = 'ownpremises-2fa-login';
 
 	/**
 	 * Registers the login screen hooks.
@@ -95,7 +95,7 @@ final class Login_Screen {
 			// Factor's own list of alternative methods stays reachable below
 			// the form. Never `wp_die()` here: that would strand the user on a
 			// dead end with no way to pick another method.
-			echo '<p class="baukasten-2fa-error" role="alert">';
+			echo '<p class="ownpremises-2fa-error" role="alert">';
 			echo esc_html__(
 				'Too many confirmation requests were sent recently. Please wait a few minutes, or use one of the other methods below.',
 				'ownpremises-2fa'
@@ -109,11 +109,11 @@ final class Login_Screen {
 
 		printf(
 			'<input type="hidden" name="%1$s" id="%1$s" value="%2$s" />',
-			esc_attr( \Baukasten_Two_Factor_Approve::INPUT_NAME_CHALLENGE ),
+			esc_attr( \OwnPremises_Two_Factor_Approve::INPUT_NAME_CHALLENGE ),
 			esc_attr( $challenge['id'] )
 		);
 
-		echo '<p class="baukasten-2fa-status" id="baukasten-2fa-status" role="status" aria-live="polite">';
+		echo '<p class="ownpremises-2fa-status" id="ownpremises-2fa-status" role="status" aria-live="polite">';
 		echo esc_html__( 'Waiting for confirmation…', 'ownpremises-2fa' );
 		echo '</p>';
 
@@ -130,7 +130,7 @@ final class Login_Screen {
 
 		wp_localize_script(
 			self::SCRIPT,
-			'baukasten2faLogin',
+			'ownpremises2faLogin',
 			array(
 				'endpoint'  => esc_url_raw( rest_url( REST_Controller::NAMESPACE . '/challenge/' . $challenge['id'] ) ),
 				'interval'  => Settings::poll_interval() * 1000,
@@ -157,10 +157,10 @@ final class Login_Screen {
 	 * @return void
 	 */
 	private static function render_buttons(): void {
-		$name = \Baukasten_Two_Factor_Approve::INPUT_NAME_ACTION;
+		$name = \OwnPremises_Two_Factor_Approve::INPUT_NAME_ACTION;
 
 		printf(
-			'<p class="baukasten-2fa-actions">
+			'<p class="ownpremises-2fa-actions">
 				<button type="submit" class="button button-primary button-large" name="%1$s" value="check">%2$s</button>
 				<button type="submit" class="button" name="%1$s" value="renew">%3$s</button>
 				<button type="submit" class="button" name="%1$s" value="cancel">%4$s</button>
@@ -191,9 +191,9 @@ final class Login_Screen {
 		}
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Two Factor verified its login nonce in `_login_form_validate_2fa()` before reaching the provider.
-		$action = isset( $_POST[ \Baukasten_Two_Factor_Approve::INPUT_NAME_ACTION ] )
+		$action = isset( $_POST[ \OwnPremises_Two_Factor_Approve::INPUT_NAME_ACTION ] )
 			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- See above.
-			? sanitize_key( wp_unslash( (string) $_POST[ \Baukasten_Two_Factor_Approve::INPUT_NAME_ACTION ] ) )
+			? sanitize_key( wp_unslash( (string) $_POST[ \OwnPremises_Two_Factor_Approve::INPUT_NAME_ACTION ] ) )
 			: '';
 
 		if ( 'cancel' === $action ) {
@@ -286,12 +286,12 @@ final class Login_Screen {
 	 */
 	private static function posted_challenge(): string {
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Two Factor verified its login nonce in `_login_form_validate_2fa()` before reaching the provider.
-		if ( ! isset( $_POST[ \Baukasten_Two_Factor_Approve::INPUT_NAME_CHALLENGE ] ) ) {
+		if ( ! isset( $_POST[ \OwnPremises_Two_Factor_Approve::INPUT_NAME_CHALLENGE ] ) ) {
 			return '';
 		}
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- See above.
-		$id = sanitize_text_field( wp_unslash( (string) $_POST[ \Baukasten_Two_Factor_Approve::INPUT_NAME_CHALLENGE ] ) );
+		$id = sanitize_text_field( wp_unslash( (string) $_POST[ \OwnPremises_Two_Factor_Approve::INPUT_NAME_CHALLENGE ] ) );
 
 		return Challenges::is_valid_id( $id ) ? $id : '';
 	}

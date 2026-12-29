@@ -2,10 +2,10 @@
 /**
  * Known addon catalog.
  *
- * @package Baukasten
+ * @package OwnPremises
  */
 
-namespace Baukasten;
+namespace OwnPremises;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -67,11 +67,7 @@ final class Catalog {
 	 *
 	 * Built-in features have an empty slug: there is no plugin to install.
 	 *
-	 * `moving` marks an addon that will leave for a repository of its own. It
-	 * keeps its tab and its row where it is installed, and is no longer
-	 * suggested where it is not.
-	 *
-	 * @return array<string, array{slug: string, title: string, description: string, position: int, moving?: bool}>
+	 * @return array<string, array{slug: string, title: string, description: string, position: int}>
 	 */
 	private static function entries(): array {
 		return array(
@@ -123,20 +119,6 @@ final class Catalog {
 				'description' => __( 'Turns one page into a browser start page: search with a choice of engines, favourites in groups, a greeting and a background, detached from the theme.', 'ownpremises' ),
 				'position'    => 80,
 			),
-			'wishlist'           => array(
-				'slug'        => 'baukasten-wishlist',
-				'title'       => 'Baukasten Addon: Wishlist',
-				'description' => __( 'Wishlists for birthdays and other occasions: wishes with image, quantity, price, priority and shop link in a page or post, where guests mark anonymously what they bought.', 'ownpremises' ),
-				'position'    => 90,
-				'moving'      => true,
-			),
-			'artifact-editor'    => array(
-				'slug'        => 'baukasten-artifact-editor',
-				'title'       => 'Baukasten Addon: Artifact Editor',
-				'description' => __( 'Publishes AI artifacts as HTML or Markdown, each on its own random address, from an editor with a file tree on a password-protected page.', 'ownpremises' ),
-				'position'    => 100,
-				'moving'      => true,
-			),
 		);
 	}
 
@@ -181,10 +163,6 @@ final class Catalog {
 			if ( null === $header && isset( $installed[ $old . '/' . $old . '.php' ] ) ) {
 				$file   = $old . '/' . $old . '.php';
 				$header = $installed[ $file ];
-			}
-
-			if ( null === $header && ! empty( $entry['moving'] ) && ! Addons::has( $id ) ) {
-				continue;
 			}
 
 			if ( null === $header ) {

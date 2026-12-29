@@ -7,23 +7,23 @@
  * purpose — they sit on an arbitrary photograph, and a themed token would make
  * them vanish against a light one.
  *
- * @package Baukasten\BusinessCards
+ * @package OwnPremises\BusinessCards
  *
- * @var array<string, mixed> $baukasten_bc_card Loaded card fields.
- * @var array<string, mixed> $baukasten_bc_skin The design being rendered.
+ * @var array<string, mixed> $ownpremises_bc_card Loaded card fields.
+ * @var array<string, mixed> $ownpremises_bc_skin The design being rendered.
  */
 
-namespace Baukasten\BusinessCards;
+namespace OwnPremises\BusinessCards;
 
 defined( 'ABSPATH' ) || exit;
 
-$baukasten_bc_banner = isset( $baukasten_bc_card['banner_image_id'] )
+$ownpremises_bc_banner = isset( $ownpremises_bc_card['banner_image_id'] )
 	? wp_get_attachment_image(
-		(int) $baukasten_bc_card['banner_image_id'],
+		(int) $ownpremises_bc_card['banner_image_id'],
 		'large',
 		false,
 		array(
-			'class'    => 'bkbc-banner__image',
+			'class'    => 'opbc-banner__image',
 			'alt'      => '',
 			'loading'  => 'eager',
 			'decoding' => 'sync',
@@ -31,27 +31,27 @@ $baukasten_bc_banner = isset( $baukasten_bc_card['banner_image_id'] )
 	)
 	: '';
 
-$baukasten_bc_tools = Fields::has_any( $baukasten_bc_card, array( 'show_theme_toggle', 'show_qr_modal' ) );
+$ownpremises_bc_tools = Fields::has_any( $ownpremises_bc_card, array( 'show_theme_toggle', 'show_qr_modal' ) );
 
-if ( '' === $baukasten_bc_banner && ! $baukasten_bc_tools ) {
+if ( '' === $ownpremises_bc_banner && ! $ownpremises_bc_tools ) {
 	return;
 }
 
 ?>
-<div class="bkbc-banner<?php echo '' === $baukasten_bc_banner ? ' bkbc-banner--empty' : ''; ?>">
-	<?php if ( '' !== $baukasten_bc_banner ) : ?>
-		<div class="bkbc-media bkbc-banner__media">
+<div class="opbc-banner<?php echo '' === $ownpremises_bc_banner ? ' opbc-banner--empty' : ''; ?>">
+	<?php if ( '' !== $ownpremises_bc_banner ) : ?>
+		<div class="opbc-media opbc-banner__media">
 			<?php
 			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_get_attachment_image() escapes its own output.
-			echo $baukasten_bc_banner;
+			echo $ownpremises_bc_banner;
 			?>
 		</div>
 	<?php endif; ?>
 
-	<?php if ( $baukasten_bc_tools ) : ?>
-		<div class="bkbc-tools">
-			<?php if ( isset( $baukasten_bc_card['show_qr_modal'] ) ) : ?>
-				<button type="button" class="bkbc-tools__button" data-bkbc-qr-open="bkbc-qr">
+	<?php if ( $ownpremises_bc_tools ) : ?>
+		<div class="opbc-tools">
+			<?php if ( isset( $ownpremises_bc_card['show_qr_modal'] ) ) : ?>
+				<button type="button" class="opbc-tools__button" data-opbc-qr-open="opbc-qr">
 					<?php
 					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- inline SVG built from a fixed table in Icons.
 					echo Icons::get( 'qr' );
@@ -60,8 +60,8 @@ if ( '' === $baukasten_bc_banner && ! $baukasten_bc_tools ) {
 				</button>
 			<?php endif; ?>
 
-			<?php if ( isset( $baukasten_bc_card['show_theme_toggle'] ) ) : ?>
-				<button type="button" class="bkbc-tools__button" data-bkbc-theme-toggle aria-pressed="false">
+			<?php if ( isset( $ownpremises_bc_card['show_theme_toggle'] ) ) : ?>
+				<button type="button" class="opbc-tools__button" data-opbc-theme-toggle aria-pressed="false">
 					<?php
 					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- inline SVG built from a fixed table in Icons.
 					echo Icons::get( 'sun' );

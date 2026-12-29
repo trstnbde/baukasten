@@ -1,10 +1,10 @@
 # Teil B: Vorhaben „Passwortschutz für Neuer-Tab-Seite und Visitenkarten, Admin-Bar-Link“
 
-Auftrag von Torsten vom 24. Oktober 2026. Betroffen: Core `baukasten`, `baukasten-business-cards`, `baukasten-new-tab`. Branch `work/password-protection`.
+Auftrag von Torsten vom 24. Oktober 2026. Betroffen: Core `ownpremises`, `ownpremises-business-cards`, `ownpremises-new-tab`. Branch `work/password-protection`.
 
 ## Ziel
 
-1. Die WordPress-Sichtbarkeit „Passwortgeschützt“ wirkt auf der Neuer-Tab-Seite (Seiten-Liste: „Neuer Tab — Neuer-Tab-Seite“) und auf jeder Visitenkarte (`baukasten_card`). Heute ignorieren beide Addons das Passwort, weil sie am Theme vorbei rendern.
+1. Die WordPress-Sichtbarkeit „Passwortgeschützt“ wirkt auf der Neuer-Tab-Seite (Seiten-Liste: „Neuer Tab — Neuer-Tab-Seite“) und auf jeder Visitenkarte (`ownpremises_card`). Heute ignorieren beide Addons das Passwort, weil sie am Theme vorbei rendern.
 2. New Tab Page setzt einen Link zur Neuer-Tab-Seite in die Admin-Bar, für jeden angemeldeten Nutzer, gleich welche Rolle.
 3. Kein Datenleck in Nebenwegen: Downloads, REST-Routen, Formulare und Weiterleitungen respektieren die Sperre genauso wie die Seite selbst.
 
@@ -23,7 +23,7 @@ Auftrag von Torsten vom 24. Oktober 2026. Betroffen: Core `baukasten`, `baukaste
 | Core, Login Legal Pages | Das Formular von `get_the_password_form()` postet an `site_url( 'wp-login.php?action=postpass', 'login_post' )`, das `Login_URL` auf `/login/?action=postpass` umbiegt. Ob `Login_URL::serve()` `postpass` sauber durchreicht, ist ungetestet. |
 | Core, Rate-Limit | Seitenpasswörter sind nicht begrenzt. Das Kartenpasswort lässt sich unbegrenzt raten. |
 
-Ein ungetesteter Entwurf für Business Cards liegt unter `<server home>\baukasten-business-cards-1.0.1.patch` (Fallback aufs Theme für Karte, vCard und Pass). Er ist Ausgangspunkt, nicht Ziel: Theme-Fallback, Formular und Rate-Limit fehlen.
+Ein ungetesteter Entwurf für Business Cards liegt unter `<server home>\ownpremises-business-cards-1.0.1.patch` (Fallback aufs Theme für Karte, vCard und Pass). Er ist Ausgangspunkt, nicht Ziel: Theme-Fallback, Formular und Rate-Limit fehlen.
 
 ## Verhalten, das gelten soll
 
@@ -34,7 +34,7 @@ Ein ungetesteter Entwurf für Business Cards liegt unter `<server home>\baukaste
 | Öffentlich, Passwort, korrekt eingegeben (`wp-postpass_<COOKIEHASH>`) | Inhalt | Inhalt |
 | Content Visibility „Privat“ (nur Neuer-Tab-Seite; Karten sind ausgenommen) | Login wie heute, Passwort spielt keine Rolle | Inhalt |
 
-Angemeldete Nutzer umgehen das Passwort **nur** für die gewählte Neuer-Tab-Seite und für `baukasten_card`, über den Filter `post_password_required` mit genau dieser Bedingung. Für alle anderen Beiträge und Seiten bleibt das Kernverhalten unverändert.
+Angemeldete Nutzer umgehen das Passwort **nur** für die gewählte Neuer-Tab-Seite und für `ownpremises_card`, über den Filter `post_password_required` mit genau dieser Bedingung. Für alle anderen Beiträge und Seiten bleibt das Kernverhalten unverändert.
 
 ## Funktionen
 
@@ -56,7 +56,7 @@ Angemeldete Nutzer umgehen das Passwort **nur** für die gewählte Neuer-Tab-Sei
 
 ### P3 New Tab Page: Admin-Bar-Link
 
-- `add_action( 'admin_bar_menu', …, 35 )`, Knoten-ID `baukasten-new-tab`, Titel „New Tab“ (de: „Neuer Tab“) mit Dashicon, Ziel `get_permalink( Settings::page_id() )` (Multi-Domain filtert die Adresse, falls die Seite einer Domain zugeordnet ist).
+- `add_action( 'admin_bar_menu', …, 35 )`, Knoten-ID `ownpremises-new-tab`, Titel „New Tab“ (de: „Neuer Tab“) mit Dashicon, Ziel `get_permalink( Settings::page_id() )` (Multi-Domain filtert die Adresse, falls die Seite einer Domain zugeordnet ist).
 - Sichtbar für jeden angemeldeten Nutzer, im Frontend und in `wp-admin`, ohne Capability-Prüfung über `read` hinaus. Nicht, wenn keine Seite gewählt oder die Seite nicht veröffentlicht ist. Auf der Neuer-Tab-Seite selbst gibt es keine Admin-Bar (bleibt so).
 - Auch in der mobilen Admin-Bar (< 783 px) sichtbar; das braucht eine kleine CSS-Regel, eingereiht nur, wenn die Admin-Bar angezeigt wird, als Datei im Plugin.
 - Die Nutzer-Einstellung „Werkzeugleiste anzeigen“ wird respektiert, nicht überschrieben.
@@ -64,7 +64,7 @@ Angemeldete Nutzer umgehen das Passwort **nur** für die gewählte Neuer-Tab-Sei
 ### P4 Core: Seitenpasswörter über die Login-Adresse und Rate-Limit
 
 - Sicherstellen, dass `/login/?action=postpass` (und das direkte `wp-login.php?action=postpass`) den Cookie setzt und zur Karte bzw. Seite zurückleitet; falls `Login_URL::serve()` etwas verschluckt, dort beheben.
-- Rate-Limit für `postpass` in `Rate_Limit`: auf `login_form_postpass` pro IP zählen (gehasht, Transient, wie die Anmeldung); Vorschlag 10 Versuche in 15 Minuten, dann 15 Minuten Sperre mit HTTP 429 und neutraler Meldung. Werte in den Tab „Login & Rechtliches“ aufnehmen, eigene Option `baukasten_login_postpass_limit`.
+- Rate-Limit für `postpass` in `Rate_Limit`: auf `login_form_postpass` pro IP zählen (gehasht, Transient, wie die Anmeldung); Vorschlag 10 Versuche in 15 Minuten, dann 15 Minuten Sperre mit HTTP 429 und neutraler Meldung. Werte in den Tab „Login & Rechtliches“ aufnehmen, eigene Option `ownpremises_login_postpass_limit`.
 - Kein Test über das Live-Formular (Teil A), sondern `wp eval-file` mit Dokumentations-IP und PHPUnit.
 
 ### P5 Übersetzungen, Doku, Versionen

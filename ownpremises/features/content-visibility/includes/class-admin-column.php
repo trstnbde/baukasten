@@ -2,10 +2,10 @@
 /**
  * Visibility column and toggle in the post list tables.
  *
- * @package Baukasten\ContentVisibility
+ * @package OwnPremises\ContentVisibility
  */
 
-namespace Baukasten\ContentVisibility;
+namespace OwnPremises\ContentVisibility;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -17,7 +17,7 @@ final class Admin_Column {
 	/**
 	 * Column identifier.
 	 */
-	const COLUMN = 'baukasten_visibility';
+	const COLUMN = 'ownpremises_visibility';
 
 	/**
 	 * Registers the column hooks for every supported post type.
@@ -93,7 +93,7 @@ final class Admin_Column {
 	 */
 	public static function toggle_markup( int $post_id, bool $editable ): string {
 		$is_public = Visibility::VISIBILITY_PUBLIC === Visibility::get( $post_id );
-		$input_id  = 'baukasten-visibility-' . $post_id;
+		$input_id  = 'ownpremises-visibility-' . $post_id;
 
 		$label = $is_public
 			? __( 'Public', 'ownpremises' )
@@ -101,20 +101,20 @@ final class Admin_Column {
 
 		if ( ! $editable ) {
 			return sprintf(
-				'<span class="baukasten-visibility baukasten-visibility--readonly is-%1$s">%2$s</span>',
+				'<span class="ownpremises-visibility ownpremises-visibility--readonly is-%1$s">%2$s</span>',
 				esc_attr( $is_public ? 'public' : 'private' ),
 				esc_html( $label )
 			);
 		}
 
 		return sprintf(
-			'<span class="baukasten-visibility is-%1$s" data-post="%2$d">
-				<input type="checkbox" class="baukasten-visibility__input" id="%3$s" %4$s
+			'<span class="ownpremises-visibility is-%1$s" data-post="%2$d">
+				<input type="checkbox" class="ownpremises-visibility__input" id="%3$s" %4$s
 					aria-describedby="%3$s-state" />
-				<label class="baukasten-visibility__switch" for="%3$s">
+				<label class="ownpremises-visibility__switch" for="%3$s">
 					<span class="screen-reader-text">%5$s</span>
 				</label>
-				<span class="baukasten-visibility__state" id="%3$s-state" aria-live="polite">%6$s</span>
+				<span class="ownpremises-visibility__state" id="%3$s-state" aria-live="polite">%6$s</span>
 				<span class="spinner"></span>
 			</span>',
 			esc_attr( $is_public ? 'public' : 'private' ),
@@ -155,14 +155,14 @@ final class Admin_Column {
 		$base = PLUGIN_URL . 'assets/';
 
 		wp_enqueue_style(
-			'baukasten-content-visibility',
+			'ownpremises-content-visibility',
 			$base . 'css/toggle.css',
 			array(),
 			VERSION
 		);
 
 		wp_enqueue_script(
-			'baukasten-content-visibility',
+			'ownpremises-content-visibility',
 			$base . 'js/toggle.js',
 			array( 'wp-a11y' ),
 			VERSION,
@@ -170,8 +170,8 @@ final class Admin_Column {
 		);
 
 		wp_localize_script(
-			'baukasten-content-visibility',
-			'baukastenContentVisibility',
+			'ownpremises-content-visibility',
+			'ownpremisesContentVisibility',
 			array(
 				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 				'action'  => Ajax::ACTION,

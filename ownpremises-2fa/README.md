@@ -12,8 +12,8 @@ Benötigt [OwnPremises - Privacy and Business Tools](https://github.com/trstnbde
 
 Zwei voneinander unabhängige Einhängepunkte:
 
-- **Two Factor** – `Baukasten_Two_Factor_Approve` registriert sich am Filter `two_factor_providers` und erscheint im Profil jedes Benutzers als eine weitere Methode. Die Klasse hat bewusst keinen Namensraum; der Grund steht in ihrem Docblock.
-- **OwnPremises** – ein Einstellungs-Tab an Position 50, registriert an `baukasten/register_addons`, für die Zeit- und Datenschutzeinstellungen.
+- **Two Factor** – `OwnPremises_Two_Factor_Approve` registriert sich am Filter `two_factor_providers` und erscheint im Profil jedes Benutzers als eine weitere Methode. Die Klasse hat bewusst keinen Namensraum; der Grund steht in ihrem Docblock.
+- **OwnPremises** – ein Einstellungs-Tab an Position 50, registriert an `ownpremises/register_addons`, für die Zeit- und Datenschutzeinstellungen.
 
 Keines hängt vom anderen ab. Das Plugin lässt sich ohne eines der beiden Host-Plugins aktivieren und prüfen und sagt, was fehlt.
 
@@ -33,13 +33,13 @@ Keines hängt vom anderen ab. Das Plugin lässt sich ohne eines der beiden Host-
 
 ## Einstellungen
 
-Einstellungen → OwnPremises → Zwei-Faktor. Jeder Wert hat auch einen Filter: `baukasten/2fa/expiry`, `baukasten/2fa/poll_interval`, `baukasten/2fa/rate_limit`, `baukasten/2fa/rate_window`, `baukasten/2fa/show_context`.
+Einstellungen → OwnPremises → Zwei-Faktor. Jeder Wert hat auch einen Filter: `ownpremises/2fa/expiry`, `ownpremises/2fa/poll_interval`, `ownpremises/2fa/rate_limit`, `ownpremises/2fa/rate_window`, `ownpremises/2fa/show_context`.
 
-Bei jeder Entscheidung wird eine Action ausgelöst: `baukasten/2fa/approved` und `baukasten/2fa/denied`, beide mit der Benutzer-ID.
+Bei jeder Entscheidung wird eine Action ausgelöst: `ownpremises/2fa/approved` und `ownpremises/2fa/denied`, beide mit der Benutzer-ID.
 
 ## Vorsicht beim Umbenennen
 
-`Baukasten_Two_Factor_Approve` ist nicht nur ein Klassenname. Two Factor schreibt ihn in die Benutzer-Meta, in die Sitzungs-Meta und in seine websiteweite Erlaubnisliste; die Klasse in einer späteren Version umzubenennen ist also eine Datenmigration, keine Umbenennung.
+`OwnPremises_Two_Factor_Approve` ist nicht nur ein Klassenname. Two Factor schreibt ihn in die Benutzer-Meta, in die Sitzungs-Meta und in seine websiteweite Erlaubnisliste; die Klasse in einer späteren Version umzubenennen ist also eine Datenmigration, keine Umbenennung.
 
 ## Entwicklung
 

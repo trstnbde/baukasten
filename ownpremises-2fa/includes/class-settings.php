@@ -2,10 +2,10 @@
 /**
  * Plugin settings.
  *
- * @package Baukasten\TwoFactor
+ * @package OwnPremises\TwoFactor
  */
 
-namespace Baukasten\TwoFactor;
+namespace OwnPremises\TwoFactor;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -21,7 +21,7 @@ final class Settings {
 	/**
 	 * Option holding the settings array.
 	 */
-	const OPTION = 'baukasten_2fa_settings';
+	const OPTION = 'ownpremises_2fa_settings';
 
 	/**
 	 * Shortest challenge lifetime the tab accepts, in seconds.
@@ -139,7 +139,7 @@ final class Settings {
 		 *
 		 * @param int $expiry Lifetime in seconds.
 		 */
-		$expiry = (int) apply_filters( 'baukasten/2fa/expiry', (int) $settings['expiry'] );
+		$expiry = (int) apply_filters( 'ownpremises/2fa/expiry', (int) $settings['expiry'] );
 
 		return self::clamp( $expiry, self::MIN_EXPIRY, self::MAX_EXPIRY );
 	}
@@ -159,7 +159,7 @@ final class Settings {
 		 *
 		 * @param int $interval Interval in seconds.
 		 */
-		$interval = (int) apply_filters( 'baukasten/2fa/poll_interval', (int) $settings['poll_interval'] );
+		$interval = (int) apply_filters( 'ownpremises/2fa/poll_interval', (int) $settings['poll_interval'] );
 
 		return self::clamp( $interval, 2, 30 );
 	}
@@ -179,7 +179,7 @@ final class Settings {
 		 *
 		 * @param int $limit Challenges allowed.
 		 */
-		return max( 1, (int) apply_filters( 'baukasten/2fa/rate_limit', (int) $settings['rate_limit'] ) );
+		return max( 1, (int) apply_filters( 'ownpremises/2fa/rate_limit', (int) $settings['rate_limit'] ) );
 	}
 
 	/**
@@ -197,7 +197,7 @@ final class Settings {
 		 *
 		 * @param int $window Window in seconds.
 		 */
-		return max( 60, (int) apply_filters( 'baukasten/2fa/rate_window', (int) $settings['rate_window'] ) );
+		return max( 60, (int) apply_filters( 'ownpremises/2fa/rate_window', (int) $settings['rate_window'] ) );
 	}
 
 	/**
@@ -226,7 +226,7 @@ final class Settings {
 		 *
 		 * @param bool $show Whether to show the context.
 		 */
-		return (bool) apply_filters( 'baukasten/2fa/show_context', (bool) $settings['show_context'] );
+		return (bool) apply_filters( 'ownpremises/2fa/show_context', (bool) $settings['show_context'] );
 	}
 
 	/**

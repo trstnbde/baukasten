@@ -15,7 +15,7 @@ on:
   push:
     tags:
       - 'ownpremises-*'
-      - 'baukasten-*'
+      - 'ownpremises-*'
 
 permissions:
   contents: write
@@ -51,7 +51,7 @@ jobs:
           slug="${tag%-*}"
 
           case "$slug" in
-            ownpremises|ownpremises-multi-domain|ownpremises-business-cards|ownpremises-2fa|ownpremises-form-privacy|ownpremises-new-tab|baukasten-wishlist|baukasten-artifact-editor|baukasten-tt5-fork)
+            ownpremises|ownpremises-multi-domain|ownpremises-business-cards|ownpremises-2fa|ownpremises-form-privacy|ownpremises-new-tab|ownpremises-tt5-fork)
               plugins="$slug"
               ;;
             *)

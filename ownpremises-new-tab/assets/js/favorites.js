@@ -14,7 +14,7 @@
 ( function () {
 	'use strict';
 
-	var root = document.querySelector( '[data-baukasten-new-tab-favorites]' );
+	var root = document.querySelector( '[data-ownpremises-new-tab-favorites]' );
 
 	if ( ! root ) {
 		return;
@@ -171,7 +171,7 @@
 	var letterIcon = function ( entry ) {
 		var host = label( entry );
 		var hue = 0;
-		var icon = tag( 'span', 'baukasten-new-tab-fav__letter', { 'aria-hidden': 'true' } );
+		var icon = tag( 'span', 'ownpremises-new-tab-fav__letter', { 'aria-hidden': 'true' } );
 
 		for ( var i = 0; i < host.length; i++ ) {
 			hue = ( hue * 31 + host.charCodeAt( i ) ) % 360;
@@ -186,18 +186,18 @@
 	var iconFor = function ( entry ) {
 		if ( entry.type === 'group' ) {
 			if ( entry.iconUrl ) {
-				var image = tag( 'img', 'baukasten-new-tab-fav__icon', { alt: '', width: '20', height: '20' } );
+				var image = tag( 'img', 'ownpremises-new-tab-fav__icon', { alt: '', width: '20', height: '20' } );
 
 				image.src = entry.iconUrl;
 
 				return image;
 			}
 
-			return tag( 'span', 'baukasten-new-tab-folder', { 'aria-hidden': 'true' } );
+			return tag( 'span', 'ownpremises-new-tab-folder', { 'aria-hidden': 'true' } );
 		}
 
 		if ( entry.favicon ) {
-			var favicon = tag( 'img', 'baukasten-new-tab-fav__icon', { alt: '', width: '20', height: '20' } );
+			var favicon = tag( 'img', 'ownpremises-new-tab-fav__icon', { alt: '', width: '20', height: '20' } );
 
 			favicon.src = entry.favicon;
 
@@ -224,11 +224,11 @@
 	var drawTree = function () {
 		treeElement.textContent = '';
 
-		var list = tag( 'ul', 'baukasten-new-tab-fav__tree-list', { role: 'tree' } );
+		var list = tag( 'ul', 'ownpremises-new-tab-fav__tree-list', { role: 'tree' } );
 		var node = function ( group ) {
 			var item = tag( 'li', '', { role: 'treeitem', 'aria-selected': ( folder === group ) ? 'true' : 'false' } );
-			var link = tag( 'button', 'baukasten-new-tab-fav__node' + ( folder === group ? ' is-current' : '' ), { type: 'button', 'data-folder': group ? group._k : '' } );
-			var name = tag( 'span', 'baukasten-new-tab-fav__node-name' );
+			var link = tag( 'button', 'ownpremises-new-tab-fav__node' + ( folder === group ? ' is-current' : '' ), { type: 'button', 'data-folder': group ? group._k : '' } );
+			var name = tag( 'span', 'ownpremises-new-tab-fav__node-name' );
 
 			if ( group ) {
 				link.appendChild( iconFor( group ) );
@@ -257,20 +257,20 @@
 	};
 
 	var drawRow = function ( entry ) {
-		var row = tag( 'li', 'baukasten-new-tab-fav__row is-' + entry.type + ( selected[ entry._k ] ? ' is-selected' : '' ) );
+		var row = tag( 'li', 'ownpremises-new-tab-fav__row is-' + entry.type + ( selected[ entry._k ] ? ' is-selected' : '' ) );
 		var name = label( entry );
-		var check = tag( 'input', 'baukasten-new-tab-fav__check', { type: 'checkbox', 'aria-label': format( t.select, [ name ] ) } );
-		var text = tag( 'span', 'baukasten-new-tab-fav__text' );
+		var check = tag( 'input', 'ownpremises-new-tab-fav__check', { type: 'checkbox', 'aria-label': format( t.select, [ name ] ) } );
+		var text = tag( 'span', 'ownpremises-new-tab-fav__text' );
 
 		row.setAttribute( 'data-key', entry._k );
 		check.checked = !! selected[ entry._k ];
 
-		row.appendChild( tag( 'button', 'baukasten-new-tab-fav__handle dashicons dashicons-menu', { type: 'button', 'aria-label': t.drag, title: t.drag, 'aria-keyshortcuts': 'ArrowUp ArrowDown' } ) );
+		row.appendChild( tag( 'button', 'ownpremises-new-tab-fav__handle dashicons dashicons-menu', { type: 'button', 'aria-label': t.drag, title: t.drag, 'aria-keyshortcuts': 'ArrowUp ArrowDown' } ) );
 		row.appendChild( check );
 
 		if ( entry.type === 'separator' ) {
-			text.appendChild( tag( 'span', 'baukasten-new-tab-fav__line', { 'aria-hidden': 'true' } ) );
-			text.appendChild( tag( 'span', 'baukasten-new-tab-fav__line-label', {} ) ).textContent = t.separator;
+			text.appendChild( tag( 'span', 'ownpremises-new-tab-fav__line', { 'aria-hidden': 'true' } ) );
+			text.appendChild( tag( 'span', 'ownpremises-new-tab-fav__line-label', {} ) ).textContent = t.separator;
 			row.appendChild( text );
 			row.appendChild( button( 'delete', t.delete ) ).appendChild( tag( 'span', 'dashicons dashicons-no-alt', { 'aria-hidden': 'true' } ) );
 
@@ -280,14 +280,14 @@
 		row.appendChild( iconFor( entry ) );
 
 		if ( entry.type === 'group' ) {
-			var open = tag( 'button', 'button-link baukasten-new-tab-fav__title', { type: 'button', 'data-act': 'open', title: format( t.open, [ name ] ) } );
+			var open = tag( 'button', 'button-link ownpremises-new-tab-fav__title', { type: 'button', 'data-act': 'open', title: format( t.open, [ name ] ) } );
 
 			open.textContent = name;
 			text.appendChild( open );
-			text.appendChild( tag( 'span', 'baukasten-new-tab-fav__url', {} ) ).textContent = countText( entry );
+			text.appendChild( tag( 'span', 'ownpremises-new-tab-fav__url', {} ) ).textContent = countText( entry );
 		} else {
-			text.appendChild( tag( 'span', 'baukasten-new-tab-fav__title' + ( entry.title ? '' : ' is-pending' ), { title: entry.title ? '' : t.titleLater } ) ).textContent = name;
-			text.appendChild( tag( 'span', 'baukasten-new-tab-fav__url', {} ) ).textContent = entry.url;
+			text.appendChild( tag( 'span', 'ownpremises-new-tab-fav__title' + ( entry.title ? '' : ' is-pending' ), { title: entry.title ? '' : t.titleLater } ) ).textContent = name;
+			text.appendChild( tag( 'span', 'ownpremises-new-tab-fav__url', {} ) ).textContent = entry.url;
 		}
 
 		row.appendChild( text );
@@ -556,7 +556,7 @@
 
 		var drawPreview = function () {
 			preview.textContent = '';
-			preview.appendChild( icon.url ? Object.assign( tag( 'img', 'baukasten-new-tab-fav__icon', { alt: '', width: '24', height: '24' } ), { src: icon.url } ) : tag( 'span', 'baukasten-new-tab-folder', { 'aria-hidden': 'true' } ) );
+			preview.appendChild( icon.url ? Object.assign( tag( 'img', 'ownpremises-new-tab-fav__icon', { alt: '', width: '24', height: '24' } ), { src: icon.url } ) : tag( 'span', 'ownpremises-new-tab-folder', { 'aria-hidden': 'true' } ) );
 		};
 
 		var choose = function () {
@@ -632,7 +632,7 @@
 		var control = event.target.closest( '[data-act], [data-folder]' );
 
 		if ( ! control ) {
-			if ( ! event.target.closest( '.baukasten-new-tab-fav__more' ) ) {
+			if ( ! event.target.closest( '.ownpremises-new-tab-fav__more' ) ) {
 				menuElement.hidden = true;
 			}
 
@@ -699,7 +699,7 @@
 	} );
 
 	listElement.addEventListener( 'change', function ( event ) {
-		var check = event.target.closest( '.baukasten-new-tab-fav__check' );
+		var check = event.target.closest( '.ownpremises-new-tab-fav__check' );
 
 		if ( ! check ) {
 			return;
@@ -731,7 +731,7 @@
 
 	/* Arrow keys on the handle move a row; the focus stays with it. */
 	listElement.addEventListener( 'keydown', function ( event ) {
-		var handle = event.target.closest( '.baukasten-new-tab-fav__handle' );
+		var handle = event.target.closest( '.ownpremises-new-tab-fav__handle' );
 
 		if ( ! handle || ( event.key !== 'ArrowUp' && event.key !== 'ArrowDown' ) ) {
 			return;
@@ -751,7 +751,7 @@
 		list.splice( to, 0, list.splice( index, 1 )[ 0 ] );
 		touched();
 		draw();
-		listElement.querySelector( '[data-key="' + key + '"] .baukasten-new-tab-fav__handle' ).focus();
+		listElement.querySelector( '[data-key="' + key + '"] .ownpremises-new-tab-fav__handle' ).focus();
 	} );
 
 	/* Dragging: reorder in place, or drop on a group in the tree to move into it. */
@@ -765,12 +765,12 @@
 	if ( $ && $.fn && $.fn.sortable ) {
 		$( listElement ).sortable( {
 			items: '> li',
-			handle: '.baukasten-new-tab-fav__handle',
+			handle: '.ownpremises-new-tab-fav__handle',
 			// The handle is a button, which the widget would otherwise refuse to drag from.
 			cancel: 'input, select, textarea, option',
 			axis: false,
 			tolerance: 'pointer',
-			placeholder: 'baukasten-new-tab-fav__placeholder',
+			placeholder: 'ownpremises-new-tab-fav__placeholder',
 			forcePlaceholderSize: true,
 			start: function ( event, ui ) {
 				ui.item.css( 'pointer-events', 'none' );

@@ -2,10 +2,10 @@
 /**
  * Bulk actions for the post list tables.
  *
- * @package Baukasten\ContentVisibility
+ * @package OwnPremises\ContentVisibility
  */
 
-namespace Baukasten\ContentVisibility;
+namespace OwnPremises\ContentVisibility;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -17,22 +17,22 @@ final class Bulk_Actions {
 	/**
 	 * Bulk action name for making content public.
 	 */
-	const ACTION_PUBLIC = 'baukasten_visibility_public';
+	const ACTION_PUBLIC = 'ownpremises_visibility_public';
 
 	/**
 	 * Bulk action name for making content private.
 	 */
-	const ACTION_PRIVATE = 'baukasten_visibility_private';
+	const ACTION_PRIVATE = 'ownpremises_visibility_private';
 
 	/**
 	 * Query argument carrying the number of changed posts.
 	 */
-	const ARG_CHANGED = 'baukasten_visibility_changed';
+	const ARG_CHANGED = 'ownpremises_visibility_changed';
 
 	/**
 	 * Query argument carrying the number of skipped posts.
 	 */
-	const ARG_SKIPPED = 'baukasten_visibility_skipped';
+	const ARG_SKIPPED = 'ownpremises_visibility_skipped';
 
 	/**
 	 * Registers the bulk action hooks.

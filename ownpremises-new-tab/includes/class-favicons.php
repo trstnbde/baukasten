@@ -2,10 +2,10 @@
 /**
  * Icons for the favourites bar.
  *
- * @package Baukasten\NewTab
+ * @package OwnPremises\NewTab
  */
 
-namespace Baukasten\NewTab;
+namespace OwnPremises\NewTab;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * Version 2.0.0 proxied every icon on every page load. Here the server
  * fetches them when the favourites are saved and once a week afterwards, and
- * the page links files in `uploads/baukasten-new-tab/icons/`: no request to
+ * the page links files in `uploads/ownpremises-new-tab/icons/`: no request to
  * the favourite's site from the visitor's browser, and none from the server
  * while a page is being rendered.
  *
@@ -30,17 +30,17 @@ final class Favicons {
 	/**
 	 * Option mapping favourite URLs to stored icons.
 	 */
-	const OPTION = 'baukasten_new_tab_icons';
+	const OPTION = 'ownpremises_new_tab_icons';
 
 	/**
 	 * Weekly refresh.
 	 */
-	const CRON_HOOK = 'baukasten/new_tab/refresh_icons';
+	const CRON_HOOK = 'ownpremises/new_tab/refresh_icons';
 
 	/**
 	 * Directory below the uploads directory.
 	 */
-	const DIRECTORY = 'baukasten-new-tab/icons';
+	const DIRECTORY = 'ownpremises-new-tab/icons';
 
 	/**
 	 * Largest file accepted, in bytes.

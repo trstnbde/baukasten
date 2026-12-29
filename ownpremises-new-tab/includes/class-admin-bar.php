@@ -2,10 +2,10 @@
 /**
  * The link to the new tab page in the admin bar.
  *
- * @package Baukasten\NewTab
+ * @package OwnPremises\NewTab
  */
 
-namespace Baukasten\NewTab;
+namespace OwnPremises\NewTab;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -24,12 +24,12 @@ final class Admin_Bar {
 	/**
 	 * Node ID.
 	 */
-	const NODE = 'baukasten-new-tab';
+	const NODE = 'ownpremises-new-tab';
 
 	/**
 	 * Handle of the small stylesheet.
 	 */
-	const HANDLE = 'baukasten-new-tab-admin-bar';
+	const HANDLE = 'ownpremises-new-tab-admin-bar';
 
 	/**
 	 * Registers the hooks.

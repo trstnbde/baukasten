@@ -2,10 +2,10 @@
 /**
  * The features built into the core.
  *
- * @package Baukasten
+ * @package OwnPremises
  */
 
-namespace Baukasten;
+namespace OwnPremises;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -52,9 +52,6 @@ final class Features {
 	/**
 	 * Plugins that were renamed: old slug => new slug.
 	 *
-	 * Wishlist and Artifact Editor are missing on purpose: they keep their
-	 * slugs until they move to a repository of their own.
-	 *
 	 * @var array<string, string>
 	 */
 	const RENAMED = array(
@@ -87,7 +84,7 @@ final class Features {
 	 */
 	public static function load(): void {
 		foreach ( self::FEATURES as $slug => $ns ) {
-			if ( defined( 'Baukasten\\' . $ns . '\\PLUGIN_FILE' ) ) {
+			if ( defined( 'OwnPremises\\' . $ns . '\\PLUGIN_FILE' ) ) {
 				self::$superseded[] = $slug;
 				continue;
 			}
@@ -130,7 +127,7 @@ final class Features {
 	 */
 	public static function install(): void {
 		foreach ( self::FEATURES as $slug => $ns ) {
-			$callback = 'Baukasten\\' . $ns . '\\install';
+			$callback = 'OwnPremises\\' . $ns . '\\install';
 
 			if ( self::is_loaded( $slug ) && function_exists( $callback ) ) {
 				$callback();
@@ -145,7 +142,7 @@ final class Features {
 	 */
 	public static function activate(): void {
 		foreach ( self::FEATURES as $slug => $ns ) {
-			$callback = 'Baukasten\\' . $ns . '\\activate';
+			$callback = 'OwnPremises\\' . $ns . '\\activate';
 
 			if ( self::is_loaded( $slug ) && function_exists( $callback ) ) {
 				$callback();
@@ -160,7 +157,7 @@ final class Features {
 	 */
 	public static function deactivate(): void {
 		foreach ( self::FEATURES as $slug => $ns ) {
-			$callback = 'Baukasten\\' . $ns . '\\deactivate';
+			$callback = 'OwnPremises\\' . $ns . '\\deactivate';
 
 			if ( self::is_loaded( $slug ) && function_exists( $callback ) ) {
 				$callback();

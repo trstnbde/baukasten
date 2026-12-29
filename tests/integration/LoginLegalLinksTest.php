@@ -2,10 +2,10 @@
 /**
  * The legal links under the login form.
  *
- * @package Baukasten\Tests
+ * @package OwnPremises\Tests
  */
 
-use Baukasten\LoginLegalPages\Legal_Pages;
+use OwnPremises\LoginLegalPages\Legal_Pages;
 
 /**
  * Each link is named after the page it opens.

@@ -7,21 +7,21 @@
  * as a framed plate — none of which is structure. Three near-identical layout
  * files would only have drifted apart.
  *
- * @package Baukasten\BusinessCards
+ * @package OwnPremises\BusinessCards
  *
- * @var array<string, mixed> $baukasten_bc_card Loaded card fields.
- * @var array<string, mixed> $baukasten_bc_skin The design being rendered.
- * @var \WP_Post             $baukasten_bc_post The card post.
+ * @var array<string, mixed> $ownpremises_bc_card Loaded card fields.
+ * @var array<string, mixed> $ownpremises_bc_skin The design being rendered.
+ * @var \WP_Post             $ownpremises_bc_post The card post.
  */
 
-namespace Baukasten\BusinessCards;
+namespace OwnPremises\BusinessCards;
 
 defined( 'ABSPATH' ) || exit;
 
 require PLUGIN_DIR . 'templates/partials/banner.php';
 
 ?>
-<div class="bkbc-body">
+<div class="opbc-body">
 	<?php
 	require PLUGIN_DIR . 'templates/partials/identity.php';
 	require PLUGIN_DIR . 'templates/partials/actions.php';
