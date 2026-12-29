@@ -1,143 +1,143 @@
 # Consent Blocking Engine
 
-**English** · [Deutsch](README.de.md)
+**Deutsch** · [English](README.en.md)
 
-Blocks third-party scripts, styles, embeds, resource hints, Gravatar and emoji until the visitor consents, and keeps an auditable log of what they decided.
+Blockiert Skripte, Stile, Einbettungen, Resource Hints, Gravatar und Emoji von Dritten, bis der Besucher einwilligt, und führt ein prüfbares Protokoll darüber, was er entschieden hat.
 
-Part of [OwnPremises - Privacy and Business Tools](../../README.md), in `features/consent-blocking-engine/`. Until the merge it was the separate plugin `baukasten-consent-blocking-engine`; namespace, options and hooks are unchanged.
+Teil von [OwnPremises - Privacy and Business Tools](../../README.md), in `features/consent-blocking-engine/`. Bis zum Zusammenschluss war es das eigene Plugin `baukasten-consent-blocking-engine`; Namensraum, Optionen und Hooks sind unverändert.
 
-## The idea
+## Die Idee
 
-A consent banner that only *asks* a tracker not to run is a promise, not a control. This plugin makes the request impossible instead, and leaves the banner to somebody else.
+Ein Einwilligungsbanner, das einen Tracker nur *bittet*, nicht zu laufen, ist ein Versprechen, keine Kontrolle. Dieses Plugin macht die Anfrage stattdessen unmöglich und überlässt das Banner jemand anderem.
 
-## How it blocks
+## Wie es blockiert
 
-| Target | Hook | What happens |
+| Ziel | Hook | Was passiert |
 |---|---|---|
-| Scripts | `script_loader_tag` | `type="text/plain"` plus `data-baukasten-consent` |
-| Inline scripts of a blocked handle | `wp_inline_script_attributes` | same, matched through the `{handle}-js-before\|after` id |
-| Stylesheets | `style_loader_tag` | `href` and `rel` move into data attributes |
-| ES modules | `wp_script_attributes` | same as scripts, restored as `type="module"` |
-| Resource hints | `wp_resource_hints` | third-party `dns-prefetch` / `preconnect` removed |
-| oEmbeds | `embed_oembed_html` | markup parked in a `<template>` behind a notice and two buttons |
-| Gravatar | `pre_get_avatar_data`, `get_avatar` | local SVG, real URL in a data attribute |
-| Emoji | `remove_action` | the `s.w.org` polyfill is not printed at all |
+| Skripte | `script_loader_tag` | `type="text/plain"` plus `data-baukasten-consent` |
+| Inline-Skripte eines blockierten Handles | `wp_inline_script_attributes` | dasselbe, zugeordnet über die ID `{handle}-js-before\|after` |
+| Stylesheets | `style_loader_tag` | `href` und `rel` wandern in Datenattribute |
+| ES-Module | `wp_script_attributes` | wie Skripte, wiederhergestellt als `type="module"` |
+| Resource Hints | `wp_resource_hints` | `dns-prefetch` / `preconnect` zu Dritten entfernt |
+| oEmbeds | `embed_oembed_html` | Markup in einem `<template>` geparkt, hinter einem Hinweis und zwei Schaltflächen |
+| Gravatar | `pre_get_avatar_data`, `get_avatar` | lokales SVG, echte URL in einem Datenattribut |
+| Emoji | `remove_action` | das `s.w.org`-Polyfill wird gar nicht gedruckt |
 
-### Which category an asset falls into
+### In welche Kategorie ein Asset fällt
 
-1. An explicit assignment on the settings tab wins.
-2. Otherwise: served from another host → the configured external category; served from this site → necessary.
+1. Eine ausdrückliche Zuordnung im Einstellungs-Tab gewinnt.
+2. Sonst: von einem anderen Host ausgeliefert → die eingestellte externe Kategorie; von dieser Website ausgeliefert → notwendig.
 
-Filterable with `baukasten/consent/asset_category`, and `baukasten/consent/first_party_hosts` covers a CDN serving your own files.
+Filterbar mit `baukasten/consent/asset_category`, und `baukasten/consent/first_party_hosts` deckt ein CDN ab, das deine eigenen Dateien ausliefert.
 
-## Measures that are not consent gated
+## Maßnahmen, die nicht an die Einwilligung gebunden sind
 
-Some things leak in a way no visitor can meaningfully consent to, so `Privacy_Audit` can switch them off instead of parking them behind a category (like the hardening below, each is **off until the administrator switches it on**):
+Manches gibt Daten auf eine Weise preis, in die kein Besucher sinnvoll einwilligen kann, sodass `Privacy_Audit` es abschalten kann, statt es hinter einer Kategorie zu parken (wie die Absicherung unten ist jede Maßnahme **aus, bis der Administrator sie einschaltet**):
 
-| Measure | Hook |
+| Maßnahme | Hook |
 |---|---|
-| The commenter's IP address does not reach `wp_comments` | `pre_comment_user_ip` |
-| Speculative loading (prefetch and prerender rules) is disabled; the rules only prefetch same-origin URLs | `wp_speculation_rules_configuration` |
-| The dashboard stops calling `api.wordpress.org` — news widget and browser check | `wp_dashboard_setup`, `pre_site_transient_browser_*` |
-| A warning on the plugin's own screen when `siteurl` or `home` is not HTTPS | `admin_notices` |
+| Die IP-Adresse des Kommentierenden erreicht `wp_comments` nicht | `pre_comment_user_ip` |
+| Speculative Loading (Prefetch- und Prerender-Regeln) ist abgeschaltet; die Regeln laden nur URLs desselben Ursprungs vor | `wp_speculation_rules_configuration` |
+| Das Dashboard ruft `api.wordpress.org` nicht mehr auf – News-Widget und Browser-Prüfung | `wp_dashboard_setup`, `pre_site_transient_browser_*` |
+| Eine Warnung auf dem eigenen Bildschirm des Plugins, wenn `siteurl` oder `home` nicht HTTPS ist | `admin_notices` |
 
-Update checks for core, plugins and themes are deliberately **not** touched. Switching those off would stop security updates reaching the site, and no reading of data protection law makes that a good trade. Nor does the plugin switch automatic updates on: WordPress.org does not allow a plugin to override those decisions.
+Update-Prüfungen für Kern, Plugins und Themes werden bewusst **nicht** angefasst. Sie abzuschalten würde Sicherheits-Updates von der Website fernhalten, und keine Lesart des Datenschutzrechts macht das zu einem guten Tausch. Das Plugin schaltet automatische Updates auch nicht ein: WordPress.org erlaubt es einem Plugin nicht, diese Entscheidungen zu übersteuern.
 
-## Site hardening
+## Absicherung der Website
 
-The same class switches off what gives away who runs the site, and what gives an attacker a second door. Each is its own setting, **off by default** — nothing here changes a site until the administrator switches it on:
+Dieselbe Klasse schaltet ab, was verrät, wer die Website betreibt, und was einem Angreifer eine zweite Tür öffnet. Jede Maßnahme ist eine eigene Einstellung, **standardmäßig aus** – nichts hier verändert eine Website, bis der Administrator es einschaltet:
 
-| Setting | Measure | Hook |
+| Einstellung | Maßnahme | Hook |
 |---|---|---|
-| `hide_rest_users` | `/wp/v2/users` and `/wp/v2/users/<id>` answer `rest_no_route` (404) when not logged in | `rest_pre_dispatch`, after authentication |
-| `disable_author_archives` | author archives and `?author=N` answer 404, before `redirect_canonical()` can reveal the slug | `template_redirect` priority 1 |
-| `strip_oembed_author` | no `author_name` or `author_url` in oEmbed responses | `oembed_response_data` |
-| `disable_users_sitemap` | no users sitemap | `wp_sitemaps_add_provider` |
-| `disable_xmlrpc` | XML-RPC off, its methods emptied, no `X-Pingback` header, no RSD link | `xmlrpc_enabled`, `xmlrpc_methods`, `wp_headers`, `rsd_link` |
-| `disable_application_passwords` | application passwords off — integrations need them | `wp_is_application_passwords_available` |
+| `hide_rest_users` | `/wp/v2/users` und `/wp/v2/users/<id>` antworten ohne Anmeldung mit `rest_no_route` (404) | `rest_pre_dispatch`, nach der Authentifizierung |
+| `disable_author_archives` | Autorenarchive und `?author=N` antworten mit 404, bevor `redirect_canonical()` den Slug verraten kann | `template_redirect` Priorität 1 |
+| `strip_oembed_author` | kein `author_name` und `author_url` in oEmbed-Antworten | `oembed_response_data` |
+| `disable_users_sitemap` | keine Benutzer-Sitemap | `wp_sitemaps_add_provider` |
+| `disable_xmlrpc` | XML-RPC aus, seine Methoden geleert, kein `X-Pingback`-Header, kein RSD-Link | `xmlrpc_enabled`, `xmlrpc_methods`, `wp_headers`, `rsd_link` |
+| `disable_application_passwords` | Anwendungspasswörter aus – Integrationen brauchen sie | `wp_is_application_passwords_available` |
 
-The HTTPS warning is skipped when `wp_get_environment_type()` returns `local`. WordPress only knows that if `WP_ENVIRONMENT_TYPE` is set, so a development machine on `http://localhost` will see the warning until that constant exists.
+Die HTTPS-Warnung entfällt, wenn `wp_get_environment_type()` `local` zurückgibt. WordPress weiß das nur, wenn `WP_ENVIRONMENT_TYPE` gesetzt ist; ein Entwicklungsrechner unter `http://localhost` sieht die Warnung also, bis diese Konstante existiert.
 
-## Two clicks for an embed
+## Zwei Klicks für eine Einbettung
 
-A blocked embed is not a dead end. Its placeholder carries two buttons:
+Eine blockierte Einbettung ist keine Sackgasse. Ihr Platzhalter trägt zwei Schaltflächen:
 
-- **Load content** inserts the `<template>` for that one embed and stores nothing at all.
-- **Load and always allow "…"** writes the category through the REST endpoint, which is the same decision a banner would record, and unblocks everything in that category on the page.
+- **Inhalt laden** fügt das `<template>` für diese eine Einbettung ein und speichert gar nichts.
+- **Laden und „…“ immer erlauben** schreibt die Kategorie über den REST-Endpunkt, also dieselbe Entscheidung, die ein Banner aufzeichnen würde, und entblockt alles in dieser Kategorie auf der Seite.
 
-## Privacy hardening
+## Datenschutz-Absicherung
 
-`Hardening::run_privacy_hardening_bulk_action()` puts the whole site into a defensible default state in one pass — from a button on the settings tab or from the command line:
+`Hardening::run_privacy_hardening_bulk_action()` bringt die ganze Website in einem Durchgang in einen vertretbaren Standardzustand – über eine Schaltfläche im Einstellungs-Tab oder von der Kommandozeile:
 
 ```bash
 wp ownpremises harden
 ```
 
-It closes comments and pings on every entry that is not in the trash with a single `UPDATE`, writes the privacy related core options (registration off, search engines discouraged, every discussion option off, avatars off), empties the credentials on **Settings → Connectors**, and switches on every measure above except speculative loading and application passwords.
+Es schließt Kommentare und Pings an jedem Eintrag, der nicht im Papierkorb liegt, mit einem einzigen `UPDATE`, schreibt die datenschutzrelevanten Kernoptionen (Registrierung aus, Suchmaschinen abgeraten, jede Diskussionsoption aus, Avatare aus), leert die Zugangsdaten unter **Einstellungen → Konnektoren** und schaltet jede Maßnahme oben ein, außer Speculative Loading und Anwendungspasswörtern.
 
-**The hardening routine never runs on its own — not on activation, not on update — only from the button on the settings tab or the WP-CLI command.** The button needs `manage_options`, not only `manage_baukasten`. `blog_public` is part of it, so a site that wants to be found must not run it again after unticking "Discourage search engines".
+**Die Absicherungsroutine läuft nie von allein – nicht bei der Aktivierung, nicht bei einem Update –, nur über die Schaltfläche im Einstellungs-Tab oder den WP-CLI-Befehl.** Die Schaltfläche verlangt `manage_options`, `manage_baukasten` genügt nicht. `blog_public` gehört dazu; eine Website, die gefunden werden will, darf sie also nicht erneut ausführen, nachdem sie „Suchmaschinen davon abhalten“ abgewählt hat.
 
-Every step compares before it writes and reports whether it changed anything, so it is safe to run repeatedly and the second run tells you there was nothing left to do. Credentials supplied through a PHP constant or an environment variable are out of reach of a database routine and are named in the report rather than silently missed.
+Jeder Schritt vergleicht, bevor er schreibt, und meldet, ob er etwas geändert hat; deshalb ist sie gefahrlos wiederholbar, und der zweite Lauf sagt dir, dass nichts mehr zu tun war. Zugangsdaten, die über eine PHP-Konstante oder eine Umgebungsvariable geliefert werden, liegen außerhalb der Reichweite einer Datenbankroutine und werden im Bericht genannt, statt stillschweigend übersehen zu werden.
 
-It is blunt on purpose, and it changes the site rather than the plugin: deactivating the plugin does not undo any of it. That is why the button asks first.
+Sie ist mit Absicht grob, und sie verändert die Website, nicht das Plugin: Das Plugin zu deaktivieren macht nichts davon rückgängig. Darum fragt die Schaltfläche vorher nach.
 
-## Why it survives a full page cache
+## Warum es einen vollständigen Seiten-Cache übersteht
 
-The server renders the blocked state **always**, identically for every visitor, and never reads the consent cookie while rendering. That makes the HTML cacheable as a whole with no risk of serving one visitor's consent to another.
+Der Server rendert den blockierten Zustand **immer**, für jeden Besucher identisch, und liest beim Rendern nie das Einwilligungs-Cookie. Dadurch ist das HTML als Ganzes cachebar, ohne die Gefahr, die Einwilligung eines Besuchers an einen anderen auszuliefern.
 
-`assets/js/consent-bootstrap.js` then runs in the browser, reads the cookie, and restores what that visitor allowed — replacing blocked `<script>` elements with live copies, putting `href` back on stylesheets, and moving embed templates into the document. It re-runs on a `consentUpdated` event, so a banner can change the decision without a reload.
+`assets/js/consent-bootstrap.js` läuft dann im Browser, liest das Cookie und stellt wieder her, was dieser Besucher erlaubt hat – es ersetzt blockierte `<script>`-Elemente durch lebendige Kopien, setzt `href` an Stylesheets zurück und verschiebt Einbettungs-Templates ins Dokument. Es läuft bei einem Ereignis `consentUpdated` erneut, sodass ein Banner die Entscheidung ohne Neuladen ändern kann.
 
-## The REST API
+## Die REST-API
 
 ```
 GET  /wp-json/baukasten-consent/v1/consent-state
 POST /wp-json/baukasten-consent/v1/consent      { "categories": ["functional"] }
 ```
 
-`POST` has no capability check on purpose — the people whose consent matters are not logged in. A `wp_rest` nonce would protect nothing here: core only checks one when it is sent, it is the same for every logged-out visitor, and behind a page cache it goes stale. What guards the route instead (`REST_Controller::check_origin()`, the route's `permission_callback`):
+`POST` hat mit Absicht keine Fähigkeitsprüfung – die Personen, auf deren Einwilligung es ankommt, sind nicht angemeldet. Ein `wp_rest`-Nonce würde hier nichts schützen: Der Kern prüft einen nur, wenn er gesendet wird, er ist für jeden abgemeldeten Besucher derselbe, und hinter einem Seiten-Cache veraltet er. Stattdessen bewacht die Route (`REST_Controller::check_origin()`, der `permission_callback` der Route):
 
-- **Origin.** The `Origin` header must be one of the site's own origins, compared by scheme, host and port — `home_url()`, `site_url()`, and whatever `baukasten/consent/allowed_hosts` adds (the Multi-Domain addon adds its domains; a bare host stands for the site's scheme on its default port). Without `Origin`, `Sec-Fetch-Site: same-origin` is accepted. Anything else is a 403, and so is a request with neither header.
-- **JSON only.** `Content-Type: application/json`. An HTML form on another site cannot send that. A script can: WordPress answers CORS preflights for REST routes from any origin, so the origin check is what stops it.
-- **A whitelist** of registered categories, never free text.
-- **A rate limit** of 30 writes per five minutes, keyed by a hash of the visitor's address (behind a proxy: `baukasten/login/client_ip`, see Login Legal Pages). The hash, not the address, is part of a transient's name in `wp_options` for five minutes; the address itself is not stored.
+- **Origin.** Der `Origin`-Header muss einer der eigenen Ursprünge der Website sein, verglichen nach Schema, Host und Port – `home_url()`, `site_url()` und was `baukasten/consent/allowed_hosts` hinzufügt (das Addon Multi-Domain fügt seine Domains hinzu; ein bloßer Hostname steht für das Schema der Website auf dessen Standardport). Ohne `Origin` wird `Sec-Fetch-Site: same-origin` akzeptiert. Alles andere ist ein 403, ebenso eine Anfrage ohne beide Header.
+- **Nur JSON.** `Content-Type: application/json`. Ein HTML-Formular auf einer anderen Website kann das nicht senden. Ein Skript kann es: WordPress beantwortet CORS-Preflights für REST-Routen von jedem Ursprung, deshalb hält erst die Origin-Prüfung es auf.
+- **Eine Positivliste** registrierter Kategorien, nie freier Text.
+- **Eine Ratenbegrenzung** von 30 Schreibvorgängen je fünf Minuten, geschlüsselt mit einem Hash der Besucheradresse (hinter einem Proxy: `baukasten/login/client_ip`, siehe Login Legal Pages). Der Hash, nicht die Adresse, ist fünf Minuten lang Teil des Namens eines Transients in `wp_options`; die Adresse selbst wird nicht gespeichert.
 
-## The log
+## Das Protokoll
 
-`{$wpdb->prefix}baukasten_consent_log`, insert only. A decision is never updated: every change appends a row, so the history is reconstructable, which is what Article 7(1) GDPR asks for.
+`{$wpdb->prefix}baukasten_consent_log`, nur Einfügen. Eine Entscheidung wird nie aktualisiert: Jede Änderung hängt eine Zeile an, sodass sich der Verlauf rekonstruieren lässt, was Artikel 7 Absatz 1 DSGVO verlangt.
 
-| Column | Contents |
+| Spalte | Inhalt |
 |---|---|
-| `anonymous_id` | random id from the visitor's own cookie |
-| `categories` | JSON array |
-| `policy_version` | the wording those categories were agreed against |
-| `created_at` | UTC timestamp |
+| `anonymous_id` | zufällige ID aus dem eigenen Cookie des Besuchers |
+| `categories` | JSON-Array |
+| `policy_version` | der Wortlaut, zu dem diese Kategorien vereinbart wurden |
+| `created_at` | UTC-Zeitstempel |
 
-No IP address, no user id, no user agent. Export as CSV or JSON from the settings tab.
+Keine IP-Adresse, keine Benutzer-ID, kein User Agent. Export als CSV oder JSON aus dem Einstellungs-Tab.
 
-`anonymous_id` is still a pseudonymous identifier, so rows do not live forever: the daily cron event `baukasten/consent/purge_log` deletes rows older than `log_retention_months` (default 24, minimum 13 — the cookie lives twelve months, and a decision has to stay provable while it is in force), in batches of 1,000.
+`anonymous_id` ist weiterhin eine pseudonyme Kennung, deshalb leben Zeilen nicht ewig: Das tägliche Cron-Ereignis `baukasten/consent/purge_log` löscht Zeilen, die älter als `log_retention_months` sind (Standard 24, Minimum 13 – das Cookie lebt zwölf Monate, und eine Entscheidung muss nachweisbar bleiben, solange sie gilt), in Stapeln von 1.000.
 
-## When the front end assets load
+## Wann die Frontend-Dateien laden
 
-`consent-bootstrap.js` and `blocked.css` are not loaded on every page. `Frontend::maybe_enqueue()` runs at the end of `wp_enqueue_scripts` and loads them when a queued script or stylesheet, dependencies included, comes from another host, or when the entry being shown has an embed block or a bare URL on a line of its own. Anything blocked later — an embed in rendered content, a script printed from a shortcode — calls `Frontend::need()` from the blocking filter and the assets print in the footer instead. `always_load_frontend` loads them everywhere, for a banner that expects the script.
+`consent-bootstrap.js` und `blocked.css` werden nicht auf jeder Seite geladen. `Frontend::maybe_enqueue()` läuft am Ende von `wp_enqueue_scripts` und lädt sie, wenn ein eingereihtes Skript oder Stylesheet, Abhängigkeiten eingeschlossen, von einem anderen Host kommt oder wenn der gezeigte Eintrag einen Einbettungsblock oder eine nackte URL in einer eigenen Zeile hat. Alles, was später blockiert wird – eine Einbettung im gerenderten Inhalt, ein aus einem Shortcode gedrucktes Skript –, ruft `Frontend::need()` aus dem Blockier-Filter auf, und die Dateien werden stattdessen im Footer gedruckt. `always_load_frontend` lädt sie überall, für ein Banner, das das Skript erwartet.
 
-## The asset list
+## Die Asset-Liste
 
-`Inventory::collect()` records handles on `wp_footer` only for a user with `manage_options`, or for everyone while a scan runs. "Clear the asset list and scan" on the tab starts a 30 minute scan; its end time lives in the autoloaded option `baukasten_consent_scan_until`, so checking it costs no query.
+`Inventory::collect()` zeichnet Handles an `wp_footer` nur für einen Benutzer mit `manage_options` auf oder für alle, solange ein Scan läuft. „Asset-Liste leeren und scannen“ im Tab startet einen 30-Minuten-Scan; seine Endzeit liegt in der automatisch geladenen Option `baukasten_consent_scan_until`, sodass die Prüfung keine Abfrage kostet.
 
-## Known gaps
+## Bekannte Lücken
 
-- **`<link rel="modulepreload">`.** `WP_Script_Modules::print_script_module_preloads()` prints these with `printf()` and no filter, so a blocked module's static dependencies may still be fetched. Every script module WordPress ships is first-party, so this costs a request rather than leaking to a third party — but it is a gap.
-- **Assets printed without going through `wp_enqueue_script()`/`wp_enqueue_style()`** are invisible to every hook used here. A theme hard-coding a `<script src="https://…">` into `header.php` cannot be blocked by any plugin.
-- **`wp_oembed_get()` called directly by a theme** bypasses `embed_oembed_html` and is not wrapped. Wrapping on `oembed_result` instead would cover it, but that filter runs once at fetch time and WordPress stores its return value in post meta — the placeholder would be baked into that cache with the category and wording of the day it was fetched, and wrapped a second time on output.
+- **`<link rel="modulepreload">`.** `WP_Script_Modules::print_script_module_preloads()` druckt diese mit `printf()` und ohne Filter, sodass die statischen Abhängigkeiten eines blockierten Moduls trotzdem geholt werden können. Jedes Skriptmodul, das WordPress ausliefert, gehört dem Kern selbst, das kostet also eine Anfrage, statt an Dritte zu verraten – aber es ist eine Lücke.
+- **Assets, die nicht über `wp_enqueue_script()`/`wp_enqueue_style()` gedruckt werden**, sind für jeden hier genutzten Hook unsichtbar. Ein Theme, das ein `<script src="https://…">` fest in `header.php` schreibt, kann von keinem Plugin blockiert werden.
+- **`wp_oembed_get()`, direkt von einem Theme aufgerufen**, umgeht `embed_oembed_html` und wird nicht umhüllt. Stattdessen an `oembed_result` zu umhüllen würde es abdecken, aber dieser Filter läuft einmal beim Abruf, und WordPress speichert seinen Rückgabewert in Post-Meta – der Platzhalter würde mit Kategorie und Wortlaut des Abruftages in diesen Cache eingebrannt und bei der Ausgabe ein zweites Mal umhüllt.
 
-## Filters and actions
+## Filter und Actions
 
-| Hook | Type | Purpose |
+| Hook | Art | Zweck |
 |---|---|---|
-| `baukasten/consent/categories` | filter | the category definitions |
-| `baukasten/consent/asset_category` | filter | the category one handle falls into |
-| `baukasten/consent/first_party_hosts` | filter | hosts that count as your own |
-| `baukasten/consent/allowed_hosts` | filter | hosts a consent decision may be sent from |
-| `baukasten/consent/embed_notice` | filter | the text shown in place of an embed |
-| `baukasten/consent/avatar_fallback` | filter | the placeholder avatar |
-| `baukasten/consent/recorded` | action | after a decision was written |
+| `baukasten/consent/categories` | Filter | die Kategoriedefinitionen |
+| `baukasten/consent/asset_category` | Filter | die Kategorie, in die ein Handle fällt |
+| `baukasten/consent/first_party_hosts` | Filter | Hosts, die als eigene gelten |
+| `baukasten/consent/allowed_hosts` | Filter | Hosts, von denen eine Einwilligung gesendet werden darf |
+| `baukasten/consent/embed_notice` | Filter | der Text, der anstelle einer Einbettung gezeigt wird |
+| `baukasten/consent/avatar_fallback` | Filter | der Platzhalter-Avatar |
+| `baukasten/consent/recorded` | Action | nachdem eine Entscheidung geschrieben wurde |

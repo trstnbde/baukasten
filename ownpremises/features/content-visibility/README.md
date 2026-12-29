@@ -1,52 +1,52 @@
 # Content Visibility
 
-**English** · [Deutsch](README.de.md)
+**Deutsch** · [English](README.en.md)
 
-A public/private switch on every post, page and public custom post type. Private content is readable by logged-in users only, whatever their role.
+Ein Schalter öffentlich/privat an jedem Beitrag, jeder Seite und jedem öffentlichen eigenen Beitragstyp. Privater Inhalt ist nur für angemeldete Benutzer lesbar, gleich welcher Rolle.
 
-Part of [OwnPremises - Privacy and Business Tools](../../README.md), in `features/content-visibility/`. Until the merge it was the separate plugin `baukasten-content-visibility`; namespace, options and hooks are unchanged.
+Teil von [OwnPremises - Privacy and Business Tools](../../README.md), in `features/content-visibility/`. Bis zum Zusammenschluss war es das eigene Plugin `baukasten-content-visibility`; Namensraum, Optionen und Hooks sind unverändert.
 
-## Why not core's "Private" status
+## Warum nicht der Status „Privat“ des Kerns
 
-Core's private status is gated behind `read_private_posts`, so only editors and administrators see it. A members area needs the opposite rule: everyone who is logged in may read it, nobody else may. That is a different question, so this is a separate flag rather than a reinterpretation of core's.
+Der private Status des Kerns hängt an `read_private_posts`, sodass ihn nur Redakteure und Administratoren sehen. Ein Mitgliederbereich braucht die umgekehrte Regel: Jeder, der angemeldet ist, darf lesen, sonst niemand. Das ist eine andere Frage, deshalb ist dies ein eigenes Kennzeichen statt einer Umdeutung des Kerns.
 
-## What it adds
+## Was es hinzufügt
 
-- A toggle column on every list table, saved over Ajax.
-- Bulk actions for setting many entries at once.
-- A box in the editor sidebar.
-- A **Content Visibility** tab under *Settings → OwnPremises*.
+- Eine Schalter-Spalte in jeder Listentabelle, per Ajax gespeichert.
+- Mehrfachaktionen, um viele Einträge auf einmal zu setzen.
+- Eine Box in der Seitenleiste des Editors.
+- Einen Tab **Content Visibility** unter *Einstellungen → OwnPremises*.
 
-## How private is enforced
+## Wie „privat“ durchgesetzt wird
 
-Hiding the link is not access control, so the flag is applied in these places:
+Den Link zu verbergen ist keine Zugriffskontrolle; das Kennzeichen wird deshalb an diesen Stellen angewendet:
 
-| Layer | Hook |
+| Schicht | Hook |
 |---|---|
-| Single views | `template_redirect` at priority 0 — login redirect or 403 |
-| Embed view (`/…/embed/`) | the same hook — a 404, with the query emptied so the embed template has nothing to show |
-| oEmbed endpoint | `oembed_request_post_id` returns 0, so the endpoint answers `oembed_invalid_url` |
-| Archives, blog index, search, secondary queries | `pre_get_posts`, `posts_where` |
-| Content and excerpts | `the_content`, `the_content_feed`, `the_excerpt_rss` at `PHP_INT_MAX` |
+| Einzelansichten | `template_redirect` mit Priorität 0 – Weiterleitung zum Login oder 403 |
+| Embed-Ansicht (`/…/embed/`) | derselbe Hook – ein 404, mit geleerter Abfrage, sodass das Embed-Template nichts zu zeigen hat |
+| oEmbed-Endpunkt | `oembed_request_post_id` gibt 0 zurück, sodass der Endpunkt mit `oembed_invalid_url` antwortet |
+| Archive, Blog-Index, Suche, Nebenabfragen | `pre_get_posts`, `posts_where` |
+| Inhalt und Auszüge | `the_content`, `the_content_feed`, `the_excerpt_rss` mit `PHP_INT_MAX` |
 | Sitemaps | `wp_sitemaps_posts_query_args` |
-| Previous/next links, `wp_get_archives()` | `get_next_post_where`, `get_previous_post_where`, `getarchives_where` |
-| Comments | `comments_clauses` with its own `cache_domain`, `comment_feed_where`, and a 404 for `/wp/v2/comments/<id>` |
-| REST API | `rest_pre_dispatch` for single items, `rest_{$post_type}_query` for collections |
+| Links zum vorigen/nächsten Beitrag, `wp_get_archives()` | `get_next_post_where`, `get_previous_post_where`, `getarchives_where` |
+| Kommentare | `comments_clauses` mit eigener `cache_domain`, `comment_feed_where` und ein 404 für `/wp/v2/comments/<id>` |
+| REST-API | `rest_pre_dispatch` für einzelne Einträge, `rest_{$post_type}_query` für Sammlungen |
 
-## Page caches
+## Seiten-Caches
 
-The admin column and the bulk actions write post meta through `Visibility::set()`; `save_post` never runs, so nothing else would invalidate a cached copy. `set()` calls `clean_post_cache()`, and when an entry turns private it empties the whole page cache of WP Super Cache (`wp_cache_clear_cache()`), W3 Total Cache (`w3tc_flush_all()`), WP Rocket (`rocket_clean_domain()`) and LiteSpeed Cache (`litespeed_purge_all`). The whole cache, not the one URL: archives, feeds and the front page may list the entry too. Any other cache can hook `baukasten/content_visibility/changed`.
+Die Spalte im Admin und die Mehrfachaktionen schreiben Post-Meta über `Visibility::set()`; `save_post` läuft nie, sodass nichts sonst eine zwischengespeicherte Kopie ungültig machen würde. `set()` ruft `clean_post_cache()` auf und leert, wenn ein Eintrag privat wird, den ganzen Seiten-Cache von WP Super Cache (`wp_cache_clear_cache()`), W3 Total Cache (`w3tc_flush_all()`), WP Rocket (`rocket_clean_domain()`) und LiteSpeed Cache (`litespeed_purge_all`). Den ganzen Cache, nicht die eine URL: Archive, Feeds und die Startseite können den Eintrag ebenfalls aufführen. Jeder andere Cache kann sich an `baukasten/content_visibility/changed` hängen.
 
-## Known gaps
+## Bekannte Lücken
 
-- **Media files.** Uploads attached to a private entry stay reachable under their direct URL, because the web server delivers them without running PHP. Content Visibility hides the entry, not the files in `wp-content/uploads/`.
-- **Foreign code.** A theme or plugin that reads the database with its own SQL, or prints posts through a REST route of its own, does not pass these hooks.
+- **Mediendateien.** An einen privaten Eintrag angehängte Uploads bleiben unter ihrer direkten URL erreichbar, weil der Webserver sie ausliefert, ohne PHP auszuführen. Content Visibility verbirgt den Eintrag, nicht die Dateien in `wp-content/uploads/`.
+- **Fremder Code.** Ein Theme oder Plugin, das die Datenbank mit eigenem SQL liest oder Beiträge über eine eigene REST-Route ausgibt, läuft an diesen Hooks vorbei.
 
-## Existing content
+## Vorhandener Inhalt
 
-An entry with no stored flag counts as private, which would take a live site's archive offline on activation. So activation marks every entry that already exists as public; only content created afterwards defaults to private. A site coming from the separate plugin already ran that migration, so the merge does not run it again (see `install()` in `bootstrap.php`). The same migration can be re-run from the settings tab after adding a content type that already has entries.
+Ein Eintrag ohne gespeichertes Kennzeichen gilt als privat, was bei der Aktivierung das Archiv einer laufenden Website vom Netz nähme. Deshalb markiert die Aktivierung jeden bereits vorhandenen Eintrag als öffentlich; nur später erstellter Inhalt ist standardmäßig privat. Eine Website, die vom eigenständigen Plugin kommt, hat diese Migration schon durchlaufen, sodass der Zusammenschluss sie nicht erneut ausführt (siehe `install()` in `bootstrap.php`). Dieselbe Migration lässt sich im Einstellungs-Tab erneut ausführen, nachdem ein Inhaltstyp hinzugekommen ist, der schon Einträge hat.
 
-## For developers
+## Für Entwickler
 
 ```php
 use function Baukasten\ContentVisibility\is_private;
@@ -58,11 +58,11 @@ if ( is_private( $post ) ) {
 }
 ```
 
-| Filter | Purpose |
+| Filter | Zweck |
 |---|---|
-| `baukasten/content_visibility/post_types` | The post types the switch applies to |
-| `baukasten/content_visibility/viewer_may_see_private` | Who counts as allowed; defaults to "logged in" |
-| `baukasten/content_visibility/login_redirect` | Where a blocked visitor goes; return `''` for a 403 |
-| `baukasten/content_visibility/changed` | Action, fired after a flag changed: `( $post_id, $value, $before )`. The place to purge a cache this plugin does not know |
+| `baukasten/content_visibility/post_types` | Die Beitragstypen, für die der Schalter gilt |
+| `baukasten/content_visibility/viewer_may_see_private` | Wer als berechtigt gilt; Standard ist „angemeldet“ |
+| `baukasten/content_visibility/login_redirect` | Wohin ein gesperrter Besucher geht; `''` zurückgeben für ein 403 |
+| `baukasten/content_visibility/changed` | Action, nach einer Änderung des Kennzeichens ausgelöst: `( $post_id, $value, $before )`. Der Ort, um einen Cache zu leeren, den dieses Plugin nicht kennt |
 
-The settings are applied *through* the first and third of those at the default priority, so a site filter still has the last word.
+Die Einstellungen werden *durch* den ersten und den dritten davon mit der Standardpriorität angewendet, sodass ein Filter der Website das letzte Wort behält.

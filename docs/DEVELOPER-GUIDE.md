@@ -24,7 +24,7 @@ Eight WordPress plugins and one block theme in one repository, each with its own
 
 The addons are separate plugins because they are wanted in different combinations and update on different schedules. They live in one repository because they share conventions, tooling and a settings screen.
 
-**The core used to be four plugins.** Content Visibility, Login Legal Pages and the Consent Blocking Engine were addons until September 2026, when they were merged into the core — none of them could run without it, so they were one decision spread over four installs. Their code moved unchanged into `ownpremises/features/<slug>/` and kept its namespace (`Baukasten\ContentVisibility` and so on), options, tables, REST route, tab ids and hooks. Each has a `bootstrap.php` where its main file used to be, with `install()` instead of an activation hook; `Baukasten\Features` loads them and `Baukasten\Installer` installs them. All three are always on. Their developer notes are in `features/<slug>/README.md`.
+**The core used to be four plugins.** Content Visibility, Login Legal Pages and the Consent Blocking Engine were addons until September 2026, when they were merged into the core — none of them could run without it, so they were one decision spread over four installs. Their code moved unchanged into `ownpremises/features/<slug>/` and kept its namespace (`Baukasten\ContentVisibility` and so on), options, tables, REST route, tab ids and hooks. Each has a `bootstrap.php` where its main file used to be, with `install()` instead of an activation hook; `Baukasten\Features` loads them and `Baukasten\Installer` installs them. All three are always on. Their developer notes are in `features/<slug>/README.md` (German) and `README.en.md` (English).
 
 **The project used to be called Baukasten.** In December 2026 the WordPress.org review objected to the name, and the core and five addons became `ownpremises` and `ownpremises-<addon>`. What changed: display names, folders, main files, text domains, `Requires Plugins`, the settings page (`options-general.php?page=ownpremises`) and the WP-CLI command (`wp ownpremises …`; the old `wp baukasten …` still works). What stayed, because it is stored data or an interface other code relies on: the namespace `Baukasten\…`, options, tables, post meta, hooks (`baukasten/…`), the capability `manage_baukasten`, REST namespaces, CSS classes and element ids, asset handles and the uploads folder. New code keeps using those prefixes. The theme `baukasten-tt5-fork` was not renamed: WordPress ties templates and styles saved in the Site Editor to the theme's folder name.
 
@@ -286,7 +286,7 @@ docs/theme/TT5-FORK.md      the theme: token mapping, variations, contrast
 .github/workflows/          lint.yml (PHPCS, php -l), integration.yml (tests), release.yml (ZIPs per tag)
 ```
 
-Each plugin also carries its own `README.md` (how it works, and its known gaps) and `readme.txt` (what the directory shows).
+Each plugin also carries its own `README.md` (German) and `README.en.md` (English) — how it works, and its known gaps — and `readme.txt` (what the directory shows). German is the primary language of the READMEs; both versions are kept in step.
 
 ---
 

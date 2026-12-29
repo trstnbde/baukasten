@@ -1,70 +1,70 @@
 # OwnPremises Addon: Form Privacy
 
-**English** · [Deutsch](README.de.md)
+**Deutsch** · [English](README.en.md)
 
-Contact Form 7 and Flamingo without the leaks: form assets only where a form is, no IP address, no address book, a retention period, an exporter, and spam protection without a third party.
+Contact Form 7 und Flamingo ohne Datenlecks: Formular-Dateien nur dort, wo ein Formular ist, keine IP-Adresse, kein Adressbuch, eine Aufbewahrungsfrist, ein Exporter und Spam-Schutz ohne Dritte.
 
-An addon for [OwnPremises - Privacy and Business Tools](../ownpremises).
+Ein Addon für [OwnPremises - Privacy and Business Tools](../ownpremises).
 
 | | |
 |---|---|
-| Requires WordPress | 6.5 |
-| Requires PHP | 8.1 |
-| Requires plugins | `ownpremises`, `contact-form-7` |
-| Works with | Flamingo (optional) |
-| Settings tab | position 20 |
-| License | GPLv2 or later |
+| Benötigt WordPress | 6.5 |
+| Benötigt PHP | 8.1 |
+| Benötigt Plugins | `ownpremises`, `contact-form-7` |
+| Arbeitet zusammen mit | Flamingo (optional) |
+| Einstellungs-Tab | Position 20 |
+| Lizenz | GPLv2 oder neuer |
 
-## Why Flamingo stays
+## Warum Flamingo bleibt
 
-Flamingo is kept and fenced in rather than replaced. Contact Form 7 writes to it itself (`wpcf7_flamingo_submit()` on `wpcf7_submit`) and keeps that code current; every gap closes with filters both already offer, before the data exists; and a replacement would rebuild list, detail view, search, spam handling, export and eraser for no gain. Revisit that if Flamingo stops being maintained, if `wpcf7_flamingo_*` or `flamingo_add_*` go away, or if a requirement outgrows its data model (encrypted storage, say).
+Flamingo wird behalten und eingehegt, nicht ersetzt. Contact Form 7 schreibt selbst hinein (`wpcf7_flamingo_submit()` an `wpcf7_submit`) und pflegt diesen Code; jede Lücke schließt sich mit Filtern, die beide ohnehin anbieten, bevor die Daten existieren; und ein Ersatz müsste Liste, Detailansicht, Suche, Spam-Behandlung, Export und Löschfunktion neu bauen, ohne etwas zu gewinnen. Das ist neu zu bewerten, wenn Flamingo nicht mehr gepflegt wird, wenn `wpcf7_flamingo_*` oder `flamingo_add_*` verschwinden oder wenn eine Anforderung sein Datenmodell sprengt (etwa verschlüsselte Speicherung).
 
-## What it does
+## Was es tut
 
-| | Class | Hooks |
+| | Klasse | Hooks |
 |---|---|---|
-| F1 Assets only where a form is | `Assets` | `wpcf7_load_js`, `wpcf7_load_css` → false; `wpcf7_shortcode_callback`; `wp_enqueue_scripts` at 20 |
-| F2 No IP address | `Remote_Ip` | `wpcf7_remote_ip_addr` → `''` |
-| F3 No address book | `Address_Book` | `flamingo_add_contact` empties the address; `flamingo_map_meta_cap` maps `flamingo_edit_contact(s)` to `do_not_allow` |
-| F4 Less metadata | `Submissions` | `wpcf7_flamingo_inbound_message_parameters` at 20; `wpcf7_flamingo_submit_if` |
-| F5 Retention period | `Retention` | daily `baukasten/form_privacy/purge` |
-| F6 Cleanup | `Cleanup`, `CLI` | button on the tab, `wp ownpremises form-privacy clean` |
+| F1 Dateien nur, wo ein Formular ist | `Assets` | `wpcf7_load_js`, `wpcf7_load_css` → false; `wpcf7_shortcode_callback`; `wp_enqueue_scripts` bei 20 |
+| F2 Keine IP-Adresse | `Remote_Ip` | `wpcf7_remote_ip_addr` → `''` |
+| F3 Kein Adressbuch | `Address_Book` | `flamingo_add_contact` leert die Adresse; `flamingo_map_meta_cap` bildet `flamingo_edit_contact(s)` auf `do_not_allow` ab |
+| F4 Weniger Metadaten | `Submissions` | `wpcf7_flamingo_inbound_message_parameters` bei 20; `wpcf7_flamingo_submit_if` |
+| F5 Aufbewahrungsfrist | `Retention` | täglich `baukasten/form_privacy/purge` |
+| F6 Aufräumen | `Cleanup`, `CLI` | Schaltfläche im Tab, `wp ownpremises form-privacy clean` |
 | F7 Exporter | `Exporter` | `wp_privacy_personal_data_exporters` |
-| F8 Privacy policy text | `Policy_Text` | `wp_add_privacy_policy_content()` on `admin_init` |
-| F9 Honeypot and fill time | `Honeypot` | `wpcf7_form_elements`, `wpcf7_form_hidden_fields`, `wpcf7_spam` at 8 |
-| F10 Settings | `Settings_Tab` | `baukasten/register_addons` |
+| F8 Text für die Datenschutzerklärung | `Policy_Text` | `wp_add_privacy_policy_content()` an `admin_init` |
+| F9 Honeypot und Ausfüllzeit | `Honeypot` | `wpcf7_form_elements`, `wpcf7_form_hidden_fields`, `wpcf7_spam` bei 8 |
+| F10 Einstellungen | `Settings_Tab` | `baukasten/register_addons` |
 
-Filters are registered unconditionally; only calls into Flamingo are guarded with `class_exists()`.
+Filter werden bedingungslos registriert; nur Aufrufe in Flamingo sind mit `class_exists()` abgesichert.
 
-### F1: when the form is known
+### F1: wann das Formular bekannt ist
 
-Contact Form 7 registers its handles on `wp_enqueue_scripts` (priority 10). A block theme such as Twenty Twenty-Five renders the whole template before `wp_head`, so its `wpcf7_shortcode_callback` fires *before* the handles exist, and enqueueing there would be silently ignored. `Assets::on_form()` therefore only takes note, and `match_assets_to_page()` enqueues on `wp_enqueue_scripts` at 20. A form that turns up later — a classic theme renders after the head — is enqueued on the spot and prints in the footer. Classic themes are also checked ahead of time: `has_shortcode()` / `has_block( 'contact-form-7/contact-form-selector' )` on the entry being shown.
+Contact Form 7 registriert seine Handles an `wp_enqueue_scripts` (Priorität 10). Ein Block-Theme wie Twenty Twenty-Five rendert das ganze Template vor `wp_head`, sodass sein `wpcf7_shortcode_callback` *vor* den Handles feuert und ein Einreihen dort stillschweigend ignoriert würde. `Assets::on_form()` merkt sich deshalb nur, und `match_assets_to_page()` reiht an `wp_enqueue_scripts` bei 20 ein. Ein Formular, das später auftaucht – ein klassisches Theme rendert nach dem Head –, wird auf der Stelle eingereiht und im Footer gedruckt. Klassische Themes werden außerdem vorab geprüft: `has_shortcode()` / `has_block( 'contact-form-7/contact-form-selector' )` am gerade angezeigten Eintrag.
 
-On a page without a form, `cloudflare-turnstile`, `google-recaptcha` and `wpcf7-recaptcha` are dequeued. `wpcf7_load_js` does not cover those.
+Auf einer Seite ohne Formular werden `cloudflare-turnstile`, `google-recaptcha` und `wpcf7-recaptcha` ausgereiht. `wpcf7_load_js` deckt diese nicht ab.
 
-`Assets::manages_cf7_assets()` is the interface for Business Cards, which then leaves the dequeueing to this plugin, and `baukasten/form_privacy/page_has_form` lets a plugin that prints a form from its own template — Business Cards again — say so.
+`Assets::manages_cf7_assets()` ist die Schnittstelle für Business Cards, das das Ausreihen dann diesem Plugin überlässt, und `baukasten/form_privacy/page_has_form` lässt ein Plugin, das ein Formular aus einem eigenen Template druckt – wieder Business Cards –, das mitteilen.
 
-### F3: the menu
+### F3: das Menü
 
-With `flamingo_edit_contacts` disallowed, WordPress drops the Address Book submenu, and the top-level "Flamingo" item leads to the inbound messages, the first submenu the user may open (`wp-admin/includes/menu.php`). Opening `admin.php?page=flamingo` directly ends in core's "not allowed" message. Deleting contacts stays allowed, because Flamingo's own eraser checks `flamingo_delete_contact`.
+Ist `flamingo_edit_contacts` untersagt, entfernt WordPress das Untermenü Adressbuch, und der Hauptpunkt „Flamingo“ führt zu den eingegangenen Nachrichten, dem ersten Untermenü, das der Benutzer öffnen darf (`wp-admin/includes/menu.php`). Ein direktes Öffnen von `admin.php?page=flamingo` endet in der „nicht erlaubt“-Meldung des Kerns. Kontakte zu löschen bleibt erlaubt, weil Flamingos eigene Löschfunktion `flamingo_delete_contact` prüft.
 
-### F4: the whitelist
+### F4: die Positivliste
 
-Contact Form 7's special mail tags, without the underscore: `serial_number`, `remote_ip`, `user_agent`, `url`, `date`, `time`, `post_id`, `post_name`, `post_title`, `post_url`, `post_author`, `post_author_email`, `site_title`, `site_description`, `site_url`, `site_admin_email`, `user_login`, `user_email`, `user_display_name`. Default: `date`, `time`, `url`, `post_id`, `post_title`. `akismet` and `recaptcha` are emptied, and the Turnstile entry Contact Form 7 adds on priority 10 is not on the list.
+Die speziellen Mail-Tags von Contact Form 7, ohne Unterstrich: `serial_number`, `remote_ip`, `user_agent`, `url`, `date`, `time`, `post_id`, `post_name`, `post_title`, `post_url`, `post_author`, `post_author_email`, `site_title`, `site_description`, `site_url`, `site_admin_email`, `user_login`, `user_email`, `user_display_name`. Standard: `date`, `time`, `url`, `post_id`, `post_title`. `akismet` und `recaptcha` werden geleert, und der Turnstile-Eintrag, den Contact Form 7 bei Priorität 10 ergänzt, steht nicht auf der Liste.
 
-### F5: which messages
+### F5: welche Nachrichten
 
-`flamingo_inbound` with `post_status` `publish`, `flamingo-spam` and `trash` — spelled out, because `any` skips the spam status, which is registered with `exclude_from_search`. `date_query` on `post_date_gmt`. Batches of 100, `wp_delete_post( $id, true )` (fields live in `_field_*`, `_fields` and `post_content`, and only deleting the post removes all three), about 20 seconds per run.
+`flamingo_inbound` mit `post_status` `publish`, `flamingo-spam` und `trash` – ausdrücklich genannt, weil `any` den Spam-Status überspringt, der mit `exclude_from_search` registriert ist. `date_query` auf `post_date_gmt`. Stapel von 100, `wp_delete_post( $id, true )` (die Felder liegen in `_field_*`, `_fields` und `post_content`, und nur das Löschen des Beitrags entfernt alle drei), etwa 20 Sekunden je Durchlauf.
 
-### F9: the checks
+### F9: die Prüfungen
 
-`_bk_hp` is a real text field, off screen with CSS, `tabindex="-1"`, `autocomplete="off"`, `aria-hidden` on the wrapper, labelled "Leave this field empty". `_bk_ts` is `{time}.{wp_hash( time . '|' . form_id )}`, with no maximum age, so cached pages and tabs left open keep working. `wpcf7_spam` at 8 — before Contact Form 7's own checks on 9 and 10 — logs `honeypot`, `timestamp missing`, `timestamp invalid` or `too fast` through `add_spam_log()`. Contact Form 7 leaves fields starting with an underscore out of the posted data, so neither field appears in a mail or in Flamingo.
+`_bk_hp` ist ein echtes Textfeld, per CSS außerhalb des Bildschirms, `tabindex="-1"`, `autocomplete="off"`, `aria-hidden` am Umschlag, beschriftet mit „Leave this field empty“. `_bk_ts` ist `{time}.{wp_hash( time . '|' . form_id )}`, ohne Höchstalter, damit zwischengespeicherte Seiten und offen gelassene Tabs weiter funktionieren. `wpcf7_spam` bei 8 – vor den eigenen Prüfungen von Contact Form 7 bei 9 und 10 – protokolliert `honeypot`, `timestamp missing`, `timestamp invalid` oder `too fast` über `add_spam_log()`. Contact Form 7 lässt Felder, die mit einem Unterstrich beginnen, aus den gesendeten Daten heraus, sodass keines der beiden Felder in einer Mail oder in Flamingo erscheint.
 
-## Settings
+## Einstellungen
 
 Option `baukasten_form_privacy_settings`:
 
-| Key | Type | Default |
+| Schlüssel | Typ | Standard |
 |---|---|---|
 | `assets_on_demand` | bool | `true` |
 | `strip_ip` | bool | `true` |
@@ -75,19 +75,19 @@ Option `baukasten_form_privacy_settings`:
 | `honeypot` | bool | `true` |
 | `min_fill_seconds` | int | `3` |
 
-## Known gaps
+## Bekannte Lücken
 
-- Spam sent by a person is not caught; that is what a service like Turnstile is for, at the price of a third party.
-- The retention period depends on WP-Cron. Without a server cron job it runs when the site next has a visitor.
-- `uninstall.php` removes only the option and the cron event. Flamingo's messages are Flamingo's.
+- Spam, den ein Mensch abschickt, wird nicht erkannt; dafür gibt es Dienste wie Turnstile, um den Preis eines Dritten.
+- Die Aufbewahrungsfrist hängt von WP-Cron ab. Ohne Server-Cronjob läuft sie, wenn die Website das nächste Mal einen Besucher hat.
+- `uninstall.php` entfernt nur die Option und das Cron-Ereignis. Die Nachrichten von Flamingo gehören Flamingo.
 
-## Development
+## Entwicklung
 
 ```bash
 composer install
 composer lint
 ```
 
-## License
+## Lizenz
 
-GPLv2 or later. See [LICENSE](LICENSE).
+GPLv2 oder neuer. Siehe [LICENSE](LICENSE).

@@ -1,31 +1,31 @@
 # Baukasten Theme: TT5 Fork
 
-**English** · [Deutsch](README.de.md)
+**Deutsch** · [English](README.en.md)
 
-A standalone fork of Twenty Twenty-Five 1.5 with three design systems as styles: **Organic** (the default), **Modernist** and **Nocturne**, plus Noto Sans and Noto Serif as font presets.
+Ein eigenständiger Fork von Twenty Twenty-Five 1.5 mit drei Designsystemen als Stile: **Organic** (der Standard), **Modernist** und **Nocturne**, dazu Noto Sans und Noto Serif als Schrift-Voreinstellungen.
 
 | | |
 |---|---|
-| Requires WordPress | 6.9 |
-| Requires PHP | 7.2 |
-| License | GPLv2 or later |
+| Benötigt WordPress | 6.9 |
+| Benötigt PHP | 7.2 |
+| Lizenz | GPLv2 oder neuer |
 
-## What it is
+## Was es ist
 
-It keeps what makes Twenty Twenty-Five useful — templates, template parts, patterns, section styles and block styles — and replaces its look. Every value that differs between the three styles lives in `theme.json` and `styles/*.json`; the rules in `style.css` only read those values, so a style never has to undo a rule written for another one.
+Es behält, was Twenty Twenty-Five nützlich macht – Templates, Template-Teile, Muster, Abschnitts- und Blockstile – und ersetzt sein Aussehen. Jeder Wert, in dem sich die drei Stile unterscheiden, liegt in `theme.json` und `styles/*.json`; die Regeln in `style.css` lesen diese Werte nur, sodass ein Stil nie eine Regel zurücknehmen muss, die für einen anderen geschrieben wurde.
 
-- **Organic** — warm sand and terracotta with a sage second accent, Caprasimo headings over Figtree, rounded frames, pill-shaped buttons.
-- **Modernist** — flat and architectural, set in Archivo, no rounded corners, strong 2 px rules, black-and-white photographs.
-- **Nocturne** — a quiet, compact dark interface: blue-grey ground, Inter at medium weight, outlined buttons.
+- **Organic** – warmer Sand und Terrakotta mit einem salbeigrünen zweiten Akzent, Überschriften in Caprasimo über Figtree, abgerundete Rahmen, pillenförmige Schaltflächen.
+- **Modernist** – flach und architektonisch, gesetzt in Archivo, keine runden Ecken, kräftige 2-px-Linien, Schwarzweiß-Fotos.
+- **Nocturne** – eine ruhige, kompakte dunkle Oberfläche: blaugrauer Grund, Inter in mittlerer Stärke, umrandete Schaltflächen.
 
-The theme is standalone: Twenty Twenty-Five does not need to be installed. All fonts are bundled (SIL Open Font License, texts beside the files), so the theme sends no requests to third parties. It is independent of the Baukasten plugins and works without them, and they work with any theme.
+Das Theme ist eigenständig: Twenty Twenty-Five muss nicht installiert sein. Alle Schriften sind mitgeliefert (SIL Open Font License, Texte neben den Dateien), sodass das Theme keine Anfragen an Dritte stellt. Es ist unabhängig von den Baukasten-Plugins und funktioniert ohne sie, und sie funktionieren mit jedem Theme.
 
-Choose a style under *Appearance → Editor → Styles*. More in [`docs/theme/TT5-FORK.md`](../docs/theme/TT5-FORK.md).
+Einen Stil wählst du unter *Design → Editor → Stile*. Mehr in [`docs/theme/TT5-FORK.md`](../docs/theme/TT5-FORK.md).
 
-## Translations
+## Übersetzungen
 
-Everything is written in English; `languages/de_DE.po` and `.mo` carry the complete German translation.
+Alles ist auf Englisch geschrieben; `languages/de_DE.po` und `.mo` tragen die vollständige deutsche Übersetzung.
 
-## License
+## Lizenz
 
-GPLv2 or later. See [LICENSE](LICENSE). Based on Twenty Twenty-Five, © WordPress.org and contributors.
+GPLv2 oder neuer. Siehe [LICENSE](LICENSE). Basiert auf Twenty Twenty-Five, © WordPress.org und Mitwirkende.

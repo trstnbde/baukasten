@@ -1,148 +1,152 @@
 # OwnPremises Addon: New Tab Page
 
-**English** · [Deutsch](README.de.md)
+**Deutsch** · [English](README.en.md)
 
-Turns one page into a browser start page: search, favourites in groups, a greeting and a background, detached from the theme. No tracking; the few outside requests it can make are listed under *External services* in `readme.txt`.
+Macht eine Seite zur Startseite des Browsers: Suche, Favoriten in Gruppen, ein Gruß und ein Hintergrund, vom Theme gelöst. Kein Tracking; die wenigen Anfragen nach außen, die es stellen kann, stehen in der `readme.txt` unter *External services*.
 
-An addon for [OwnPremises - Privacy and Business Tools](../ownpremises). It replaces the standalone PHP script `bhub start`.
+Ein Addon für [OwnPremises - Privacy and Business Tools](../ownpremises). Es ersetzt das eigenständige PHP-Skript `bhub start`.
 
 | | |
 |---|---|
-| Requires WordPress | 6.5 |
-| Requires PHP | 8.1 |
-| Requires plugin | `ownpremises` |
-| Tab | `new-tab`, position 80 |
-| License | GPLv2 or later |
+| Benötigt WordPress | 6.5 |
+| Benötigt PHP | 8.1 |
+| Benötigt Plugin | `ownpremises` |
+| Tab | `new-tab`, Position 80 |
+| Lizenz | GPLv2 oder neuer |
 
-## How the page is chosen
+## Wie die Seite gewählt wird
 
-On the addon's tab, **Settings → OwnPremises → New Tab Page → Page**, with a `wp_dropdown_pages()` field (option `baukasten_new_tab_page`). It is no longer a field on Settings → Reading: the tab holds every setting of the addon.
+Auf dem Tab des Addons, **Einstellungen → OwnPremises → New Tab Page → Seite**, mit einem Feld `wp_dropdown_pages()` (Option `baukasten_new_tab_page`). Es ist kein Feld mehr unter Einstellungen → Lesen: Der Tab hält jede Einstellung des Addons.
 
-- Only a published page. The posts page is refused (its posts would disappear) with a message and the old choice stays; the homepage is allowed, then the new tab page is the homepage. `Page_Setting::validate()` decides.
-- The page carries the post state "New tab page" in the page list and a notice in both editors.
-- Trashing, deleting or unpublishing it resets the option, as core does for `page_on_front`.
-- The tab can create a page ("New Tab", slug `start`) if that slug is free.
+- Nur eine veröffentlichte Seite. Die Beitragsseite wird abgelehnt (ihre Beiträge würden verschwinden), mit einer Meldung, und die alte Wahl bleibt; die Startseite ist erlaubt, dann ist die New-Tab-Seite die Startseite. `Page_Setting::validate()` entscheidet.
+- Die Seite trägt den Beitragsstatus „New-Tab-Seite“ in der Seitenliste und einen Hinweis in beiden Editoren.
+- Papierkorb, Löschen oder Zurückziehen der Seite setzt die Option zurück, wie es der Kern bei `page_on_front` tut.
+- Der Tab kann eine Seite anlegen („New Tab“, Slug `start`), wenn der Slug frei ist.
 
-## Output
+## Ausgabe
 
-`Renderer` swaps the template on `template_include` (priority 99) for `is_page( $id )` and sends its headers on `template_redirect` priority 1. Content Visibility guards private content at priority 0, so a private page sends logged-out visitors to the login screen before this addon does anything.
+`Renderer` tauscht das Template an `template_include` (Priorität 99) für `is_page( $id )` aus und sendet seine Header an `template_redirect` mit Priorität 1. Content Visibility bewacht privaten Inhalt bei Priorität 0, sodass eine private Seite abgemeldete Besucher zum Login schickt, bevor dieses Addon etwas tut.
 
-The template has no `wp_head()` and no `wp_footer()`. Consequently no theme, block CSS, emoji, admin bar or Statify script. Statify's server-side counter is told to skip the page (`statify__skip_tracking`) — a new tab is not a visit. Asset URLs go through `plugins_url()` so Multi-Domain can rewrite them, and they carry a version taken from the file's contents (`?ver=1.0.0.<hash>`), so the web server may let browsers keep them for a year; the plugin ships no `.htaccess` for that (the directory does not allow hidden files), set it in the server configuration.
+Das Template hat kein `wp_head()` und kein `wp_footer()`. Folglich kein Theme, kein Block-CSS, keine Emojis, keine Admin-Leiste und kein Statify-Skript. Der serverseitige Zähler von Statify wird angewiesen, die Seite zu überspringen (`statify__skip_tracking`) – ein neuer Tab ist kein Besuch. Asset-URLs laufen über `plugins_url()`, damit Multi-Domain sie umschreiben kann, und tragen eine Version aus dem Inhalt der Datei (`?ver=1.0.0.<hash>`), sodass der Webserver Browsern erlauben darf, sie ein Jahr zu behalten; das Plugin liefert dafür keine `.htaccess` mit (das Verzeichnis erlaubt keine versteckten Dateien), das gehört in die Serverkonfiguration.
 
-Headers: a Content Security Policy without `unsafe-inline` (the two inline styles are allowed by hash; `images.unsplash.com` only in the Unsplash mode), `Referrer-Policy: no-referrer`, `X-Robots-Tag: noindex, nofollow`, `Cache-Control: no-cache, private`. The script reads its configuration from `<script type="application/json" id="bk-config">`.
+Header: eine Content Security Policy ohne `unsafe-inline` (die zwei Inline-Stile sind per Hash erlaubt; `images.unsplash.com` nur im Unsplash-Modus), `Referrer-Policy: no-referrer`, `X-Robots-Tag: noindex, nofollow`, `Cache-Control: no-cache, private`. Das Skript liest seine Konfiguration aus `<script type="application/json" id="bk-config">`.
 
-## App (manifest and service worker)
+## App (Manifest und Service Worker)
 
-`PWA` serves two files on `wp_loaded`, from the site's root with a query argument — `/?baukasten-new-tab=manifest` and `/?baukasten-new-tab=sw` — because a rewrite rule cannot point at a file, and a script under `wp-content/plugins/` could not control the page. The worker's source is `assets/sw.js`, a template: `PWA::worker()` fills in its cache name (a hash of the files it keeps, so a changed file means a new worker and the old cache is deleted), the page's path and the three files it keeps ready (style sheet, script, font).
+`PWA` liefert zwei Dateien an `wp_loaded`, vom Wurzelverzeichnis der Website mit einem Query-Argument – `/?baukasten-new-tab=manifest` und `/?baukasten-new-tab=sw` –, weil eine Rewrite-Regel nicht auf eine Datei zeigen kann und ein Skript unter `wp-content/plugins/` die Seite nicht steuern könnte. Die Quelle des Workers ist `assets/sw.js`, eine Vorlage: `PWA::worker()` trägt ihren Cache-Namen ein (ein Hash der Dateien, die er bereithält, sodass eine geänderte Datei einen neuen Worker bedeutet und der alte Cache gelöscht wird), den Pfad der Seite und die drei Dateien, die er bereithält (Stylesheet, Skript, Schrift).
 
-The page is shown from the cache and fetched again in the background (stale-while-revalidate); the files are cache-first. Searches, addresses (`?q=`, `?e=`), REST and other hosts are never touched. The browser registers the worker from `new-tab.js` — the policy allows no inline script — and the policy has `worker-src 'self'` and `manifest-src 'self'`.
+Die Seite wird aus dem Cache gezeigt und im Hintergrund neu geholt (Stale-while-revalidate); die Dateien kommen zuerst aus dem Cache. Suchen, Adressen (`?q=`, `?e=`), REST und andere Hosts werden nie angefasst. Der Browser registriert den Worker aus `new-tab.js` – die Richtlinie erlaubt kein Inline-Skript –, und die Richtlinie hat `worker-src 'self'` und `manifest-src 'self'`.
 
-**Only a public page is kept.** `PWA::enabled()` is true for a published page without a password that Content Visibility does not make private, at an address with a path (not `?page_id=`). Then the response carries `X-Baukasten-New-Tab-Cacheable: 1` and its REST nonce is left out (a nonce is one person's and runs out; the REST routes are public). The worker keeps a response only with that header, and deletes what it has when the header is missing, so a page that turns private or gets a password is shown from the cache at most once more. The script then unregisters the worker, and the worker URL answers 404, which makes a browser drop it by itself. The manifest is named after the site, not the page, for the same reason.
+**Nur eine öffentliche Seite wird behalten.** `PWA::enabled()` ist wahr für eine veröffentlichte Seite ohne Passwort, die Content Visibility nicht privat macht, unter einer Adresse mit Pfad (nicht `?page_id=`). Dann trägt die Antwort `X-Baukasten-New-Tab-Cacheable: 1`, und ihr REST-Nonce entfällt (ein Nonce gehört einer Person und läuft ab; die REST-Routen sind öffentlich). Der Worker behält eine Antwort nur mit diesem Header und löscht, was er hat, wenn der Header fehlt, sodass eine Seite, die privat wird oder ein Passwort bekommt, höchstens noch einmal aus dem Cache gezeigt wird. Danach meldet das Skript den Worker ab, und die Worker-URL antwortet mit 404, was den Browser ihn von selbst verwerfen lässt. Das Manifest ist aus demselben Grund nach der Website benannt, nicht nach der Seite.
 
-The manifest is built per request, so Multi-Domain gets the host it was asked on. Icons come from the site icon (192 and 512 px); without one the page still has its worker but the browser will not offer to install it.
+Das Manifest wird je Anfrage gebaut, sodass Multi-Domain den Host bekommt, bei dem gefragt wurde. Die Icons stammen aus dem Website-Icon (192 und 512 px); ohne eines hat die Seite zwar ihren Worker, aber der Browser bietet keine Installation an.
 
-## Search
+## Suche
 
-`Search` decides whether an entry is an address or a search, in PHP and, with the same rules, in `assets/src/new-tab.js`. Without JavaScript the form is a `GET` on the page with `q` and `e`:
+`Search` entscheidet, ob eine Eingabe eine Adresse oder eine Suche ist, in PHP und mit denselben Regeln in `assets/src/new-tab.js`. Ohne JavaScript ist das Formular ein `GET` auf die Seite mit `q` und `e`:
 
-- a search is forwarded (303) to the engine's host, which comes from the settings;
-- an address is **not** forwarded — `templates/address.php` shows a link instead. A page that forwards `?q=<host>` would be an open redirect on this site's domain.
+- Eine Suche wird (303) an den Host der Suchmaschine weitergeleitet, der aus den Einstellungen kommt;
+- eine Adresse wird **nicht** weitergeleitet – `templates/address.php` zeigt stattdessen einen Link. Eine Seite, die `?q=<host>` weiterleitet, wäre ein offener Redirect auf der Domain dieser Website.
 
-Suggestions: `GET /wp-json/baukasten-new-tab/v1/suggest?q=`. The server asks Startpage (`osuggestions`, in the site's language) and passes the answer on; there is no setting for the provider. Ten minutes in a transient, `Cache-Control: private, max-age=300`, 60 requests a minute per `wp_hash( REMOTE_ADDR )` (the address itself is never stored), `q` up to 120 characters. The browser aborts stale requests and waits 110 ms.
+Vorschläge: `GET /wp-json/baukasten-new-tab/v1/suggest?q=`. Der Server fragt Startpage (`osuggestions`, in der Sprache der Website) und reicht die Antwort weiter; für den Anbieter gibt es keine Einstellung. Zehn Minuten in einem Transient, `Cache-Control: private, max-age=300`, 60 Anfragen je Minute und `wp_hash( REMOTE_ADDR )` (die Adresse selbst wird nie gespeichert), `q` bis 120 Zeichen. Der Browser bricht veraltete Anfragen ab und wartet 110 ms.
 
-## Backgrounds
+## Hintergründe
 
-| Mode | Source |
+| Modus | Quelle |
 |---|---|
-| `media` (default) | images chosen in the media dialog, served as `<img srcset sizes>` |
-| `unsplash` | API pool of 30 in the option `baukasten_new_tab_unsplash_pool`, three hours; hotlinked photos at screen size |
-| `off` | gradient |
+| `media` (Standard) | im Medien-Dialog gewählte Bilder, ausgeliefert als `<img srcset sizes>` |
+| `unsplash` | API-Vorrat von 30 in der Option `baukasten_new_tab_unsplash_pool`, drei Stunden; direkt verlinkte Fotos in Bildschirmgröße |
+| `off` | Farbverlauf |
 
-The dominant colour is computed once from the smallest size of each image (GD, then Imagick) and stored in `_baukasten_new_tab_color`.
+Die dominante Farbe wird einmal aus der kleinsten Größe jedes Bildes berechnet (GD, dann Imagick) und in `_baukasten_new_tab_color` gespeichert.
 
-Unsplash photos are hotlinked from images.unsplash.com, as the API guidelines require, and **there is no consent step**: the visitor's browser contacts Unsplash on every visit in that mode, which sends the IP address and browser details to Unsplash, Inc. (USA). The tab says so in a privacy notice and the site owner has to name it in the privacy policy. With the media library or no photo, the page loads nothing from third parties.
+Unsplash-Fotos werden direkt von images.unsplash.com geladen, wie es die API-Richtlinien verlangen, und **es gibt keinen Einwilligungsschritt**: Der Browser des Besuchers kontaktiert in diesem Modus bei jedem Besuch Unsplash, was IP-Adresse und Browserdaten an Unsplash, Inc. (USA) sendet. Der Tab sagt das in einem Datenschutzhinweis, und der Website-Betreiber muss es in der Datenschutzerklärung nennen. Mit der Mediathek oder ohne Foto lädt die Seite nichts von Dritten.
 
-The access key lives in `baukasten_new_tab_unsplash_key` (not autoloaded) and is read only by the request that calls the API. It is in no HTML and no REST answer; a test checks both.
+Der Zugriffsschlüssel liegt in `baukasten_new_tab_unsplash_key` (nicht automatisch geladen) und wird nur von der Anfrage gelesen, die die API aufruft. Er steht in keinem HTML und in keiner REST-Antwort; ein Test prüft beides.
 
-## Favourites
+## Favoriten
 
-Titles and addresses, `http`/`https` only; links sit in the bar or in groups. A link has no icon of its own: the page shows the one of its site, or its first letter. On saving and weekly (WP-Cron `baukasten/new_tab/refresh_icons`) the server fetches each site's icon — `<link rel="icon">`, then `/favicon.ico` — with a 3 s timeout, at most 100 KB, accepted by magic bytes (PNG, ICO, GIF, JPEG, WebP; **no SVG**, which would be executable when opened directly from `uploads/`), and stores it under `uploads/baukasten-new-tab/icons/`, one per host. Without one the bar draws a monogram.
+Titel und Adressen, nur `http`/`https`; Links stehen in der Leiste oder in Gruppen. Ein Link hat kein eigenes Icon: Die Seite zeigt das seiner Website oder seinen Anfangsbuchstaben. Beim Speichern und wöchentlich (WP-Cron `baukasten/new_tab/refresh_icons`) holt der Server das Icon jeder Website – `<link rel="icon">`, dann `/favicon.ico` – mit 3 s Zeitlimit, höchstens 100 KB, akzeptiert anhand von Magic Bytes (PNG, ICO, GIF, JPEG, WebP; **kein SVG**, das beim direkten Öffnen aus `uploads/` ausführbar wäre) und speichert es unter `uploads/baukasten-new-tab/icons/`, eines je Host. Ohne Icon zeichnet die Leiste ein Monogramm.
 
-**The bar.** Stored in `baukasten_new_tab_settings['bar']`, an ordered list of what the bar shows: `{type: link, title, url}`, `{type: separator}` and `{type: group, id, name, icon, links: [...]}`; the links of a group may be separators too. A group's `id` is generated on the server (`g` and six hex digits) and stays when it is renamed; its `icon` is an attachment ID, `0` for the standard symbol. At most 40 links in all, 10 groups (30 characters per name) and 20 separators; a group over the limit hands its links to the bar rather than losing them. A separator at the start or end of a list, and a doubled one, is dropped (`Settings::clean_bar()` and `Settings::trim_separators()`; the tab saves through the first, the tests cover both). Links stored with an `icon` address from earlier versions are read without it.
+**Die Leiste.** Gespeichert in `baukasten_new_tab_settings['bar']`, einer geordneten Liste dessen, was die Leiste zeigt: `{type: link, title, url}`, `{type: separator}` und `{type: group, id, name, icon, links: [...]}`; die Links einer Gruppe können auch Trennlinien sein. Die `id` einer Gruppe wird auf dem Server erzeugt (`g` und sechs Hex-Ziffern) und bleibt beim Umbenennen; ihr `icon` ist eine Anhangs-ID, `0` für das Standardsymbol. Höchstens 40 Links insgesamt, 10 Gruppen (30 Zeichen je Name) und 20 Trennlinien; eine Gruppe über dem Limit gibt ihre Links an die Leiste ab, statt sie zu verlieren. Eine Trennlinie am Anfang oder Ende einer Liste und eine doppelte werden entfernt (`Settings::clean_bar()` und `Settings::trim_separators()`; der Tab speichert über die erste, die Tests decken beide ab). Links, die mit einer `icon`-Adresse aus früheren Versionen gespeichert wurden, werden ohne sie gelesen.
 
-**Migration.** Settings saved while the bar was a flat list (`favorites`, each row with an optional `group` name) are read as a bar until the tab saves again: a group is a name, placed where its first link is (`Settings::bar_from_favorites()`, ids derived from the name). Nothing is written until then, and saving drops `favorites`.
+**Migration.** Einstellungen, die gespeichert wurden, als die Leiste noch eine flache Liste war (`favorites`, jede Zeile mit einem optionalen `group`-Namen), werden als Leiste gelesen, bis der Tab erneut speichert: Eine Gruppe ist ein Name, dort platziert, wo ihr erster Link steht (`Settings::bar_from_favorites()`, IDs aus dem Namen abgeleitet). Bis dahin wird nichts geschrieben, und das Speichern entfernt `favorites`.
 
-**Group icon.** The standard symbol is a folder drawn by the style sheet as a CSS mask in the colour of the bar, so it needs no request and follows light and dark. "Own image" takes an image from the media library (`wp.media`), shown at 16 px from the thumbnail size (`Favicons::group_icon()`); if the image is deleted later the standard symbol comes back. "Standard icon" resets it.
+**Gruppen-Icon.** Das Standardsymbol ist ein Ordner, den das Stylesheet als CSS-Maske in der Farbe der Leiste zeichnet, sodass es keine Anfrage braucht und Hell und Dunkel folgt. „Eigenes Bild“ nimmt ein Bild aus der Mediathek (`wp.media`), mit 16 px aus der Vorschaugröße gezeigt (`Favicons::group_icon()`); wird das Bild später gelöscht, kehrt das Standardsymbol zurück. „Standardsymbol“ setzt es zurück.
 
-**Page rendering.** The template prints a group as its icon, name and links, which is all that shows without JavaScript. The script turns it into one button (the icon moves into it), and the links open in a single popup beside the list, not in it, because the list clips (`overflow: hidden`). A group that does not fit moves into the » menu under a heading with its icon. A group without a usable link is not shown.
+**Darstellung auf der Seite.** Das Template druckt eine Gruppe als Icon, Name und Links, was alles ist, was ohne JavaScript erscheint. Das Skript macht daraus einen einzelnen Knopf (das Icon wandert hinein), und die Links öffnen sich in einem einzigen Popup neben der Liste, nicht in ihr, weil die Liste beschneidet (`overflow: hidden`). Eine Gruppe, die nicht passt, wandert unter einer Überschrift mit ihrem Icon ins »-Menü. Eine Gruppe ohne brauchbaren Link wird nicht gezeigt.
 
-**Manager.** `admin/views/settings-tab.php` prints the frame and `assets/js/favorites.js` draws the rest, modelled on the favourites manager of a browser: a tree on the left (the bar and its groups, one level), the entries of the chosen level on the right, a toolbar to add a favourite, a group or a separator, and a menu with "Sort by name" (it sorts between separators, groups first). A row has a handle, a round tick box, the icon the page will show, title and address, edit and delete. Edit and add open a native `<dialog>` (name and address; name and icon for a group). Rows move by dragging the handle (jQuery UI Sortable with touch punch, both shipped with WordPress, no request to anyone), by the arrow keys on the handle, or by dropping them on a group in the tree; with ticked rows a bar offers "Move to…" and "Delete". Deleting a group keeps its links in the bar. The server prints the stored bar as JSON for the script (`Settings_Tab::manager_data()`, with the favicons and every text) and as hidden fields; the script rebuilds the fields on submit (`bar[i][type|title|url|id|name|group_icon]`, `bar[i][links][j][…]`), which is what `clean_bar()` reads, so a save without JavaScript keeps what is stored. A counter shows the limits, and leaving with unsaved changes asks first.
+**Manager.** `admin/views/settings-tab.php` druckt den Rahmen, und `assets/js/favorites.js` zeichnet den Rest, nach dem Vorbild des Favoriten-Managers eines Browsers: ein Baum links (die Leiste und ihre Gruppen, eine Ebene), rechts die Einträge der gewählten Ebene, eine Werkzeugleiste zum Hinzufügen eines Favoriten, einer Gruppe oder einer Trennlinie und ein Menü mit „Nach Namen sortieren“ (es sortiert zwischen Trennlinien, Gruppen zuerst). Eine Zeile hat einen Griff, ein rundes Auswahlfeld, das Icon, das die Seite zeigen wird, Titel und Adresse, Bearbeiten und Löschen. Bearbeiten und Hinzufügen öffnen einen nativen `<dialog>` (Name und Adresse; Name und Symbol für eine Gruppe). Zeilen bewegen sich durch Ziehen am Griff (jQuery UI Sortable mit Touch Punch, beides mit WordPress ausgeliefert, keine Anfrage an irgendwen), mit den Pfeiltasten am Griff oder indem man sie auf eine Gruppe im Baum fallen lässt; bei angehakten Zeilen bietet eine Leiste „Verschieben nach…“ und „Löschen“. Das Löschen einer Gruppe lässt ihre Links in der Leiste. Der Server druckt die gespeicherte Leiste als JSON für das Skript (`Settings_Tab::manager_data()`, mit den Favicons und jedem Text) und als versteckte Felder; das Skript baut die Felder beim Absenden neu (`bar[i][type|title|url|id|name|group_icon]`, `bar[i][links][j][…]`), was `clean_bar()` liest, sodass ein Speichern ohne JavaScript behält, was gespeichert ist. Ein Zähler zeigt die Limits, und das Verlassen mit ungespeicherten Änderungen fragt vorher nach.
 
-**Titles.** A link saved without a title gets its page's title: `Favicons::page_title()` fetches the address with `wp_safe_remote_get` (3 s, at most 100 KB, HTML only), reads `<title>`, and cuts it to 60 characters. At most 8 per save and 15 s in all (`Settings_Tab::MAX_TITLE_FETCHES`, `TITLE_BUDGET`); what does not answer stays empty and shows its host. This is the same kind of request as the icon fetch, made by the server to an address the user typed.
+**Titel.** Ein Link, der ohne Titel gespeichert wird, bekommt den Titel seiner Seite: `Favicons::page_title()` holt die Adresse mit `wp_safe_remote_get` (3 s, höchstens 100 KB, nur HTML), liest `<title>` und kürzt auf 60 Zeichen. Höchstens 8 je Speichern und 15 s insgesamt (`Settings_Tab::MAX_TITLE_FETCHES`, `TITLE_BUDGET`); was nicht antwortet, bleibt leer und zeigt seinen Host. Das ist dieselbe Art Anfrage wie das Holen der Icons, vom Server an eine Adresse gestellt, die der Benutzer eingetippt hat.
 
-## Greetings and holidays
+## Grüße und Feiertage
 
-Settings (tab → Greeting): show a greeting at all, show holiday greetings, and an own list (one per line) that replaces the built-in pool of 52 nerdy business greetings. The holiday greetings stay.
+Einstellungen (Tab → Gruß): überhaupt einen Gruß zeigen, Feiertagsgrüße zeigen und eine eigene Liste (eine je Zeile), die den eingebauten Vorrat von 52 nerdigen Business-Grüßen ersetzt. Die Feiertagsgrüße bleiben.
 
-`data/greetings-<locale>.php` with the keys `random` and `holidays`, chosen by `determine_locale()` with `en_US` as the fallback. Jokes are localised, not translated, so they are not in the `.po` file.
+`data/greetings-<locale>.php` mit den Schlüsseln `random` und `holidays`, gewählt von `determine_locale()` mit `en_US` als Rückfall. Witze werden lokalisiert, nicht übersetzt, und stehen deshalb nicht in der `.po`-Datei.
 
-A holiday owns the ISO week its anchor falls into (`o`/`W`, site time zone). Two anchors in one week: the one closer to today wins, then table order — 2 October 2027 (Rosh Hashanah) and 3 October (German Unity Day) are the case that exists.
+Ein Feiertag besitzt die ISO-Woche, in die sein Ankertag fällt (`o`/`W`, Zeitzone der Website). Zwei Ankertage in einer Woche: Der näher an heute gewinnt, dann die Reihenfolge der Tabelle – der 2. Oktober 2027 (Rosch ha-Schana) und der 3. Oktober (Tag der Deutschen Einheit) sind der Fall, den es gibt.
 
-| Holiday | Date | Source |
+| Feiertag | Datum | Quelle |
 |---|---|---|
-| Carnival in Cologne | Easter − 52 days | calculated |
-| Easter | Easter Sunday | calculated (Meeus), not `easter_date()` |
-| Eid al-Fitr, Eid al-Adha | 1 Shawwal, 10 Dhu al-Hijjah | `data/holidays-islamic.php` |
-| Europe Day | 9 May | fixed |
-| Rosh Hashanah, Yom Kippur | 1 and 10 Tishri | `jewishtojd()`, else `data/holidays-jewish.php` |
-| German Unity Day | 3 October | fixed |
-| Christmas, New Year's Eve | 24 and 31 December | fixed |
+| Karneval in Köln | Ostern − 52 Tage | berechnet |
+| Ostern | Ostersonntag | berechnet (Meeus), nicht `easter_date()` |
+| Id al-Fitr, Id al-Adha | 1. Schawwal, 10. Dhu l-Hiddscha | `data/holidays-islamic.php` |
+| Europatag | 9. Mai | fest |
+| Rosch ha-Schana, Jom Kippur | 1. und 10. Tischri | `jewishtojd()`, sonst `data/holidays-jewish.php` |
+| Tag der Deutschen Einheit | 3. Oktober | fest |
+| Weihnachten, Silvester | 24. und 31. Dezember | fest |
 
-`bin/fetch-holidays.php` writes both tables: AlAdhan with `calendarMethod=DIYANET` — the calendar of the Diyanet, which the DITIB congregations in Germany follow — and, after the date up to which AlAdhan vouches for it (January 2028), Umm al-Qura, each such line marked; Hebcal, whose content is CC BY 4.0, for the Jewish dates. Nothing is fetched while the site runs.
+`bin/fetch-holidays.php` schreibt beide Tabellen: AlAdhan mit `calendarMethod=DIYANET` – der Kalender der Diyanet, dem die DITIB-Gemeinden in Deutschland folgen – und, nach dem Datum, bis zu dem AlAdhan dafür einsteht (Januar 2028), Umm al-Qura, jede solche Zeile markiert; Hebcal, dessen Inhalt CC BY 4.0 ist, für die jüdischen Daten. Während die Website läuft, wird nichts geholt.
 
-`?bk_date=YYYY-MM-DD` shows another day, for users with `manage_options` only. Filter: `baukasten/new_tab/now`.
+`?bk_date=YYYY-MM-DD` zeigt einen anderen Tag, nur für Benutzer mit `manage_options`. Filter: `baukasten/new_tab/now`.
 
-## Fonts
+## Schriften
 
-Noto Sans, semi-condensed (width 87.5 %, weights 400 to 600 as one variable instance made from the variable font with fontTools), `latin` and `latin-ext` as WOFF2 in `assets/fonts/`, SIL Open Font License 1.1 (`OFL-Noto-Sans.txt`). Only 600-latin is preloaded.
+Noto Sans, halbschmal (Breite 87,5 %, Gewichte 400 bis 600 als eine variable Instanz, mit fontTools aus der variablen Schrift erzeugt), `latin` und `latin-ext` als WOFF2 in `assets/fonts/`, SIL Open Font License 1.1 (`OFL-Noto-Sans.txt`). Nur 600-latin wird vorgeladen.
 
-## Sources of the script and stylesheet
+## Quellen von Skript und Stylesheet
 
-`assets/src/new-tab.js` and `assets/src/new-tab.css` are minified into `assets/js/new-tab.js` and `assets/css/new-tab.css` with esbuild, and **the sources ship in the plugin**, next to the minified files:
+`assets/src/new-tab.js` und `assets/src/new-tab.css` werden mit esbuild zu `assets/js/new-tab.js` und `assets/css/new-tab.css` minifiziert, und **die Quellen liegen im Plugin**, neben den minifizierten Dateien:
 
 ```bash
 npx esbuild@0.24.0 ownpremises-new-tab/assets/src/new-tab.js --minify --target=es2019 --legal-comments=none --outfile=ownpremises-new-tab/assets/js/new-tab.js
 npx esbuild@0.24.0 ownpremises-new-tab/assets/src/new-tab.css --minify --outfile=ownpremises-new-tab/assets/css/new-tab.css
 ```
 
-`assets/js/favorites.js`, `assets/js/admin.js` and `assets/sw.js` are not minified.
+`assets/js/favorites.js`, `assets/js/admin.js` und `assets/sw.js` sind nicht minifiziert.
 
-## Password and admin bar
+## Passwort und Admin-Leiste
 
-WordPress's "Password protected" visibility works on the page. `Renderer::is_locked()` is `is_new_tab() && post_password_required()`; a locked request gets `templates/locked.php` — a form from `get_the_password_form()` — and `take_over()` neither searches, forwards nor builds the view with favourites, greetings or backgrounds. The REST routes answer 401 while the password is missing; the cookie travels with the page's own `fetch()`. The lock page carries no inline style, so its policy has no hashes.
+Die WordPress-Sichtbarkeit „Passwortgeschützt“ funktioniert bei der Seite. `Renderer::is_locked()` ist `is_new_tab() && post_password_required()`; eine gesperrte Anfrage bekommt `templates/locked.php` – ein Formular aus `get_the_password_form()` –, und `take_over()` sucht weder, noch leitet es weiter, noch baut es die Ansicht mit Favoriten, Grüßen oder Hintergründen. Die REST-Routen antworten mit 401, solange das Passwort fehlt; das Cookie reist mit dem eigenen `fetch()` der Seite. Die Sperrseite trägt keinen Inline-Stil, sodass ihre Richtlinie keine Hashes hat.
 
-A signed-in user passes, whatever the role, through the `post_password_required` filter — for this page only. Content Visibility's *Private* still wins: the guard runs first and sends a logged-out visitor to the login.
+Ein angemeldeter Benutzer kommt durch, gleich welcher Rolle, über den Filter `post_password_required` – nur für diese Seite. *Privat* von Content Visibility gewinnt weiterhin: Der Wächter läuft zuerst und schickt einen abgemeldeten Besucher zum Login.
 
-The password form posts to `/login/?action=postpass`; OwnPremises counts every submission per address and answers 429 after ten in fifteen minutes (settings on the Login & Legal tab).
+Das Passwortformular sendet an `/login/?action=postpass`; OwnPremises zählt jede Übermittlung je Adresse und antwortet nach zehn in fünfzehn Minuten mit 429 (Einstellungen im Tab Login & Rechtliches).
 
-`Admin_Bar` adds the node `ownpremises-new-tab` (priority 35) for every signed-in user with the `read` capability when the page is published, in the front end and in `wp-admin`. `assets/css/admin-bar.css` keeps it in the bar below 783 px, where WordPress hides every node it does not know. On the page itself there is no bar.
+`Admin_Bar` fügt den Knoten `ownpremises-new-tab` (Priorität 35) für jeden angemeldeten Benutzer mit der Fähigkeit `read` hinzu, wenn die Seite veröffentlicht ist, im Frontend und in `wp-admin`. `assets/css/admin-bar.css` hält ihn in der Leiste unter 783 px, wo WordPress jeden Knoten verbirgt, den es nicht kennt. Auf der Seite selbst gibt es keine Leiste.
 
-## Icon, footer
+## Icon, Fuß
 
-The page's own icon is the site icon (`get_site_icon_url()`), or `/favicon.ico`, which WordPress answers with its own icon. The footer links are the site's standard — the privacy policy and, with Login Legal Pages, terms and imprint — and there is nothing to set.
+Das eigene Icon der Seite ist das Website-Icon (`get_site_icon_url()`) oder `/favicon.ico`, das WordPress mit seinem eigenen Icon beantwortet. Die Fußlinks sind die Standardlinks der Website – die Datenschutzerklärung und, mit Login Legal Pages, Nutzungsbedingungen und Impressum – und es gibt nichts einzustellen.
 
 ## Hooks
 
-| Hook | Type | Purpose |
+| Hook | Art | Zweck |
 |---|---|---|
-| `baukasten/new_tab/template` | filter | the template file |
-| `baukasten/new_tab/pwa` | filter | whether the page is an app (manifest, service worker, cache) |
-| `baukasten/new_tab/greetings` | filter | the greeting pool and holiday greetings |
-| `baukasten/new_tab/holiday` | filter | the holiday of the week |
-| `baukasten/new_tab/now` | filter | the date the page is rendered for |
-| `baukasten/new_tab/legal_links` | filter | the footer links |
-| `baukasten/new_tab/compute_jewish_dates` | filter | `false` forces the table |
+| `baukasten/new_tab/template` | Filter | die Template-Datei |
+| `baukasten/new_tab/pwa` | Filter | ob die Seite eine App ist (Manifest, Service Worker, Cache) |
+| `baukasten/new_tab/greetings` | Filter | der Vorrat an Grüßen und die Feiertagsgrüße |
+| `baukasten/new_tab/holiday` | Filter | der Feiertag der Woche |
+| `baukasten/new_tab/now` | Filter | das Datum, für das die Seite gerendert wird |
+| `baukasten/new_tab/legal_links` | Filter | die Fußlinks |
+| `baukasten/new_tab/compute_jewish_dates` | Filter | `false` erzwingt die Tabelle |
 
-## Not included
+## Nicht enthalten
 
-An Unsplash proxy and copying API photos into the library (against the API guidelines), holiday lookups at run time, nested groups, importing or synchronising browser bookmarks.
+Ein Unsplash-Proxy und das Kopieren von API-Fotos in die Mediathek (gegen die API-Richtlinien), Feiertagsabfragen zur Laufzeit, verschachtelte Gruppen, Import oder Abgleich von Browser-Lesezeichen.
+
+## Lizenz
+
+GPLv2 oder neuer. Siehe [LICENSE](LICENSE).

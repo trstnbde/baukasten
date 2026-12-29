@@ -1,86 +1,59 @@
 # OwnPremises Addon: Two-Factor Approval
 
-**English** · [Deutsch](README.de.md)
+**Deutsch** · [English](README.en.md)
 
-A second factor that asks another browser instead of asking for a code.
+Ein zweiter Faktor, der einen anderen Browser fragt, statt einen Code zu verlangen.
 
-Sign in on your phone, and the desktop you are already signed in on shows a
-confirmation in its admin bar. Yes finishes the sign-in, no stops it.
+Melde dich auf dem Handy an, und der Desktop, auf dem du schon angemeldet bist, zeigt eine Bestätigung in der Admin-Leiste. „Ja“ schließt die Anmeldung ab, „Nein“ bricht sie ab.
 
-Requires [OwnPremises - Privacy and Business Tools](https://github.com/trstnbde/ownpremises) and
-the [Two Factor](https://wordpress.org/plugins/two-factor/) plugin.
+Benötigt [OwnPremises - Privacy and Business Tools](https://github.com/trstnbde/ownpremises) und das Plugin [Two Factor](https://wordpress.org/plugins/two-factor/).
 
-## How it fits together
+## Wie alles zusammenpasst
 
-Two independent integration points:
+Zwei voneinander unabhängige Einhängepunkte:
 
-- **Two Factor** — `Baukasten_Two_Factor_Approve` registers on the
-  `two_factor_providers` filter and shows up as one more method on every user's
-  profile. The class is deliberately not namespaced; the reason is in its
-  docblock.
-- **OwnPremises** — a settings tab at position 50, registered on
-  `baukasten/register_addons`, for the timing and privacy settings.
+- **Two Factor** – `Baukasten_Two_Factor_Approve` registriert sich am Filter `two_factor_providers` und erscheint im Profil jedes Benutzers als eine weitere Methode. Die Klasse hat bewusst keinen Namensraum; der Grund steht in ihrem Docblock.
+- **OwnPremises** – ein Einstellungs-Tab an Position 50, registriert an `baukasten/register_addons`, für die Zeit- und Datenschutzeinstellungen.
 
-Neither depends on the other. The plugin activates and lints without either
-host plugin installed, and says what is missing.
+Keines hängt vom anderen ab. Das Plugin lässt sich ohne eines der beiden Host-Plugins aktivieren und prüfen und sagt, was fehlt.
 
-## Design notes
+## Entwurfsnotizen
 
-**Challenges live in their own table.** A transient offers no compare-and-swap,
-so two tabs answering at once would both succeed. Every transition here is a
-single `UPDATE ... WHERE status = <old>` and the affected row count decides who
-won.
+**Herausforderungen liegen in einer eigenen Tabelle.** Ein Transient bietet kein Compare-and-Swap, sodass zwei Tabs, die gleichzeitig antworten, beide Erfolg hätten. Jeder Übergang ist hier ein einzelnes `UPDATE ... WHERE status = <alt>`, und die Zahl der betroffenen Zeilen entscheidet, wer gewonnen hat.
 
-**The challenge id is a bearer token.** The waiting login page is not signed in
-yet, so it cannot authenticate a poll the usual way. It holds 256 bits from
-`random_bytes()` and the table stores only the SHA-256 hash. Two Factor's own
-login nonce would have been the obvious alternative, but `verify_login_nonce()`
-deletes the nonce when it fails — building a pollable endpoint on it would hand
-anyone who can guess a user id a way to kill other people's sign-ins.
+**Die Challenge-ID ist ein Inhaber-Token.** Die wartende Login-Seite ist noch nicht angemeldet und kann eine Abfrage deshalb nicht auf dem üblichen Weg beglaubigen. Sie hält 256 Bit aus `random_bytes()`, und die Tabelle speichert nur den SHA-256-Hash. Der Login-Nonce von Two Factor wäre die naheliegende Alternative gewesen, aber `verify_login_nonce()` löscht den Nonce, wenn die Prüfung scheitert – ein abfragbarer Endpunkt darauf gäbe jedem, der eine Benutzer-ID erraten kann, ein Mittel, fremde Anmeldungen zu beenden.
 
-**The status endpoint returns one word.** No user name, no address, no browser.
-Everything a person needs before answering is on the authenticated endpoint the
-admin bar uses.
+**Der Status-Endpunkt gibt ein einziges Wort zurück.** Keinen Benutzernamen, keine Adresse, keinen Browser. Alles, was eine Person vor der Antwort wissen muss, steht am angemeldeten Endpunkt, den die Admin-Leiste benutzt.
 
-**A session cannot confirm itself.** Two Factor's revalidation flow runs while
-already signed in, so without a session binding a user could approve their own
-challenge from the tab next door. Each challenge records a hash of the session
-it was raised in, and that session is filtered out on both the read and the
-write.
+**Eine Sitzung kann sich nicht selbst bestätigen.** Die Neubestätigung von Two Factor läuft, während man schon angemeldet ist; ohne Sitzungsbindung könnte ein Benutzer seine eigene Challenge im Nachbar-Tab freigeben. Jede Challenge merkt sich den Hash der Sitzung, in der sie ausgelöst wurde, und diese Sitzung wird beim Lesen und beim Schreiben herausgefiltert.
 
-**The form is never submitted automatically except on approval.** Two Factor
-counts every rejected attempt, slows the account down exponentially, and resets
-the password after thirty. A forgotten tab retrying on expiry would get there by
-itself.
+**Das Formular wird nie automatisch abgeschickt, außer bei einer Freigabe.** Two Factor zählt jeden abgelehnten Versuch, bremst das Konto exponentiell aus und setzt nach dreißig das Passwort zurück. Ein vergessener Tab, der nach Ablauf erneut versucht, käme von selbst dorthin.
 
-**Two polling speeds.** The heartbeat runs for every signed-in user anyway and
-costs one extra field; the few-second poll starts only once the heartbeat says
-something is waiting, and stops as soon as it is answered.
+**Zwei Abfragegeschwindigkeiten.** Der Heartbeat läuft für jeden angemeldeten Benutzer ohnehin und kostet ein zusätzliches Feld; die Abfrage im Sekundentakt startet erst, wenn der Heartbeat meldet, dass etwas wartet, und endet, sobald geantwortet wurde.
 
-## Settings
+## Einstellungen
 
-Settings → OwnPremises → Two-Factor. Every value also has a filter:
-`baukasten/2fa/expiry`, `baukasten/2fa/poll_interval`, `baukasten/2fa/rate_limit`,
-`baukasten/2fa/rate_window`, `baukasten/2fa/show_context`.
+Einstellungen → OwnPremises → Zwei-Faktor. Jeder Wert hat auch einen Filter: `baukasten/2fa/expiry`, `baukasten/2fa/poll_interval`, `baukasten/2fa/rate_limit`, `baukasten/2fa/rate_window`, `baukasten/2fa/show_context`.
 
-Actions fire on each decision: `baukasten/2fa/approved` and
-`baukasten/2fa/denied`, both passed the user id.
+Bei jeder Entscheidung wird eine Action ausgelöst: `baukasten/2fa/approved` und `baukasten/2fa/denied`, beide mit der Benutzer-ID.
 
-## Renaming caution
+## Vorsicht beim Umbenennen
 
-`Baukasten_Two_Factor_Approve` is not just a class name. Two Factor writes it to
-user meta, to session meta and to its site-wide allowlist option, so renaming
-the class in a later version is a data migration, not a rename.
+`Baukasten_Two_Factor_Approve` ist nicht nur ein Klassenname. Two Factor schreibt ihn in die Benutzer-Meta, in die Sitzungs-Meta und in seine websiteweite Erlaubnisliste; die Klasse in einer späteren Version umzubenennen ist also eine Datenmigration, keine Umbenennung.
 
-## Development
+## Entwicklung
 
 ```
 composer install
 composer lint
 ```
 
-Build a distributable zip from the repository root:
+Ein installierbares ZIP baust du im Repository-Wurzelverzeichnis:
 
 ```
 php bin/build.php ownpremises-2fa
 ```
+
+## Lizenz
+
+GPLv2 oder neuer. Siehe [LICENSE](LICENSE).

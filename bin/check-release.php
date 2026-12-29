@@ -12,7 +12,7 @@
  * What it covers: the plugin header (licence, author, text domain, no `Update
  * URI`, which WordPress.org does not accept), `readme.txt` (stable tag, short
  * description length, tags, sections, an "External services" section when the
- * code makes outgoing requests), both READMEs (English and German), and the
+ * code makes outgoing requests), both READMEs (README.md German, README.en.md English), and the
  * translations (a German .po and .mo that cover every string of the .pot).
  *
  * @package Baukasten
@@ -248,7 +248,7 @@ function check( string $repo, string $slug, bool $zips ): array {
 	}
 
 	// READMEs in both languages.
-	foreach ( array( 'README.md' => 'English', 'README.de.md' => 'German' ) as $file => $language ) {
+	foreach ( array( 'README.md' => 'German', 'README.en.md' => 'English' ) as $file => $language ) {
 		if ( ! is_file( $dir . '/' . $file ) ) {
 			$errors[] = "$file ($language) missing";
 		}

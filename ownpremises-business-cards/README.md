@@ -1,201 +1,185 @@
 # OwnPremises Addon: Business Cards
 
-**English** · [Deutsch](README.de.md)
+**Deutsch** · [English](README.en.md)
 
-A digital business card on its own short link, built for a phone and detached from the theme.
+Eine digitale Visitenkarte unter einem eigenen kurzen Link, für das Handy gebaut und vom Theme gelöst.
 
-An addon for [OwnPremises - Privacy and Business Tools](../ownpremises).
+Ein Addon für [OwnPremises - Privacy and Business Tools](../ownpremises).
 
 | | |
 |---|---|
-| Requires WordPress | 6.5 |
-| Requires PHP | 8.1 |
-| Requires plugin | `ownpremises` |
-| License | GPLv2 or later |
+| Benötigt WordPress | 6.5 |
+| Benötigt PHP | 8.1 |
+| Benötigt Plugin | `ownpremises` |
+| Lizenz | GPLv2 oder neuer |
 
-## What a card is
+## Was eine Karte ist
 
-A `baukasten_card` post with about fifty optional meta fields, no content, no editor, and a template of its own. It is served at `/{base}/{slug}`, where the base defaults to `card` and the slug is eight random characters.
+Ein Beitrag vom Typ `baukasten_card` mit etwa fünfzig optionalen Meta-Feldern, ohne Inhalt, ohne Editor und mit einem eigenen Template. Sie wird unter `/{base}/{slug}` ausgeliefert; die Basis ist standardmäßig `card`, der Slug besteht aus acht zufälligen Zeichen.
 
-## The three designs
+## Die drei Designs
 
-Modernist, Industry and Nocturne are **one layout in three skins**, not three layouts. They differ in typeface, palette, spacing, radii, how a photograph is treated, whether a section is drawn as a framed plate, and whether the design starts light or dark. None of that is structure, so there is one `templates/layouts/card.php` and a table in `Skins`, rather than three near-identical template files that would have drifted apart.
+Modernist, Industry und Nocturne sind **ein Layout in drei Oberflächen**, nicht drei Layouts. Sie unterscheiden sich in Schrift, Palette, Abständen, Radien, in der Behandlung eines Fotos, darin, ob ein Abschnitt als gerahmte Platte gezeichnet wird, und ob das Design hell oder dunkel beginnt. Nichts davon ist Struktur; deshalb gibt es ein `templates/layouts/card.php` und eine Tabelle in `Skins` statt dreier fast gleicher Template-Dateien, die auseinandergelaufen wären.
 
-A skin is `assets/css/skins/<id>.css`: `@font-face` blocks, its two palettes, its tokens, and the handful of rules that are its own. `assets/css/card.css` is the skeleton and is byte-identical for every card on a site, so a visitor who opens two cards of different designs downloads it once. Two stylesheets, and a skin file is the unit a site forks.
+Eine Oberfläche ist `assets/css/skins/<id>.css`: `@font-face`-Blöcke, ihre zwei Paletten, ihre Tokens und die wenigen Regeln, die ihr eigen sind. `assets/css/card.css` ist das Skelett und für jede Karte einer Website byte-identisch, sodass ein Besucher, der zwei Karten unterschiedlicher Designs öffnet, es einmal lädt. Zwei Stylesheets, und eine Skin-Datei ist die Einheit, die eine Website abspaltet.
 
-**The `src` in a skin's `@font-face` is relative to the stylesheet**, so it is `url("../../fonts/…")` — two levels up, not one.
+**Das `src` im `@font-face` einer Oberfläche ist relativ zum Stylesheet**, also `url("../../fonts/…")` – zwei Ebenen hoch, nicht eine.
 
-## Light and dark
+## Hell und dunkel
 
-Two independent axes — which design, and which of its two grounds — plus a third input, what the design's own starting point is. CSS cannot branch on a custom property's value, so the starting point is an attribute the server writes.
+Zwei unabhängige Achsen – welches Design und welcher seiner zwei Gründe – plus eine dritte Eingabe, nämlich der Ausgangspunkt des Designs selbst. CSS kann nicht nach dem Wert einer benutzerdefinierten Eigenschaft verzweigen; der Ausgangspunkt ist deshalb ein Attribut, das der Server schreibt.
 
-Each skin declares a light ground and a dark ground as **named pairs** (`--bkbc-light-*`, `--bkbc-dark-*`) and never assigns them. `card.css` owns the single assignment layer, five rules whose order is the whole design:
+Jede Oberfläche deklariert einen hellen und einen dunklen Grund als **benannte Paare** (`--bkbc-light-*`, `--bkbc-dark-*`) und weist sie nie zu. `card.css` besitzt die einzige Zuweisungsebene, fünf Regeln, deren Reihenfolge das ganze Design ist:
 
-1. light, for everyone
-2. the design's own starting point, when that is dark
-3. the card, when it is pinned to light or dark
-4. the reader's system setting, when the card follows them and they have not touched the switch
-5. the switch
+1. hell, für alle
+2. der Ausgangspunkt des Designs, wenn er dunkel ist
+3. die Karte, wenn sie auf hell oder dunkel festgelegt ist
+4. die Systemeinstellung des Lesers, wenn die Karte ihr folgt und er den Schalter nicht angefasst hat
+5. der Schalter
 
-Only four tokens ever flip — background, surface, text, divider — which is what keeps it to five short rules. Rules 3 and 5 exist separately on purpose: 5 is what the blocking head snippet writes, and **3 is what makes a pinned card still work with JavaScript off**. Without rule 3 a card pinned to dark comes out light on a light phone, and the only symptom is that it looks wrong.
+Nur vier Tokens kippen jemals – Hintergrund, Fläche, Text, Trennlinie –, was es bei fünf kurzen Regeln hält. Die Regeln 3 und 5 gibt es mit Absicht getrennt: 5 schreibt das blockierende Head-Snippet, und **3 sorgt dafür, dass eine festgelegte Karte auch ohne JavaScript funktioniert**. Ohne Regel 3 kommt eine auf dunkel festgelegte Karte auf einem hellen Handy hell heraus, und das einzige Symptom ist, dass sie falsch aussieht.
 
-A design that starts dark does **not** follow the system back out into light. Nocturne being dark is a property of the design, like a poster's ink; the switch is there for anyone who disagrees, and it wins in both directions.
+Ein Design, das dunkel beginnt, folgt dem System **nicht** zurück ins Helle. Dass Nocturne dunkel ist, ist eine Eigenschaft des Designs wie die Tinte eines Plakats; der Schalter ist für jeden da, der anderer Meinung ist, und er gewinnt in beide Richtungen.
 
-All 54 combinations — three designs × three card settings × three switch states × two system settings — are asserted by reading the computed background, not by eye.
+Alle 54 Kombinationen – drei Designs × drei Karteneinstellungen × drei Schalterstände × zwei Systemeinstellungen – werden durch Auslesen des berechneten Hintergrunds geprüft, nicht nach Augenmaß.
 
-## Password protection
+## Passwortschutz
 
-WordPress's "Password protected" visibility works on a card. A card renders its fields itself, outside the theme, so core's content filter never gets the chance; `Renderer::is_locked()` (`is_card_route() && post_password_required()`) does it instead:
+Die WordPress-Sichtbarkeit „Passwortgeschützt“ funktioniert bei einer Karte. Eine Karte rendert ihre Felder selbst, außerhalb des Themes, sodass der Inhaltsfilter des Kerns nie zum Zuge kommt; `Renderer::is_locked()` (`is_card_route() && post_password_required()`) übernimmt das:
 
-- `templates/card-locked.php`: the card's design (`card.css`, skin, light/dark), a heading, core's password form with its error message after a wrong password, and the legal links. Nothing of the card: no name, photo, fields, QR code or script. Generic title, `X-Robots-Tag: noindex, nofollow`, `Cache-Control: no-store, private`.
-- `?action=vcf` and `?action=pkpass` return no file for a locked card; the request falls through to the lock page.
-- `Forms::refuse_locked_card()` fails a Contact Form 7 submission whose `_wpcf7_container_post` is a locked card: no mail, no Flamingo entry.
-- A signed-in user, whatever the role, passes (`post_password_required` filter, cards only). Cards are outside Content Visibility, so *Private* does not apply.
+- `templates/card-locked.php`: das Design der Karte (`card.css`, Oberfläche, hell/dunkel), eine Überschrift, das Passwortformular des Kerns mit seiner Fehlermeldung nach einem falschen Passwort und die rechtlichen Links. Nichts von der Karte: kein Name, kein Foto, keine Felder, kein QR-Code, kein Skript. Allgemeiner Titel, `X-Robots-Tag: noindex, nofollow`, `Cache-Control: no-store, private`.
+- `?action=vcf` und `?action=pkpass` liefern für eine gesperrte Karte keine Datei; die Anfrage fällt auf die Sperrseite durch.
+- `Forms::refuse_locked_card()` lässt eine Contact-Form-7-Übermittlung scheitern, deren `_wpcf7_container_post` eine gesperrte Karte ist: keine Mail, kein Flamingo-Eintrag.
+- Ein angemeldeter Benutzer, gleich welcher Rolle, kommt durch (Filter `post_password_required`, nur Karten). Karten sind außerhalb von Content Visibility, sodass *Privat* nicht gilt.
 
-The form posts to `/login/?action=postpass`, which OwnPremises rate limits. Core sets the cookie `wp-postpass_…` for ten days.
+Das Formular sendet an `/login/?action=postpass`, das OwnPremises ratenbegrenzt. Der Kern setzt das Cookie `wp-postpass_…` für zehn Tage.
 
-## The address
+## Die Adresse
 
-The slug is assigned once, in `wp_insert_post_data`, and never rewritten. Two things make that work:
+Der Slug wird einmal in `wp_insert_post_data` vergeben und nie umgeschrieben. Zwei Dinge machen das möglich:
 
-`wp_unique_post_slug()` runs **before** `wp_insert_post_data` is applied, not after, so the value the filter returns is what reaches the database — nothing downstream can append a `-2`. And because a non-empty `post_name` always comes back, the title-derived fallback later in `wp_insert_post()` never fires, which is what keeps an internal label like "Sales, Berlin" out of the URL.
+`wp_unique_post_slug()` läuft **vor** der Anwendung von `wp_insert_post_data`, nicht danach, sodass der Wert, den der Filter zurückgibt, in die Datenbank gelangt – nichts weiter unten kann ein `-2` anhängen. Und weil immer ein nicht leerer `post_name` zurückkommt, greift der vom Titel abgeleitete Rückfall später in `wp_insert_post()` nie, was eine interne Bezeichnung wie „Vertrieb, Berlin“ aus der URL heraushält.
 
-The alphabet is lowercase base36, **not** base62, and that is not a shortcut. `WP_Query::parse_query()` runs the requested name through `sanitize_title_for_query()`, which lowercases unconditionally, so a stored `Ab3Kf9Zq` would be looked up as `ab3kf9zq`: the card would 404 while the admin list showed a permalink pointing straight at it. 36⁸ is about 2.8 × 10¹², drawn with `random_int()` per character so there is no modulo bias.
+Das Alphabet ist kleingeschriebenes Base36, **nicht** Base62, und das ist keine Abkürzung. `WP_Query::parse_query()` schickt den gesuchten Namen durch `sanitize_title_for_query()`, das bedingungslos kleinschreibt; ein gespeichertes `Ab3Kf9Zq` würde als `ab3kf9zq` gesucht: Die Karte wäre ein 404, während die Admin-Liste einen Permalink direkt darauf zeigte. 36⁸ sind etwa 2,8 × 10¹², jedes Zeichen mit `random_int()` gezogen, damit es keine Modulo-Verzerrung gibt.
 
 ## Routing
 
-The route is the post type's own permastruct — `'rewrite' => array( 'slug' => $base, 'with_front' => false )` — rather than an `add_rewrite_rule()` of ours. `get_permalink()` reads `WP_Rewrite::get_extra_permastruct()`, and only `WP_Post_Type::add_rewrite_rules()` ever fills that in; a hand-written rule would serve the pretty URL and then have `redirect_canonical()` bounce it back to `?baukasten_card=…`, because that is what `get_permalink()` would still be returning.
+Die Route ist die Permastruct des Beitragstyps selbst – `'rewrite' => array( 'slug' => $base, 'with_front' => false )` – statt eines eigenen `add_rewrite_rule()`. `get_permalink()` liest `WP_Rewrite::get_extra_permastruct()`, und nur `WP_Post_Type::add_rewrite_rules()` füllt sie; eine handgeschriebene Regel würde die schöne URL ausliefern, und `redirect_canonical()` würde sie dann auf `?baukasten_card=…` zurückleiten, weil `get_permalink()` das weiter zurückgäbe.
 
-Rules are flushed on activation, on deactivation, and once on the first request after the base or the plugin version changes — a stamp in one option, compared on `init`, so a base changed by WP-CLI or a migration is picked up too.
+Die Regeln werden bei der Aktivierung, bei der Deaktivierung und einmal bei der ersten Anfrage nach einer Änderung von Basis oder Plugin-Version neu geschrieben – ein Stempel in einer Option, bei `init` verglichen, sodass auch eine Basis erkannt wird, die per WP-CLI oder Migration geändert wurde.
 
-Card addresses carry a trailing slash only if the site's permalink structure does. **Build every card URL with `get_permalink()`**, never by concatenation.
+Kartenadressen tragen nur dann einen abschließenden Schrägstrich, wenn ihn die Permalink-Struktur der Website hat. **Jede Karten-URL mit `get_permalink()` bauen**, nie durch Verkettung.
 
-With plain permalinks there is no permastruct at all and cards are reachable at `?baukasten_card=…`; the base field on the Permalinks screen is disabled and says so.
+Mit einfachen Permalinks gibt es gar keine Permastruct, und Karten sind unter `?baukasten_card=…` erreichbar; das Basisfeld auf dem Bildschirm Permalinks ist deaktiviert und sagt das.
 
-## Detaching the theme
+## Das Theme lösen
 
-`template_include` returns `templates/card-view.php`, a whole HTML document. `wp_head()` and `wp_footer()` still run, because a contact form and its captcha register themselves there.
+`template_include` gibt `templates/card-view.php` zurück, ein vollständiges HTML-Dokument. `wp_head()` und `wp_footer()` laufen weiter, weil sich ein Kontaktformular und sein Captcha dort registrieren.
 
-Removing the theme takes two passes, because neither is sufficient alone:
+Das Theme zu entfernen braucht zwei Durchgänge, weil keiner allein genügt:
 
-- **By callback.** Everything that prints straight into the head — feed links, oEmbed and REST discovery, emoji, `wp_enqueue_global_styles`, the block template skip link. The one that bites: on a block theme `wp_enqueue_global_styles()` unhooks `wp_custom_css_cb` itself; remove that function and nothing unhooks it any more, so the Customizer CSS lands on a card that has nothing else of the theme left on it.
-- **By queue.** A late pass over `wp_styles()->queue` and `wp_scripts()->queue` drops a fixed list of core block handles — `global-styles` and its relatives are registered with `src === false` and deliver their payload inline, so no URL test can find them — plus anything whose `src` sits under a theme root. **Everything else is kept on purpose**: a card can carry a form and a captcha from plugins whose handles cannot be known in advance, and losing those silently would be worse than a stray stylesheet.
+- **Per Callback.** Alles, was direkt in den Head druckt – Feed-Links, oEmbed- und REST-Erkennung, Emoji, `wp_enqueue_global_styles`, der Block-Template-Sprunglink. Der, der beißt: In einem Block-Theme hängt `wp_enqueue_global_styles()` `wp_custom_css_cb` selbst aus; entfernt man diese Funktion, hängt es niemand mehr aus, sodass das Customizer-CSS auf einer Karte landet, von der sonst nichts vom Theme übrig ist.
+- **Per Warteschlange.** Ein später Durchgang über `wp_styles()->queue` und `wp_scripts()->queue` wirft eine feste Liste von Block-Handles des Kerns hinaus – `global-styles` und Verwandte sind mit `src === false` registriert und liefern ihre Nutzlast inline, sodass kein URL-Test sie findet – sowie alles, dessen `src` unter einem Theme-Wurzelverzeichnis liegt. **Alles andere bleibt mit Absicht**: Eine Karte kann ein Formular und ein Captcha von Plugins tragen, deren Handles nicht vorab bekannt sein können, und diese stillschweigend zu verlieren wäre schlimmer als ein verirrtes Stylesheet.
 
-Known limit: `wp_enqueue_block_support_styles()` attaches an anonymous closure to `wp_head` that neither `remove_action` nor a dequeue can reach. It only fires from block render callbacks, and the card template never calls `the_content()` or `do_blocks()` — and must not start.
+Bekannte Grenze: `wp_enqueue_block_support_styles()` hängt eine anonyme Closure an `wp_head`, die weder `remove_action` noch ein Dequeue erreicht. Sie feuert nur aus Block-Render-Callbacks, und das Karten-Template ruft nie `the_content()` oder `do_blocks()` auf – und darf damit nicht anfangen.
 
-## Addresses and numbers
+## Adressen und Nummern
 
-Email addresses and telephone numbers go through `Obfuscate`: every character is
-written as `&#NN;`, so the plain string never appears in the source and the
-regular expressions address harvesters run come back empty.
+E-Mail-Adressen und Telefonnummern laufen durch `Obfuscate`: Jedes Zeichen wird als `&#NN;` geschrieben, sodass der Klartext nie im Quelltext steht und die regulären Ausdrücke, die Adress-Sammler benutzen, leer zurückkommen.
 
-It is a speed bump, not a lock. Anything that renders the page reads them
-perfectly well, and nothing on a public page can prevent that; what it stops is
-the cheap, high-volume end. It is entities rather than JavaScript assembly
-because a business card has to work without JavaScript — the HTML parser decodes
-them, so the link works, the text renders, and copy and paste gives the real
-value. Every character is encoded rather than a random half, the way core's
-`antispambot()` does it, so there is nothing left in the string to escape and no
-"escaped except where it wasn't" to reason about.
+Es ist eine Bremsschwelle, kein Schloss. Alles, was die Seite rendert, liest sie problemlos, und nichts auf einer öffentlichen Seite kann das verhindern; es hält das billige, massenhafte Ende auf. Es sind Entitäten statt eines JavaScript-Zusammenbaus, weil eine Visitenkarte ohne JavaScript funktionieren muss – der HTML-Parser dekodiert sie, sodass der Link funktioniert, der Text erscheint und Kopieren und Einfügen den echten Wert liefert. Es wird jedes Zeichen kodiert statt einer zufälligen Hälfte, wie es `antispambot()` des Kerns tut, sodass nichts mehr im String zu maskieren ist und kein „maskiert, außer wo nicht“ zu bedenken ist.
 
-The vCard is not obfuscated: it is a file somebody asked to download, and a
-contact record full of character references would be useless.
+Die vCard wird nicht verschleiert: Sie ist eine Datei, die jemand herunterladen wollte, und ein Kontaktdatensatz voller Zeichenreferenzen wäre nutzlos.
 
 ## Wallet
 
-**Apple.** The card names an attachment; the plugin serves it. `upload_mimes` lets a `.pkpass` through — and nothing else is needed, because core sniffs one as `application/zip`, which is in its own `$nonspecific_types`, and that branch only requires the declared type's major part to be `application`. The route reads the attachment id from the card being viewed and from nowhere else, so a caller can name a card but never a file; it then checks the stored media type and that the file really sits inside the uploads tree.
+**Apple.** Die Karte nennt einen Anhang; das Plugin liefert ihn aus. `upload_mimes` lässt eine `.pkpass` durch – mehr ist nicht nötig, weil der Kern sie als `application/zip` erkennt, was in seinen eigenen `$nonspecific_types` steht, und dieser Zweig verlangt nur, dass der Hauptteil des deklarierten Typs `application` ist. Die Route liest die Anhangs-ID von der gerade betrachteten Karte und von nirgendwo sonst, sodass ein Aufrufer eine Karte nennen, aber nie eine Datei; sie prüft dann den gespeicherten Medientyp und dass die Datei wirklich im Uploads-Baum liegt.
 
-It is served rather than linked because the media type is the whole thing: iOS opens Wallet from `application/vnd.apple.pkpass` and from nothing else, and a web server that has never heard of the extension sends `application/octet-stream`. The file is still reachable at its uploads URL by anyone who guesses it — the plugin cannot fix that without leaving the media library — but the card never prints that address.
+Sie wird ausgeliefert statt verlinkt, weil der Medientyp alles ist: iOS öffnet Wallet bei `application/vnd.apple.pkpass` und sonst nicht, und ein Webserver, der die Endung nie gesehen hat, sendet `application/octet-stream`. Die Datei bleibt unter ihrer Uploads-URL für jeden erreichbar, der sie errät – das kann das Plugin nicht beheben, ohne die Mediathek zu verlassen –, aber die Karte druckt diese Adresse nie.
 
-**Google.** There is no pass file to serve: a Google Wallet pass exists only as a signed JWT behind `pay.google.com/gp/v/save/…`. So the card stores the token and builds the address itself. The sanitiser accepts a whole save URL and takes the token out of it, and checks the shape — three base64url segments with a readable header. **The signature is not checked**, because verifying it needs the issuer's public key, and a check that cannot fail is worse than no check.
+**Google.** Es gibt keine Pass-Datei auszuliefern: Ein Google-Wallet-Pass existiert nur als signiertes JWT hinter `pay.google.com/gp/v/save/…`. Deshalb speichert die Karte das Token und baut die Adresse selbst. Die Bereinigung akzeptiert eine ganze Speicher-URL und nimmt das Token heraus und prüft die Form – drei base64url-Segmente mit lesbarem Header. **Die Signatur wird nicht geprüft**, weil dafür der öffentliche Schlüssel des Ausstellers nötig ist, und eine Prüfung, die nicht scheitern kann, ist schlechter als keine.
 
-The button is the plugin's own, not Google's asset. That is a different case from the network buttons, which do carry the networks' logos: a network mark next to a link to your own profile is the use those brands' guidelines allow, while a Wallet button has its own badge rules that a plain link would only half follow.
+Die Schaltfläche ist die des Plugins, nicht Googles Asset. Das ist ein anderer Fall als bei den Netzwerk-Schaltflächen, die die Logos der Netzwerke tragen: Ein Netzwerk-Zeichen neben einem Link auf dein eigenes Profil ist die Nutzung, die die Richtlinien dieser Marken erlauben, während eine Wallet-Schaltfläche eigene Abzeichen-Regeln hat, denen ein schlichter Link nur halb folgen würde.
 
-## The vCard
+## Die vCard
 
-`template_redirect`, at `/{base}/{slug}?action=vcf`, gated on the card's own `enable_vcf` field. `action` is not a registered query var, so it is read from `$_GET` directly — `get_query_var( 'action' )` returns an empty string here however the URL was built. `?bkcard=vcf` is accepted as a less generic alias.
+`template_redirect`, unter `/{base}/{slug}?action=vcf`, abhängig vom eigenen Feld `enable_vcf` der Karte. `action` ist keine registrierte Query-Variable und wird deshalb direkt aus `$_GET` gelesen – `get_query_var( 'action' )` gibt hier einen leeren String zurück, wie auch immer die URL gebaut wurde. `?bkcard=vcf` wird als weniger allgemeiner Alias akzeptiert.
 
-RFC 2426 is unforgiving in two places, both handled rather than hoped about. Text values escape `\`, `;`, `,` and newlines in that order, while the semicolons separating the components of `N` and `ADR` are structure and stay bare. Content lines fold at 75 **octets**, split per UTF-8 character with `preg_split( '//u' )` so a fold never lands inside a multi-byte sequence and no `ext-mbstring` dependency is introduced.
+RFC 2426 ist an zwei Stellen unnachgiebig, beide werden behandelt statt erhofft. Textwerte maskieren `\`, `;`, `,` und Zeilenumbrüche in dieser Reihenfolge, während die Semikolons zwischen den Teilen von `N` und `ADR` Struktur sind und unmaskiert bleiben. Inhaltszeilen werden bei 75 **Oktetten** gefaltet, je UTF-8-Zeichen mit `preg_split( '//u' )` getrennt, sodass eine Faltung nie in eine Mehr-Byte-Folge fällt und keine Abhängigkeit von `ext-mbstring` entsteht.
 
-The salutation is deliberately kept out of `N` and `FN`: contact apps render it as part of the name, and "Frau Dr. Änne …" reads badly in a contact list. It stays on the HTML card.
+Die Anrede bleibt mit Absicht aus `N` und `FN` heraus: Kontakt-Apps zeigen sie als Teil des Namens, und „Frau Dr. Änne …“ liest sich in einer Kontaktliste schlecht. Sie bleibt auf der HTML-Karte.
 
-## What this plugin cannot do
+## Was dieses Plugin nicht kann
 
-- **Sign an Apple Wallet pass.** That needs an Apple certificate, which a plugin has no way to hold. Build the pass elsewhere and upload it.
-- **Split a postal address into a proper `ADR`.** The field is free text, and no heuristic for splitting it into seven components is right for Germany, Austria, Switzerland, the UK and the US at once. The whole address goes into the street component with escaped line breaks, plus a matching `LABEL`, which is where RFC 2426 puts an unparsed presentation address. Five separate address fields would fix this and would be a better data model.
-- **Sign a Google Wallet token, or tell you whether one is any good.** See above.
-- **Guarantee a free base.** `Settings::sanitize_base()` checks core query vars, rewrite bases, every post type and taxonomy slug, and top-level pages and posts. It cannot check a literal rule another plugin added through `add_rewrite_rule()` — those are regexes, not slugs. The field says so.
+- **Einen Apple-Wallet-Pass signieren.** Dafür braucht es ein Apple-Zertifikat, das ein Plugin nicht halten kann. Baue den Pass anderswo und lade ihn hoch.
+- **Eine Postadresse in ein richtiges `ADR` zerlegen.** Das Feld ist Freitext, und keine Heuristik zum Zerlegen in sieben Bestandteile stimmt für Deutschland, Österreich, die Schweiz, das Vereinigte Königreich und die USA zugleich. Die ganze Adresse kommt mit maskierten Zeilenumbrüchen in den Straßenteil, dazu ein passendes `LABEL`, wohin RFC 2426 eine ungeparste Darstellungsadresse legt. Fünf getrennte Adressfelder würden das beheben und wären ein besseres Datenmodell.
+- **Ein Google-Wallet-Token signieren oder sagen, ob eines taugt.** Siehe oben.
+- **Eine freie Basis garantieren.** `Settings::sanitize_base()` prüft Query-Variablen des Kerns, Rewrite-Basen, jeden Beitragstyp und jeden Taxonomie-Slug sowie Seiten und Beiträge der obersten Ebene. Es kann keine wörtliche Regel prüfen, die ein anderes Plugin über `add_rewrite_rule()` ergänzt hat – das sind reguläre Ausdrücke, keine Slugs. Das Feld sagt das.
 
-## Living with the other addons
+## Zusammenleben mit den anderen Addons
 
-**Login Legal Pages**, built into the core since the merge, is the only source of the imprint, privacy policy and terms — the per-card fields are not offered at all, because a field that saves a value nothing reads is a trap. `Legal_Links` reads its three individual getters rather than its `get_links()`: that one applies `baukasten/login_legal_pages/links`, whose own docblock says it filters the links *in the login footer*, and somebody who adds one there has not asked for it on every business card.
+**Login Legal Pages**, seit dem Zusammenschluss im Kern eingebaut, ist die einzige Quelle für Impressum, Datenschutzerklärung und Nutzungsbedingungen – die Felder je Karte werden gar nicht angeboten, weil ein Feld, das einen Wert speichert, den nichts liest, eine Falle ist. `Legal_Links` liest seine drei einzelnen Getter statt seines `get_links()`: Dieses wendet `baukasten/login_legal_pages/links` an, dessen eigener Docblock sagt, dass es die Links *im Login-Fuß* filtert, und wer dort einen ergänzt, hat ihn nicht für jede Visitenkarte bestellt.
 
-`Meta_Boxes::save()` skips the three page fields while that box is hidden. Without it, a save of any unrelated field would read "posted nothing" as "was cleared" and throw the site's legal pages away.
+`Meta_Boxes::save()` überspringt die drei Seitenfelder, solange diese Box verborgen ist. Ohne das würde das Speichern irgendeines anderen Feldes „nichts gesendet“ als „geleert“ lesen und die rechtlichen Seiten der Website wegwerfen.
 
-**Content Visibility** defaults every new post of a supported type to private, which for a business card is exactly backwards: the whole point is a link you hand to someone who is not logged in. Cards are removed from its list through its documented `baukasten/content_visibility/post_types` filter. Put them back with `baukasten/business_cards/respect_content_visibility`.
+**Content Visibility** setzt jeden neuen Beitrag eines unterstützten Typs standardmäßig auf privat, was für eine Visitenkarte genau verkehrt ist: Der ganze Sinn ist ein Link, den man jemandem gibt, der nicht angemeldet ist. Karten werden über den dokumentierten Filter `baukasten/content_visibility/post_types` aus der Liste genommen. Mit `baukasten/business_cards/respect_content_visibility` bringst du sie zurück.
 
-**Form Privacy** is where spam protection is meant to come from: a honeypot and a minimum fill time, no third party. When it is active and controls Contact Form 7's assets (`\Baukasten\FormPrivacy\Assets::manages_cf7_assets()`), `match_assets_to_card()` leaves the dequeueing on cards without a form to it, and `card_has_form()` answers its `baukasten/form_privacy/page_has_form` filter so a card with a form counts as a page with one. Without Form Privacy the old dequeue stays as a fallback, Turnstile included.
+**Form Privacy** ist die Stelle, an der der Spam-Schutz herkommen soll: ein Honeypot und eine Mindest-Ausfüllzeit, ohne Dritte. Wenn es aktiv ist und die Dateien von Contact Form 7 steuert (`\Baukasten\FormPrivacy\Assets::manages_cf7_assets()`), überlässt `match_assets_to_card()` ihm das Ausreihen auf Karten ohne Formular, und `card_has_form()` beantwortet seinen Filter `baukasten/form_privacy/page_has_form`, sodass eine Karte mit Formular als Seite mit Formular zählt. Ohne Form Privacy bleibt das alte Ausreihen als Rückfall, Turnstile eingeschlossen.
 
-**Consent Blocking Engine** treats any host but the site's own as third party, Cloudflare included, and rewrites a Turnstile script tag to `type="text/plain"`. A card offers no way to consent, so a Turnstile-protected form on a card could never produce a token and every submission would be filed as spam, with nothing on the screen to say why.
+**Consent Blocking Engine** behandelt jeden Host außer dem eigenen als Dritten, Cloudflare eingeschlossen, und schreibt ein Turnstile-Skript-Tag zu `type="text/plain"` um. Eine Karte bietet keine Möglichkeit zur Einwilligung, sodass ein durch Turnstile geschütztes Formular auf einer Karte nie ein Token erzeugen könnte und jede Übermittlung als Spam abgelegt würde, ohne dass etwas auf dem Bildschirm sagt, warum.
 
-`Forms::defer_turnstile()` takes Turnstile out of the page instead — only relevant on a site that set up Turnstile keys, and so brought in a third party. The script is dequeued, and `assets/js/form.js` — served from the site, so the engine has no reason to touch it — loads Cloudflare's script in explicit mode once the visitor ticks the consent box, `[acceptance email-consent]` (or, failing that name, the form's first acceptance box). The engine does not rewrite scripts added in the browser. Four things in that file are load-bearing:
+`Forms::defer_turnstile()` nimmt stattdessen Turnstile aus der Seite – nur relevant auf einer Website, die Turnstile-Schlüssel eingerichtet und damit einen Dritten eingeführt hat. Das Skript wird ausgereiht, und `assets/js/form.js` – von der Website ausgeliefert, sodass die Engine keinen Anlass hat, es anzufassen – lädt das Skript von Cloudflare im expliziten Modus, sobald der Besucher das Einwilligungsfeld `[acceptance email-consent]` ankreuzt (oder, falls es den Namen nicht gibt, das erste Zustimmungsfeld des Formulars). Die Engine schreibt keine Skripte um, die im Browser hinzugefügt werden. Vier Dinge in dieser Datei tragen:
 
-- a submission with the box unticked goes through untouched: Contact Form 7 validates before it checks for spam, so the visitor is told that consent is missing and Cloudflare is never asked;
-- a `submit` listener on the document in the capture phase holds a submission that arrives before the token and re-sends it with `requestSubmit()` once there is one, because ticking and sending can follow each other closely;
-- the `error-callback` releases held forms rather than leaving the button dead, so Contact Form 7 answers with its own message;
-- `wpcf7submit` resets the widget, which Contact Form 7 normally does from an inline script attached to the handle that was dequeued.
+- Eine Übermittlung mit nicht angekreuztem Feld geht unberührt durch: Contact Form 7 validiert, bevor es auf Spam prüft, sodass der Besucher erfährt, dass die Einwilligung fehlt, und Cloudflare nie gefragt wird;
+- ein `submit`-Listener am Dokument in der Capture-Phase hält eine Übermittlung zurück, die vor dem Token eintrifft, und sendet sie mit `requestSubmit()` erneut, sobald eines da ist, weil Ankreuzen und Absenden dicht aufeinander folgen können;
+- der `error-callback` gibt zurückgehaltene Formulare frei, statt die Schaltfläche tot zu lassen, sodass Contact Form 7 mit seiner eigenen Meldung antwortet;
+- `wpcf7submit` setzt das Widget zurück, was Contact Form 7 normalerweise aus einem Inline-Skript tut, das an dem ausgereihten Handle hing.
 
-A card with no contact form drops Contact Form 7's and Turnstile's assets entirely, so it makes no third-party request at all.
+Eine Karte ohne Kontaktformular wirft die Dateien von Contact Form 7 und Turnstile ganz hinaus und stellt damit überhaupt keine Anfrage an Dritte.
 
-**Contact Form 7** fills `_wpcf7_container_post` from `get_the_ID()` only while `in_the_loop()` is true, and the filter for hidden fields cannot override it (`+=`). The card template is not a loop, so `Forms::render()` sets `in_the_loop` for the length of `do_shortcode()`. That is what lets `require_consent()` apply to card submissions only; before, it hung on `wpcf7_validate` for every form on the site and failed any form without a consent box. It also means `[_post_title]` and `[_post_url]` in a mail refer to the card.
+**Contact Form 7** füllt `_wpcf7_container_post` nur dann aus `get_the_ID()`, solange `in_the_loop()` wahr ist, und der Filter für versteckte Felder kann es nicht überschreiben (`+=`). Das Karten-Template ist keine Schleife, weshalb `Forms::render()` `in_the_loop` für die Dauer von `do_shortcode()` setzt. Das lässt `require_consent()` nur für Kartenübermittlungen gelten; vorher hing es an `wpcf7_validate` für jedes Formular der Website und ließ jedes Formular ohne Einwilligungsfeld scheitern. Es bedeutet auch, dass sich `[_post_title]` und `[_post_url]` in einer Mail auf die Karte beziehen.
 
-The same id decides where the mail goes. `[_bkbc_card_email]` resolves to the card's `email`, else `email_2` — the order of the card's own email button — and `[_bkbc_card_title]` to its title. The id comes from the browser, so `Forms::verified_card()` only accepts a published card whose `cf7_form_id` is the submitted form and which Content Visibility's `Frontend_Guard::is_blocked()` does not hide from the sender — that is, cards are not managed by it (the default), or the card is public, or the sender is logged in. Anything else, or a card without an address, sends the mail to `get_bloginfo( 'admin_email' )`: nothing goes undelivered, and a forged id reaches only the admin. The tag name ends in `_email`, so Contact Form 7's configuration check accepts it in the recipient field.
+Dieselbe ID entscheidet, wohin die Mail geht. `[_bkbc_card_email]` löst zur `email` der Karte auf, sonst zur `email_2` – die Reihenfolge der E-Mail-Schaltfläche der Karte – und `[_bkbc_card_title]` zu ihrem Titel. Die ID kommt vom Browser, sodass `Forms::verified_card()` nur eine veröffentlichte Karte akzeptiert, deren `cf7_form_id` das gesendete Formular ist und die Content Visibilitys `Frontend_Guard::is_blocked()` vor dem Absender nicht verbirgt – das heißt, Karten werden nicht von ihm verwaltet (Standard), oder die Karte ist öffentlich, oder der Absender ist angemeldet. Alles andere, oder eine Karte ohne Adresse, schickt die Mail an `get_bloginfo( 'admin_email' )`: Nichts bleibt unzugestellt, und eine gefälschte ID erreicht nur den Admin. Der Tag-Name endet auf `_email`, sodass die Konfigurationsprüfung von Contact Form 7 ihn im Empfängerfeld akzeptiert.
 
-The mail is sent from `[_site_title] <[_site_admin_email]>`. Contact Form 7 warns when that address is not on the site's domain, and receiving servers may reject the mail then; setting a domain address under Settings, General is the site owner's job.
+Die Mail wird von `[_site_title] <[_site_admin_email]>` gesendet. Contact Form 7 warnt, wenn diese Adresse nicht auf der Domain der Website liegt, und empfangende Server können die Mail dann ablehnen; unter Einstellungen, Allgemein eine Adresse der Domain zu setzen, ist Sache des Website-Betreibers.
 
-The consent sentence carries the stand-ins `/privacy` and `/terms`. On a card, `localise_consent_links()` swaps them for the card's pages; elsewhere it only touches the plugin's own form, with the site's pages from Login Legal Pages or core's privacy policy setting. A stand-in without a page is unlinked, so no form ever points at a `/privacy` that does not exist.
+Der Einwilligungssatz trägt die Platzhalter `/privacy` und `/terms`. Auf einer Karte tauscht `localise_consent_links()` sie gegen die Seiten der Karte aus; anderswo fasst es nur das eigene Formular des Plugins an, mit den Seiten der Website aus Login Legal Pages oder der Datenschutz-Einstellung des Kerns. Ein Platzhalter ohne Seite wird entlinkt, sodass kein Formular je auf ein nicht vorhandenes `/privacy` zeigt.
 
-## Filters
+## Filter
 
-| Filter | Purpose |
+| Filter | Zweck |
 |---|---|
-| `baukasten/business_cards/base` | The URL segment cards are served from. |
-| `baukasten/business_cards/card` | A card's fields, after loading and before rendering. |
-| `baukasten/business_cards/template` | The template a card is rendered with. |
-| `baukasten/business_cards/discourage_indexing` | `false` to let cards into the sitemap and search results. |
-| `baukasten/business_cards/respect_content_visibility` | `true` to let Content Visibility manage cards. |
-| `baukasten/business_cards/skins` | The designs a card can be rendered in. |
-| `baukasten/business_cards/legal_links` | The three links at the foot of a card. |
+| `baukasten/business_cards/base` | Das URL-Segment, unter dem Karten ausgeliefert werden. |
+| `baukasten/business_cards/card` | Die Felder einer Karte, nach dem Laden und vor dem Rendern. |
+| `baukasten/business_cards/template` | Das Template, mit dem eine Karte gerendert wird. |
+| `baukasten/business_cards/discourage_indexing` | `false`, um Karten in Sitemap und Suchergebnisse zu lassen. |
+| `baukasten/business_cards/respect_content_visibility` | `true`, damit Content Visibility Karten verwaltet. |
+| `baukasten/business_cards/skins` | Die Designs, in denen eine Karte gerendert werden kann. |
+| `baukasten/business_cards/legal_links` | Die drei Links am Fuß einer Karte. |
 
-## The quick actions are not fields
+## Die Schnellaktionen sind keine Felder
 
-The four tiles at the top — call, email, WhatsApp, website — are the contact
-details the card already carries, promoted. Two places to type the same telephone
-number is two places for it to go out of date, and the one that gets forgotten is
-always the one at the top of the card.
+Die vier Kacheln oben – Anrufen, E-Mail, WhatsApp, Website – sind die Kontaktdaten, die die Karte ohnehin trägt, hervorgehoben. Zwei Stellen für dieselbe Telefonnummer sind zwei Stellen, an denen sie veralten kann, und die vergessene ist immer die oben auf der Karte.
 
-The order is: `phone`, else `mobile`, for Call; `email`, else `email_2`, for
-Email; `contact_website` for Website; and `mobile` for WhatsApp, because
-WhatsApp is a mobile service and offering it for a desk line produces a button
-that goes nowhere.
+Die Reihenfolge ist: `phone`, sonst `mobile`, für Anrufen; `email`, sonst `email_2`, für E-Mail; `contact_website` für Website; und `mobile` für WhatsApp, weil WhatsApp ein Mobil-Dienst ist und es für einen Festnetzanschluss anzubieten eine Schaltfläche ergibt, die ins Leere geht.
 
-## Third-party code
+## Code Dritter
 
-The network logos in `includes/class-icons.php` are inline path data. LinkedIn, GitHub, Mastodon, Facebook, Instagram, Threads and Discord come from WordPress core's Social Links block (GPL); core has no Xing or Signal, so those two come from [Simple Icons](https://simpleicons.org) (CC0 1.0). Simple Icons and core's Mastodon draw to the edge of the 24-unit box while core's other marks leave air around them, so those three are rendered with a `-2 -2 28 28` viewBox rather than an edited path.
+Die Netzwerk-Logos in `includes/class-icons.php` sind eingebettete Pfaddaten. LinkedIn, GitHub, Mastodon, Facebook, Instagram, Threads und Discord stammen aus dem Social-Links-Block von WordPress (GPL); der Kern hat kein Xing und kein Signal, daher kommen diese beiden von [Simple Icons](https://simpleicons.org) (CC0 1.0). Simple Icons und Mastodon des Kerns zeichnen bis an den Rand der 24-Einheiten-Box, während die anderen Zeichen des Kerns Luft lassen; diese drei werden deshalb mit einer `viewBox` von `-2 -2 28 28` gerendert statt mit einem bearbeiteten Pfad.
 
-`assets/js/lib/qrcode.js` is [QR Code Generator for JavaScript](https://github.com/kazuhikoarase/qrcode-generator) 1.4.4 by Kazuhiko Arase, MIT, unmodified and unminified.
+`assets/js/lib/qrcode.js` ist [QR Code Generator for JavaScript](https://github.com/kazuhikoarase/qrcode-generator) 1.4.4 von Kazuhiko Arase, MIT, unverändert und unminifiziert.
 
-`assets/fonts/` holds nine woff2 files under the SIL Open Font Licence 1.1, subset to Latin — Archivo, Barlow, Barlow Condensed and Inter — with each licence text beside them. They are served from the site and never from a font service, and a card loads only the two faces its design paints with.
+`assets/fonts/` enthält neun woff2-Dateien unter der SIL Open Font Licence 1.1, auf Latin beschränkt – Archivo, Barlow, Barlow Condensed und Inter –, mit jedem Lizenztext daneben. Sie werden von der Website ausgeliefert und nie von einem Schriftdienst, und eine Karte lädt nur die zwei Schnitte, mit denen ihr Design zeichnet.
 
-`docs/WORDPRESS-ORG-COMPLIANCE.md` records both.
+`docs/WORDPRESS-ORG-COMPLIANCE.md` hält beides fest.
 
-## Development
+## Entwicklung
 
 ```bash
 composer install
 composer lint
 ```
 
-## License
+## Lizenz
 
-GPLv2 or later. See [LICENSE](LICENSE).
+GPLv2 oder neuer. Siehe [LICENSE](LICENSE).

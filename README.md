@@ -1,58 +1,58 @@
 # OwnPremises
 
-**English** · [Deutsch](README.de.md)
+**Deutsch** · [English](README.en.md)
 
-Privacy and business tools for WordPress that run on your own server. The plugin **OwnPremises - Privacy and Business Tools** takes care of privacy; addons bring tools for working with the site, such as digital business cards or a domain of its own for a page. A block theme goes with them.
+Datenschutz- und Business-Werkzeuge für WordPress, die auf dem eigenen Server laufen. Das Plugin **OwnPremises - Privacy and Business Tools** übernimmt den Datenschutz; Addons bringen Werkzeuge für die Arbeit mit der Website, etwa digitale Visitenkarten oder eine eigene Domain je Seite. Dazu gibt es ein Block-Theme.
 
-Until December 2026 the project was called *Baukasten*. Namespaces, options, tables, hooks and REST routes are still called `baukasten`, so that existing sites keep their data; see [Moving from Baukasten](#moving-from-baukasten).
+Bis Dezember 2026 hieß das Projekt *Baukasten*. Namespaces, Optionen, Tabellen, Hooks und REST-Routen heißen weiter `baukasten`, damit bestehende Websites ihre Daten behalten; siehe [Umstieg von Baukasten](#umstieg-von-baukasten).
 
-Eight plugins and one theme live in this repository, each with its own release. They are developed together because they share conventions, tooling and a settings screen.
+In diesem Repository liegen acht Plugins und ein Theme, jedes mit eigenem Release. Sie werden gemeinsam entwickelt, weil sie Konventionen, Werkzeuge und eine Einstellungsseite teilen.
 
-| Directory | Plugin | Tab | What it does |
+| Verzeichnis | Plugin | Tab | Was es tut |
 |---|---|---|---|
-| [`ownpremises`](ownpremises) | OwnPremises - Privacy and Business Tools | 10, 30, 40 | The core, with three built-in features: **Content Visibility** (a public/private switch on all content), **Login Legal Pages** (legal links on a tidy, rate-limited login screen) and the **Consent Blocking Engine** (third parties blocked until consent, an auditable log, site hardening). One tabbed screen under *Settings → OwnPremises*. |
-| [`ownpremises-multi-domain`](ownpremises-multi-domain) | OwnPremises Addon: Multi-Domain Landingpage | 60 | Gives a page its own domain, so one install serves a different front page under each domain. |
-| [`ownpremises-business-cards`](ownpremises-business-cards) | OwnPremises Addon: Business Cards | 70 | A digital business card on its own short link, built for a phone and detached from the theme, with a vCard download, a QR code and a contact form that mails the card's owner. |
-| [`ownpremises-2fa`](ownpremises-2fa) | OwnPremises Addon: Two-Factor Approval | 50 | A second factor that asks another already signed-in session to confirm the login from its admin bar. Needs the Two Factor plugin as well as the core. |
-| [`ownpremises-form-privacy`](ownpremises-form-privacy) | OwnPremises Addon: Form Privacy | 20 | Contact Form 7 and Flamingo without the leaks: assets only where a form is, no IP address, no address book, a retention period, an exporter, and spam protection without a third party. |
-| [`ownpremises-new-tab`](ownpremises-new-tab) | OwnPremises Addon: New Tab Page | 80 | Turns one page into a browser start page: search with a choice of engines, favourites in groups, a greeting that knows the holidays, and a background from the media library or Unsplash. Chosen on its own tab in *Settings → OwnPremises*. |
+| [`ownpremises`](ownpremises) | OwnPremises - Privacy and Business Tools | 10, 30, 40 | Der Kern mit drei eingebauten Funktionen: **Content Visibility** (ein Schalter öffentlich/privat für alle Inhalte), **Login Legal Pages** (rechtliche Links auf einem aufgeräumten Login-Bildschirm mit Rate-Limit) und die **Consent Blocking Engine** (Drittanbieter bleiben bis zur Einwilligung blockiert, ein prüfbares Log, Härtung der Website). Ein Bildschirm mit Tabs unter *Einstellungen → OwnPremises*. |
+| [`ownpremises-multi-domain`](ownpremises-multi-domain) | OwnPremises Addon: Multi-Domain Landingpage | 60 | Gibt einer Seite ihre eigene Domain, sodass eine Installation unter jeder Domain eine andere Startseite ausliefert. |
+| [`ownpremises-business-cards`](ownpremises-business-cards) | OwnPremises Addon: Business Cards | 70 | Eine digitale Visitenkarte unter einem eigenen kurzen Link, für das Handy gebaut und vom Theme abgekoppelt, mit vCard-Download, QR-Code und einem Kontaktformular, das an die Inhaberin oder den Inhaber der Karte geht. |
+| [`ownpremises-2fa`](ownpremises-2fa) | OwnPremises Addon: Two-Factor Approval | 50 | Ein zweiter Faktor, bei dem eine andere, bereits angemeldete Sitzung die Anmeldung über ihre Adminleiste bestätigt. Braucht neben dem Kern das Plugin Two Factor. |
+| [`ownpremises-form-privacy`](ownpremises-form-privacy) | OwnPremises Addon: Form Privacy | 20 | Contact Form 7 und Flamingo ohne Datenlecks: Dateien nur dort, wo ein Formular ist, keine IP-Adresse, kein Adressbuch, eine Löschfrist, ein Exporter und Spamschutz ohne Drittanbieter. |
+| [`ownpremises-new-tab`](ownpremises-new-tab) | OwnPremises Addon: New Tab Page | 80 | Macht eine Seite zur Startseite des Browsers: Suche mit wählbarer Suchmaschine, Favoritenleiste, ein Gruß, der die Feiertage kennt, und ein Hintergrund aus der Mediathek oder, nach Einwilligung, von Unsplash. Wird in einem eigenen Tab gewählt. |
 
-### Marked for a repository of their own
+### Zur Abspaltung vorgemerkt
 
-Wishlist and Artifact Editor are neither privacy nor business tools and will move to a repository of their own. Until then they stay here, need the core `ownpremises`, and keep their `baukasten-*` slugs so that they are not renamed twice. [`DEVELOPER-GUIDE.md`](docs/DEVELOPER-GUIDE.md#marked-for-a-repository-of-their-own) lists what the split takes.
+Wishlist und Artifact Editor passen nicht zu Datenschutz- und Business-Werkzeugen und ziehen später in ein eigenes Repository um. Bis dahin liegen sie hier, brauchen den Kern `ownpremises` und behalten ihre Slugs `baukasten-*`, damit sie nicht zweimal umbenannt werden. Was die Trennung verlangt, steht im [`DEVELOPER-GUIDE.md`](docs/DEVELOPER-GUIDE.md#marked-for-a-repository-of-their-own).
 
-| Directory | Plugin | Tab | What it does |
+| Verzeichnis | Plugin | Tab | Was es tut |
 |---|---|---|---|
-| [`baukasten-wishlist`](baukasten-wishlist) | Baukasten Addon: Wishlist | 90 | Wishlists for birthdays and other occasions: wishes with image, quantity, price, priority and shop link, shown by a block or shortcode in any page or post, where guests sort, filter and mark anonymously what they bought. |
-| [`baukasten-artifact-editor`](baukasten-artifact-editor) | Baukasten Addon: Artifact Editor | 100 | Publishes AI artifacts as HTML or Markdown, each on an address of six random words: HTML as it is, without the theme and in a sandbox, Markdown as a reading page in Noto Serif. Written in a front-end editor with a file tree, on a page that a password protects. |
+| [`baukasten-wishlist`](baukasten-wishlist) | Baukasten Addon: Wishlist | 90 | Wunschlisten für Geburtstage und andere Anlässe: Wünsche mit Bild, Menge, Preis, Priorität und Shop-Link, per Block oder Shortcode in einer beliebigen Seite oder einem Beitrag, wo Gäste sortieren, filtern und anonym markieren, was sie gekauft haben. |
+| [`baukasten-artifact-editor`](baukasten-artifact-editor) | Baukasten Addon: Artifact Editor | 100 | Veröffentlicht KI-Artefakte als HTML oder Markdown, jedes unter einer Adresse aus sechs zufälligen Wörtern: HTML unverändert, ohne Theme und in einer Sandbox, Markdown als Leseseite in Noto Serif. Geschrieben in einem Frontend-Editor mit Verzeichnisbaum auf einer passwortgeschützten Seite. |
 
 ### Theme
 
-| Directory | Theme | Version | What it does |
+| Verzeichnis | Theme | Version | Was es tut |
 |---|---|---|---|
-| [`baukasten-tt5-fork`](baukasten-tt5-fork) | Baukasten Theme: TT5 Fork | 1.0.0 | A standalone fork of Twenty Twenty-Five 1.5 with three design systems as styles: **Organic** (the default), **Modernist** and **Nocturne**, plus **Noto Sans** and **Noto Serif** as font presets. All fonts are bundled, so the theme sends no requests to third parties. Details in [`docs/theme/TT5-FORK.md`](docs/theme/TT5-FORK.md). |
+| [`baukasten-tt5-fork`](baukasten-tt5-fork) | Baukasten Theme: TT5 Fork | 1.0.0 | Ein eigenständiger Fork von Twenty Twenty-Five 1.5 mit drei Designsystemen als Stile: **Organic** (Standard), **Modernist** und **Nocturne**, dazu **Noto Sans** und **Noto Serif** als Schrift-Presets. Alle Schriften sind enthalten, das Theme sendet also keine Anfragen an Dritte. Einzelheiten in [`docs/theme/TT5-FORK.md`](docs/theme/TT5-FORK.md) (Englisch). |
 
-Everything is written in English and ships with a complete German translation (`de_DE`).
+Alles ist auf Englisch geschrieben und bringt eine vollständige deutsche Übersetzung (`de_DE`) mit.
 
-## Why it is split the way it is
+## Warum die Aufteilung so ist
 
-The core was four plugins until the three that could not run on their own were merged into it: whoever wants one wants all of it. They keep their own directories under `ownpremises/features/`, their namespaces, options and hooks.
+Der Kern bestand aus vier Plugins, bis die drei, die allein nicht laufen konnten, in ihn aufgenommen wurden: Wer eines will, will alle. Sie behalten ihre eigenen Verzeichnisse unter `ownpremises/features/`, ihre Namespaces, Optionen und Hooks.
 
-The addons stay separate because they are wanted in different combinations, depend on other plugins (Contact Form 7, Two Factor), and update on their own schedule. What that normally costs is a scattering of settings pages, so the core collects them: an addon registers a tab and the core renders it.
+Die Addons bleiben getrennt, weil sie in unterschiedlichen Kombinationen gebraucht werden, von anderen Plugins abhängen (Contact Form 7, Two Factor) und in eigenem Rhythmus aktualisiert werden. Das kostet normalerweise verstreute Einstellungsseiten, deshalb sammelt der Kern sie: Ein Addon registriert einen Tab, der Kern zeigt ihn an.
 
-The theme is independent of the plugins: it works without them, and they work with any theme. It was a child theme of Twenty Twenty-Five first; as a fork it needs no parent and carries the three design systems side by side, chosen under *Appearance → Editor → Styles*.
+Das Theme ist von den Plugins unabhängig: Es funktioniert ohne sie, und sie funktionieren mit jedem Theme. Zuerst war es ein Child-Theme von Twenty Twenty-Five. Als Fork braucht es kein Parent-Theme und trägt die drei Designsysteme nebeneinander, ausgewählt unter *Design → Editor → Stile*.
 
-The core was submitted to WordPress.org on 20 December 2026 and is being revised after the first review of 25 December; the addons follow one after another, because the directory reviews one plugin per author at a time (Wishlist and Artifact Editor are not part of that). Until then install everything from the [releases](https://github.com/trstnbde/ownpremises/releases); the plugins carry no `Update URI` and fetch no updates from anywhere: a new zip is simply installed over the old one.
+Der Kern wurde am 20. Dezember 2026 bei WordPress.org eingereicht und wird nach der ersten Prüfung vom 25. Dezember überarbeitet; die Addons folgen nacheinander, weil das Verzeichnis je Autor nur ein Plugin gleichzeitig prüft (Wishlist und Artifact Editor gehören nicht dazu). Bis dahin installierst du alles aus den [Releases](https://github.com/trstnbde/ownpremises/releases); die Plugins tragen keinen `Update URI` und holen sich keine Updates von anderswo – ein neues ZIP wird einfach über das alte installiert.
 
-An addon is an ordinary plugin. It declares `Requires Plugins: ownpremises` and calls `Baukasten\Addons::register()` on the `baukasten/register_addons` action. Nothing is inherited, nothing is implemented, and an addon that guards the call with `class_exists()` keeps working without the core.
+Ein Addon ist ein gewöhnliches Plugin. Es deklariert `Requires Plugins: ownpremises` und ruft `Baukasten\Addons::register()` in der Action `baukasten/register_addons` auf. Nichts wird geerbt, nichts implementiert, und ein Addon, das den Aufruf mit `class_exists()` absichert, funktioniert auch ohne den Kern weiter.
 
-An addon may name other plugins in that header too, and hook into them independently: Business Cards requires Contact Form 7, Two-Factor Approval requires the Two Factor plugin. The OwnPremises tab and the foreign integration stay separate.
+Ein Addon kann in diesem Header auch andere Plugins nennen und sich unabhängig davon in sie einhängen: Business Cards braucht Contact Form 7, Two-Factor Approval das Plugin Two Factor. Der OwnPremises-Tab und die fremde Integration bleiben getrennt.
 
-New here? Start with [`docs/DEVELOPER-GUIDE.md`](docs/DEVELOPER-GUIDE.md). Shipping something? [`docs/RELEASING.md`](docs/RELEASING.md).
+Neu hier? Anfangen mit [`docs/DEVELOPER-GUIDE.md`](docs/DEVELOPER-GUIDE.md). Etwas ausliefern? [`docs/RELEASING.md`](docs/RELEASING.md). Die Dokumentation unter `docs/` ist auf Englisch.
 
 ## Releases
 
-One tag, one ZIP, one GitHub release per plugin or theme:
+Ein Tag, ein ZIP, ein GitHub-Release je Plugin oder Theme:
 
 | Tag | ZIP |
 |---|---|
@@ -66,52 +66,52 @@ One tag, one ZIP, one GitHub release per plugin or theme:
 | `baukasten-artifact-editor-1.0.1` | `baukasten-artifact-editor-1.0.1.zip` |
 | `baukasten-tt5-fork-1.0.0` | `baukasten-tt5-fork-1.0.0.zip` |
 
-Plugins: *Plugins → Add New → Upload Plugin*. Theme: *Appearance → Themes → Add New → Upload Theme*.
+Plugins: *Plugins → Neues Plugin hinzufügen → Plugin hochladen*. Theme: *Design → Themes → Theme hinzufügen → Theme hochladen*.
 
-### Moving from Baukasten
+### Umstieg von Baukasten
 
-1. Back up the database and `wp-content`.
-2. Upload and activate `ownpremises-<version>.zip` while the old plugin is still active. The next admin page switches "Baukasten - Privacy Toolkit" off; settings, visibility and the consent log stay.
-3. Do the same with each addon. Then install Wishlist and Artifact Editor 1.0.1 or later over the old version.
-4. Remove the old `baukasten*` folders of the replaced plugins by FTP or SSH. **Do not delete them on the Plugins screen** while OwnPremises is not active: the old plugin's uninstall routine deletes the same data. When OwnPremises is active, it prevents that.
+1. Sicherung von Datenbank und `wp-content` anlegen.
+2. `ownpremises-<version>.zip` hochladen und aktivieren, während das alte Plugin noch aktiv ist. Der nächste Aufruf im Adminbereich schaltet „Baukasten - Privacy Toolkit“ ab; Einstellungen, Sichtbarkeit und Einwilligungsprotokoll bleiben.
+3. Mit jedem Addon genauso verfahren. Danach Wishlist und Artifact Editor ab Version 1.0.1 über die alte Fassung installieren.
+4. Die alten Ordner `baukasten*` der ersetzten Plugins per FTP oder SSH entfernen. **Nicht über den Plugins-Bildschirm löschen**, solange OwnPremises nicht aktiv ist: Die Deinstallation des alten Plugins löscht dieselben Daten. Ist OwnPremises aktiv, verhindert es das.
 
-## Development
+## Entwicklung
 
-Each plugin has its own `composer.json` and `phpcs.xml.dist`:
+Jedes Plugin hat sein eigenes `composer.json` und `phpcs.xml.dist`:
 
 ```bash
-cd ownpremises          # or any of the other plugins
+cd ownpremises          # oder eines der anderen Plugins
 composer install
 composer lint
 ```
 
-From the repository root:
+Aus dem Wurzelverzeichnis des Repositorys:
 
 ```bash
-php -d extension=zip bin/build.php --all                 # build/<slug>-<version>.zip for each plugin and the theme
-php -d extension=zip bin/build.php baukasten-tt5-fork    # just one
-php -d extension=gd  bin/make-assets.php ownpremises     # directory icon and banner
+php -d extension=zip bin/build.php --all                 # build/<slug>-<version>.zip für jedes Plugin und das Theme
+php -d extension=zip bin/build.php baukasten-tt5-fork    # nur eines
+php -d extension=gd  bin/make-assets.php ownpremises     # Icon und Banner für das Verzeichnis
 ```
 
-CI runs PHPCS per plugin, `php -l` over everything on PHP 8.1 through 8.4, and integration tests against the WordPress test suite in `wp-env` (`tests/`).
+Die CI führt PHPCS je Plugin aus, `php -l` über alles mit PHP 8.0 bis 8.4 und Integrationstests gegen die WordPress-Testsuite in `wp-env` (`tests/`).
 
-## Documentation
+## Dokumentation
 
-- [`docs/DEVELOPER-GUIDE.md`](docs/DEVELOPER-GUIDE.md) — how the pieces fit together, the conventions, and the traps
-- [`docs/RELEASING.md`](docs/RELEASING.md) — tags, releases, and the WordPress.org submission
-- [`docs/theme/TT5-FORK.md`](docs/theme/TT5-FORK.md) — the theme: token mapping for Organic, Modernist and Nocturne, contrast, limits
-- [`docs/WORDPRESS-ORG-COMPLIANCE.md`](docs/WORDPRESS-ORG-COMPLIANCE.md) — readiness for the plugin directory, guideline by guideline 
-- [`docs/briefings/`](docs/briefings) — the briefings behind Form Privacy and the 2026-09 round of changes
-- [`docs/acceptance/`](docs/acceptance) — acceptance protocols from the live site
+- [`docs/DEVELOPER-GUIDE.md`](docs/DEVELOPER-GUIDE.md) – wie die Teile zusammenpassen, die Konventionen und die Fallen
+- [`docs/RELEASING.md`](docs/RELEASING.md) – Tags, Releases und der einmalige Slug-Schritt für eine spätere Einreichung bei WordPress.org
+- [`docs/theme/TT5-FORK.md`](docs/theme/TT5-FORK.md) – das Theme: Token-Mapping für Organic, Modernist und Nocturne, Kontrast, Grenzen
+- [`docs/WORDPRESS-ORG-COMPLIANCE.md`](docs/WORDPRESS-ORG-COMPLIANCE.md) – Bereitschaft für das Plugin-Verzeichnis, Richtlinie für Richtlinie 
+- [`docs/briefings/`](docs/briefings) – die Briefings hinter Form Privacy und der Änderungsrunde 2026-09
+- [`docs/acceptance/`](docs/acceptance) – Abnahmeprotokolle von der Live-Website
 
-## AI disclosure
+## KI-Offenlegung
 
-**Partially AI-Modified.**
+**Teilweise KI-verändert (Partially AI-Modified).**
 
-Parts of this repository were written or changed with AI assistance, on top of human-authored code and against human-written specifications. Every change was reviewed and tested before it was committed.
+Teile dieses Repositorys wurden mit KI-Unterstützung geschrieben oder geändert, auf Grundlage von Code, den Menschen geschrieben haben, und nach Vorgaben, die Menschen formuliert haben. Jede Änderung wurde vor dem Commit geprüft und getestet.
 
-The label follows the European Commission's [EU icons for labelling AI-generated content](https://digital-strategy.ec.europa.eu/en/policies/eu-icons-labelling-ai-generated-content), which defines three: *Basic*, *Fully AI-Generated*, and *Partially AI-Modified* — the last for "pre-existing, human-made content [that] was partially modified with AI". The icons themselves are free to use without attribution.
+Die Kennzeichnung folgt den [EU-Symbolen zur Kennzeichnung KI-generierter Inhalte](https://digital-strategy.ec.europa.eu/en/policies/eu-icons-labelling-ai-generated-content) der Europäischen Kommission. Sie unterscheiden drei Stufen: *Basic*, *Fully AI-Generated* und *Partially AI-Modified*. Die letzte gilt für bereits bestehende, von Menschen erstellte Inhalte, die teilweise mit KI verändert wurden. Die Symbole selbst dürfen ohne Namensnennung verwendet werden.
 
-## License
+## Lizenz
 
-GPLv2 or later. See the `LICENSE` file in the repository root and in each plugin. The theme is based on Twenty Twenty-Five (GPLv2 or later, WordPress.org and contributors); its fonts are under the SIL Open Font License 1.1.
+GPLv2 oder später. Siehe die Datei `LICENSE` im Wurzelverzeichnis und in jedem Plugin. Das Theme basiert auf Twenty Twenty-Five (GPLv2 oder später, WordPress.org und Mitwirkende); seine Schriften stehen unter der SIL Open Font License 1.1.

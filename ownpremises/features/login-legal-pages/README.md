@@ -1,63 +1,63 @@
 # Login Legal Pages
 
-**English** · [Deutsch](README.de.md)
+**Deutsch** · [English](README.en.md)
 
-Privacy policy, terms and imprint under the login form; no WordPress header on the screen; a login address people can read.
+Datenschutzerklärung, Nutzungsbedingungen und Impressum unter dem Login-Formular; kein WordPress-Kopf auf dem Bildschirm; eine Login-Adresse, die Menschen lesen können.
 
-Part of [OwnPremises - Privacy and Business Tools](../../README.md), in `features/login-legal-pages/`. Until the merge it was the separate plugin `baukasten-login-legal-pages`; namespace, options and hooks are unchanged.
+Teil von [OwnPremises - Privacy and Business Tools](../../README.md), in `features/login-legal-pages/`. Bis zum Zusammenschluss war es das eigene Plugin `baukasten-login-legal-pages`; Namensraum, Optionen und Hooks sind unverändert.
 
-## What it does
+## Was es tut
 
-**Legal links under the form.** Privacy policy, terms of service and imprint, in that order, rendered through the `the_privacy_policy_link` filter so they land in the wrapper core already prints under the form rather than in a second block at the bottom of the page. Each link is named after the page it opens, so a terms page called "Haftungsausschluss" reads exactly that; a page without a title falls back to the generic name. A page that does not exist or is not published is left out — a dead link on the login screen is the first thing every user of the site sees.
+**Rechtliche Links unter dem Formular.** Datenschutzerklärung, Nutzungsbedingungen und Impressum, in dieser Reihenfolge, über den Filter `the_privacy_policy_link` gerendert, sodass sie in dem Umschlag landen, den der Kern ohnehin unter dem Formular druckt, statt in einem zweiten Block am Seitenende. Jeder Link ist nach der Seite benannt, die er öffnet, sodass eine Bedingungsseite namens „Haftungsausschluss“ genau so heißt; eine Seite ohne Titel fällt auf den allgemeinen Namen zurück. Eine Seite, die nicht existiert oder nicht veröffentlicht ist, wird weggelassen – ein toter Link auf dem Login-Bildschirm ist das Erste, was jeder Benutzer der Website sieht.
 
-**One card.** Core prints the form, its login navigation (`<p id="nav">`, the "Lost your password?" link) and the legal links as three separate siblings inside the `#login` column. They are styled as a single card: white form on top, a recessed `#f6f7f7` footer under it with a divider and 8px rounded corners. No DOM surgery and no JavaScript — three stacked blocks with the right borders are a card. Each block is pulled up one pixel so its own background covers the border above it, because CSS has no selector for "an element followed by another" short of `:has()`.
+**Eine Karte.** Der Kern druckt das Formular, seine Login-Navigation (`<p id="nav">`, der Link „Passwort vergessen?“) und die rechtlichen Links als drei getrennte Geschwister in der Spalte `#login`. Sie werden als eine einzige Karte gestaltet: weißes Formular oben, darunter ein abgesetzter Fuß in `#f6f7f7` mit Trennlinie und 8 px runden Ecken. Kein Eingriff ins DOM und kein JavaScript – drei gestapelte Blöcke mit den richtigen Rändern sind eine Karte. Jeder Block wird um ein Pixel nach oben gezogen, damit sein eigener Hintergrund den Rand darüber überdeckt, weil CSS ohne `:has()` keinen Selektor für „ein Element, auf das ein anderes folgt“ hat.
 
-The column keeps core's 320px. All four links share one treatment — core's own colour and size for "Lost your password?" — and the legal row wraps when the labels do not fit, with the separator on the trailing item so a wrapped line ends with a pipe rather than starting with one.
+Die Spalte behält die 320 px des Kerns. Alle vier Links erhalten dieselbe Behandlung – Farbe und Größe des Kerns für „Passwort vergessen?“ –, und die Zeile der rechtlichen Links bricht um, wenn die Beschriftungen nicht passen, mit dem Trennzeichen am nachfolgenden Eintrag, sodass eine umgebrochene Zeile mit einem senkrechten Strich endet statt mit einem zu beginnen.
 
-**No WordPress header.** `login_header()` prints `<h1 role="presentation" class="wp-login-logo">` and `login_footer()` prints `<p id="backtoblog">`. Neither sits behind a filter, so both are hidden with CSS, scoped to `#login` so core's `<h1 class="screen-reader-text">` above it survives. Their text is emptied first through `login_headertext` and `login_site_html_link`, so no WordPress branding reaches the markup at all.
+**Kein WordPress-Kopf.** `login_header()` druckt `<h1 role="presentation" class="wp-login-logo">` und `login_footer()` druckt `<p id="backtoblog">`. Beides hängt an keinem Filter, also werden beide per CSS verborgen, auf `#login` beschränkt, damit das `<h1 class="screen-reader-text">` des Kerns darüber erhalten bleibt. Ihr Text wird vorher über `login_headertext` und `login_site_html_link` geleert, sodass überhaupt keine WordPress-Kennzeichnung ins Markup gelangt.
 
-**An address such as `/login/` instead of `/wp-login.php`.** Off until an administrator enters one, because `/login/` may already belong to a page or another plugin; `Settings_Tab::is_slug_taken()` refuses an address that content, a file or a rewrite rule already uses. Rewrite rules always resolve to `index.php`, so they cannot point at a file. Instead the request is taken over: `$pagenow` is corrected on `plugins_loaded`, and `wp-login.php` is included on `wp_loaded` — the last hook before the query is parsed, and the same point in the bootstrap `wp-login.php` reaches on its own. Every login URL is rewritten through the `site_url` filter for the `login` and `login_post` schemes, which is where `wp_login_url()`, `wp_logout_url()`, `wp_lostpassword_url()`, `wp_registration_url()` and every form action come from.
+**Eine Adresse wie `/login/` statt `/wp-login.php`.** Aus, bis ein Administrator eine einträgt, weil `/login/` schon einer Seite oder einem anderen Plugin gehören kann; `Settings_Tab::is_slug_taken()` lehnt eine Adresse ab, die Inhalte, eine Datei oder eine Rewrite-Regel schon verwenden. Rewrite-Regeln lösen immer zu `index.php` auf und können deshalb nicht auf eine Datei zeigen. Stattdessen wird die Anfrage übernommen: `$pagenow` wird an `plugins_loaded` korrigiert, und `wp-login.php` wird an `wp_loaded` eingebunden – dem letzten Hook vor dem Parsen der Abfrage und demselben Punkt im Bootstrap, den `wp-login.php` von selbst erreicht. Jede Login-URL wird über den Filter `site_url` für die Schemata `login` und `login_post` umgeschrieben, woher `wp_login_url()`, `wp_logout_url()`, `wp_lostpassword_url()`, `wp_registration_url()` und jede Formular-Aktion kommen.
 
-`wp-login.php` keeps working and redirects. **The address is not a security feature** — nothing is blocked by it, and nobody can be locked out by it. The rate limit below is one.
+`wp-login.php` funktioniert weiter und leitet um. **Die Adresse ist keine Sicherheitsfunktion** – nichts wird dadurch blockiert, und niemand kann dadurch ausgesperrt werden. Die Ratenbegrenzung unten ist eine.
 
-A pleasant side effect: WordPress's own `wp_redirect_admin_locations()` sends `/login/`, `/dashboard/` and `/admin/` to `wp_login_url()`, which this plugin has already rewritten — so those shortcuts keep working whatever slug you pick.
+Ein angenehmer Nebeneffekt: `wp_redirect_admin_locations()` von WordPress schickt `/login/`, `/dashboard/` und `/admin/` an `wp_login_url()`, das dieses Plugin schon umgeschrieben hat – diese Abkürzungen funktionieren also, welchen Slug du auch wählst.
 
-## Rate limit
+## Ratenbegrenzung
 
-`Rate_Limit` counts failed sign-ins per IP address and refuses every attempt from a locked address, the correct password included. It registers at include time, next to `Login_URL`.
+`Rate_Limit` zählt fehlgeschlagene Anmeldungen je IP-Adresse und weist jeden Versuch von einer gesperrten Adresse ab, auch mit dem richtigen Passwort. Es registriert sich beim Einbinden, neben `Login_URL`.
 
-| Part | Hook | Behaviour |
+| Teil | Hook | Verhalten |
 |---|---|---|
-| Count | `wp_login_failed`, `application_password_failed_authentication` | transient `baukasten_login_rl_<hash>`, window from the latest failure |
-| Lock | `authenticate` at priority 100 | `WP_Error` with status 429 while locked. 100 because `wp_authenticate_username_password()` on 20 ignores an earlier error and returns the user when the password matches |
-| Lock application passwords | `wp_authenticate_application_password_errors` | they are checked by calling the function directly, past `authenticate` |
-| Reset | `wp_login` | the failure counter of the address goes; the strike count stays |
-| Password resets | `lostpassword_post` | three per address and hour |
+| Zählen | `wp_login_failed`, `application_password_failed_authentication` | Transient `baukasten_login_rl_<hash>`, Fenster ab dem letzten Fehlversuch |
+| Sperren | `authenticate` mit Priorität 100 | `WP_Error` mit Status 429, solange gesperrt. 100, weil `wp_authenticate_username_password()` bei 20 einen früheren Fehler ignoriert und den Benutzer zurückgibt, wenn das Passwort stimmt |
+| Anwendungspasswörter sperren | `wp_authenticate_application_password_errors` | sie werden durch direkten Aufruf der Funktion geprüft, an `authenticate` vorbei |
+| Zurücksetzen | `wp_login` | der Fehlerzähler der Adresse entfällt; die Zahl der Verstöße bleibt |
+| Passwort-Zurücksetzungen | `lostpassword_post` | drei je Adresse und Stunde |
 
-Five failures within fifteen minutes lock the address for fifteen minutes; every further lockout within 24 hours doubles that, up to a day (`baukasten_login_lock_<hash>`, `baukasten_login_strikes_<hash>`). Threshold, window and first lockout are settings, in `baukasten_login_rate_limit`.
+Fünf Fehlversuche innerhalb von fünfzehn Minuten sperren die Adresse für fünfzehn Minuten; jede weitere Sperre innerhalb von 24 Stunden verdoppelt das, bis zu einem Tag (`baukasten_login_lock_<hash>`, `baukasten_login_strikes_<hash>`). Schwelle, Fenster und erste Sperre sind Einstellungen, in `baukasten_login_rate_limit`.
 
-- Per address only, never per user name, or anybody could lock the administrator out by typing their name.
-- The message is the same whether the user name exists or not.
-- The address is `REMOTE_ADDR`. Behind a reverse proxy you control, `baukasten/login/client_ip` may return the forwarded one — never trust `X-Forwarded-For` from anybody. The tab warns when a request was forwarded and neither the web server nor the filter supplies the visitor's address. The limits of the consent endpoint, Two-Factor Approval, New Tab Page and Wishlist use the same address.
-- The address is hashed with `wp_hash()` and only ever part of a transient name; expired transients are removed by core's daily cleanup.
-- No `sleep()`: it would tie up a PHP-FPM worker.
-- **Two Factor 0.16.0** fires `wp_login_failed` for a wrong second-factor code (`Two_Factor_Core::_login_form_validate_2fa()` and `_login_form_revalidate_2fa()`), so failed codes count towards the same limit — on top of Two Factor's own per-user delay.
+- Nur je Adresse, nie je Benutzername, sonst könnte jeder den Administrator aussperren, indem er dessen Namen eintippt.
+- Die Meldung ist dieselbe, ob der Benutzername existiert oder nicht.
+- Die Adresse ist `REMOTE_ADDR`. Hinter einem Reverse Proxy, den du kontrollierst, darf `baukasten/login/client_ip` die weitergeleitete zurückgeben – vertraue nie `X-Forwarded-For` von irgendwem. Der Tab warnt, wenn eine Anfrage weitergeleitet wurde und weder Webserver noch Filter die Besucheradresse liefern. Die Begrenzungen des Consent-Endpunkts, von Two-Factor Approval, New Tab Page und Wishlist nutzen dieselbe Adresse.
+- Die Adresse wird mit `wp_hash()` gehasht und ist immer nur Teil eines Transient-Namens; abgelaufene Transients entfernt die tägliche Bereinigung des Kerns.
+- Kein `sleep()`: Es würde einen PHP-FPM-Worker blockieren.
+- **Two Factor 0.16.0** löst `wp_login_failed` bei einem falschen Code des zweiten Faktors aus (`Two_Factor_Core::_login_form_validate_2fa()` und `_login_form_revalidate_2fa()`), sodass falsche Codes zum selben Limit zählen – zusätzlich zur eigenen Verzögerung je Benutzer von Two Factor.
 
-`wp-login.php` visits with nothing submitted still run the authentication chain; an empty user name and password are passed through untouched.
+Besuche von `wp-login.php` ohne etwas Gesendetes durchlaufen weiterhin die Authentifizierungskette; ein leerer Benutzername und ein leeres Passwort werden unberührt durchgereicht.
 
-## Settings
+## Einstellungen
 
-**Settings → OwnPremises → Login & Legal**: terms page, imprint page, login slug, and the rate limit. The privacy policy stays where WordPress keeps it, on Settings → Privacy, and the tab links there.
+**Einstellungen → OwnPremises → Login & Rechtliches**: Seite für die Nutzungsbedingungen, Seite fürs Impressum, Login-Slug und die Ratenbegrenzung. Die Datenschutzerklärung bleibt dort, wo WordPress sie hält, unter Einstellungen → Datenschutz, und der Tab verlinkt dorthin.
 
-The tab warns when a selected page is not reachable for logged-out visitors — it asks Content Visibility — and when a published page already uses the login slug.
+Der Tab warnt, wenn eine gewählte Seite für abgemeldete Besucher nicht erreichbar ist – er fragt Content Visibility – und wenn eine veröffentlichte Seite den Login-Slug schon verwendet.
 
-## Filters
+## Filter
 
-| Filter | Purpose |
+| Filter | Zweck |
 |---|---|
-| `baukasten/login_legal_pages/login_slug` | The path the login screen answers on |
-| `baukasten/login_legal_pages/links` | The assembled list of legal links |
-| `baukasten/login_legal_pages/terms_url` | The terms URL |
-| `baukasten/login_legal_pages/imprint_url` | The imprint URL |
-| `baukasten/login_legal_pages/page_is_public` | Whether a selected page is reachable anonymously |
-| `baukasten/login/client_ip` | The address the rate limit counts against |
+| `baukasten/login_legal_pages/login_slug` | Der Pfad, auf dem der Login-Bildschirm antwortet |
+| `baukasten/login_legal_pages/links` | Die zusammengestellte Liste der rechtlichen Links |
+| `baukasten/login_legal_pages/terms_url` | Die URL der Nutzungsbedingungen |
+| `baukasten/login_legal_pages/imprint_url` | Die URL des Impressums |
+| `baukasten/login_legal_pages/page_is_public` | Ob eine gewählte Seite anonym erreichbar ist |
+| `baukasten/login/client_ip` | Die Adresse, gegen die die Ratenbegrenzung zählt |
