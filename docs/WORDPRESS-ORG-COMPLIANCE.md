@@ -66,3 +66,22 @@ CI runs PHPCS per plugin, the release checks, `php -l` on PHP 8.1 to 8.4 and the
 2. **The slug**, once, right after the upload.
 3. **A fallback slug** for the core, in case the team finds `ownpremises` too generic.
 4. **Contributors** in each `readme.txt` must be a wordpress.org username.
+
+## Answers to the review of 25 December 2026
+
+Each point of the review mail, checked against the code of 1.1.0:
+
+| Point | State in 1.1.0 |
+|---|---|
+| Name and slug ("Baukasten" as a possible trademark) | Display name "OwnPremises - Privacy and Business Tools"; the reply asks for the slug `ownpremises`. Nothing stored or exposed carries the former name; `OwnPremises\Rename` moves existing data once. |
+| Guideline 11, admin notices | Notices only on the plugin's own screen, plus one on the Plugins screen while a former plugin folder is still installed (it explains why that folder must not be deleted there). The hardening routine never runs on its own. |
+| Description: hardening always on vs. off until enabled | The short description and the header now say "site hardening you switch on yourself"; the readme says the same in Description and FAQ. |
+| Description: banner present vs. no banner | Consistent: the plugin brings no banner; a banner from a theme or another plugin hands over the decision (FAQ "Where is the banner?"). |
+| Description: comparison with other consent plugins | No comparison in the readme. |
+| Translation files in the package | `bin/build.php --wporg` leaves `.po` and `.mo` out; the `.pot` stays. |
+| Update checker / `auto_update_*` filters | Removed; automatic updates are left to WordPress. |
+| `permission_callback` of `POST /consent` | Public on purpose (visitors are not logged in), guarded by an origin check that compares scheme, host and port (`is_same_origin()`). |
+| `load_plugin_textdomain()` | Not used; only a translation in the plugin's own archive is loaded, which the directory archive does not carry. |
+| `update_site_option()` on multisite | Not used any more. |
+| Login slug `/login/` taken on activation | The login address is empty by default and only set by the administrator; a slug used by a page, post or file is refused. |
+| Activation | Plugin Check runtime checks without errors or warnings; activation prints nothing and contacts no server; scripts and styles load only on the plugin's own screens. |
