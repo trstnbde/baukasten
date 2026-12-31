@@ -5,7 +5,7 @@ Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
 Requires Plugins: ownpremises, two-factor
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -85,6 +85,10 @@ yourself without another open session, the other method is how you get in.
 
 == Changelog ==
 
+= 1.1.1 =
+* The challenge table installs under strict SQL modes (no zero-date defaults), and its schema version is recorded only once the table exists.
+* The German translation is compiled from the current strings.
+
 = 1.1.0 =
 * Renamed throughout: options, tables, post meta, scheduled tasks and other stored names change from "baukasten" to "ownpremises". The core moves existing data once on update.
 * The Two Factor provider key is OwnPremises_Two_Factor_Approve; users who chose it keep it.
@@ -96,6 +100,9 @@ yourself without another open session, the other method is how you get in.
 * Works with the Two-Factor plugin; timing and approval settings on the Two-Factor tab.
 
 == Upgrade Notice ==
+
+= 1.1.1 =
+The challenge table installs on databases with a strict SQL mode.
 
 = 1.1.0 =
 Stored names change; the core moves them. Update the core first.

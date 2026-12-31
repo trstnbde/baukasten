@@ -113,7 +113,6 @@ class PasswordProtectionTest extends WP_UnitTestCase {
 			'address' => '',
 		) as $property => $value ) {
 			$reflection = new ReflectionProperty( Renderer::class, $property );
-			$reflection->setAccessible( true );
 			$reflection->setValue( null, $value );
 		}
 	}

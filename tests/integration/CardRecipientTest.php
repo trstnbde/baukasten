@@ -165,7 +165,6 @@ class CardRecipientTest extends WP_UnitTestCase {
 	 */
 	private function reset_managed_types(): void {
 		$property = new ReflectionProperty( OwnPremises\ContentVisibility\Visibility::class, 'post_types' );
-		$property->setAccessible( true );
 		$property->setValue( null, null );
 	}
 

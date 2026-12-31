@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: OwnPremises - Privacy and Business Tools 1.1.0\n"
+"Project-Id-Version: OwnPremises - Privacy and Business Tools 1.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ownpremises\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T11:59:40+00:00\n"
+"POT-Creation-Date: 2026-12-31T14:00:48+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: ownpremises\n"
@@ -1206,4 +1206,20 @@ msgstr ""
 
 #: includes/class-features.php:296
 msgid "This plugin has been replaced, and its uninstall routine would delete the settings and data its successor uses. Remove its folder from wp-content/plugins by FTP or SSH instead."
+msgstr ""
+
+#: includes/class-rename.php:522
+msgid "The theme \"OwnPremises Theme: TT5 Fork\" is installed in a new folder. To use it, activate it under Appearance > Themes. Your customizations, templates and styles are taken over when you do."
+msgstr ""
+
+#: includes/class-rename.php:524
+msgid "Go to Themes"
+msgstr ""
+
+#: includes/class-rename.php:526
+msgid "Dismiss"
+msgstr ""
+
+#: includes/class-rename.php:539
+msgid "Sorry, you are not allowed to do that."
 msgstr ""

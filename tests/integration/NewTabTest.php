@@ -81,7 +81,6 @@ class NewTabTest extends WP_UnitTestCase {
 	private function reset_renderer(): void {
 		foreach ( array( 'view' => null, 'address' => '' ) as $property => $value ) {
 			$reflection = new ReflectionProperty( Renderer::class, $property );
-			$reflection->setAccessible( true );
 			$reflection->setValue( null, $value );
 		}
 	}

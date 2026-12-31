@@ -39,7 +39,7 @@ final class Challenges {
 	/**
 	 * Current schema version.
 	 */
-	const DB_VERSION = '1.0.0';
+	const DB_VERSION = '1.1.0';
 
 	/**
 	 * Waiting for an answer.
@@ -84,9 +84,13 @@ final class Challenges {
 	/**
 	 * Creates or migrates the table.
 	 *
-	 * @return void
+	 * The schema version is stored only once the table exists, so a failed
+	 * attempt is repeated on the next admin request instead of being taken
+	 * for done.
+	 *
+	 * @return bool True when the table is in place.
 	 */
-	public static function install(): void {
+	public static function install(): bool {
 		global $wpdb;
 
 		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
@@ -94,6 +98,8 @@ final class Challenges {
 		$table   = self::table();
 		$collate = $wpdb->get_charset_collate();
 
+		// No defaults for created_at and expires_at: create() always sets both,
+		// and a zero date is refused under NO_ZERO_DATE.
 		$sql = "CREATE TABLE {$table} (
 			id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
 			challenge_hash char(64) NOT NULL DEFAULT '',
@@ -105,8 +111,8 @@ final class Challenges {
 			origin_token varchar(64) NOT NULL DEFAULT '',
 			ip_label varchar(45) NOT NULL DEFAULT '',
 			agent_label varchar(100) NOT NULL DEFAULT '',
-			created_at datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
-			expires_at datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
+			created_at datetime NOT NULL,
+			expires_at datetime NOT NULL,
 			decided_at datetime NULL DEFAULT NULL,
 			PRIMARY KEY  (id),
 			UNIQUE KEY challenge_hash (challenge_hash),
@@ -117,7 +123,17 @@ final class Challenges {
 
 		dbDelta( $sql );
 
+		if ( ! self::table_exists( $table ) ) {
+			return false;
+		}
+
+		// dbDelta() leaves a default alone that the new definition no longer
+		// has; tables created before 1.1.1 lose it here.
+		self::drop_zero_date_default( $table, array( 'created_at', 'expires_at' ) );
+
 		update_option( self::OPTION_DB_VERSION, self::DB_VERSION, false );
+
+		return true;
 	}
 
 	/**
@@ -131,6 +147,43 @@ final class Challenges {
 		}
 
 		self::install();
+	}
+
+	/**
+	 * Whether a table exists. Asks for its columns rather than listing tables,
+	 * which also sees temporary tables, and keeps a missing table from
+	 * printing a database error.
+	 *
+	 * @param string $table Table name.
+	 * @return bool True when the table exists.
+	 */
+	private static function table_exists( string $table ): bool {
+		global $wpdb;
+
+		$suppress = $wpdb->suppress_errors( true );
+		$columns  = $wpdb->get_col( $wpdb->prepare( 'SHOW COLUMNS FROM %i', $table ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$wpdb->suppress_errors( $suppress );
+
+		return array() !== (array) $columns;
+	}
+
+	/**
+	 * Removes a zero-date default from datetime columns.
+	 *
+	 * @param string   $table   Table name.
+	 * @param string[] $columns Column names.
+	 * @return void
+	 */
+	private static function drop_zero_date_default( string $table, array $columns ): void {
+		global $wpdb;
+
+		foreach ( $columns as $column ) {
+			$row = $wpdb->get_row( $wpdb->prepare( 'SHOW COLUMNS FROM %i LIKE %s', $table, $column ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+
+			if ( $row && is_string( $row->Default ) && str_starts_with( $row->Default, '0000-00-00' ) ) { // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- column of SHOW COLUMNS.
+				$wpdb->query( $wpdb->prepare( 'ALTER TABLE %i MODIFY %i datetime NOT NULL', $table, $column ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange
+			}
+		}
 	}
 
 	/**

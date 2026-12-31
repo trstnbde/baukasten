@@ -1,5 +1,18 @@
 # Plugin Check results
 
+## 1.1.1
+
+Plugin Check 2.2.0, run on 31 December 2026 the same way as below, against `ownpremises-1.1.1` and `ownpremises-2fa-1.1.1` from `bin/build.php --wporg`, on a site updated from 1.0.0 to 1.1.1 by the upgrade probe.
+
+| Plugin | Errors | Warnings |
+|---|---|---|
+| `ownpremises` | 0 | 0 (also with `--include-low-severity-errors --include-low-severity-warnings`) |
+| `ownpremises-2fa` | 0 | 1 (`plugin_header_requires_plugins_not_in_directory`, see below) |
+
+Run `wp plugin check <slug>` from a directory that has no folder of that name: given a relative path that exists, Plugin Check checks that folder instead of the installed plugin, and from the repository root it reports the source tree's `.gitignore`, `phpcs.xml.dist` and READMEs.
+
+## 1.1.0
+
 Plugin Check 2.2.0, run on 29 December 2026 on a fresh local WordPress 7.2 site with PHP 8.5, against the archives for WordPress.org (`bin/build.php --wporg`, without `.po`/`.mo`), with `wp plugin check <slug>` and the runtime checks (`--require=…/plugin-check/cli.php`). The site had first run 1.0.x and was then updated to 1.1.0 (`tools/upgrade-probe.ps1` in the private workspace).
 
 | Plugin | Errors | Warnings |

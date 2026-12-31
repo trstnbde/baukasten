@@ -109,11 +109,24 @@ final class Rename {
 	 */
 	public static function register(): void {
 		add_action( 'wp_loaded', array( __CLASS__, 'maybe_run' ), 0 );
+		add_action( 'after_switch_theme', array( __CLASS__, 'take_over_theme' ), 10, 2 );
+		add_action( 'admin_notices', array( __CLASS__, 'theme_notice' ) );
+		add_action( 'admin_post_' . self::NOTICE_ACTION, array( __CLASS__, 'dismiss_theme_notice' ) );
 	}
 
 	/**
+	 * User meta that hides the notice about the theme's new folder.
+	 */
+	const NOTICE_DISMISSED = 'ownpremises_theme_notice_dismissed';
+
+	/**
+	 * `admin-post.php` action and nonce action that hide the notice.
+	 */
+	const NOTICE_ACTION = 'ownpremises_dismiss_theme_notice';
+
+	/**
 	 * Runs the move once per site, before anything installs under the new
-	 * names, and switches the theme as soon as its new folder is there.
+	 * names. The theme is never switched here: that is left to the user.
 	 *
 	 * @return void
 	 */
@@ -131,7 +144,6 @@ final class Rename {
 
 			set_transient( self::CHECKED, 1, HOUR_IN_SECONDS );
 		}
-		self::maybe_switch_theme();
 	}
 
 	/**
@@ -467,25 +479,99 @@ final class Rename {
 	}
 
 	/**
-	 * Switches from the theme's former folder to the new one, as soon as the
-	 * former one is active and the new one is installed.
+	 * Whether the theme's former folder is active while the new one is
+	 * installed, so the user has a switch to make.
 	 *
-	 * Runs on every request until then, so the order of installing core and
-	 * theme does not matter. Until the switch the former theme keeps its
-	 * customizations; on the switch they move along with the Site Editor's
-	 * templates and styles (tied to the folder by the `wp_theme` term) and the
-	 * theme's slug in saved content (pattern references, block bindings).
+	 * @return bool True when the former folder is still in use.
+	 */
+	public static function former_theme_active(): bool {
+		if ( get_option( 'stylesheet' ) !== self::THEME[0] && get_option( 'template' ) !== self::THEME[0] ) {
+			return false;
+		}
+
+		return wp_get_theme( self::THEME[1] )->exists();
+	}
+
+	/**
+	 * Tells those who may switch themes that the theme has a new folder.
+	 *
+	 * Shown on the Themes screen and the Dashboard only, until dismissed. It
+	 * links to the Themes screen; the switch itself is the user's.
 	 *
 	 * @return void
 	 */
-	public static function maybe_switch_theme(): void {
-		if ( get_option( 'stylesheet' ) !== self::THEME[0] && get_option( 'template' ) !== self::THEME[0] ) {
+	public static function theme_notice(): void {
+		if ( ! current_user_can( 'switch_themes' ) || ! self::former_theme_active() ) {
 			return;
 		}
 
-		$theme = wp_get_theme( self::THEME[1] );
+		$screen = get_current_screen();
 
-		if ( ! $theme->exists() ) {
+		if ( null === $screen || ! in_array( $screen->id, array( 'themes', 'dashboard' ), true ) ) {
+			return;
+		}
+
+		if ( get_user_meta( get_current_user_id(), self::NOTICE_DISMISSED, true ) ) {
+			return;
+		}
+
+		$dismiss = wp_nonce_url( admin_url( 'admin-post.php?action=' . self::NOTICE_ACTION ), self::NOTICE_ACTION );
+
+		printf(
+			'<div class="notice notice-info"><p>%1$s</p><p><a class="button button-primary" href="%2$s">%3$s</a> <a class="button" href="%4$s">%5$s</a></p></div>',
+			esc_html__( 'The theme "OwnPremises Theme: TT5 Fork" is installed in a new folder. To use it, activate it under Appearance > Themes. Your customizations, templates and styles are taken over when you do.', 'ownpremises' ),
+			esc_url( admin_url( 'themes.php' ) ),
+			esc_html__( 'Go to Themes', 'ownpremises' ),
+			esc_url( $dismiss ),
+			esc_html__( 'Dismiss', 'ownpremises' )
+		);
+	}
+
+	/**
+	 * Hides the theme notice for the current user.
+	 *
+	 * @return void
+	 */
+	public static function dismiss_theme_notice(): void {
+		check_admin_referer( self::NOTICE_ACTION );
+
+		if ( ! current_user_can( 'switch_themes' ) ) {
+			wp_die( esc_html__( 'Sorry, you are not allowed to do that.', 'ownpremises' ), 403 );
+		}
+
+		update_user_meta( get_current_user_id(), self::NOTICE_DISMISSED, 1 );
+
+		wp_safe_redirect( wp_get_referer() ? wp_get_referer() : admin_url() );
+		exit;
+	}
+
+	/**
+	 * Takes the former folder's data over to the new one, after the user has
+	 * switched from the former theme to the new one.
+	 *
+	 * Moves the customizations, the Site Editor's templates and styles (tied
+	 * to the folder by the `wp_theme` term) and the theme's slug in saved
+	 * content (pattern references, block bindings). Never changes which theme
+	 * is active.
+	 *
+	 * @param string          $old_name  Name of the previous theme.
+	 * @param \WP_Theme|false $old_theme Previous theme, false when it no longer exists.
+	 * @return void
+	 */
+	public static function take_over_theme( $old_name = '', $old_theme = false ): void {
+		unset( $old_name );
+
+		if ( get_stylesheet() !== self::THEME[1] ) {
+			return;
+		}
+
+		// The former folder may be gone already; the stored name of the previous
+		// theme is then all there is to go by.
+		$was_former = $old_theme instanceof \WP_Theme
+			? self::THEME[0] === $old_theme->get_stylesheet()
+			: false !== get_option( 'theme_mods_' . self::THEME[0] );
+
+		if ( ! $was_former ) {
 			return;
 		}
 
@@ -493,8 +579,14 @@ final class Rename {
 
 		$mods = get_option( 'theme_mods_' . self::THEME[0] );
 
-		if ( false !== $mods && false === get_option( 'theme_mods_' . self::THEME[1] ) ) {
-			add_option( 'theme_mods_' . self::THEME[1], $mods );
+		if ( is_array( $mods ) ) {
+			// switch_theme() creates the new folder's mods in the admin, usually
+			// empty or with the menu locations only; the former ones win. The
+			// widget snapshot switch_theme() leaves in the former theme's mods is
+			// WordPress' own bookkeeping for switching back, not a customization.
+			unset( $mods['sidebars_widgets'] );
+			$current = get_option( 'theme_mods_' . self::THEME[1] );
+			update_option( 'theme_mods_' . self::THEME[1], array_merge( is_array( $current ) ? $current : array(), $mods ) );
 		}
 
 		delete_option( 'theme_mods_' . self::THEME[0] );
@@ -534,13 +626,6 @@ final class Rename {
 			}
 		}
 
-		foreach ( array( 'stylesheet', 'template' ) as $option ) {
-			if ( get_option( $option ) === self::THEME[0] ) {
-				update_option( $option, self::THEME[1] );
-			}
-		}
-
-		update_option( 'current_theme', $theme->get( 'Name' ) );
 		wp_cache_flush();
 	}
 

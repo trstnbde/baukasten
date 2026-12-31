@@ -36,7 +36,6 @@ class MultiDomainTest extends WP_UnitTestCase {
 	 */
 	private function forget_request(): void {
 		$property = new ReflectionProperty( Domain_Router::class, 'page_id' );
-		$property->setAccessible( true );
 		$property->setValue( null, null );
 	}
 

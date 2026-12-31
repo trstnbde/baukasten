@@ -4,7 +4,7 @@ Tags: privacy, gdpr, consent, login, hardening
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -142,6 +142,10 @@ The plugin makes no request to any third party. The consent endpoint (`/wp-json/
 
 == Changelog ==
 
+= 1.1.1 =
+* The plugin no longer switches the theme. If the theme's former folder is still active, a notice on the Themes screen and the Dashboard points to Appearance → Themes; customizations, templates and styles move over once you activate the theme there.
+* The consent log table installs under strict SQL modes (no zero-date default), and its schema version is recorded only once the table exists.
+
 = 1.1.0 =
 * Renamed throughout: options, tables, post meta, scheduled tasks and other stored names change from "baukasten" to "ownpremises". The core moves existing data once on update. Formerly Baukasten - Privacy Toolkit.
 * The capability is now manage_ownpremises, the consent cookie ownpremises_consent (a decision stored under the former cookie is carried over), and the REST namespaces start with ownpremises-.
@@ -157,6 +161,9 @@ The plugin makes no request to any third party. The consent endpoint (`/wp-json/
 * One settings screen under Settings → OwnPremises with a tab for every addon.
 
 == Upgrade Notice ==
+
+= 1.1.1 =
+No longer switches the theme on its own, and the consent log table installs on databases with a strict SQL mode.
 
 = 1.1.0 =
 Moves the data stored under the former name once. Back up the database before updating.

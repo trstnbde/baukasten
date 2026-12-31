@@ -3,7 +3,7 @@
  * Plugin Name:       OwnPremises Addon: Two-Factor Approval
  * Plugin URI:        https://github.com/trstnbde/ownpremises/tree/main/ownpremises-2fa
  * Description:       Adds a two-factor method that asks a second, already signed-in browser session to approve the login from the WordPress admin bar.
- * Version:           1.1.0
+ * Version:           1.1.1
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Requires Plugins:  ownpremises, two-factor
@@ -30,7 +30,7 @@ if ( defined( 'OwnPremises\TwoFactor\PLUGIN_FILE' ) ) {
 	return;
 }
 
-const VERSION    = '1.1.0';
+const VERSION    = '1.1.1';
 const TEXTDOMAIN = 'ownpremises-2fa';
 
 /**

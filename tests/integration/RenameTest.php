@@ -146,10 +146,11 @@ class RenameTest extends WP_UnitTestCase {
 		add_filter( 'query', array( $this, '_drop_temporary_tables' ) );
 	}
 	/**
-	 * Without the new theme folder nothing about the theme changes; once it is
-	 * installed, the switch takes customizations, templates and content along.
+	 * The plugin never switches the theme, not even when the new folder is
+	 * there; it only says so. When the user switches, customizations and
+	 * content follow.
 	 */
-	public function test_switches_the_theme_only_when_the_new_folder_exists(): void {
+	public function test_never_switches_the_theme_and_takes_over_after_the_users_switch(): void {
 		$root = get_temp_dir() . 'op-themes-' . wp_generate_password( 6, false );
 		wp_mkdir_p( $root . '/baukasten-tt5-fork' );
 		file_put_contents( $root . '/baukasten-tt5-fork/style.css', "/*\nTheme Name: Former\n*/" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
@@ -163,9 +164,7 @@ class RenameTest extends WP_UnitTestCase {
 		delete_option( 'theme_mods_ownpremises-tt5-fork' );
 		$page = self::factory()->post->create( array( 'post_type' => 'page', 'post_content' => '<!-- wp:pattern {"slug":"baukasten-tt5-fork/hero"} /-->' ) );
 
-		Rename::maybe_switch_theme();
-		$this->assertSame( 'baukasten-tt5-fork', get_option( 'stylesheet' ), 'No new folder yet: nothing switches.' );
-		$this->assertSame( array( 'background_color' => 'abcdef' ), get_option( 'theme_mods_baukasten-tt5-fork' ) );
+		$this->assertFalse( Rename::former_theme_active(), 'No new folder yet: no notice.' );
 
 		wp_mkdir_p( $root . '/ownpremises-tt5-fork' );
 		file_put_contents( $root . '/ownpremises-tt5-fork/style.css', "/*\nTheme Name: OwnPremises Theme: TT5 Fork\n*/" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
@@ -173,14 +172,64 @@ class RenameTest extends WP_UnitTestCase {
 		search_theme_directories( true );
 		wp_clean_themes_cache();
 
-		Rename::maybe_switch_theme();
+		// A request with both folders present changes nothing.
+		delete_option( Rename::DONE );
+		Rename::maybe_run();
+
+		$this->assertSame( 'baukasten-tt5-fork', get_option( 'stylesheet' ) );
+		$this->assertSame( 'baukasten-tt5-fork', get_option( 'template' ) );
+		$this->assertSame( array( 'background_color' => 'abcdef' ), get_option( 'theme_mods_baukasten-tt5-fork' ) );
+		$this->assertTrue( Rename::former_theme_active() );
+
+		// The notice, for someone who may switch themes, on the Themes screen.
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		set_current_screen( 'themes' );
+		ob_start();
+		Rename::theme_notice();
+		$notice = (string) ob_get_clean();
+		$this->assertStringContainsString( 'themes.php', $notice );
+		$this->assertStringNotContainsString( 'action=activate', $notice, 'The notice links to the Themes screen, it does not switch.' );
+
+		update_user_meta( get_current_user_id(), Rename::NOTICE_DISMISSED, 1 );
+		ob_start();
+		Rename::theme_notice();
+		$this->assertSame( '', (string) ob_get_clean(), 'Dismissed: no notice.' );
+		set_current_screen( 'front' );
+
+		// The user switches. In the admin, switch_theme() creates the new
+		// folder's mods; the former ones still win.
+		$former = wp_get_theme( 'baukasten-tt5-fork' );
+		switch_theme( 'ownpremises-tt5-fork' );
+		update_option( 'theme_mods_ownpremises-tt5-fork', array( 'nav_menu_locations' => array() ) );
+		do_action( 'after_switch_theme', $former->get( 'Name' ), $former );
 		clean_post_cache( $page );
 
 		$this->assertSame( 'ownpremises-tt5-fork', get_option( 'stylesheet' ) );
-		$this->assertSame( 'ownpremises-tt5-fork', get_option( 'template' ) );
-		$this->assertSame( array( 'background_color' => 'abcdef' ), get_option( 'theme_mods_ownpremises-tt5-fork' ) );
+		$this->assertSame(
+			array(
+				'nav_menu_locations' => array(),
+				'background_color'   => 'abcdef',
+			),
+			get_option( 'theme_mods_ownpremises-tt5-fork' )
+		);
 		$this->assertFalse( get_option( 'theme_mods_baukasten-tt5-fork' ) );
 		$this->assertStringContainsString( '"slug":"ownpremises-tt5-fork/hero"', get_post_field( 'post_content', $page ) );
+		$this->assertFalse( Rename::former_theme_active() );
+	}
+
+	/**
+	 * Switching from any other theme leaves the content alone.
+	 */
+	public function test_takes_nothing_over_from_another_theme(): void {
+		$page  = self::factory()->post->create( array( 'post_type' => 'page', 'post_content' => '<!-- wp:pattern {"slug":"baukasten-tt5-fork/hero"} /-->' ) );
+		$other = wp_get_theme( 'default' );
+
+		update_option( 'stylesheet', 'ownpremises-tt5-fork' );
+		Rename::take_over_theme( $other->get( 'Name' ), $other );
+		clean_post_cache( $page );
+
+		$this->assertStringContainsString( 'baukasten-tt5-fork/hero', get_post_field( 'post_content', $page ) );
+		update_option( 'stylesheet', WP_DEFAULT_THEME );
 	}
 	/**
 	 * Activating the core over a site that still has the former plugin keeps

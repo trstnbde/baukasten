@@ -1208,3 +1208,19 @@ msgstr "Diese Plugins wurden durch OwnPremises - Privacy and Business Tools und 
 #: includes/class-features.php:296
 msgid "This plugin has been replaced, and its uninstall routine would delete the settings and data its successor uses. Remove its folder from wp-content/plugins by FTP or SSH instead."
 msgstr "Dieses Plugin wurde ersetzt, und seine Deinstallation würde Einstellungen und Daten löschen, die sein Nachfolger verwendet. Entferne seinen Ordner stattdessen per FTP oder SSH aus wp-content/plugins."
+
+#: includes/class-rename.php:522
+msgid "The theme \"OwnPremises Theme: TT5 Fork\" is installed in a new folder. To use it, activate it under Appearance > Themes. Your customizations, templates and styles are taken over when you do."
+msgstr "Das Theme „OwnPremises Theme: TT5 Fork“ ist in einem neuen Ordner installiert. Um es zu nutzen, aktiviere es unter Design > Themes. Deine Anpassungen, Templates und Stile werden dabei übernommen."
+
+#: includes/class-rename.php:524
+msgid "Go to Themes"
+msgstr "Zu den Themes"
+
+#: includes/class-rename.php:526
+msgid "Dismiss"
+msgstr "Ausblenden"
+
+#: includes/class-rename.php:539
+msgid "Sorry, you are not allowed to do that."
+msgstr "Das darfst du leider nicht."
