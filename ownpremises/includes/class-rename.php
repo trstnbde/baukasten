@@ -164,6 +164,13 @@ final class Rename {
 		self::move_uploads();
 
 		wp_cache_flush();
+
+		// A post can now carry the visibility flag twice: the one moved here and
+		// a default added before the move. Leave one, private first. After the
+		// flush, so the meta cache sees the rows moved by SQL above.
+		if ( class_exists( ContentVisibility\Visibility::class ) ) {
+			ContentVisibility\Visibility::repair_duplicates();
+		}
 	}
 
 	/**

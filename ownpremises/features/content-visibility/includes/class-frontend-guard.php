@@ -287,14 +287,19 @@ final class Frontend_Guard {
 				SELECT 1 FROM {$wpdb->posts} AS bkcp
 				WHERE bkcp.ID = {$wpdb->comments}.comment_post_ID
 				  AND bkcp.post_type IN ( {$placeholders} )
-				  AND NOT EXISTS (
+				  AND ( NOT EXISTS (
 					SELECT 1 FROM {$wpdb->postmeta} AS bkcv
 					WHERE bkcv.post_id = bkcp.ID
 					  AND bkcv.meta_key = %s
 					  AND bkcv.meta_value = %s
-				)
+				) OR EXISTS (
+					SELECT 1 FROM {$wpdb->postmeta} AS bkcx
+					WHERE bkcx.post_id = bkcp.ID
+					  AND bkcx.meta_key = %s
+					  AND bkcx.meta_value = %s
+				) )
 			) ",
-			array_merge( $post_types, array( Visibility::META_KEY, Visibility::VISIBILITY_PUBLIC ) )
+			array_merge( $post_types, array( Visibility::META_KEY, Visibility::VISIBILITY_PUBLIC, Visibility::META_KEY, Visibility::VISIBILITY_PRIVATE ) )
 		);
 		// phpcs:enable
 	}
@@ -413,13 +418,18 @@ final class Frontend_Guard {
 		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
 		return (string) $wpdb->prepare(
 			" AND ( {$table}.post_type NOT IN ( {$placeholders} )
-				OR EXISTS (
+				OR ( EXISTS (
 					SELECT 1 FROM {$wpdb->postmeta} AS bkcv
 					WHERE bkcv.post_id = {$table}.ID
 					  AND bkcv.meta_key = %s
 					  AND bkcv.meta_value = %s
-				) ) ",
-			array_merge( $post_types, array( Visibility::META_KEY, Visibility::VISIBILITY_PUBLIC ) )
+				) AND NOT EXISTS (
+					SELECT 1 FROM {$wpdb->postmeta} AS bkcx
+					WHERE bkcx.post_id = {$table}.ID
+					  AND bkcx.meta_key = %s
+					  AND bkcx.meta_value = %s
+				) ) ) ",
+			array_merge( $post_types, array( Visibility::META_KEY, Visibility::VISIBILITY_PUBLIC, Visibility::META_KEY, Visibility::VISIBILITY_PRIVATE ) )
 		);
 		// phpcs:enable
 	}

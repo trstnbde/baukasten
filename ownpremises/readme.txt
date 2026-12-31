@@ -145,6 +145,7 @@ The plugin makes no request to any third party. The consent endpoint (`/wp-json/
 = 1.1.1 =
 * The plugin no longer switches the theme. If the theme's former folder is still active, a notice on the Themes screen and the Dashboard points to Appearance → Themes; customizations, templates and styles move over once you activate the theme there.
 * The consent log table installs under strict SQL modes (no zero-date default), and its schema version is recorded only once the table exists.
+* Content Visibility: the update to 1.1.0 could leave a post with its former private flag next to a new public one, and lists (REST API, sitemaps, archives) then showed it to visitors. Such posts are repaired once on update, private first, and a post that carries a private flag is treated as private everywhere.
 
 = 1.1.0 =
 * Renamed throughout: options, tables, post meta, scheduled tasks and other stored names change from "baukasten" to "ownpremises". The core moves existing data once on update. Formerly Baukasten - Privacy Toolkit.
@@ -163,7 +164,7 @@ The plugin makes no request to any third party. The consent endpoint (`/wp-json/
 == Upgrade Notice ==
 
 = 1.1.1 =
-No longer switches the theme on its own, and the consent log table installs on databases with a strict SQL mode.
+Fixes posts that the update to 1.1.0 left private on their own page but listed publicly. No longer switches the theme on its own; the consent log table installs on databases with a strict SQL mode.
 
 = 1.1.0 =
 Moves the data stored under the former name once. Back up the database before updating.

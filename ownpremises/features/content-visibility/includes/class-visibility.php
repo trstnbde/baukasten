@@ -36,6 +36,11 @@ final class Visibility {
 	const OPTION_MIGRATION = 'ownpremises_content_visibility_migration';
 
 	/**
+	 * Option marking that posts with more than one stored flag were repaired.
+	 */
+	const OPTION_REPAIRED = 'ownpremises_content_visibility_repaired';
+
+	/**
 	 * Cached list of supported post types.
 	 *
 	 * @var string[]|null
@@ -51,6 +56,7 @@ final class Visibility {
 		add_action( 'init', array( __CLASS__, 'register_meta' ), 20 );
 		add_action( 'wp_insert_post', array( __CLASS__, 'set_default_on_insert' ), 10, 2 );
 		add_action( 'registered_post_type', array( __CLASS__, 'flush_post_types' ) );
+		add_action( 'wp_loaded', array( __CLASS__, 'maybe_repair_duplicates' ), 2 );
 	}
 
 	/**
@@ -184,13 +190,69 @@ final class Visibility {
 			return self::VISIBILITY_PUBLIC;
 		}
 
-		$stored = get_post_meta( $post->ID, self::META_KEY, true );
+		$stored = array_filter( (array) get_post_meta( $post->ID, self::META_KEY, false ), 'is_string' );
 
-		if ( ! is_string( $stored ) || '' === $stored ) {
+		// More than one stored flag should not exist; if it does, private wins,
+		// as in the list queries.
+		if ( array() === $stored || in_array( self::VISIBILITY_PRIVATE, $stored, true ) ) {
 			return self::VISIBILITY_PRIVATE;
 		}
 
-		return self::sanitize( $stored );
+		return self::sanitize( (string) reset( $stored ) );
+	}
+
+	/**
+	 * Leaves one flag per post where more than one is stored.
+	 *
+	 * The upgrade to 1.1.0 could mark posts public by default and then move
+	 * the former flag next to that one, so a post could carry both `public`
+	 * and `private`. Single views read the first, list queries the second.
+	 * Private wins: nothing that was private before becomes public.
+	 *
+	 * @return int Number of posts repaired.
+	 */
+	public static function repair_duplicates(): int {
+		global $wpdb;
+
+		$ids = $wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			$wpdb->prepare(
+				'SELECT post_id FROM %i WHERE meta_key = %s GROUP BY post_id HAVING COUNT(*) > 1',
+				$wpdb->postmeta,
+				self::META_KEY
+			)
+		);
+
+		foreach ( (array) $ids as $id ) {
+			$id     = (int) $id;
+			$stored = (array) get_post_meta( $id, self::META_KEY, false );
+			$value  = in_array( self::VISIBILITY_PRIVATE, $stored, true ) ? self::VISIBILITY_PRIVATE : self::VISIBILITY_PUBLIC;
+
+			delete_post_meta( $id, self::META_KEY );
+			add_post_meta( $id, self::META_KEY, $value, true );
+		}
+
+		return count( (array) $ids );
+	}
+
+	/**
+	 * Runs the repair once per site.
+	 *
+	 * @return void
+	 */
+	public static function maybe_repair_duplicates(): void {
+		if ( get_option( self::OPTION_REPAIRED ) ) {
+			return;
+		}
+
+		$repaired = self::repair_duplicates();
+		update_option(
+			self::OPTION_REPAIRED,
+			array(
+				'time'  => time(),
+				'count' => $repaired,
+			),
+			true
+		);
 	}
 
 	/**

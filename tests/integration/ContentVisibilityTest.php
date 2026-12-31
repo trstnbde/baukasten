@@ -131,4 +131,59 @@ class ContentVisibilityTest extends WP_UnitTestCase {
 		$this->assertSame( $last, get_adjacent_post( false, '', false )->ID );
 		$this->assertStringNotContainsString( 'Hidden title', wp_get_archives( $archive ) );
 	}
+
+	/**
+	 * The upgrade to 1.1.0 could leave a post with a former `private` flag
+	 * next to a default `public` one. Private wins everywhere, and the repair
+	 * leaves one row.
+	 */
+	public function test_a_post_flagged_twice_stays_private(): void {
+		$page = self::factory()->post->create( array( 'post_type' => 'page', 'post_title' => 'Twice flagged' ) );
+		add_post_meta( $page, Visibility::META_KEY, Visibility::VISIBILITY_PRIVATE );
+		add_post_meta( $page, Visibility::META_KEY, Visibility::VISIBILITY_PUBLIC );
+
+		$this->assertSame( Visibility::VISIBILITY_PRIVATE, Visibility::get( $page ) );
+
+		$archive = array( 'type' => 'postbypost', 'post_type' => 'page', 'echo' => 0 );
+		$this->assertStringNotContainsString( 'Twice flagged', wp_get_archives( $archive ) );
+
+		$this->assertSame( 1, Visibility::repair_duplicates() );
+		$this->assertSame( array( Visibility::VISIBILITY_PRIVATE ), get_post_meta( $page, Visibility::META_KEY, false ) );
+
+		$response = rest_get_server()->dispatch( new WP_REST_Request( 'GET', '/wp/v2/pages' ) );
+		$this->assertStringNotContainsString( 'Twice flagged', wp_json_encode( $response->get_data() ) );
+	}
+
+	/**
+	 * Renaming the former flag next to a default added before the move leaves
+	 * one row, the former choice.
+	 */
+	public function test_rename_does_not_leave_two_flags(): void {
+		$page = self::factory()->post->create( array( 'post_type' => 'page' ) );
+		delete_post_meta( $page, Visibility::META_KEY );
+		add_post_meta( $page, '_baukasten_visibility', Visibility::VISIBILITY_PRIVATE );
+		add_post_meta( $page, Visibility::META_KEY, Visibility::VISIBILITY_PUBLIC );
+
+		\OwnPremises\Rename::run();
+
+		$this->assertSame( array( Visibility::VISIBILITY_PRIVATE ), get_post_meta( $page, Visibility::META_KEY, false ) );
+		$this->assertSame( array(), get_post_meta( $page, '_baukasten_visibility', false ) );
+	}
+
+	/**
+	 * The repair runs once per site.
+	 */
+	public function test_repair_runs_once(): void {
+		$page = self::factory()->post->create( array( 'post_type' => 'page' ) );
+		add_post_meta( $page, Visibility::META_KEY, Visibility::VISIBILITY_PUBLIC );
+		delete_option( Visibility::OPTION_REPAIRED );
+
+		Visibility::maybe_repair_duplicates();
+		$this->assertCount( 1, get_post_meta( $page, Visibility::META_KEY, false ) );
+		$this->assertSame( 1, get_option( Visibility::OPTION_REPAIRED )['count'] );
+
+		add_post_meta( $page, Visibility::META_KEY, Visibility::VISIBILITY_PRIVATE );
+		Visibility::maybe_repair_duplicates();
+		$this->assertCount( 2, get_post_meta( $page, Visibility::META_KEY, false ), 'Second call does nothing.' );
+	}
 }
